@@ -35,11 +35,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
         // Source of truth for ambush cooldown and reveal logic. Each entry is one incident.
         private List<AmbushRecord> _ambushRecords = new List<AmbushRecord>();
 
-        // Diagnostic: tracks which parties have already triggered a reveal log,
-        // so each new reveal window only prints once instead of per frame.
-        private readonly HashSet<MobileParty> _revealLoggedOnce
-            = new HashSet<MobileParty>();
-
         // Hard cap on how long an AI party stays stealthed waiting for a target.
         private const float MaxStealthHoldHours = 12f;
 
@@ -196,11 +191,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 if ((now - rec.At).ToHours >= model.GetAmbushCooldownHours(rec)) continue;
 
                 // Player was the one being ambushed.
-                if (rec.Victim == mainParty)
-                {
-                    LogRevealOnce(party, rec, "player-victim");
-                    return true;
-                }
+                if (rec.Victim == mainParty) return true;
 
                 // Ally of the player was ambushed, and the player is close enough
                 // to have plausibly witnessed it.
@@ -210,31 +201,10 @@ namespace TOR_Core.CampaignMechanics.Ambush
                     && party.IsActive
                     && party.Position.DistanceSquared(mainParty.Position) <= allyRadiusSq)
                 {
-                    LogRevealOnce(party, rec, "ally-victim-nearby");
                     return true;
                 }
             }
-            // No active reveal for this party. Clear the dedupe entry so the
-            // next reveal window logs again.
-            _revealLoggedOnce.Remove(party);
             return false;
-        }
-
-        /// <summary>Emit one log + toast per reveal window for a party. Dedupe is
-        /// cleared when the reveal lapses so a new incident still logs.</summary>
-        private void LogRevealOnce(MobileParty party, AmbushRecord rec, string reason)
-        {
-            if (party == null || rec == null) return;
-            if (!_revealLoggedOnce.Add(party)) return;
-            string line = "[Ambush reveal] "
-                + (party.Name?.ToString() ?? party.StringId)
-                + " pinned visible (" + reason
-                + ", ambusher=" + (rec.Ambusher?.Name?.ToString() ?? "?")
-                + ", victim=" + (rec.Victim?.Name?.ToString() ?? "null")
-                + ", resolution=" + rec.Resolution
-                + ")";
-            TORCommon.Log(NLog.LogLevel.Info, line);
-            TORCommon.Say(line);
         }
 
         /// <summary>Weekly sweep dropping records older than <see cref="MaxRecordAgeHours"/> and orphaned detection entries.</summary>

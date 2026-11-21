@@ -114,37 +114,33 @@ namespace TOR_Core.Models
             var ai = Campaign.Current?.GetCampaignBehavior<AiAmbushBehavior>();
             if (ai != null)
             {
-                // Stealth persistence. Fast-pass for visible parties.
                 if (!mobileParty.IsVisible && ai.IsPartyStealthed(mobileParty))
                 {
-                    LogPersistOnce(mobileParty, "stealth");
+                    _wasPersisted.Add(mobileParty);
                     return true;
                 }
-                // Reveal persistence keeps far ambushers visible.
                 if (ai.IsPartyRevealed(mobileParty))
                 {
-                    LogPersistOnce(mobileParty, "reveal");
+                    _wasPersisted.Add(mobileParty);
                     return true;
                 }
-                // Player-detection short window.
                 if (ai.IsRecentlyPlayerDetected(mobileParty))
                 {
-                    LogPersistOnce(mobileParty, "player-detect");
+                    _wasPersisted.Add(mobileParty);
                     return true;
                 }
             }
             bool baseResult = base.IsVisibilityPersistent(mobileParty);
             if (baseResult)
             {
-                LogPersistOnce(mobileParty, "vanilla-base");
+                _wasPersisted.Add(mobileParty);
             }
-            else if (_persistLogged.Remove(mobileParty))
+            else if (_wasPersisted.Remove(mobileParty))
             {
-                // Transitioning out of persistence. Vanilla's distance pass may
-                // not reach this party this frame (it only iterates the
-                // LocatorGrid around the main party), so we correct IsVisible
-                // ourselves based on distance. Otherwise far parties that were
-                // briefly persisted stay stuck visible forever.
+                // Vanilla's distance pass only reaches parties inside the
+                // LocatorGrid around the main party. For parties beyond that,
+                // correct IsVisible here so previously-pinned parties don't
+                // stay stuck visible once persistence drops.
                 var mp = MobileParty.MainParty;
                 if (mp != null)
                 {
@@ -159,20 +155,9 @@ namespace TOR_Core.Models
             return baseResult;
         }
 
-        private static readonly HashSet<MobileParty> _persistLogged
+        /// <summary>Tracks parties this model previously pinned so a transition
+        /// off persistence can trigger the manual distance correction.</summary>
+        private static readonly HashSet<MobileParty> _wasPersisted
             = new HashSet<MobileParty>();
-
-        /// <summary>Log a persistence hit once per party. Resets when the party
-        /// stops being persistent so a later reveal window still prints.</summary>
-        private static void LogPersistOnce(MobileParty party, string reason)
-        {
-            if (party == null) return;
-            if (!_persistLogged.Add(party)) return;
-            string line = "[IsVisibilityPersistent] "
-                + (party.Name?.ToString() ?? party.StringId)
-                + " pinned by " + reason;
-            TOR_Core.Utilities.TORCommon.Log(NLog.LogLevel.Info, line);
-            TOR_Core.Utilities.TORCommon.Say(line);
-        }
     }
 }
