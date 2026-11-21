@@ -806,7 +806,19 @@ namespace TOR_Core.CampaignMechanics.Ambush
             {
                 party.Ai.SetDoNotMakeNewDecisions(false);
                 party.IgnoreByOtherPartiesTill(CampaignTime.Zero);
-                party.IsVisible = true;
+                // Only flip IsVisible to true for parties within vanilla's
+                // LocatorGrid reach. Vanilla's distance pass only iterates
+                // parties near the main party, so a far stealth-exit that
+                // writes true here would stay stuck visible forever on the
+                // player's map. For far parties, keep them invisible and let
+                // vanilla pick them up when the player approaches.
+                var mp = MobileParty.MainParty;
+                if (mp != null)
+                {
+                    float r = mp.SeeingRange * 2f;
+                    if (party.Position.DistanceSquared(mp.Position) <= r * r)
+                        party.IsVisible = true;
+                }
                 TORCommon.Log(LogLevel.Info, "[AI Ambush] " + PartyLabel(party)
                     + " left stealth at " + party.Position.ToVec2()
                     + " (cooldown " + AmbushCampaignBehavior.CooldownHours + "h)");

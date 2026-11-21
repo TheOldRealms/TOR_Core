@@ -134,8 +134,28 @@ namespace TOR_Core.Models
                 }
             }
             bool baseResult = base.IsVisibilityPersistent(mobileParty);
-            if (baseResult) LogPersistOnce(mobileParty, "vanilla-base");
-            else _persistLogged.Remove(mobileParty);
+            if (baseResult)
+            {
+                LogPersistOnce(mobileParty, "vanilla-base");
+            }
+            else if (_persistLogged.Remove(mobileParty))
+            {
+                // Transitioning out of persistence. Vanilla's distance pass may
+                // not reach this party this frame (it only iterates the
+                // LocatorGrid around the main party), so we correct IsVisible
+                // ourselves based on distance. Otherwise far parties that were
+                // briefly persisted stay stuck visible forever.
+                var mp = MobileParty.MainParty;
+                if (mp != null)
+                {
+                    float r = mp.SeeingRange * 2f;
+                    if (mobileParty.Position.DistanceSquared(mp.Position) > r * r
+                        && mobileParty.IsVisible)
+                    {
+                        mobileParty.IsVisible = false;
+                    }
+                }
+            }
             return baseResult;
         }
 
