@@ -1,4 +1,5 @@
 using Helpers;
+using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
@@ -114,13 +115,44 @@ namespace TOR_Core.Models
             if (ai != null)
             {
                 // Stealth persistence. Fast-pass for visible parties.
-                if (!mobileParty.IsVisible && ai.IsPartyStealthed(mobileParty)) return true;
+                if (!mobileParty.IsVisible && ai.IsPartyStealthed(mobileParty))
+                {
+                    LogPersistOnce(mobileParty, "stealth");
+                    return true;
+                }
                 // Reveal persistence keeps far ambushers visible.
-                if (ai.IsPartyRevealed(mobileParty)) return true;
+                if (ai.IsPartyRevealed(mobileParty))
+                {
+                    LogPersistOnce(mobileParty, "reveal");
+                    return true;
+                }
                 // Player-detection short window.
-                if (ai.IsRecentlyPlayerDetected(mobileParty)) return true;
+                if (ai.IsRecentlyPlayerDetected(mobileParty))
+                {
+                    LogPersistOnce(mobileParty, "player-detect");
+                    return true;
+                }
             }
-            return base.IsVisibilityPersistent(mobileParty);
+            bool baseResult = base.IsVisibilityPersistent(mobileParty);
+            if (baseResult) LogPersistOnce(mobileParty, "vanilla-base");
+            else _persistLogged.Remove(mobileParty);
+            return baseResult;
+        }
+
+        private static readonly HashSet<MobileParty> _persistLogged
+            = new HashSet<MobileParty>();
+
+        /// <summary>Log a persistence hit once per party. Resets when the party
+        /// stops being persistent so a later reveal window still prints.</summary>
+        private static void LogPersistOnce(MobileParty party, string reason)
+        {
+            if (party == null) return;
+            if (!_persistLogged.Add(party)) return;
+            string line = "[IsVisibilityPersistent] "
+                + (party.Name?.ToString() ?? party.StringId)
+                + " pinned by " + reason;
+            TOR_Core.Utilities.TORCommon.Log(NLog.LogLevel.Info, line);
+            TOR_Core.Utilities.TORCommon.Say(line);
         }
     }
 }

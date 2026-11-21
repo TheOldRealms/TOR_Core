@@ -35,6 +35,11 @@ namespace TOR_Core.CampaignMechanics.Ambush
         // Source of truth for ambush cooldown and reveal logic. Each entry is one incident.
         private List<AmbushRecord> _ambushRecords = new List<AmbushRecord>();
 
+        // Diagnostic: tracks which parties have already triggered a reveal log,
+        // so each new reveal window only prints once instead of per frame.
+        private readonly HashSet<MobileParty> _revealLoggedOnce
+            = new HashSet<MobileParty>();
+
         // Hard cap on how long an AI party stays stealthed waiting for a target.
         private const float MaxStealthHoldHours = 12f;
 
@@ -191,7 +196,11 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 if ((now - rec.At).ToHours >= model.GetAmbushCooldownHours(rec)) continue;
 
                 // Player was the one being ambushed.
-                if (rec.Victim == mainParty) return true;
+                if (rec.Victim == mainParty)
+                {
+                    LogRevealOnce(party, rec, "player-victim");
+                    return true;
+                }
 
                 // Ally of the player was ambushed, and the player is close enough
                 // to have plausibly witnessed it.
@@ -201,10 +210,31 @@ namespace TOR_Core.CampaignMechanics.Ambush
                     && party.IsActive
                     && party.Position.DistanceSquared(mainParty.Position) <= allyRadiusSq)
                 {
+                    LogRevealOnce(party, rec, "ally-victim-nearby");
                     return true;
                 }
             }
+            // No active reveal for this party. Clear the dedupe entry so the
+            // next reveal window logs again.
+            _revealLoggedOnce.Remove(party);
             return false;
+        }
+
+        /// <summary>Emit one log + toast per reveal window for a party. Dedupe is
+        /// cleared when the reveal lapses so a new incident still logs.</summary>
+        private void LogRevealOnce(MobileParty party, AmbushRecord rec, string reason)
+        {
+            if (party == null || rec == null) return;
+            if (!_revealLoggedOnce.Add(party)) return;
+            string line = "[Ambush reveal] "
+                + (party.Name?.ToString() ?? party.StringId)
+                + " pinned visible (" + reason
+                + ", ambusher=" + (rec.Ambusher?.Name?.ToString() ?? "?")
+                + ", victim=" + (rec.Victim?.Name?.ToString() ?? "null")
+                + ", resolution=" + rec.Resolution
+                + ")";
+            TORCommon.Log(NLog.LogLevel.Info, line);
+            TORCommon.Say(line);
         }
 
         /// <summary>Weekly sweep dropping records older than <see cref="MaxRecordAgeHours"/> and orphaned detection entries.</summary>
@@ -625,8 +655,12 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 + " victim=" + PartyLabel(victim) + " tier=" + tier
                 + " chance=" + chance.ToString("F2") + " press=" + press);
 
-            // Open the field battle only if neither party has drifted into a map event this tick.
-            if (press && ambusher.MapEvent == null && victim.MapEvent == null)
+            // Open the field battle only if neither party has drifted into a map event
+            // this tick AND the player is close enough to plausibly see or join it.
+            // Distant ambush press-attacks resolve silently via the skirmish casualties
+            // above, so we do not pollute the player's map with far-away fight icons.
+            if (press && ambusher.MapEvent == null && victim.MapEvent == null
+                && IsWithinPlayerProximity(ambusher, model))
             {
                 TORCommon.Log(LogLevel.Info, "[AI Ambush] press-attack opening field battle: "
                     + PartyLabel(ambusher) + " -> " + PartyLabel(victim));
@@ -635,6 +669,21 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 FieldBattleEventComponent.CreateFieldBattleEvent(ambusher.Party, victim.Party);
                 TORCommon.Log(LogLevel.Info, "[AI Ambush] press-attack field battle opened");
             }
+            else if (press)
+            {
+                TORCommon.Log(LogLevel.Info, "[AI Ambush] press-attack silent (no event): "
+                    + PartyLabel(ambusher) + " -> " + PartyLabel(victim));
+            }
+        }
+
+        /// <summary>True when the party is within the player-proximity radius for
+        /// visible map events. Falls through to false if the main party is unavailable.</summary>
+        private static bool IsWithinPlayerProximity(MobileParty party, TORAmbushModel model)
+        {
+            var main = MobileParty.MainParty;
+            if (main == null || !main.IsActive || party == null) return false;
+            float r = model.AlliedRevealRadius;
+            return party.Position.ToVec2().DistanceSquared(main.Position.ToVec2()) <= r * r;
         }
 
         private static string PartyLabel(MobileParty p)
