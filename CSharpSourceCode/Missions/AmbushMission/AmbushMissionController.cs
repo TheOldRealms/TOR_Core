@@ -163,44 +163,58 @@ namespace TOR_Core.Missions.AmbushMission
                                 && IsPlayerAmbusher;
             _customSpawnInProgress = true;
 
-            // Group by FormationClass so each class forms a line (or grid under MaxWidth).
-            var agentsByClass = new Dictionary<FormationClass, List<IAgentOriginBase>>();
+            // Queue agents per class so we can hand chunk-sized slices to each AmbushFormation.
+            var agentQueueByClass = new Dictionary<FormationClass, Queue<IAgentOriginBase>>();
             foreach (var origin in origins)
             {
                 var formationClass = origin.Troop.GetFormationClass();
-                if (!agentsByClass.TryGetValue(formationClass, out var list))
+                if (!agentQueueByClass.TryGetValue(formationClass, out var queue))
                 {
-                    list = new List<IAgentOriginBase>();
-                    agentsByClass[formationClass] = list;
+                    queue = new Queue<IAgentOriginBase>();
+                    agentQueueByClass[formationClass] = queue;
                 }
-                list.Add(origin);
+                queue.Enqueue(origin);
+            }
+
+            // Enumerate chunks (not classes). Each AmbushFormation chunk has its
+            // own AssignedSpot, so two Infantry chunks go to two different spots.
+            var chunks = Layout?.Formations;
+            if (chunks == null || chunks.Count == 0)
+            {
+                Debug.Print("[AmbushMission] no layout chunks, skipping custom spawn");
+                _customSpawnInProgress = false;
+                return;
             }
 
             int spawned = 0;
             try
             {
-                foreach (var classGroup in agentsByClass)
+                foreach (var chunk in chunks)
                 {
-                    var formationClass = classGroup.Key;
-                    var agents = classGroup.Value;
-                    var spot = ChooseSpotForClass(formationClass);
-                    if (!spot.HasValue) continue;
-                    var facing = FacingFromYaw(spot.Value.Yaw);
-                    var perp = new Vec2(-facing.Y, facing.X);
-                    int cols = ColumnsForLayout(agents.Count, spot.Value.MaxWidth);
-                    Formation chunkFormation = null;
+                    if (!chunk.AssignedSpot.HasValue) continue;
+                    if (!agentQueueByClass.TryGetValue(chunk.Class, out var queue)) continue;
 
-                    for (int i = 0; i < agents.Count; i++)
+                    var formationClass = chunk.Class;
+                    var spot = chunk.AssignedSpot.Value;
+                    var facing = FacingFromYaw(spot.Yaw);
+                    var perp = new Vec2(-facing.Y, facing.X);
+
+                    // Take up to chunk.Count agents from the per-class queue.
+                    int takeCount = System.Math.Min(chunk.Count, queue.Count);
+                    if (takeCount <= 0) continue;
+                    int cols = ColumnsForLayout(takeCount, spot.MaxWidth);
+
+                    Formation chunkFormation = null;
+                    for (int i = 0; i < takeCount; i++)
                     {
-                        var origin = agents[i];
+                        var origin = queue.Dequeue();
                         bool isPlayerChar = origin.Troop == CharacterObject.PlayerCharacter;
-                        // Place the player hero on a tactical child; scripted positions are ignored for player agents.
                         Vec3 pos = isPlayerChar
-                                   && spot.Value.TacticalChildren != null
-                                   && spot.Value.TacticalChildren.Count > 0
-                            ? spot.Value.TacticalChildren[0]
-                            : GridPositionFor(spot.Value.Position, facing, perp,
-                                              i, agents.Count, cols);
+                                   && spot.TacticalChildren != null
+                                   && spot.TacticalChildren.Count > 0
+                            ? spot.TacticalChildren[0]
+                            : GridPositionFor(spot.Position, facing, perp,
+                                              i, takeCount, cols);
 
                         var buildData = Mission.GetAgentBuildDataToSpawnTroop(
                             origin,
@@ -233,15 +247,23 @@ namespace TOR_Core.Missions.AmbushMission
                         spawned++;
                     }
 
-                    // Pin the formation plate explicitly; vanilla's default auto-deploy would otherwise plant it near the enemy.
+                    // Bind this chunk's vanilla Formation for the UI picker, and
+                    // pin the formation plate at the spot so vanilla's default
+                    // auto-deploy does not plant it near the enemy.
+                    chunk.VanillaFormation = chunkFormation;
                     if (chunkFormation != null && Mission.Scene != null)
                     {
                         chunkFormation.SetPositioning(
-                            new WorldPosition(Mission.Scene, spot.Value.Position),
+                            new WorldPosition(Mission.Scene, spot.Position),
                             facing);
+                        // Constrain the formation width so vanilla's Line
+                        // arrangement wraps to new rows and produces a grid
+                        // rather than one very wide row.
+                        float gridWidth = cols * AmbushSpawnUnitSpacing;
+                        chunkFormation.SetFormOrder(FormOrder.FormOrderCustom(gridWidth));
                     }
 
-                    TryAnchorRangedFormation(chunkFormation, formationClass, spot.Value);
+                    TryAnchorRangedFormation(chunkFormation, formationClass, spot);
                 }
             }
             finally
@@ -254,8 +276,11 @@ namespace TOR_Core.Missions.AmbushMission
                 + "/" + origins.Count);
         }
 
-        // Shared layout math for attacker + defender spawns.
-        private const float AmbushSpawnUnitSpacing = 1.5f;
+        // Shared layout math for attacker + defender spawns. Matches vanilla
+        // infantry footprint: Interval (0.38 at default UnitSpacing) +
+        // UnitDiameter (~0.6 for humans). Keeping our grid close to vanilla's
+        // internal grid minimizes post-spawn walk-to-slot drift.
+        private const float AmbushSpawnUnitSpacing = 1.0f;
 
         /// <summary>
         /// Convert a yaw angle in radians to a horizontal facing vector, with a safe fallback.
@@ -273,24 +298,52 @@ namespace TOR_Core.Missions.AmbushMission
         private static int ColumnsForLayout(int groupCount, float maxWidth)
         {
             if (groupCount <= 0) return 1;
-            if (maxWidth <= 0.001f) return groupCount;
+            if (maxWidth <= 0.001f)
+            {
+                // Scene spot has no authored width. Fall back to a sqrt-based
+                // grid so the formation is roughly square instead of one wide row.
+                int sqrtCols = (int)System.Math.Ceiling(System.Math.Sqrt(groupCount));
+                return System.Math.Max(1, sqrtCols);
+            }
             int cols = (int)(maxWidth / AmbushSpawnUnitSpacing);
             return System.Math.Max(1, System.Math.Min(groupCount, cols));
         }
 
         /// <summary>
-        /// Grid-offset placeholder; returns the center position with offsets currently disabled.
+        /// Place an agent at its grid cell relative to the spot center,
+        /// snapping to the scene ground so no agent spawns off-navmesh.
         /// </summary>
         private static Vec3 GridPositionFor(Vec3 center, Vec2 facing, Vec2 perp,
                                             int index, int groupCount, int cols)
         {
-            // Grid offsets disabled; off-navmesh frames crash during deployment to battle mode switch.
-            _ = facing;
-            _ = perp;
-            _ = index;
-            _ = groupCount;
-            _ = cols;
-            return center;
+            if (groupCount <= 1 || cols <= 1) return center;
+
+            int row = index / cols;
+            int col = index % cols;
+            // Center the row's agents around the row axis. Vanilla's Line
+            // arrangement centers partial rows on their own count, not on
+            // the full cols count, so border agents in the last row don't
+            // drift to their slot.
+            int rowStart = row * cols;
+            int rowCount = System.Math.Min(cols, groupCount - rowStart);
+            float colOffset = (col - (rowCount - 1) / 2f) * AmbushSpawnUnitSpacing;
+            float rowOffset = row * AmbushSpawnUnitSpacing;
+
+            // perp spreads the row horizontally across the spot; facing is the
+            // front direction, so rows are stacked behind the leading rank.
+            float dx = perp.X * colOffset - facing.X * rowOffset;
+            float dy = perp.Y * colOffset - facing.Y * rowOffset;
+            var candidate = new Vec3(center.X + dx, center.Y + dy, center.Z);
+
+            var scene = Mission.Current?.Scene;
+            if (scene == null) return center;
+
+            // Snap Z to terrain so off-navmesh spawn frames don't crash the
+            // deployment-to-battle transition.
+            var wp = new WorldPosition(scene, System.UIntPtr.Zero, candidate, hasValidZ: false);
+            Vec3 snapped = wp.GetGroundVec3();
+            if (snapped == Vec3.Zero) return center;
+            return snapped;
         }
 
         /// <summary>
@@ -1027,9 +1080,31 @@ namespace TOR_Core.Missions.AmbushMission
                 + " human=" + defenderHuman
                 + " | initialPatrol=" + _initialPatrol.Count);
 
+            // Reapply the grid-width FormOrder to every ambusher chunk so
+            // the deployment-to-battle transition doesn't reset our custom
+            // widths back to vanilla's wide default.
+            ReapplyChunkGridFormOrders();
+
             // Start the grace clock; the actual check runs in OnMissionTick after script OnInits settle.
             _fallbackGraceTimer = new BasicMissionTimer();
             TORCommon.Log(LogLevel.Info, "[AmbushMission] OnDeploymentFinished exit");
+        }
+
+        /// <summary>
+        /// Walks the chunk layout and reapplies the grid-width FormOrder on
+        /// each chunk's bound vanilla Formation, overriding whatever vanilla
+        /// deployment set up.
+        /// </summary>
+        private void ReapplyChunkGridFormOrders()
+        {
+            if (Layout?.Formations == null) return;
+            foreach (var chunk in Layout.Formations)
+            {
+                if (chunk.VanillaFormation == null || !chunk.AssignedSpot.HasValue) continue;
+                int cols = ColumnsForLayout(chunk.Count, chunk.AssignedSpot.Value.MaxWidth);
+                float gridWidth = cols * AmbushSpawnUnitSpacing;
+                chunk.VanillaFormation.SetFormOrder(FormOrder.FormOrderCustom(gridWidth));
+            }
         }
 
         public override InquiryData OnEndMissionRequest(out bool canLeave)

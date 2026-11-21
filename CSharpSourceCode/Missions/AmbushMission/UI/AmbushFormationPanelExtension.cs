@@ -535,22 +535,29 @@ namespace TOR_Core.Missions.AmbushMission.UI
             mission.IsTeleportingAgents = true;
             try
             {
-                vanilla.SetFormOrder(narrowWidth.HasValue
-                    ? FormOrder.FormOrderCustom(narrowWidth.Value)
-                    : FormOrder.FormOrderWide);
+                // Count units for the sqrt-based grid fallback when no
+                // narrowWidth is supplied.
+                int total = 0;
+                vanilla.ApplyActionOnEachUnit(_ => total++);
+                int gridCols = ColumnsForLayout(total, narrowWidth);
+                float appliedWidth = narrowWidth ?? (gridCols * UnitSpacing);
+                vanilla.SetFormOrder(FormOrder.FormOrderCustom(appliedWidth));
                 vanilla.SetMovementOrder(MovementOrder.MovementOrderMove(worldPos));
                 vanilla.SetPositioning(worldPos, facing, vanilla.UnitSpacing);
                 vanilla.SetFacingOrder(FacingOrder.FacingOrderLookAtDirection(facing));
-                // Project each agent forward along facing by its row offset
-                // so the line lies along the perpendicular to facing, same
-                // orientation vanilla uses for a wide formation at spawn.
+                // Teleport each agent into a grid cell around pos so the
+                // formation does not collapse into a bulk on the one frame
+                // before vanilla's layout re-spreads them.
+                var perp = new Vec2(-facing.Y, facing.X);
+                int idx = 0;
                 vanilla.ApplyActionOnEachUnit(agent =>
                 {
                     if (agent == null) return;
-                    agent.TeleportToPosition(pos);
+                    agent.TeleportToPosition(GridCell(pos, facing, perp, idx, total, gridCols));
                     agent.ForceUpdateCachedAndFormationValues(
                         updateOnlyMovement: true,
                         arrangementChangeAllowed: false);
+                    idx++;
                 });
                 vanilla.SetHasPendingUnitPositions(hasPendingUnitPositions: false);
                 vanilla.SetMovementOrder(MovementOrder.MovementOrderStop);
@@ -563,6 +570,47 @@ namespace TOR_Core.Missions.AmbushMission.UI
             {
                 mission.IsTeleportingAgents = prevTeleporting;
             }
+        }
+
+        // Matches vanilla infantry footprint (Interval + UnitDiameter) so our
+        // grid cells line up with vanilla's formation slots. See
+        // AmbushMissionController.AmbushSpawnUnitSpacing for the derivation.
+        private const float UnitSpacing = 1.0f;
+
+        /// <summary>
+        /// Column count for a grid of <paramref name="total"/> units given
+        /// an optional narrow-width cap. Mirrors the spawn-path heuristic.
+        /// </summary>
+        private static int ColumnsForLayout(int total, float? narrowWidth)
+        {
+            if (total <= 1) return 1;
+            if (narrowWidth.HasValue && narrowWidth.Value > 0.001f)
+            {
+                int cols = (int)(narrowWidth.Value / UnitSpacing);
+                return System.Math.Max(1, System.Math.Min(total, cols));
+            }
+            int sqrtCols = (int)System.Math.Ceiling(System.Math.Sqrt(total));
+            return System.Math.Max(1, sqrtCols);
+        }
+
+        /// <summary>
+        /// Per-unit grid cell position around <paramref name="center"/>.
+        /// </summary>
+        private static Vec3 GridCell(Vec3 center, Vec2 facing, Vec2 perp,
+                                      int index, int total, int cols)
+        {
+            if (total <= 1 || cols <= 1) return center;
+            int row = index / cols;
+            int col = index % cols;
+            // Center partial last rows on their own count so border agents
+            // don't drift to vanilla's centered slot after spawn.
+            int rowStart = row * cols;
+            int rowCount = System.Math.Min(cols, total - rowStart);
+            float colOffset = (col - (rowCount - 1) / 2f) * UnitSpacing;
+            float rowOffset = row * UnitSpacing;
+            float dx = perp.X * colOffset - facing.X * rowOffset;
+            float dy = perp.Y * colOffset - facing.Y * rowOffset;
+            return new Vec3(center.X + dx, center.Y + dy, center.Z);
         }
 
         /// <summary>
