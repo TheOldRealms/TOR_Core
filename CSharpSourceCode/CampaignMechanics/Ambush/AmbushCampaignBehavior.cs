@@ -510,8 +510,8 @@ namespace TOR_Core.CampaignMechanics.Ambush
             if (pushedScreen is not MapScreen mapScreen) return;
             if (mapScreen.GetMapView<AmbushMapView>() == null)
                 mapScreen.AddMapView<AmbushMapView>();
-            if (mapScreen.GetMapView<AmbushRangeDebugMapView>() == null)
-                mapScreen.AddMapView<AmbushRangeDebugMapView>();
+            if (mapScreen.GetMapView<AmbushRangeMapView>() == null)
+                mapScreen.AddMapView<AmbushRangeMapView>();
             if (mapScreen.GetMapView<AmbushPrepOverlayMapView>() == null)
                 mapScreen.AddMapView<AmbushPrepOverlayMapView>();
         }

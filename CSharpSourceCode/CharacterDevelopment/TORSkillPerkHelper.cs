@@ -19,7 +19,7 @@ namespace TOR_Core.CharacterDevelopment
     public static class TORSkillPerkHelper
     {
         /// <summary>Per registration filter block for one perk.</summary>
-        private class PerkEffectConfig
+        private class SkillEffectConfig
         {
             public PerkObject Perk;
             public SkillEffectType EffectType;
@@ -33,7 +33,7 @@ namespace TOR_Core.CharacterDevelopment
             public bool AsFactor;
         }
 
-        private static readonly List<PerkEffectConfig> _configs = new List<PerkEffectConfig>();
+        private static readonly List<SkillEffectConfig> _configs = new List<SkillEffectConfig>();
 
         /// <summary>
         /// Register a perk against an effect type. Call once during setup.
@@ -47,7 +47,7 @@ namespace TOR_Core.CharacterDevelopment
                                      bool asFactor = false)
         {
             if (perk == null) return;
-            _configs.Add(new PerkEffectConfig
+            _configs.Add(new SkillEffectConfig
             {
                 Perk = perk,
                 EffectType = effectType,
