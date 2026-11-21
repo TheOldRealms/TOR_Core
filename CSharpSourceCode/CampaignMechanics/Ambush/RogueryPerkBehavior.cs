@@ -130,6 +130,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
+        /// <summary>
+        /// Register perk menus, subscribe to ambush resolutions, and wipe vanilla Roguery perks.
+        /// </summary>
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
             AddMenus(starter);
@@ -245,17 +248,26 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 () => !_parlayLastRollSucceeded, null);
         }
 
+        /// <summary>
+        /// Show the Parlay dialog line only when the main hero has the Parlay perk.
+        /// </summary>
         private bool ParlayOptionCondition()
         {
             return Hero.MainHero != null
                 && Hero.MainHero.GetPerkValue(TORPerks.Roguery.Parlay);
         }
 
+        /// <summary>
+        /// Roll the Parlay success check once when the player picks the peaceful-exit line.
+        /// </summary>
         private void OnParlayAttempted()
         {
             _parlayLastRollSucceeded = MBRandom.RandomFloat < TORPerks.Roguery.Parlay.PrimaryBonus;
         }
 
+        /// <summary>
+        /// Show the Diversion escape option when the perk is active and prisoners are available.
+        /// </summary>
         private bool DiversionOnCondition(MenuCallbackArgs args)
         {
             args.optionLeaveType = GameMenuOption.LeaveType.Escape;
@@ -275,6 +287,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return true;
         }
 
+        /// <summary>
+        /// Spend prisoners to break contact and switch to the Diversion debrief menu.
+        /// </summary>
         private void DiversionOnConsequence(MenuCallbackArgs args)
         {
             if (PlayerEncounter.Current == null || PlayerEncounter.Battle == null) return;
@@ -316,6 +331,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             PlayerEncounter.Finish();
         }
 
+        /// <summary>
+        /// Show the Diversion siege break-in option when the perk is active and prisoners are available.
+        /// </summary>
         private bool BreakInDiversionOnCondition(MenuCallbackArgs args)
         {
             args.optionLeaveType = GameMenuOption.LeaveType.Escape;
@@ -336,6 +354,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return true;
         }
 
+        /// <summary>
+        /// Spend prisoners to force a siege break-in and switch to the break-in debrief menu.
+        /// </summary>
         private void BreakInDiversionOnConsequence(MenuCallbackArgs args)
         {
             var siegeEvent = Settlement.CurrentSettlement?.SiegeEvent;

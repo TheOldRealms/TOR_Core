@@ -70,6 +70,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             _ringDecal.SetVectorArgument(0.166f, 1f, 0.83f, 0f);
         }
 
+        /// <summary>
+        /// Lazily spawn the hidden range-ring decal entity on the given scene.
+        /// </summary>
         private void EnsureRingCreated(Scene scene)
         {
             if (_ringEntity != null) return;

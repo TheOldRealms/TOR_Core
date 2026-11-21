@@ -50,6 +50,9 @@ namespace TOR_Core.Missions.AmbushMission
             if (IsGunpowderClass(wc)) _loudnessCount++;
         }
 
+        /// <summary>
+        /// True for weapon classes that count as a loud gunpowder shot.
+        /// </summary>
         private static bool IsGunpowderClass(WeaponClass wc)
         {
             // TOR Firearms uses Musket + Pistol as the gunpowder classes.

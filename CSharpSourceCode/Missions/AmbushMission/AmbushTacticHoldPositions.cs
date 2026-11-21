@@ -98,6 +98,9 @@ namespace TOR_Core.Missions.AmbushMission
 
         public AmbushTacticHoldPositions(Team team) : base(team) { }
 
+        /// <summary>
+        /// Lazily cache references to the mission controller and anchor logic.
+        /// </summary>
         private void EnsureCached()
         {
             if (_controller == null)
@@ -229,6 +232,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
+        /// <summary>
+        /// Pick the best unclaimed spot for a ranged formation and rebind its anchor if it changed.
+        /// </summary>
         private void EvaluateFormation(Formation formation, float now, HashSet<int> claimed)
         {
             // Skip evaluation while the formation hasn't resolved a
@@ -288,6 +294,9 @@ namespace TOR_Core.Missions.AmbushMission
             RebindFormation(formation, picked, now);
         }
 
+        /// <summary>
+        /// Attach or retune the formation's defend-tactical-point behavior onto the picked spot.
+        /// </summary>
         private void RebindFormation(Formation formation, AmbushSpot picked, float now)
         {
             var scene = Mission.Current.Scene;
@@ -323,6 +332,9 @@ namespace TOR_Core.Missions.AmbushMission
                 + picked.GroupTag + " (tacticalChildren=" + children.Count + ")");
         }
 
+        /// <summary>
+        /// Score an ambush spot for a formation combining elevation, distance, flank, class preference, and dwell commitment.
+        /// </summary>
         private float ScorePoint(AmbushSpot point, Formation formation,
                                   float dwellStartTime, float now)
         {
@@ -365,6 +377,9 @@ namespace TOR_Core.Missions.AmbushMission
             return score;
         }
 
+        /// <summary>
+        /// True when a formation is on its spot, armed with ammo, and in effective range of an enemy.
+        /// </summary>
         private bool IsSettledAndFiring(Formation formation, AmbushSpot anchor)
         {
             var avg = formation.CachedAveragePosition;
@@ -378,6 +393,9 @@ namespace TOR_Core.Missions.AmbushMission
             return d >= 20f && d <= 150f;
         }
 
+        /// <summary>
+        /// True if any live agent in the formation carries a ranged weapon with ammo.
+        /// </summary>
         private static bool HasAnyArmedAgent(Formation formation)
         {
             bool found = false;
@@ -389,6 +407,9 @@ namespace TOR_Core.Missions.AmbushMission
             return found;
         }
 
+        /// <summary>
+        /// Fraction of live agents in the formation that have a ranged weapon with ammo.
+        /// </summary>
         private static float ArmedRatio(Formation formation)
         {
             int total = 0, armed = 0;
@@ -401,6 +422,9 @@ namespace TOR_Core.Missions.AmbushMission
             return total == 0 ? 0f : (float)armed / total;
         }
 
+        /// <summary>
+        /// True when the formation class fires projectiles.
+        /// </summary>
         private static bool IsRangedClass(FormationClass cls)
         {
             return cls == FormationClass.Ranged

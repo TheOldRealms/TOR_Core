@@ -45,6 +45,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             base.OnFinalize();
         }
 
+        /// <summary>
+        /// Fire the stealth-toggle hotkey when the configured key is released.
+        /// </summary>
         private static void HandleInput()
         {
             if (!Input.IsKeyReleased(AmbushCampaignBehavior.StealthToggleKey)) return;

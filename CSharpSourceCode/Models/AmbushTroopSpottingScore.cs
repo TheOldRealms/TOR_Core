@@ -85,6 +85,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return avg * damp;
         }
 
+        /// <summary>
+        /// Build a single troop's spotting score from race, formation, knightly tier, and gear weight.
+        /// </summary>
         private static float ComputeBase(CharacterObject c)
         {
             float score = Baseline;
@@ -104,12 +107,18 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return score;
         }
 
+        /// <summary>
+        /// True if the character is an Empire or Bretonnian knight tier.
+        /// </summary>
         private static bool IsKnightlyTier(CharacterObject c)
         {
             return c.HasAttribute(CharacterAttributes.EMPIRE_KNIGHT)
                 || c.HasAttribute(CharacterAttributes.BRETONNIAN_KNIGHT);
         }
 
+        /// <summary>
+        /// Return the race-based spotting bonus for elves and dwarves.
+        /// </summary>
         private static float RaceFactor(CharacterObject c)
         {
             // Race via FaceGen-based IsElf / IsDwarf; both Wood Elves and Eonir fall under IsElf.
@@ -118,6 +127,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return 0f;
         }
 
+        /// <summary>
+        /// Return the formation-based spotting bonus for ranged classes.
+        /// </summary>
         private static float FormationFactor(CharacterObject c)
         {
             switch (c.DefaultFormationClass)
@@ -128,6 +140,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
+        /// <summary>
+        /// Penalty proportional to total equipment weight, capped at WeightPenaltyCap.
+        /// </summary>
         private static float WeightPenalty(CharacterObject c)
         {
             var equipment = c.FirstBattleEquipment;

@@ -545,6 +545,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
+        /// <summary>
+        /// True when the player is in a map state where an AI ambush can plausibly open on them.
+        /// </summary>
         private static bool IsPlayerAvailableAsTarget()
         {
             var main = MobileParty.MainParty;
@@ -569,6 +572,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return true;
         }
 
+        /// <summary>
+        /// Return the nearest eligible hostile AI lord party inside the ambusher's strike radius.
+        /// </summary>
         private MobileParty FindClosestHostileAiParty(MobileParty ambusher, float strikeRadius)
         {
             float strikeRadiusSq = strikeRadius * strikeRadius;
@@ -646,6 +652,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return party.Position.ToVec2().DistanceSquared(main.Position.ToVec2()) <= r * r;
         }
 
+        /// <summary>
+        /// Return the leader hero's name if present, otherwise the party name.
+        /// </summary>
         private static string PartyLabel(MobileParty p)
         {
             if (p == null) return "?";
@@ -653,11 +662,17 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return p.Name?.ToString() ?? "?";
         }
 
+        /// <summary>
+        /// Return the party's map-faction culture id for logging.
+        /// </summary>
         private static string CultureLabel(MobileParty p)
         {
             return p?.MapFaction?.Culture?.StringId ?? "?";
         }
 
+        /// <summary>
+        /// Wound a given number of non-hero troops in the party roster.
+        /// </summary>
         private static void WoundTroops(PartyBase party, int count)
         {
             if (party?.MemberRoster == null || count <= 0) return;
@@ -768,6 +783,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
+        /// <summary>
+        /// Drop expired, in-settlement, or in-event parties from the AI stealth set.
+        /// </summary>
         private void PruneStealthedParties()
         {
             if (_stealthedParties.Count == 0) return;
@@ -797,6 +815,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             foreach (var party in toLeave) LeaveAiStealth(party);
         }
 
+        /// <summary>
+        /// Clear stealth, prep, detection, and bluff references for a party being removed from play.
+        /// </summary>
         private void OnPartyRemoved(PartyBase party)
         {
             if (party?.MobileParty == null) return;
@@ -857,6 +878,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
         /// </summary>
         private static bool DontStrikeAIParties(MobileParty party) => party != null && party.IsBandit;
 
+        /// <summary>
+        /// Return hostile parties within scanRadius of the given party.
+        /// </summary>
         private static List<MobileParty> CollectNearbyHostiles(MobileParty self, float scanRadius)
         {
             var result = new List<MobileParty>();

@@ -38,6 +38,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             IsAmbushResultVisible = ComputeVisibility();
         }
 
+        /// <summary>
+        /// True when the scoreboard result banner should remain visible for the current ambush mission.
+        /// </summary>
         private static bool ComputeVisibility()
         {
             var mission = Mission.Current;

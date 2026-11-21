@@ -227,6 +227,9 @@ namespace TOR_Core.Models
         public virtual int GetMaxFormationSize(FormationClass cls)
             => IsRangedClass(cls) ? MaxFormationSizeRanged : MaxFormationSizeMelee;
 
+        /// <summary>
+        /// True when the formation class fires projectiles.
+        /// </summary>
         private static bool IsRangedClass(FormationClass cls)
             => cls == FormationClass.Ranged
             || cls == FormationClass.HorseArcher

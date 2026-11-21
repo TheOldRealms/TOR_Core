@@ -253,6 +253,9 @@ namespace TOR_Core.Missions.AmbushMission
         // Shared layout math for attacker + defender spawns.
         private const float AmbushSpawnUnitSpacing = 1.5f;
 
+        /// <summary>
+        /// Convert a yaw angle in radians to a horizontal facing vector, with a safe fallback.
+        /// </summary>
         private static Vec2 FacingFromYaw(float yaw)
         {
             var f = new Vec2((float)System.Math.Cos(yaw),
@@ -260,6 +263,9 @@ namespace TOR_Core.Missions.AmbushMission
             return f.LengthSquared > 0.0001f ? f : new Vec2(0f, 1f);
         }
 
+        /// <summary>
+        /// Compute how many columns fit the given count within the max width at standard unit spacing.
+        /// </summary>
         private static int ColumnsForLayout(int groupCount, float maxWidth)
         {
             if (groupCount <= 0) return 1;
@@ -268,6 +274,9 @@ namespace TOR_Core.Missions.AmbushMission
             return System.Math.Max(1, System.Math.Min(groupCount, cols));
         }
 
+        /// <summary>
+        /// Grid-offset placeholder; returns the center position with offsets currently disabled.
+        /// </summary>
         private static Vec3 GridPositionFor(Vec3 center, Vec2 facing, Vec2 perp,
                                             int index, int groupCount, int cols)
         {
@@ -472,6 +481,9 @@ namespace TOR_Core.Missions.AmbushMission
             return SceneSpots.Count > 0 ? SceneSpots[0] : (AmbushSpot?)null;
         }
 
+        /// <summary>
+        /// Skip the deployment screen for the victim side by finishing deployment automatically.
+        /// </summary>
         private void AutoFinishDeploymentForVictim()
         {
             var deploymentController =
@@ -722,6 +734,9 @@ namespace TOR_Core.Missions.AmbushMission
             return dict;
         }
 
+        /// <summary>
+        /// Resolve a defender spawn frame by scene tag and record it under the given formation class.
+        /// </summary>
         private void TryAdd(Dictionary<FormationClass, (Vec3, float)> dict,
                             FormationClass cls, string tag)
         {
@@ -874,6 +889,9 @@ namespace TOR_Core.Missions.AmbushMission
             return list;
         }
 
+        /// <summary>
+        /// Return the origin of every scene entity carrying the given tag.
+        /// </summary>
         private List<Vec3> CollectPositionsForTag(string tag)
         {
             var list = new List<Vec3>();
@@ -1079,6 +1097,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
+        /// <summary>
+        /// Compute first-wave sizes per side from roster totals and hand them to the spawn logic.
+        /// </summary>
         private void SetupInitialSpawn()
         {
             if (_spawnLogic == null) return;

@@ -26,6 +26,9 @@ namespace TOR_Core.Missions.AmbushMission
             return TryGetPosition(out var pos) ? pos : Vec3.Zero;
         }
 
+        /// <summary>
+        /// Resolve the current retreat-zone position from an active zone or the procedural fallback.
+        /// </summary>
         private static bool TryGetPosition(out Vec3 position)
         {
             var zones = AmbushRetreatZone.ActiveZones;

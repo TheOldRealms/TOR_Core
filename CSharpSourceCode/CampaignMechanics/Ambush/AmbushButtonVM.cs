@@ -203,6 +203,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             UpdateContextFlags(mainParty, model);
         }
 
+        /// <summary>
+        /// Pick the eye-icon sprite from entry failure or compounded detection risk.
+        /// </summary>
         private static string ComputeEyeSprite(AmbushCampaignBehavior ambush, MobileParty mainParty, TORAmbushModel model)
         {
             // Not stealthed: chance to fail entering stealth. In stealth: compounded detection chance over the horizon.
@@ -226,6 +229,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return EyeSpritePrefix + idx;
         }
 
+        /// <summary>
+        /// Refresh event-row flags: spotted, alert, enemies-close, backstab, cooldown, and hooded.
+        /// </summary>
         private void UpdateEventFlags(AmbushCampaignBehavior ambush, TORAmbushModel model)
         {
             var spottedAt = ambush.PlayerSpottedAt;
@@ -245,6 +251,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                             && model.IsInstantAmbushAllowed(latest);
         }
 
+        /// <summary>
+        /// Refresh terrain-row flags from the main party's current nav mesh face.
+        /// </summary>
         private void UpdateTerrainFlags(MobileParty mainParty)
         {
             var face = mainParty.CurrentNavigationFace;
@@ -262,6 +271,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                                 || terrain == TerrainType.Steppe || terrain == TerrainType.Dune;
         }
 
+        /// <summary>
+        /// Refresh context-row flags from weather, cursed-site proximity, and nearby settlements.
+        /// </summary>
         private void UpdateContextFlags(MobileParty mainParty, TORAmbushModel model)
         {
             var weatherModel = Campaign.Current.Models.MapWeatherModel;
@@ -299,6 +311,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
+        /// <summary>
+        /// Build the eye-icon tooltip text, routing to entry or detection breakdown depending on stealth state.
+        /// </summary>
         private string ComputeEyeBreakdownText()
         {
             var mainParty = MobileParty.MainParty;
@@ -313,6 +328,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 : ComputeEntryBreakdown(mainParty, model, ambush);
         }
 
+        /// <summary>
+        /// Build the pre-stealth tooltip breakdown showing base chance, observer count, and night bonus.
+        /// </summary>
         private string ComputeEntryBreakdown(MobileParty mainParty, TORAmbushModel model, AmbushCampaignBehavior ambush)
         {
             var observers = ambush.CachedObserversInRange;
@@ -349,6 +367,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Build the in-stealth tooltip breakdown showing hourly detection chance and strong modifiers.
+        /// </summary>
         private string ComputeDetectionBreakdown(MobileParty mainParty, TORAmbushModel model, AmbushCampaignBehavior ambush)
         {
             var observers = ambush.CachedObserversInRange;
@@ -389,6 +410,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Tooltip text for the alert icon showing the number of hostile observers in range.
+        /// </summary>
         private string ComputeAlertText()
         {
             var ambush = Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>();
@@ -399,6 +423,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return text.ToString();
         }
 
+        /// <summary>
+        /// Tooltip text for the cooldown icon showing hours remaining before stealth re-enters.
+        /// </summary>
         private string ComputeCooldownText()
         {
             var ambush = Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>();
@@ -419,6 +446,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                                           "Stealth cooling down.");
         }
 
+        /// <summary>
+        /// Tooltip text for the backstab icon showing hours until recent-ambusher pressure clears.
+        /// </summary>
         private string ComputeBackstabText()
         {
             var ai = Campaign.Current?.GetCampaignBehavior<AiAmbushBehavior>();
@@ -439,6 +469,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return text.ToString();
         }
 
+        /// <summary>
+        /// Tooltip text describing the current terrain's effect on stealth entry.
+        /// </summary>
         private string ComputeTerrainText()
         {
             if (IsTerrainForest)   return TORTextHelper.GetText("tor_ambush_widget_tt_terrain_forest",
@@ -454,6 +487,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return "";
         }
 
+        /// <summary>
+        /// Return true when the ambush widget should be visible on the map HUD.
+        /// </summary>
         private static bool CanShow()
         {
             if (Hero.MainHero == null || Hero.MainHero.IsPrisoner) return false;

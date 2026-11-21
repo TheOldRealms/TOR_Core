@@ -72,6 +72,9 @@ namespace TOR_Core.Missions.AmbushMission
             base.OnEndMission();
         }
 
+        /// <summary>
+        /// Release the anchor on any formation the player just ordered to move.
+        /// </summary>
         private void OnPlayerOrderIssued(OrderType orderType, MBReadOnlyList<Formation> appliedFormations,
                                           OrderController orderController, params object[] delegateParams)
         {
@@ -89,6 +92,9 @@ namespace TOR_Core.Missions.AmbushMission
             foreach (var f in toRelease) UnregisterAnchor(f);
         }
 
+        /// <summary>
+        /// True for player orders that move the formation plate rather than just reshape it.
+        /// </summary>
         private static bool IsPlateMovingOrder(OrderType orderType)
         {
             // Plate-moving orders only; shape/firing/stance don't release the anchor.
@@ -134,6 +140,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
+        /// <summary>
+        /// True when the formation class fires projectiles.
+        /// </summary>
         private static bool IsRangedClass(FormationClass cls)
         {
             return cls == FormationClass.Ranged

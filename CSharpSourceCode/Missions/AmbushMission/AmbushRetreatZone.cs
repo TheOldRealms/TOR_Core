@@ -156,6 +156,9 @@ namespace TOR_Core.Missions.AmbushMission
             _decal.SetVectorArgument(0.166f, 1f, 0.83f, 0f);
         }
 
+        /// <summary>
+        /// Lazily spawn the retreat-zone ring decal entity in the scene.
+        /// </summary>
         private void EnsureDecalCreated()
         {
             if (_decalEntity != null) return;

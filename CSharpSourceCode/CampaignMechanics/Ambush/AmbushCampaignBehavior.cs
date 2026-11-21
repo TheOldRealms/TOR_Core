@@ -239,6 +239,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             _lastHotkeyRealTime = nowRealTime;
         }
 
+        /// <summary>
+        /// Return nearby hostile parties close enough to potentially spot the main party.
+        /// </summary>
         private List<MobileParty> CollectHostileObserversInScanRadius(TORAmbushModel model)
         {
             var result = new List<MobileParty>();
@@ -361,6 +364,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TORCommon.Say("Left stealth stance.");
         }
 
+        /// <summary>
+        /// Close the stealth wait-menu if it is the current menu context.
+        /// </summary>
         private static void TryCloseStealthMenu()
         {
             var ctx = Campaign.Current?.CurrentMenuContext;
@@ -442,6 +448,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
+        /// <summary>
+        /// Refresh detection state and run stealth/detection passes on the campaign quarter-hour tick.
+        /// </summary>
         private void OnQuarterHourlyTick()
         {
             // Cache observers every tick; the eye widget reads this regardless of stealth state.
@@ -557,6 +566,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
+        /// <summary>
+        /// Attach ambush map views to the map screen the first time it is pushed.
+        /// </summary>
         private static void OnScreenPushed(ScreenBase pushedScreen)
         {
             if (pushedScreen is not MapScreen mapScreen) return;
@@ -587,6 +599,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 Campaign.Current.TimeControlMode = CampaignTimeControlMode.UnstoppablePlay;
         }
 
+        /// <summary>
+        /// Drive per-frame campaign work: stealth prep, deferred follow-up battles, and post-ambush cleanup.
+        /// </summary>
         private void OnCampaignTick(float dt)
         {
             TickPlayerStealthPrep();
@@ -810,6 +825,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             BeginBluffOnAmbusherSide(ambusher);
         }
 
+        /// <summary>
+        /// Add a signed morale change to the main party.
+        /// </summary>
         private static void ApplyMoraleDelta(float delta)
         {
             var main = MobileParty.MainParty;
@@ -846,6 +864,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             GameMenu.ActivateGameMenu(AmbushedFledOutcomeMenuId);
         }
 
+        /// <summary>
+        /// Handle the end of the player's map event: tear down bluffs, apply follow-up penalties, and open the outcome menu.
+        /// </summary>
         private void OnPlayerBattleEnd(MapEvent mapEvent)
         {
             TORCommon.Log(LogLevel.Info, "[Ambush] OnPlayerBattleEnd fired. LastResolution="
@@ -1067,6 +1088,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 ambusher.SetDisorganized(false);
         }
 
+        /// <summary>
+        /// Wound up to the requested number of non-hero troops in the main party roster.
+        /// </summary>
         private static void WoundLeftBehindTroops(int count)
         {
             if (count <= 0) return;
@@ -1087,6 +1111,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 TORCommon.Say((count - remaining) + " of your troops were left behind and will take time to recover.");
         }
 
+        /// <summary>
+        /// Register ambush menus and resume stealth state on save load.
+        /// </summary>
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
             RegisterMenus(starter);
@@ -1109,6 +1136,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             // IsInfoHidden is vanilla-saveable, nothing to rebuild.
         }
 
+        /// <summary>
+        /// Register the stealth wait-menu, strike slots, and all ambush outcome menus with the campaign starter.
+        /// </summary>
         private void RegisterMenus(CampaignGameStarter starter)
         {
             starter.AddWaitGameMenu(
@@ -1190,6 +1220,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TorMissionManager.OpenAmbushedMission(PickAmbushScene());
         }
 
+        /// <summary>
+        /// Register the partial-victory extraction menu where the player chooses to press the attack or slip away.
+        /// </summary>
         private void RegisterAmbushEscapeMenu(CampaignGameStarter starter)
         {
             // Shown after partial-victory extraction; player presses or slips away.
@@ -1216,6 +1249,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 isLeave: true, index: 1, isRepeatable: false);
         }
 
+        /// <summary>
+        /// Register the hero-down defeat menu where the player chooses to flee or fight on.
+        /// </summary>
         private void RegisterAmbushFailedMenu(CampaignGameStarter starter)
         {
             // Shown after hero-down defeat; player flees with wounds or fights on without the hero.
@@ -1357,6 +1393,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             GameMenu.ExitToLast();
         }
 
+        /// <summary>
+        /// Close the extraction encounter and open a field battle against the previously struck target.
+        /// </summary>
         private void OnAmbushEscapeEngage()
         {
             // Open a vanilla field battle; close the pre-extraction encounter first.
@@ -1367,6 +1406,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             EncounterManager.StartPartyEncounter(PartyBase.MainParty, target.Party);
         }
 
+        /// <summary>
+        /// Teleport the main party away from the target and close the extraction encounter.
+        /// </summary>
         private void OnAmbushEscapeSlip()
         {
             // Short teleport away from the target to break engagement, then close the encounter.
@@ -1381,6 +1423,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             GameMenu.ExitToLast();
         }
 
+        /// <summary>
+        /// Apply a flat casualty hit to the survivor roster and close the hero-down defeat menu.
+        /// </summary>
         private void OnAmbushFailedRun()
         {
             // Flat casualty hit on survivor roster; hero already wounded by vanilla.
@@ -1399,6 +1444,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             GameMenu.ExitToLast();
         }
 
+        /// <summary>
+        /// Resume the fight as a vanilla battle with the hero down and the player spectating.
+        /// </summary>
         private void OnAmbushFailedFight()
         {
             // Resume as a vanilla battle with the hero down; player watches via spectate mode.
@@ -1408,6 +1456,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             EncounterManager.StartPartyEncounter(PartyBase.MainParty, target.Party);
         }
 
+        /// <summary>
+        /// Set the encounter background for the stealth wait-menu and seed the strike-slot list.
+        /// </summary>
         private void OnStealthMenuInit(MenuCallbackArgs args)
         {
             // Don't call StartWait(); ActivateGameMenu already invoked it for wait menus.
@@ -1479,6 +1530,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 Campaign.Current?.GameMenuManager?.RefreshMenuOptions(ctx);
         }
 
+        /// <summary>
+        /// Return true if the strike-slot option is visible for the given target index.
+        /// </summary>
         private bool StrikeSlotCondition(MenuCallbackArgs args, int slot)
         {
             if (slot >= _currentTargets.Count) return false;
@@ -1490,6 +1544,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return true;
         }
 
+        /// <summary>
+        /// Roll ambush success against the selected target and route to troop selection or a spotted-failure drop.
+        /// </summary>
         private void OnStrike(int slot)
         {
             if (slot >= _currentTargets.Count) return;
@@ -1543,6 +1600,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 0);
         }
 
+        /// <summary>
+        /// Return true if a troop is eligible to be brought into an ambush: no heroes, no player.
+        /// </summary>
         private static bool CanSelectTroopForAmbush(CharacterObject c)
         {
             if (c == null) return false;
@@ -1551,6 +1611,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return true;
         }
 
+        /// <summary>
+        /// Begin the ambush mission with the selected roster, or cancel back to stealth if the player bailed out.
+        /// </summary>
         private void OnAmbushTroopSelectionDone(TroopRoster selected)
         {
             if (selected == null)
@@ -1562,6 +1625,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             BeginAmbushMission(selected);
         }
 
+        /// <summary>
+        /// Drop stealth, teleport onto the target, open the player encounter, and load the ambush scene.
+        /// </summary>
         private void BeginAmbushMission(TroopRoster selected)
         {
             var target = _lastAmbushTarget;
@@ -1585,12 +1651,18 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TorMissionManager.OpenAmbushMission(PickAmbushScene(), selected);
         }
 
+        /// <summary>
+        /// Return the leader hero's name if present, otherwise the party name.
+        /// </summary>
         private static string GetPartyLabel(MobileParty p)
         {
             if (p.LeaderHero != null) return p.LeaderHero.Name.ToString();
             return p.Name.ToString();
         }
 
+        /// <summary>
+        /// Return true when the player is free to enter or leave stealth on the campaign map.
+        /// </summary>
         private static bool CanToggleStealth()
         {
             if (Mission.Current != null) return false;

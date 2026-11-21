@@ -138,6 +138,9 @@ namespace TOR_Core.Missions.AmbushMission.UI
 
         private string _lastHideReason;
 
+        /// <summary>
+        /// Refresh the spot-chip label from the ambush layout, or hide it for empty formation slots.
+        /// </summary>
         private void Recompute()
         {
             var panel = _vm as OrderOfBattleFormationItemVM;
@@ -297,6 +300,9 @@ namespace TOR_Core.Missions.AmbushMission.UI
             return created;
         }
 
+        /// <summary>
+        /// Return the first scene spot not already assigned to a layout formation, or the first spot if all are claimed.
+        /// </summary>
         private static AmbushSpot? FindFirstUnusedSpot(AmbushMissionController controller)
         {
             if (controller.SceneSpots == null) return null;
@@ -337,6 +343,9 @@ namespace TOR_Core.Missions.AmbushMission.UI
             IsSpotPickerOpen = true;
         }
 
+        /// <summary>
+        /// Build the spot-picker dropdown items grouped by tag with per-spot occupancy caps applied.
+        /// </summary>
         private void PopulateSpotPickerItems()
         {
             SpotPickerGroups.Clear();
@@ -402,6 +411,9 @@ namespace TOR_Core.Missions.AmbushMission.UI
             }
         }
 
+        /// <summary>
+        /// Reassign the formation to the picked spot and relayout anyone sharing the old or new spot.
+        /// </summary>
         private void AssignSpot(AmbushFormation formation, AmbushSpot spot,
                                 AmbushMissionController controller)
         {
@@ -508,6 +520,9 @@ namespace TOR_Core.Missions.AmbushMission.UI
             }
         }
 
+        /// <summary>
+        /// Teleport a vanilla formation to the given position and facing, optionally forcing a narrower width.
+        /// </summary>
         private static void RepositionFormation(TaleWorlds.MountAndBlade.Formation vanilla,
                                                 Vec3 pos,
                                                 Vec2 facing,
@@ -550,6 +565,9 @@ namespace TOR_Core.Missions.AmbushMission.UI
             }
         }
 
+        /// <summary>
+        /// Reflection-invoke the vanilla ExecuteSelection to activate the formation panel.
+        /// </summary>
         private static void InvokeVanillaSelection(OrderOfBattleFormationItemVM panel)
         {
             var method = typeof(OrderOfBattleFormationItemVM).GetMethod(

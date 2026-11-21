@@ -183,6 +183,9 @@ namespace TOR_Core.Missions.AmbushMission
             return !_reinforcementLogic.IsPoolDepleted;
         }
 
+        /// <summary>
+        /// Count the live human agents on the team.
+        /// </summary>
         private static int CountActiveHumans(Team team)
         {
             if (team == null) return 0;
@@ -192,6 +195,9 @@ namespace TOR_Core.Missions.AmbushMission
             return n;
         }
 
+        /// <summary>
+        /// Count the live human agents on the team that are outside every troop-extraction zone.
+        /// </summary>
         private static int CountActiveHumansOutsideZone(Team team)
         {
             if (team == null) return 0;
@@ -310,6 +316,9 @@ namespace TOR_Core.Missions.AmbushMission
             // Victory override moved to SetOutcome so it lands before vanilla's iteration races in.
         }
 
+        /// <summary>
+        /// Record the ambush resolution on the campaign behavior and set the mission result.
+        /// </summary>
         private void SetOutcome(AmbushResolution resolution, bool successful, string reason,
                                  bool ambusherLeaderDown = false)
         {

@@ -145,6 +145,9 @@ namespace TOR_Core.Missions.AmbushMission
             return !_reinforcementLogic.IsPoolDepleted;
         }
 
+        /// <summary>
+        /// Count the live human agents on the team.
+        /// </summary>
         private static int CountActiveHumans(Team team)
         {
             if (team == null) return 0;
@@ -186,6 +189,9 @@ namespace TOR_Core.Missions.AmbushMission
             // VictimFled / hero-down cleanup runs from OnEndMission; OnMissionResultReady doesn't fire on retreat paths.
         }
 
+        /// <summary>
+        /// Record the ambush resolution on the campaign behavior and set the mission result.
+        /// </summary>
         private void SetOutcome(AmbushResolution resolution, bool successful, string reason,
                                  bool victimLeaderDown = false)
         {

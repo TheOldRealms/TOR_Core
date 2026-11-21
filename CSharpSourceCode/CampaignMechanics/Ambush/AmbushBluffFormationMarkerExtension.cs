@@ -37,6 +37,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             IsBluffCountHidden = ComputeBluffHide();
         }
 
+        /// <summary>
+        /// True when the formation marker's unit count should be hidden to maintain the ambush bluff.
+        /// </summary>
         private bool ComputeBluffHide()
         {
             var behavior = Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>();

@@ -84,6 +84,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return count > 0 ? sum / count : Baseline;
         }
 
+        /// <summary>
+        /// Build a single troop's stealth score from race, mount, knightly tier, and gear weight.
+        /// </summary>
         private static float ComputeBase(CharacterObject c)
         {
             float score = Baseline;
@@ -112,6 +115,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 || c.HasAttribute(CharacterAttributes.BRETONNIAN_KNIGHT);
         }
 
+        /// <summary>
+        /// Return the race-based stealth modifier for TOR body types.
+        /// </summary>
         private static float RaceFactor(CharacterObject c)
         {
             // Priority order, most specific first.
@@ -123,6 +129,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return 0f;
         }
 
+        /// <summary>
+        /// Penalty proportional to total equipment weight, capped at WeightPenaltyCap.
+        /// </summary>
         private static float WeightPenalty(CharacterObject c)
         {
             // Sum weights across the first battle equipment set.

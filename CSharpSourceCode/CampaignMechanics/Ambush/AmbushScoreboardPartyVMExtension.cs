@@ -68,6 +68,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             IsCountsMasked = vm.Remaining > 0;
         }
 
+        /// <summary>
+        /// True when a scoreboard row belongs to the player's side, resolved across party, side, or unit rows.
+        /// </summary>
         private static bool ResolveSideIsPlayer(SPScoreboardStatsVM vm)
         {
             if (vm == null) return false;
