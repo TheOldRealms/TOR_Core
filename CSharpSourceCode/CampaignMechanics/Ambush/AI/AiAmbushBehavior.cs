@@ -611,23 +611,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
         private static void WoundTroops(PartyBase party, int count)
         {
             if (party?.MemberRoster == null || count <= 0) return;
-            // Snapshot elements before mutating; skip hero troops.
-            var elements = new List<TroopRosterElement>();
-            for (int i = 0; i < party.MemberRoster.Count; i++)
-                elements.Add(party.MemberRoster.GetElementCopyAtIndex(i));
-
-            int remaining = count;
-            foreach (var elem in elements)
-            {
-                if (remaining <= 0) break;
-                if (elem.Character == null || elem.Character.IsHero) continue;
-                int available = elem.Number - elem.WoundedNumber;
-                if (available <= 0) continue;
-                int toWound = System.Math.Min(available, remaining);
-                // count=0 keeps the total; woundedCount shifts healthy to wounded.
-                party.MemberRoster.AddToCounts(elem.Character, 0, false, toWound);
-                remaining -= toWound;
-            }
+            party.MemberRoster.WoundNumberOfNonHeroTroopsRandomly(count);
         }
 
         /// <summary>Open the ambush mission against the player.</summary>
