@@ -9,7 +9,9 @@ using TOR_Core.Extensions.UI;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Scoreboard row mask for ambushed missions. Masks name and counts on enemy rows until the troop type is wiped.</summary>
+    /// <summary>Scoreboard row mask for ambushed missions. Enemy rows show
+    /// "?" instead of the troop name until the first casualty and instead of
+    /// the troop count until the whole stack is wiped.</summary>
     [ViewModelExtension(typeof(SPScoreboardStatsVM), "UpdateScores")]
     public class AmbushScoreboardPartyVMExtension : BaseViewModelExtension
     {

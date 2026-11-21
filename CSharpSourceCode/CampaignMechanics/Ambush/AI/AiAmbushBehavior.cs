@@ -385,21 +385,17 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
+        /// <summary>Main AI tick. Prunes stale entries, advances prep, decides new stealth entries, then runs target detection.</summary>
         private void OnQuarterHourlyTick()
         {
             if (Campaign.Current == null) return;
-
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] tick: start, stealthed=" + _stealthedParties.Count
-                + " prepping=" + _preppingPartiesStartedAt.Count);
             PruneStealthedParties();
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] tick: pruned, stealthed=" + _stealthedParties.Count);
             TickPrepping();
             TickDecisions();
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] tick: decisions done, stealthed=" + _stealthedParties.Count);
             TickTargetDetection();
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] tick: targets done, stealthed=" + _stealthedParties.Count);
         }
 
+        /// <summary>Scan eligible AI parties and start stealth prep on those that pass the entry roll.</summary>
         private void TickDecisions()
         {
             var model = Campaign.Current?.Models?.GetAmbushModel();
@@ -467,6 +463,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return best;
         }
 
+        /// <summary>For each stealthed ambusher, strike the player if in range, else attempt an AI-vs-AI skirmish.</summary>
         private void TickTargetDetection()
         {
             if (_stealthedParties.Count == 0) return;
@@ -616,33 +613,13 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TORCampaignEvents.Instance.OnAmbushResolved(
                 new AmbushRecord(CampaignTime.Now, ambusher, victim, resolution));
 
-            TORCommon.Say("[AI Ambush] " + PartyLabel(ambusher) + " struck "
-                          + PartyLabel(victim) + " [" + tier + "]: wounded " + victimWounds
-                          + " (took " + ambusherWounds + "). "
-                          + (press ? "Pressing the attack." : "Fading back into cover."));
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] skirmish @ "
-                + ambusher.Position.ToVec2() + " ambusher=" + PartyLabel(ambusher)
-                + " victim=" + PartyLabel(victim) + " tier=" + tier
-                + " chance=" + chance.ToString("F2") + " press=" + press);
-
-            // Open the field battle only if neither party has drifted into a map event
-            // this tick AND the player is close enough to plausibly see or join it.
-            // Distant ambush press-attacks resolve silently via the skirmish casualties
-            // above, so we do not pollute the player's map with far-away fight icons.
+            // Open a field battle only if the player can plausibly reach it.
+            // Distant press-attacks resolve silently through the casualties above.
             if (press && ambusher.MapEvent == null && victim.MapEvent == null
                 && IsWithinPlayerProximity(ambusher, model))
             {
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] press-attack opening field battle: "
-                    + PartyLabel(ambusher) + " -> " + PartyLabel(victim));
-                // Teleport ambusher onto victim, let vanilla engagement AI take over.
                 ambusher.Position = victim.Position;
                 FieldBattleEventComponent.CreateFieldBattleEvent(ambusher.Party, victim.Party);
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] press-attack field battle opened");
-            }
-            else if (press)
-            {
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] press-attack silent (no event): "
-                    + PartyLabel(ambusher) + " -> " + PartyLabel(victim));
             }
         }
 
@@ -762,6 +739,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
             foreach (var party in toFinalize) FinalizeAiStealth(party);
         }
 
+        /// <summary>Exit stealth. Records the event, clears the bluff, re-enables AI, and un-ignores the party.</summary>
         private void LeaveAiStealth(MobileParty party)
         {
             if (party == null) return;

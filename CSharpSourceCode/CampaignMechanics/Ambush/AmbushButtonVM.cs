@@ -214,25 +214,17 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
         private void UpdateEventFlags(AmbushCampaignBehavior ambush, TORAmbushModel model)
         {
-            // Spotted icon: timestamp within the display window.
             var spottedAt = ambush.PlayerSpottedAt;
             IsEventSpotted = spottedAt != CampaignTime.Zero
                              && (CampaignTime.Now - spottedAt).ToHours < SpottedDisplayHours;
-
-            // Alert icon: observer count clears threshold.
             IsEventAlert = ambush.CachedObserversInRange.Count >= AlertObserverCountThreshold;
-
-            // Enemies-close icon: any observer within the tight radius. Can co-light with Alert.
             IsEventEnemiesClose = HasObserverWithinRadius(ambush, CloseEnemyProximityRadius);
 
-            // Backstab icon takes priority over Cooldown.
             var ai = Campaign.Current?.GetCampaignBehavior<AiAmbushBehavior>();
+            // Backstab outranks Cooldown.
             IsEventBackstab = ai?.GetMostRecentActiveVictimRecord(MobileParty.MainParty) != null;
-
-            // Cooldown icon for any remaining active cooldown.
             IsEventCooldown = ambush.IsOnAmbushCooldown && !IsEventBackstab;
 
-            // Hooded icon: instant-ambush opportunity available and not already stealthed.
             var latest = ai?.GetMostRecentRecordInvolving(MobileParty.MainParty,
                 model.InstantAmbushWindowHours);
             IsEventHooded = !ambush.IsPlayerInStealth
@@ -258,7 +250,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
         private void UpdateContextFlags(MobileParty mainParty, TORAmbushModel model)
         {
-            // Weather from vanilla MapWeatherModel.
             var weatherModel = Campaign.Current.Models.MapWeatherModel;
             var weather = weatherModel.GetWeatherEventInPosition(mainParty.Position.ToVec2());
             IsContextSnowy = weather == MapWeatherModel.WeatherEvent.Snowy

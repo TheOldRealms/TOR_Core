@@ -1511,9 +1511,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
             dataStore.SyncData("_stealthEnteredAt", ref _stealthEnteredAt);
             dataStore.SyncData("_playerPreppingStealth", ref _playerPreppingStealth);
             dataStore.SyncData("_playerStealthPrepStartedAt", ref _playerStealthPrepStartedAt);
-            // _spottedAt not synced (cosmetic UI timestamp with sub-hour window).
-            // IsInfoHidden is vanilla-saveable, nothing to persist.
-            // Player cooldown derives from AiAmbushBehavior records.
         }
     }
 }
