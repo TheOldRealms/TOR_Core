@@ -13,11 +13,6 @@ namespace TOR_Core.Models
     /// <summary>Encounter model override with villager-surrender guards and Intimidator perk bonuses.</summary>
     public class TOREncounterModel : DefaultEncounterModel
     {
-        public override Hero GetLeaderOfSiegeEvent(SiegeEvent siegeEvent, BattleSideEnum side)
-        {
-            return base.GetLeaderOfSiegeEvent(siegeEvent, side);
-        }
-
         /// <summary>Surrender chance override. Villagers and caravans stop surrendering when a lord is helping them; Intimidator perk boosts the chance against vulnerable parties.</summary>
         public override float GetSurrenderChance(MobileParty defenderParty, MobileParty attackerParty)
         {

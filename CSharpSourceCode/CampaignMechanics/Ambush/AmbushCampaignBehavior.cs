@@ -141,14 +141,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
         /// <summary>Cached press-vs-vanish branch so the Continue option doesn't re-roll.</summary>
         private bool _ambushedOutcomeMenuPressBranch;
 
-        /// <summary>True when the party is in player-side stealth.</summary>
-        public bool IsPartyInStealth(MobileParty party)
-        {
-            if (party == null) return false;
-            if (party == MobileParty.MainParty) return _playerInStealth;
-            return false;
-        }
-
         /// <summary>Handle a stealth hotkey press. Branches on prep/stealth/cooldown and triggers the entry roll.</summary>
         public void OnStealthHotkeyPressed()
         {
@@ -306,27 +298,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
             TORCommon.Say("Ambush setup aborted.");
             TORCommon.Log(LogLevel.Info, "[Ambush] prep cancelled");
-        }
-
-        /// <summary>Direct stealth entry for debug/console paths, skipping the prep window.</summary>
-        public void EnterStealth(MobileParty party)
-        {
-            if (party != MobileParty.MainParty) return;
-            if (_playerInStealth) return;
-            _playerPreppingStealth = false;
-
-            _playerInStealth = true;
-            _stealthEnteredAt = CampaignTime.Now;
-
-            party.Ai.SetDoNotMakeNewDecisions(true);
-            party.SetMoveModeHold();
-            party.IgnoreByOtherPartiesTill(CampaignTime.YearsFromNow(100f));
-
-            _cachedTimeControlMode = Campaign.Current.TimeControlMode;
-
-            TORCommon.Say("Entered stealth stance.");
-            GameMenu.ActivateGameMenu(StealthMenuId);
-            Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
         }
 
         /// <summary>Leave stealth stance and resume normal AI engagement.</summary>
@@ -597,40 +568,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 if (Campaign.Current.TimeControlMode != CampaignTimeControlMode.UnstoppablePlay)
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.UnstoppablePlay;
                 // Don't restore time control at end of burst; vanilla will set its own.
-            }
-        }
-
-        /// <summary>Follow-up after a victim-flee outcome. Wound committed troops and branch on press-vs-vanish.</summary>
-        private void HandleAmbushedFledFollowUp(MobileParty ambusher)
-        {
-            WoundAmbushedCommittedTroops();
-            var model = Campaign.Current?.Models?.GetAmbushModel();
-            if (model == null || ambusher == null || !ambusher.IsActive)
-            {
-                float vanishPenalty = model?.AmbushedFledVanishMoralePenalty ?? 5f;
-                ApplyMoraleDelta(-vanishPenalty);
-                TORCommon.Log(LogLevel.Info, "[Ambush] AmbushedFled: ambusher gone/null. vanish branch, morale -"
-                    + vanishPenalty);
-                return;
-            }
-            bool presses = model.AmbusherPressesAttack(ambusher, MobileParty.MainParty);
-            TORCommon.Log(LogLevel.Info, "[Ambush] AmbushedFled branch: ambusher="
-                + (ambusher.LeaderHero?.Name?.ToString() ?? ambusher.Name?.ToString() ?? "?")
-                + " ambusherStrength=" + (ambusher.Party?.EstimatedStrength ?? 0f).ToString("F0")
-                + " playerStrength=" + (MobileParty.MainParty.Party?.EstimatedStrength ?? 0f).ToString("F0")
-                + " presses=" + presses);
-            if (presses)
-            {
-                // Stash; actual encounter restart is deferred one tick.
-                _pendingFollowUpAmbusher = ambusher;
-                TORCommon.Log(LogLevel.Info, "[Ambush] follow-up battle queued; will open on next tick.");
-            }
-            else
-            {
-                TORCommon.Say("They melted away. Your troops regroup.");
-                ApplyMoraleDelta(-model.AmbushedFledVanishMoralePenalty);
-                TORCommon.Log(LogLevel.Info, "[Ambush] vanish branch: morale -"
-                    + model.AmbushedFledVanishMoralePenalty);
             }
         }
 

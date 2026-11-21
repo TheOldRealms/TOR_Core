@@ -342,15 +342,6 @@ namespace TOR_Core.Models
             return CombineSkillPair(leader, scout);
         }
 
-        /// <summary>Effective Roguery for the defender side; feeds AmbushSpottingBonus.</summary>
-        public virtual int GetDefenderRoguery(MobileParty party)
-        {
-            if (party == null) return 0;
-            int leader = party.LeaderHero?.GetSkillValue(DefaultSkills.Roguery) ?? 0;
-            int scout = party.EffectiveScout?.GetSkillValue(DefaultSkills.Roguery) ?? 0;
-            return CombineSkillPair(leader, scout);
-        }
-
         /// <summary>Leader-only Tactics skill for defender terrain reading.</summary>
         public virtual int GetDefenderTactics(MobileParty party)
             => party?.LeaderHero?.GetSkillValue(DefaultSkills.Tactics) ?? 0;
