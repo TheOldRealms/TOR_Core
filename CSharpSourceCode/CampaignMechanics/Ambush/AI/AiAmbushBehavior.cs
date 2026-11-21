@@ -20,31 +20,17 @@ namespace TOR_Core.CampaignMechanics.Ambush
     /// <summary>AI side of the ambush system. Decides which hostile parties enter stealth and springs ambushes on the player or weaker AI parties.</summary>
     public class AiAmbushBehavior : CampaignBehaviorBase
     {
-        // Stealthed AI parties keyed to the time they entered. Serialized across save/load.
         private Dictionary<MobileParty, CampaignTime> _stealthedParties
             = new Dictionary<MobileParty, CampaignTime>();
-
-        // Parties in the setup window. Excluded from detection and strike triggers until prep elapses.
         private Dictionary<MobileParty, CampaignTime> _preppingPartiesStartedAt
             = new Dictionary<MobileParty, CampaignTime>();
-
-        // Timestamp when the player detection roll succeeded against each party.
         private Dictionary<MobileParty, CampaignTime> _playerDetectedParties
             = new Dictionary<MobileParty, CampaignTime>();
-
-        // Source of truth for ambush cooldown and reveal logic. Each entry is one incident.
         private List<AmbushRecord> _ambushRecords = new List<AmbushRecord>();
 
-        // Hard cap on how long an AI party stays stealthed waiting for a target.
         private const float MaxStealthHoldHours = 12f;
-
-        // Minimum healthy troop count to qualify as an ambusher.
         private const int MinHealthyForAmbush = 20;
-
-        // Max AI-vs-AI skirmishes allowed per tick (each touches the vanilla engagement pipeline).
         private const int MaxSkirmishesPerTick = 2;
-
-        // Weekly sweep retention window for ambush records.
         private const float MaxRecordAgeHours = 72f;
 
         /// <summary>The AI party currently ambushing the player. Transient, not serialized.</summary>
@@ -211,16 +197,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
         private void OnWeeklyTick()
         {
             var now = CampaignTime.Now;
-            if (_ambushRecords.Count > 0)
-            {
-                int before = _ambushRecords.Count;
-                _ambushRecords.RemoveAll(r => (now - r.At).ToHours >= MaxRecordAgeHours);
-                int dropped = before - _ambushRecords.Count;
-                if (dropped > 0)
-                    TORCommon.Log(LogLevel.Info, "[AI Ambush] weekly sweep: dropped " + dropped + " stale ambush records (kept " + _ambushRecords.Count + ")");
-            }
-
-            // Drop detection entries for destroyed/disbanded parties.
+            _ambushRecords.RemoveAll(r => (now - r.At).ToHours >= MaxRecordAgeHours);
             if (_playerDetectedParties.Count > 0)
             {
                 var stale = _playerDetectedParties
@@ -228,20 +205,15 @@ namespace TOR_Core.CampaignMechanics.Ambush
                     .Select(kv => kv.Key)
                     .ToList();
                 foreach (var p in stale) _playerDetectedParties.Remove(p);
-                if (stale.Count > 0)
-                    TORCommon.Log(LogLevel.Info, "[AI Ambush] weekly sweep: dropped " + stale.Count + " orphaned detected-party entries");
             }
         }
 
         /// <summary>Clears stealth/prep state on save load and precomputes troop scores.</summary>
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
-            // Precompute per-troop stealth + spotting score bases for the roster.
             AmbushTroopStealthScore.PrecomputeAll();
             AmbushTroopSpottingScore.PrecomputeAll();
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] stealth + spotting score bases precomputed");
 
-            // Clear any mid-prep parties from the loaded save.
             if (_preppingPartiesStartedAt.Count > 0)
             {
                 var prepSnapshot = new List<MobileParty>(_preppingPartiesStartedAt.Keys);
@@ -254,8 +226,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
                         party.IgnoreByOtherPartiesTill(CampaignTime.Zero);
                     }
                 }
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] OnSessionLaunched: cleared "
-                    + prepSnapshot.Count + " prepping parties from loaded save");
             }
 
             if (_stealthedParties.Count == 0) return;
@@ -265,8 +235,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 if (party != null && party.IsActive) LeaveAiStealth(party);
                 else _stealthedParties.Remove(party);
             }
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] OnSessionLaunched: cleared "
-                + snapshot.Count + " stealthed parties from loaded save");
         }
 
         public override void SyncData(IDataStore dataStore)
@@ -545,12 +513,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
             var behavior = Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>();
             if (behavior != null && behavior.IsPlayerInStealth) return false;
 
-            // Player-side cooldown.
-            if (behavior != null && behavior.IsOnAmbushCooldown)
-            {
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] player skip: on guarding cooldown");
-                return false;
-            }
+            if (behavior != null && behavior.IsOnAmbushCooldown) return false;
 
             // Only when the player is on the map screen; menu stacking under modal UI can freeze the engine.
             if (!(Game.Current?.GameStateManager?.ActiveState is MapState)) return false;
@@ -689,9 +652,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
                                         ?? ambusher.Name?.ToString()
                                         ?? "A hostile force")
                           + " was lying in wait.");
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] player ambush @ "
-                + MobileParty.MainParty.Position.ToVec2()
-                + " ambusher=" + PartyLabel(ambusher));
         }
 
         /// <summary>Start the preparation window. Party holds position and ignored by AI, not yet invisible.</summary>
@@ -705,9 +665,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
             // Bluff troop counts during prep.
             Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>()
                 ?.BeginBluffOn(party);
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] " + PartyLabel(party)
-                + " (" + CultureLabel(party) + ") begin prep at "
-                + party.Position.ToVec2() + " minutes=" + totalMinutes.ToString("F1"));
         }
 
         /// <summary>Promote a prep-complete party into full stealth and vanish from the map.</summary>
@@ -716,9 +673,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
             _preppingPartiesStartedAt.Remove(party);
             _stealthedParties[party] = CampaignTime.Now;
             party.IsVisible = false;
-            TORCommon.Log(LogLevel.Info, "[AI Ambush] " + PartyLabel(party)
-                + " (" + CultureLabel(party) + ") entered stealth stance at "
-                + party.Position.ToVec2() + " (prep complete)");
         }
 
         /// <summary>Promote prep-complete parties into full stealth.</summary>
@@ -767,9 +721,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
                     if (party.Position.DistanceSquared(mp.Position) <= r * r)
                         party.IsVisible = true;
                 }
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] " + PartyLabel(party)
-                    + " left stealth at " + party.Position.ToVec2()
-                    + " (cooldown " + AmbushCampaignBehavior.CooldownHours + "h)");
             }
         }
 
@@ -800,11 +751,6 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
             foreach (var party in expired) _stealthedParties.Remove(party);
             foreach (var party in toLeave) LeaveAiStealth(party);
-            if (expired.Count > 0 || toLeave.Count > 0)
-            {
-                TORCommon.Log(LogLevel.Info, "[AI Ambush] prune: destroyed/inactive="
-                    + expired.Count + " left-stealth=" + toLeave.Count);
-            }
         }
 
         private void OnPartyRemoved(PartyBase party)
