@@ -1,6 +1,8 @@
 using System.Linq;
+using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
+using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.GameMenus;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -23,7 +25,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
     /// BurntEarth secondary, Highwayman primary and secondary, Master Thief,
     /// Strider secondary, Parlay primary, and Diversion primary on two menus.
     /// </summary>
-    public class RogueryPerkEventBehavior : CampaignBehaviorBase
+    public class RogueryPerkBehavior : CampaignBehaviorBase
     {
         /// <summary>Crime added on a neutral caravan ambush with witnesses.</summary>
         private const float NeutralCaravanAmbushCrimeDelta = 20f;
@@ -127,6 +129,16 @@ namespace TOR_Core.CampaignMechanics.Ambush
             AddMenus(starter);
             Utilities.TORCampaignEvents.Instance.AmbushResolved -= OnAmbushResolved;
             Utilities.TORCampaignEvents.Instance.AmbushResolved += OnAmbushResolved;
+            SweepVanillaRogueryPerks();
+        }
+
+        /// <summary>Clear vanilla Roguery perks from every alive hero. Idempotent.</summary>
+        private static void SweepVanillaRogueryPerks()
+        {
+            foreach (var hero in Hero.AllAliveHeroes)
+            {
+                PerkHelper.ClearPerksForSkill(hero, DefaultSkills.Roguery);
+            }
         }
 
         /// <summary>Highwayman primary. Applies neutral-caravan ambush

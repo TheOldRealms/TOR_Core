@@ -215,8 +215,7 @@ namespace TOR_Core
                 starter.AddBehavior(new DuelBehavior());
                 starter.AddBehavior(new AmbushCampaignBehavior());
                 starter.AddBehavior(new AiAmbushBehavior());
-                starter.AddBehavior(new RogueryPerkSweepBehavior());
-                starter.AddBehavior(new RogueryPerkEventBehavior());
+                starter.AddBehavior(new RogueryPerkBehavior());
                 TORGameStarterHelper.AddVerifiedIssueBehaviors(starter);
 
             }
