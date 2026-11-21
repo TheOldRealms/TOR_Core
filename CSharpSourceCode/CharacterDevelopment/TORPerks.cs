@@ -441,7 +441,7 @@ namespace TOR_Core.CharacterDevelopment
 
             _backstabber.Initialize("{=str_tor_perk_backstabber_label}Backstabber", DefaultSkills.Roguery, 225, _negotiator,
                 "{=str_tor_perk_backstabber_1}+10 damage on your thrust attacks.",
-                PartyRole.Quartermaster, 10f, EffectIncrementType.Add,
+                PartyRole.PartyLeader, 10f, EffectIncrementType.Add,
                 "{=str_tor_perk_backstabber_2}Troops in your formation deal +4 damage on thrust attacks.",
                 PartyRole.Captain, 4f, EffectIncrementType.Add, TroopUsageFlags.Undefined, TroopUsageFlags.Any);
             _negotiator.Initialize("{=str_tor_perk_negotiator_label}Negotiator", DefaultSkills.Roguery, 225, _backstabber,
