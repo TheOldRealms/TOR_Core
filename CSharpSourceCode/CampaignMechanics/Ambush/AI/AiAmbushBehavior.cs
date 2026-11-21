@@ -17,7 +17,9 @@ using TOR_Core.Utilities;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>AI side of the ambush system. Decides which hostile parties enter stealth and springs ambushes on the player or weaker AI parties.</summary>
+    /// <summary>
+    /// AI side of the ambush system. Decides which hostile parties enter stealth and springs ambushes on the player or weaker AI parties.
+    /// </summary>
     public class AiAmbushBehavior : CampaignBehaviorBase
     {
         private Dictionary<MobileParty, CampaignTime> _stealthedParties
@@ -33,7 +35,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
         private const int MaxSkirmishesPerTick = 2;
         private const float MaxRecordAgeHours = 72f;
 
-        /// <summary>The AI party currently ambushing the player. Transient, not serialized.</summary>
+        /// <summary>
+        /// The AI party currently ambushing the player. Transient, not serialized.
+        /// </summary>
         public MobileParty CurrentAmbusherOnPlayer { get; set; }
 
         public override void RegisterEvents()
@@ -44,7 +48,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             CampaignEvents.OnPartyRemovedEvent.AddNonSerializedListener(this, OnPartyRemoved);
         }
 
-        /// <summary>Append a resolved ambush record to the history.</summary>
+        /// <summary>
+        /// Append a resolved ambush record to the history.
+        /// </summary>
         public void RecordAmbush(AmbushRecord record)
         {
             if (record == null) return;
@@ -52,7 +58,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             _ambushRecords.Add(record);
         }
 
-        /// <summary>Most recent record involving the party within the given window.</summary>
+        /// <summary>
+        /// Most recent record involving the party within the given window.
+        /// </summary>
         public AmbushRecord GetMostRecentRecordInvolving(MobileParty party, float windowHours = float.MaxValue)
         {
             if (party == null) return null;
@@ -68,7 +76,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return best;
         }
 
-        /// <summary>True if the party is still inside a cooldown window from any record.</summary>
+        /// <summary>
+        /// True if the party is still inside a cooldown window from any record.
+        /// </summary>
         public bool IsOnAmbushCooldown(MobileParty party)
         {
             if (party == null) return false;
@@ -84,7 +94,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
-        /// <summary>True when the party was the ambusher of a non-repelled record created within the window.</summary>
+        /// <summary>
+        /// True when the party was the ambusher of a non-repelled record created within the window.
+        /// </summary>
         public bool IsRecentSuccessfulAmbusher(MobileParty party, float windowMinutes)
         {
             if (party == null) return false;
@@ -102,7 +114,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
-        /// <summary>True when the party was the victim of a non-repelled record created within the window.</summary>
+        /// <summary>
+        /// True when the party was the victim of a non-repelled record created within the window.
+        /// </summary>
         public bool IsRecentAmbushVictim(MobileParty party, float windowMinutes)
         {
             if (party == null) return false;
@@ -120,7 +134,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
-        /// <summary>Most recent active record where the party was a non-repelled victim.</summary>
+        /// <summary>
+        /// Most recent active record where the party was a non-repelled victim.
+        /// </summary>
         public AmbushRecord GetMostRecentActiveVictimRecord(MobileParty victim)
         {
             if (victim == null) return null;
@@ -139,7 +155,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return best;
         }
 
-        /// <summary>Game-time at which the party's current cooldown expires, or zero if none active.</summary>
+        /// <summary>
+        /// Game-time at which the party's current cooldown expires, or zero if none active.
+        /// </summary>
         public CampaignTime GetCooldownExpiresAt(MobileParty party)
         {
             if (party == null) return CampaignTime.Zero;
@@ -193,7 +211,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
-        /// <summary>Weekly sweep dropping records older than <see cref="MaxRecordAgeHours"/> and orphaned detection entries.</summary>
+        /// <summary>
+        /// Weekly sweep dropping records older than <see cref="MaxRecordAgeHours"/> and orphaned detection entries.
+        /// </summary>
         private void OnWeeklyTick()
         {
             var now = CampaignTime.Now;
@@ -208,7 +228,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Clears stealth/prep state on save load and precomputes troop scores.</summary>
+        /// <summary>
+        /// Clears stealth/prep state on save load and precomputes troop scores.
+        /// </summary>
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
             AmbushTroopStealthScore.PrecomputeAll();
@@ -245,16 +267,22 @@ namespace TOR_Core.CampaignMechanics.Ambush
             dataStore.SyncData("_playerDetectedParties", ref _playerDetectedParties);
         }
 
-        /// <summary>True while the party is in AI stealth stance.</summary>
+        /// <summary>
+        /// True while the party is in AI stealth stance.
+        /// </summary>
         public bool IsPartyStealthed(MobileParty party)
             => party != null && _stealthedParties.ContainsKey(party);
 
-        /// <summary>Game-time at which the party entered stealth, or zero if not stealthed.</summary>
+        /// <summary>
+        /// Game-time at which the party entered stealth, or zero if not stealthed.
+        /// </summary>
         public CampaignTime GetStealthEnteredAt(MobileParty party)
             => (party != null && _stealthedParties.TryGetValue(party, out var at))
                 ? at : CampaignTime.Zero;
 
-        /// <summary>Enumerate stealthed AI parties within radius of the given center party.</summary>
+        /// <summary>
+        /// Enumerate stealthed AI parties within radius of the given center party.
+        /// </summary>
         public IEnumerable<MobileParty> StealthedPartiesInRange(MobileParty centerParty, float radius)
         {
             if (centerParty == null || _stealthedParties.Count == 0) yield break;
@@ -268,24 +296,32 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Break stealth via a player-detection event.</summary>
+        /// <summary>
+        /// Break stealth via a player-detection event.
+        /// </summary>
         public void BreakStealthByDetection(MobileParty party)
         {
             if (party == null || !_stealthedParties.ContainsKey(party)) return;
             LeaveAiStealth(party);
         }
 
-        /// <summary>Enumerate currently-prepping AI parties.</summary>
+        /// <summary>
+        /// Enumerate currently-prepping AI parties.
+        /// </summary>
         public IEnumerable<MobileParty> PreppingParties => _preppingPartiesStartedAt.Keys;
 
-        /// <summary>Timestamp a player-detection event on the party. Resets the reveal window.</summary>
+        /// <summary>
+        /// Timestamp a player-detection event on the party. Resets the reveal window.
+        /// </summary>
         public void RecordPlayerDetection(MobileParty party)
         {
             if (party == null) return;
             _playerDetectedParties[party] = CampaignTime.Now;
         }
 
-        /// <summary>True if the party was spotted by the player within the reveal window.</summary>
+        /// <summary>
+        /// True if the party was spotted by the player within the reveal window.
+        /// </summary>
         public bool IsRecentlyPlayerDetected(MobileParty party)
         {
             if (party == null || _playerDetectedParties.Count == 0) return false;
@@ -297,7 +333,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
-        /// <summary>Count stealthed same-faction parties within radius.</summary>
+        /// <summary>
+        /// Count stealthed same-faction parties within radius.
+        /// </summary>
         public int CountStealthedFriendliesInRadius(MobileParty party, float radius)
         {
             if (party == null || _stealthedParties.Count == 0) return 0;
@@ -318,7 +356,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
         private bool IsOnCooldown(MobileParty party) => IsOnAmbushCooldown(party);
 
-        /// <summary>True if any hostile could intercept the party during the prep window at its current speed and heading.</summary>
+        /// <summary>
+        /// True if any hostile could intercept the party during the prep window at its current speed and heading.
+        /// </summary>
         private bool WouldPursuerInterceptBeforePrepCompletes(MobileParty party,
             float prepMinutes, TORAmbushModel model)
         {
@@ -353,7 +393,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return false;
         }
 
-        /// <summary>Main AI tick. Prunes stale entries, advances prep, decides new stealth entries, then runs target detection.</summary>
+        /// <summary>
+        /// Main AI tick. Prunes stale entries, advances prep, decides new stealth entries, then runs target detection.
+        /// </summary>
         private void OnQuarterHourlyTick()
         {
             if (Campaign.Current == null) return;
@@ -363,7 +405,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TickTargetDetection();
         }
 
-        /// <summary>Scan eligible AI parties and start stealth prep on those that pass the entry roll.</summary>
+        /// <summary>
+        /// Scan eligible AI parties and start stealth prep on those that pass the entry roll.
+        /// </summary>
         private void TickDecisions()
         {
             var model = Campaign.Current?.Models?.GetAmbushModel();
@@ -409,7 +453,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Pick the candidate with the highest predicted success chance, or null if none are plausible.</summary>
+        /// <summary>
+        /// Pick the candidate with the highest predicted success chance, or null if none are plausible.
+        /// </summary>
         private static MobileParty FindBestEntryCandidate(MobileParty ambusher,
             List<MobileParty> candidates, TORAmbushModel model, out float bestChance)
         {
@@ -431,7 +477,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return best;
         }
 
-        /// <summary>For each stealthed ambusher, strike the player if in range, else attempt an AI-vs-AI skirmish.</summary>
+        /// <summary>
+        /// For each stealthed ambusher, strike the player if in range, else attempt an AI-vs-AI skirmish.
+        /// </summary>
         private void TickTargetDetection()
         {
             if (_stealthedParties.Count == 0) return;
@@ -551,7 +599,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return closest;
         }
 
-        /// <summary>Resolves a headless AI-vs-AI ambush: rolls tier, wounds troops, optionally opens a field battle.</summary>
+        /// <summary>
+        /// Resolves a headless AI-vs-AI ambush: rolls tier, wounds troops, optionally opens a field battle.
+        /// </summary>
         private void TriggerSkirmishAgainstAiParty(MobileParty ambusher, MobileParty victim)
         {
             var model = Campaign.Current?.Models?.GetAmbushModel();
@@ -614,7 +664,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             party.MemberRoster.WoundNumberOfNonHeroTroopsRandomly(count);
         }
 
-        /// <summary>Open the ambush mission against the player.</summary>
+        /// <summary>
+        /// Open the ambush mission against the player.
+        /// </summary>
         private void TriggerAmbushAgainstPlayer(MobileParty ambusher)
         {
             // Teleport AI onto the player.
@@ -638,7 +690,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                           + " was lying in wait.");
         }
 
-        /// <summary>Start the preparation window. Party holds position and ignored by AI, not yet invisible.</summary>
+        /// <summary>
+        /// Start the preparation window. Party holds position and ignored by AI, not yet invisible.
+        /// </summary>
         private void StartAiStealthPrep(MobileParty party, float totalMinutes)
         {
             _preppingPartiesStartedAt[party] = CampaignTime.Now;
@@ -651,7 +705,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 ?.BeginBluffOn(party);
         }
 
-        /// <summary>Promote a prep-complete party into full stealth and vanish from the map.</summary>
+        /// <summary>
+        /// Promote a prep-complete party into full stealth and vanish from the map.
+        /// </summary>
         private void FinalizeAiStealth(MobileParty party)
         {
             _preppingPartiesStartedAt.Remove(party);
@@ -659,7 +715,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             party.IsVisible = false;
         }
 
-        /// <summary>Promote prep-complete parties into full stealth.</summary>
+        /// <summary>
+        /// Promote prep-complete parties into full stealth.
+        /// </summary>
         private void TickPrepping()
         {
             if (_preppingPartiesStartedAt.Count == 0) return;
@@ -677,7 +735,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             foreach (var party in toFinalize) FinalizeAiStealth(party);
         }
 
-        /// <summary>Exit stealth. Records the event, clears the bluff, re-enables AI, and un-ignores the party.</summary>
+        /// <summary>
+        /// Exit stealth. Records the event, clears the bluff, re-enables AI, and un-ignores the party.
+        /// </summary>
         private void LeaveAiStealth(MobileParty party)
         {
             if (party == null) return;
@@ -756,7 +816,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 CurrentAmbusherOnPlayer = null;
         }
 
-        /// <summary>Gates which parties may enter stealth. Excludes main hero, non-combatants, in-settlement, in-encounter, small parties.</summary>
+        /// <summary>
+        /// Gates which parties may enter stealth. Excludes main hero, non-combatants, in-settlement, in-encounter, small parties.
+        /// </summary>
         private static bool IsEligibleAmbusher(MobileParty party)
         {
             if (party == null || !party.IsActive) return false;
@@ -790,7 +852,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return true;
         }
 
-        /// <summary>True for bandit parties. Bandits hide from AI but can still ambush the player.</summary>
+        /// <summary>
+        /// True for bandit parties. Bandits hide from AI but can still ambush the player.
+        /// </summary>
         private static bool DontStrikeAIParties(MobileParty party) => party != null && party.IsBandit;
 
         private static List<MobileParty> CollectNearbyHostiles(MobileParty self, float scanRadius)

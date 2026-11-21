@@ -14,7 +14,9 @@ using static TOR_Core.Utilities.TORConstants;
 
 namespace TOR_Core.Models
 {
-    /// <summary>Campaign-map ambush math: entry, strike, detection, cooldown, and AI propensity.</summary>
+    /// <summary>
+    /// Campaign-map ambush math: entry, strike, detection, cooldown, and AI propensity.
+    /// </summary>
     public class TORAmbushModel : GameModel
     {
         // Chance clamps.
@@ -35,7 +37,9 @@ namespace TOR_Core.Models
         public virtual float SlightlySmallerAttackerBonus => 0.1f;
         public virtual float OverwhelmingAttackerPenalty => -0.1f;
 
-        /// <summary>Multiplicative proximity factor applied after additive chance. 1.0 at point-blank, this value at the strike-range edge.</summary>
+        /// <summary>
+        /// Multiplicative proximity factor applied after additive chance. 1.0 at point-blank, this value at the strike-range edge.
+        /// </summary>
         public virtual float EdgeProximityMultiplier => 0.5f;
 
         public virtual float NightTimeBonus => 0.1f;
@@ -46,16 +50,24 @@ namespace TOR_Core.Models
         public virtual float MaxEntryChance => 0.98f;
         public virtual float EntryHostilePenaltyPerParty => 0.12f;
         public virtual float EntryHostilePenaltyCap => 0.4f;
-        /// <summary>Added penalty per point of observer Scouting, summed across observers in range.</summary>
+        /// <summary>
+        /// Added penalty per point of observer Scouting, summed across observers in range.
+        /// </summary>
         public virtual float EntryHostileScoutingPenaltyPerPoint => 0.0005f;
-        /// <summary>Entry-chance bonus per point of the ambusher-leader's Roguery.</summary>
+        /// <summary>
+        /// Entry-chance bonus per point of the ambusher-leader's Roguery.
+        /// </summary>
         public virtual float EntryRogueryPerPointBonus => 0.001f;
         public virtual float EntryRogueryBonusCap => 0.15f;
 
-        /// <summary>Weight on the party-stealth-score delta vs the neutral baseline.</summary>
+        /// <summary>
+        /// Weight on the party-stealth-score delta vs the neutral baseline.
+        /// </summary>
         public virtual float EntryPartyStealthScoreWeight => 0.3f;
 
-        /// <summary>Neutral per-troop stealth score; scores above this add to entry chance, below subtract.</summary>
+        /// <summary>
+        /// Neutral per-troop stealth score; scores above this add to entry chance, below subtract.
+        /// </summary>
         public virtual float PartyStealthScoreBaseline => 0.5f;
 
         // Roguery XP for stealth upkeep and clean sweeps.
@@ -77,7 +89,9 @@ namespace TOR_Core.Models
         /// ambusher of an ally stays revealed on the player's map.</summary>
         public virtual float AlliedRevealRadius => 12f;
 
-        /// <summary>Quarter-hour ticks that the eye widget extrapolates the per-tick detection roll over.</summary>
+        /// <summary>
+        /// Quarter-hour ticks that the eye widget extrapolates the per-tick detection roll over.
+        /// </summary>
         public virtual int DetectionDisplayHorizonTicks => 4;
 
         // Distance multiplier: lerp from adjacent to far across scan radius.
@@ -97,22 +111,34 @@ namespace TOR_Core.Models
         public virtual float StealthDurationDetectionPerHour => 0.1f;
         public virtual float StealthDurationDetectionCap => 0.5f;
 
-        /// <summary>Map-unit radius for the two-tier nearby-settlement check.</summary>
+        /// <summary>
+        /// Map-unit radius for the two-tier nearby-settlement check.
+        /// </summary>
         public virtual float SettlementProximityRadius => 8f;
 
-        /// <summary>Entry-chance penalty when a hostile-faction settlement is in range.</summary>
+        /// <summary>
+        /// Entry-chance penalty when a hostile-faction settlement is in range.
+        /// </summary>
         public virtual float HostileSettlementEntryPenalty => 0.2f;
 
-        /// <summary>Entry-chance penalty for a neutral-faction settlement in range.</summary>
+        /// <summary>
+        /// Entry-chance penalty for a neutral-faction settlement in range.
+        /// </summary>
         public virtual float NeutralSettlementEntryPenalty => 0.08f;
 
-        /// <summary>Per-tick detection multiplier when a hostile settlement is near the stealthed party.</summary>
+        /// <summary>
+        /// Per-tick detection multiplier when a hostile settlement is near the stealthed party.
+        /// </summary>
         public virtual float HostileSettlementDetectionMultiplier => 1.6f;
 
-        /// <summary>Per-tick detection multiplier for a neutral settlement in range.</summary>
+        /// <summary>
+        /// Per-tick detection multiplier for a neutral settlement in range.
+        /// </summary>
         public virtual float NeutralSettlementDetectionMultiplier => 1.1f;
 
-        /// <summary>Which parties count as observers for detection rolls. Default is hostile-only.</summary>
+        /// <summary>
+        /// Which parties count as observers for detection rolls. Default is hostile-only.
+        /// </summary>
         public virtual bool CanDetect(MobileParty observer, MobileParty target)
         {
             if (observer == null || target == null || observer == target) return false;
@@ -120,7 +146,9 @@ namespace TOR_Core.Models
             return FactionManager.IsAtWarAgainstFaction(observer.MapFaction, target.MapFaction);
         }
 
-        /// <summary>Single-observer detection roll. Returns true and fills reason on a hit.</summary>
+        /// <summary>
+        /// Single-observer detection roll. Returns true and fills reason on a hit.
+        /// </summary>
         public virtual bool TryDetect(MobileParty observer, MobileParty target,
                                        CampaignTime stealthEnteredAt, out string reason)
         {
@@ -137,7 +165,9 @@ namespace TOR_Core.Models
             return true;
         }
 
-        /// <summary>Per-tick detection chance for a single observer, clamped.</summary>
+        /// <summary>
+        /// Per-tick detection chance for a single observer, clamped.
+        /// </summary>
         public virtual float CalculateDetectionChancePerTick(MobileParty observer, MobileParty target, CampaignTime stealthEnteredAt)
         {
             float chance = BaseDetectionChancePerTick
@@ -150,7 +180,9 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(chance, MinDetectionChance, MaxDetectionChance);
         }
 
-        /// <summary>Combined per-tick detection across all nearby observers using independent-Bernoulli composition.</summary>
+        /// <summary>
+        /// Combined per-tick detection across all nearby observers using independent-Bernoulli composition.
+        /// </summary>
         public virtual float CalculateAggregatedDetectionChancePerTick(
             MobileParty target, IReadOnlyList<MobileParty> observers, CampaignTime stealthEnteredAt)
         {
@@ -164,7 +196,9 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(1f - survival, 0f, 1f);
         }
 
-        /// <summary>Aggregated per-tick detection extrapolated over <see cref="DetectionDisplayHorizonTicks"/>.</summary>
+        /// <summary>
+        /// Aggregated per-tick detection extrapolated over <see cref="DetectionDisplayHorizonTicks"/>.
+        /// </summary>
         public virtual float CalculateAggregatedDetectionChanceOverHorizon(
             MobileParty target, IReadOnlyList<MobileParty> observers, CampaignTime stealthEnteredAt)
         {
@@ -174,7 +208,9 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(1f - MathF.Pow(1f - pTick, horizon), 0f, 1f);
         }
 
-        /// <summary>Settlement-proximity multiplier on per-tick detection chance. 1.0 when no settlement is in range.</summary>
+        /// <summary>
+        /// Settlement-proximity multiplier on per-tick detection chance. 1.0 when no settlement is in range.
+        /// </summary>
         protected virtual float SettlementDetectionMultiplier(MobileParty target)
         {
             if (target?.MapFaction == null) return 1f;
@@ -186,7 +222,9 @@ namespace TOR_Core.Models
             }
         }
 
-        /// <summary>Settlement-proximity penalty on the entry-chance roll. 0 when no settlement is in range.</summary>
+        /// <summary>
+        /// Settlement-proximity penalty on the entry-chance roll. 0 when no settlement is in range.
+        /// </summary>
         protected virtual float SettlementEntryPenalty(MobileParty self)
         {
             if (self?.MapFaction == null) return 0f;
@@ -206,14 +244,18 @@ namespace TOR_Core.Models
             return penalty;
         }
 
-        /// <summary>True when the closest in-range settlement is a village.</summary>
+        /// <summary>
+        /// True when the closest in-range settlement is a village.
+        /// </summary>
         protected virtual bool IsNearestInRangeAVillage(MobileParty self)
         {
             var nearest = TORCommon.FindNearestSettlement(self, SettlementProximityRadius, _ => true);
             return nearest != null && nearest.IsVillage;
         }
 
-        /// <summary>Classify any settlement inside the proximity radius. Hostile wins over neutral when both are present.</summary>
+        /// <summary>
+        /// Classify any settlement inside the proximity radius. Hostile wins over neutral when both are present.
+        /// </summary>
         public virtual SettlementProximityKind GetNearbySettlementKind(MobileParty party)
         {
             if (party?.MapFaction == null) return SettlementProximityKind.None;
@@ -291,23 +333,33 @@ namespace TOR_Core.Models
 
         // Skill contest (party-level).
 
-        /// <summary>Lower-hero weight when combining leader + Scout-role hero into an effective party skill.</summary>
+        /// <summary>
+        /// Lower-hero weight when combining leader + Scout-role hero into an effective party skill.
+        /// </summary>
         public virtual float SkillPairLowerWeight => 0.5f;
 
-        /// <summary>Weights for the ambush success contest. Roguery dominates on the ambusher side.</summary>
+        /// <summary>
+        /// Weights for the ambush success contest. Roguery dominates on the ambusher side.
+        /// </summary>
         public virtual float ContestRogueryWeight  => 1.5f;
         public virtual float ContestScoutingWeight => 1.0f;
         public virtual float ContestTacticsWeight  => 0.7f;
 
-        /// <summary>Divisor applied to the raw skill-delta before it folds into the chance.</summary>
+        /// <summary>
+        /// Divisor applied to the raw skill-delta before it folds into the chance.
+        /// </summary>
         public virtual float ContestNormalizer => 300f;
 
-        /// <summary>Base ambusher strike range. Scales up with Scouting.</summary>
+        /// <summary>
+        /// Base ambusher strike range. Scales up with Scouting.
+        /// </summary>
         public virtual float BaseStrikeRange => 2.6f;
         public virtual float StrikeRangeScoutingPerPoint => 0.0273f;
         public virtual float MaxStrikeRange => 10.5f;
 
-        /// <summary>Combine two heroes' skill values; higher full-weight, lower contributes <see cref="SkillPairLowerWeight"/>.</summary>
+        /// <summary>
+        /// Combine two heroes' skill values; higher full-weight, lower contributes <see cref="SkillPairLowerWeight"/>.
+        /// </summary>
         public virtual int CombineSkillPair(int a, int b)
         {
             int high = a > b ? a : b;
@@ -315,7 +367,9 @@ namespace TOR_Core.Models
             return high + (int)(low * SkillPairLowerWeight);
         }
 
-        /// <summary>Effective Roguery for the ambusher side (leader + Scout-role hero).</summary>
+        /// <summary>
+        /// Effective Roguery for the ambusher side (leader + Scout-role hero).
+        /// </summary>
         public virtual int GetAmbusherRoguery(MobileParty party)
         {
             if (party == null) return 0;
@@ -324,7 +378,9 @@ namespace TOR_Core.Models
             return CombineSkillPair(leader, scout);
         }
 
-        /// <summary>Effective Scouting for the ambusher side; drives strike range.</summary>
+        /// <summary>
+        /// Effective Scouting for the ambusher side; drives strike range.
+        /// </summary>
         public virtual int GetAmbusherScouting(MobileParty party)
         {
             if (party == null) return 0;
@@ -333,7 +389,9 @@ namespace TOR_Core.Models
             return CombineSkillPair(leader, scout);
         }
 
-        /// <summary>Effective Scouting for the defender side; drives detection.</summary>
+        /// <summary>
+        /// Effective Scouting for the defender side; drives detection.
+        /// </summary>
         public virtual int GetDefenderScouting(MobileParty party)
         {
             if (party == null) return 0;
@@ -342,11 +400,15 @@ namespace TOR_Core.Models
             return CombineSkillPair(leader, scout);
         }
 
-        /// <summary>Leader-only Tactics skill for defender terrain reading.</summary>
+        /// <summary>
+        /// Leader-only Tactics skill for defender terrain reading.
+        /// </summary>
         public virtual int GetDefenderTactics(MobileParty party)
             => party?.LeaderHero?.GetSkillValue(DefaultSkills.Tactics) ?? 0;
 
-        /// <summary>Dynamic strike range scaled by ambusher Scouting.</summary>
+        /// <summary>
+        /// Dynamic strike range scaled by ambusher Scouting.
+        /// </summary>
         public virtual float CalculateStrikeRange(MobileParty ambusher)
         {
             int scouting = GetAmbusherScouting(ambusher);
@@ -355,7 +417,9 @@ namespace TOR_Core.Models
             return range;
         }
 
-        /// <summary>Ambush success chance for an (ambusher, target) pair. Combines skill contest, terrain, force ratio, duration, night, and proximity.</summary>
+        /// <summary>
+        /// Ambush success chance for an (ambusher, target) pair. Combines skill contest, terrain, force ratio, duration, night, and proximity.
+        /// </summary>
         public virtual float CalculateAmbushSuccessChance(MobileParty attacker, MobileParty target, CampaignTime stealthEnteredAt)
         {
             if (attacker == null || target == null) return MinChance;
@@ -371,7 +435,9 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(chance, MinChance, MaxChance);
         }
 
-        /// <summary>Skill contest: ambusher Roguery vs defender Scouting + Tactics, normalized and clamped.</summary>
+        /// <summary>
+        /// Skill contest: ambusher Roguery vs defender Scouting + Tactics, normalized and clamped.
+        /// </summary>
         protected virtual float SkillContestBonus(MobileParty attacker, MobileParty target)
         {
             float attackerScore = GetAmbusherRoguery(attacker) * ContestRogueryWeight;
@@ -440,7 +506,9 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(hours * StealthDurationPerHour, 0f, StealthDurationCap);
         }
 
-        /// <summary>Chance a party successfully slips into stealth stance. Factors Roguery, terrain, night, observers, settlements.</summary>
+        /// <summary>
+        /// Chance a party successfully slips into stealth stance. Factors Roguery, terrain, night, observers, settlements.
+        /// </summary>
         public virtual float CalculateEntryChance(MobileParty self,
             IReadOnlyList<MobileParty> observers)
         {
@@ -461,14 +529,18 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(chance, MinEntryChance, MaxEntryChance);
         }
 
-        /// <summary>Pair-combined Roguery contribution to entry chance, capped.</summary>
+        /// <summary>
+        /// Pair-combined Roguery contribution to entry chance, capped.
+        /// </summary>
         protected virtual float EntryRogueryBonus(MobileParty self)
         {
             int r = GetAmbusherRoguery(self);
             return MBMath.ClampFloat(r * EntryRogueryPerPointBonus, 0f, EntryRogueryBonusCap);
         }
 
-        /// <summary>Party-roster stealth suitability contribution; can be negative for heavy rosters.</summary>
+        /// <summary>
+        /// Party-roster stealth suitability contribution; can be negative for heavy rosters.
+        /// </summary>
         protected virtual float EntryPartyStealthScoreBonus(MobileParty self)
         {
             float score = AmbushTroopStealthScore.GetBasePartyScore(self)
@@ -517,10 +589,14 @@ namespace TOR_Core.Models
 
         // Ambusher-presses-after-flee follow-up.
 
-        /// <summary>Base strength-ratio threshold for the AI ambusher pressing after the victim flees.</summary>
+        /// <summary>
+        /// Base strength-ratio threshold for the AI ambusher pressing after the victim flees.
+        /// </summary>
         public virtual float AmbushPressBaseThreshold => 1.0f;
 
-        /// <summary>True if the AI ambusher presses the attack on the campaign map after the victim fled.</summary>
+        /// <summary>
+        /// True if the AI ambusher presses the attack on the campaign map after the victim fled.
+        /// </summary>
         public virtual bool AmbusherPressesAttack(MobileParty ambusher, MobileParty player)
         {
             if (ambusher == null || player == null) return false;
@@ -535,39 +611,61 @@ namespace TOR_Core.Models
             return strengthRatio >= threshold;
         }
 
-        /// <summary>Flat morale penalty applied to the main party when the ambusher vanishes after an AmbushedFled outcome.</summary>
+        /// <summary>
+        /// Flat morale penalty applied to the main party when the ambusher vanishes after an AmbushedFled outcome.
+        /// </summary>
         public virtual float AmbushedFledVanishMoralePenalty => 5f;
 
-        /// <summary>Extra morale penalty on top of vanilla's defeat-morale when the player retreats twice in one ambush.</summary>
+        /// <summary>
+        /// Extra morale penalty on top of vanilla's defeat-morale when the player retreats twice in one ambush.
+        /// </summary>
         public virtual float AmbushedFledDoubleFleeExtraMoralePenalty => 20f;
 
-        /// <summary>Fraction of each committed troop type shifted from healthy to wounded on first flee.</summary>
+        /// <summary>
+        /// Fraction of each committed troop type shifted from healthy to wounded on first flee.
+        /// </summary>
         public virtual float AmbushedFledWoundShare => 0.3f;
 
-        /// <summary>Fraction of each committed troop type removed from the roster on double-flee.</summary>
+        /// <summary>
+        /// Fraction of each committed troop type removed from the roster on double-flee.
+        /// </summary>
         public virtual float AmbushedDoubleFleeRemoveShare => 0.3f;
 
         // Preparation time.
 
-        /// <summary>Minimum prep window for an ambush, in game-minutes.</summary>
+        /// <summary>
+        /// Minimum prep window for an ambush, in game-minutes.
+        /// </summary>
         public virtual float BasePreparationMinutes => 15f;
 
-        /// <summary>Party sizes at or below this get the base floor only; excess troops stack <see cref="PerTroopMinutes"/>.</summary>
+        /// <summary>
+        /// Party sizes at or below this get the base floor only; excess troops stack <see cref="PerTroopMinutes"/>.
+        /// </summary>
         public virtual int SmallPartyThreshold => 25;
 
-        /// <summary>Added game-minutes per troop above <see cref="SmallPartyThreshold"/>.</summary>
+        /// <summary>
+        /// Added game-minutes per troop above <see cref="SmallPartyThreshold"/>.
+        /// </summary>
         public virtual float PerTroopMinutes => 0.1f;
 
-        /// <summary>Floor on the concealment multiplier (2 - stealthScore).</summary>
+        /// <summary>
+        /// Floor on the concealment multiplier (2 - stealthScore).
+        /// </summary>
         public virtual float MinimumConcealmentFactor => 0.3f;
 
-        /// <summary>AI only: scan radius for pursuers that might intercept before setup completes.</summary>
+        /// <summary>
+        /// AI only: scan radius for pursuers that might intercept before setup completes.
+        /// </summary>
         public virtual float AiPrepPursuitRejectionRadius => 25f;
 
-        /// <summary>Hours a player-detected stealthed AI party stays visible on the map regardless of fog distance.</summary>
+        /// <summary>
+        /// Hours a player-detected stealthed AI party stays visible on the map regardless of fog distance.
+        /// </summary>
         public virtual float PlayerDetectionRevealHours => 2f;
 
-        /// <summary>Game-minutes needed to set up an ambush given party size and stealth score.</summary>
+        /// <summary>
+        /// Game-minutes needed to set up an ambush given party size and stealth score.
+        /// </summary>
         public virtual float CalculatePreparationMinutes(MobileParty party)
         {
             if (party == null) return BasePreparationMinutes;
@@ -584,13 +682,19 @@ namespace TOR_Core.Models
             return (BasePreparationMinutes + sizeMinutes) * concealmentFactor * scoutMultiplier;
         }
 
-        /// <summary>Per-point-of-Roguery speedup on the ambusher's preparation window.</summary>
+        /// <summary>
+        /// Per-point-of-Roguery speedup on the ambusher's preparation window.
+        /// </summary>
         public virtual float PreparationScoutPerPointReduction => 0.002f;
 
-        /// <summary>Floor on the preparation Scout multiplier.</summary>
+        /// <summary>
+        /// Floor on the preparation Scout multiplier.
+        /// </summary>
         public virtual float MinPreparationScoutMultiplier => 0.3f;
 
-        /// <summary>Roguery-driven prep multiplier. Returns 1.0 for leaderless / zero-skill parties.</summary>
+        /// <summary>
+        /// Roguery-driven prep multiplier. Returns 1.0 for leaderless / zero-skill parties.
+        /// </summary>
         public virtual float GetPreparationScoutMultiplier(MobileParty party)
         {
             int rog = GetAmbusherRoguery(party);
@@ -602,10 +706,14 @@ namespace TOR_Core.Models
 
         // Record cooldown.
 
-        /// <summary>Protection window after the player gets ambushed, blocking AI re-targeting of MainParty.</summary>
+        /// <summary>
+        /// Protection window after the player gets ambushed, blocking AI re-targeting of MainParty.
+        /// </summary>
         public virtual float AmbushGuardingHours => 3f;
 
-        /// <summary>Game-hours an <see cref="AmbushRecord"/> keeps a party on cooldown; role-sensitive.</summary>
+        /// <summary>
+        /// Game-hours an <see cref="AmbushRecord"/> keeps a party on cooldown; role-sensitive.
+        /// </summary>
         public virtual float GetAmbushCooldownHours(AmbushRecord record)
         {
             // Silent successful strike: zero cooldown, stealth re-arms.
@@ -636,7 +744,9 @@ namespace TOR_Core.Models
             return hours;
         }
 
-        /// <summary>True when the record represents a landed strike (ambusher held the field or scored partial kills).</summary>
+        /// <summary>
+        /// True when the record represents a landed strike (ambusher held the field or scored partial kills).
+        /// </summary>
         public virtual bool IsSuccessfulStrike(AmbushRecord record)
         {
             if (record == null) return false;
@@ -652,14 +762,20 @@ namespace TOR_Core.Models
             }
         }
 
-        /// <summary>True when the strike landed silently (no loud signature, no witnesses).</summary>
+        /// <summary>
+        /// True when the strike landed silently (no loud signature, no witnesses).
+        /// </summary>
         public virtual bool IsSilentSuccessfulStrike(AmbushRecord record)
             => IsSuccessfulStrike(record) && !record.WasLoud;
 
-        /// <summary>Game-hours the hooded instant-ambush nudge stays lit after a silent clean sweep.</summary>
+        /// <summary>
+        /// Game-hours the hooded instant-ambush nudge stays lit after a silent clean sweep.
+        /// </summary>
         public virtual float InstantAmbushWindowHours => 2f;
 
-        /// <summary>True when the latest record makes the player eligible for an instant re-ambush.</summary>
+        /// <summary>
+        /// True when the latest record makes the player eligible for an instant re-ambush.
+        /// </summary>
         public virtual bool IsInstantAmbushAllowed(AmbushRecord record)
             => record != null
                && record.Resolution == AmbushResolution.AmbusherTotalVictory
@@ -667,10 +783,14 @@ namespace TOR_Core.Models
                && !record.AmbusherLeaderDown
                && (CampaignTime.Now - record.At).ToHours < InstantAmbushWindowHours;
 
-        /// <summary>Visible troop count threshold below which real enemy numbers show instead of the bluff mask.</summary>
+        /// <summary>
+        /// Visible troop count threshold below which real enemy numbers show instead of the bluff mask.
+        /// </summary>
         public virtual int BluffVisibleThreshold => 5;
 
-        /// <summary>True when the scoreboard should render a row's counts as "?" instead of real numbers.</summary>
+        /// <summary>
+        /// True when the scoreboard should render a row's counts as "?" instead of real numbers.
+        /// </summary>
         public virtual bool ShouldMaskScoreboardRow(bool isRowOnPlayerSide)
         {
             if (isRowOnPlayerSide) return false;
@@ -696,43 +816,67 @@ namespace TOR_Core.Models
 
         // AI-side propensity.
 
-        /// <summary>Per-tick base propensity for any culture without a registered override.</summary>
+        /// <summary>
+        /// Per-tick base propensity for any culture without a registered override.
+        /// </summary>
         public virtual float DefaultCulturePropensity => 0f;
 
-        /// <summary>Multiplicative scalar on the per-tick propensity roll; primary volume dial.</summary>
+        /// <summary>
+        /// Multiplicative scalar on the per-tick propensity roll; primary volume dial.
+        /// </summary>
         public virtual float AiDecisionTickFraction => 0.1f;
 
         // AI-vs-AI skirmish.
 
-        /// <summary>Fraction of the ambusher roster forming the strike force in a headless AI-vs-AI ambush.</summary>
+        /// <summary>
+        /// Fraction of the ambusher roster forming the strike force in a headless AI-vs-AI ambush.
+        /// </summary>
         public virtual float AmbushSkirmishStrikePowerFraction => 0.5f;
 
-        /// <summary>Fraction of strike-force power that lands as wounds on the victim.</summary>
+        /// <summary>
+        /// Fraction of strike-force power that lands as wounds on the victim.
+        /// </summary>
         public virtual float AmbushSkirmishVictimCasualtyFraction => 0.4f;
 
-        /// <summary>Fraction of the strike force itself that gets wounded in the exchange.</summary>
+        /// <summary>
+        /// Fraction of the strike force itself that gets wounded in the exchange.
+        /// </summary>
         public virtual float AmbushSkirmishAmbusherCasualtyFraction => 0.1f;
 
-        /// <summary>Strength ratio above which the ambusher presses into a full field battle instead of melting away.</summary>
+        /// <summary>
+        /// Strength ratio above which the ambusher presses into a full field battle instead of melting away.
+        /// </summary>
         public virtual float AmbushFollowupThreshold => 1.5f;
 
-        /// <summary>Minimum predicted success chance an AI ambusher requires before committing to a strike.</summary>
+        /// <summary>
+        /// Minimum predicted success chance an AI ambusher requires before committing to a strike.
+        /// </summary>
         public virtual float AiMinCommitChance => 0.35f;
 
-        /// <summary>Radius an AI party scans for potential ambush targets before deciding to enter stealth.</summary>
+        /// <summary>
+        /// Radius an AI party scans for potential ambush targets before deciding to enter stealth.
+        /// </summary>
         public virtual float AiOpportunityScanRadius => 25f;
 
-        /// <summary>Minimum predicted success against the best visible candidate before trying to enter stealth.</summary>
+        /// <summary>
+        /// Minimum predicted success against the best visible candidate before trying to enter stealth.
+        /// </summary>
         public virtual float AiMinEntryViabilityChance => 0.3f;
 
-        /// <summary>Radius in which already-stealthed friendlies count as a cluster.</summary>
+        /// <summary>
+        /// Radius in which already-stealthed friendlies count as a cluster.
+        /// </summary>
         public virtual float FriendlyStealthClusterRadius => 15f;
 
-        /// <summary>Entry-chance penalty per nearby already-stealthed friendly party.</summary>
+        /// <summary>
+        /// Entry-chance penalty per nearby already-stealthed friendly party.
+        /// </summary>
         public virtual float FriendlyStealthClusterPenaltyPerParty => 0.1f;
         public virtual float FriendlyStealthClusterPenaltyCap => 0.4f;
 
-        /// <summary>Cluster penalty to subtract from entry chance, clamped.</summary>
+        /// <summary>
+        /// Cluster penalty to subtract from entry chance, clamped.
+        /// </summary>
         public virtual float FriendlyStealthClusterPenalty(int nearbyStealthedFriendlies)
         {
             if (nearbyStealthedFriendlies <= 0) return 0f;
@@ -740,7 +884,9 @@ namespace TOR_Core.Models
             return MBMath.ClampFloat(raw, 0f, FriendlyStealthClusterPenaltyCap);
         }
 
-        /// <summary>Runtime stealth-score delta for a party, additive on top of the precomputed base score.</summary>
+        /// <summary>
+        /// Runtime stealth-score delta for a party, additive on top of the precomputed base score.
+        /// </summary>
         public virtual float GetDynamicStealthBonus(MobileParty party)
         {
             if (party == null) return 0f;
@@ -752,18 +898,26 @@ namespace TOR_Core.Models
             return bonus;
         }
 
-        /// <summary>Per-point-of-Roguery additive to the party stealth score.</summary>
+        /// <summary>
+        /// Per-point-of-Roguery additive to the party stealth score.
+        /// </summary>
         public virtual float DynamicStealthRogueryPerPoint => 0.001f;
 
-        /// <summary>Cap on the Roguery-driven dynamic stealth bonus.</summary>
+        /// <summary>
+        /// Cap on the Roguery-driven dynamic stealth bonus.
+        /// </summary>
         public virtual float DynamicStealthRogueryCap => 0.3f;
 
-        /// <summary>Base-tier (Normal success) skirmish casualties for the (ambusher, victim) pair.</summary>
+        /// <summary>
+        /// Base-tier (Normal success) skirmish casualties for the (ambusher, victim) pair.
+        /// </summary>
         public virtual (int ambusherWounds, int victimWounds) CalculateSkirmishCasualties(
             MobileParty ambusher, MobileParty victim)
             => CalculateSkirmishCasualties(ambusher, victim, AmbushOutcomeTier.NormalSuccess);
 
-        /// <summary>Tier-scaled casualty computation, clamped against available healthy count on each side.</summary>
+        /// <summary>
+        /// Tier-scaled casualty computation, clamped against available healthy count on each side.
+        /// </summary>
         public virtual (int ambusherWounds, int victimWounds) CalculateSkirmishCasualties(
             MobileParty ambusher, MobileParty victim, AmbushOutcomeTier tier)
         {
@@ -789,11 +943,15 @@ namespace TOR_Core.Models
             return (ambusherWounds, victimWounds);
         }
 
-        /// <summary>Band widths for the outcome-tier margin check.</summary>
+        /// <summary>
+        /// Band widths for the outcome-tier margin check.
+        /// </summary>
         public virtual float TierCriticalMargin => 0.25f;
         public virtual float TierTerribleMargin => 0.25f;
 
-        /// <summary>Pick an outcome tier from a success chance and roll. AI-vs-AI only.</summary>
+        /// <summary>
+        /// Pick an outcome tier from a success chance and roll. AI-vs-AI only.
+        /// </summary>
         public virtual AmbushOutcomeTier RollOutcomeTier(float chance, float roll)
         {
             float margin = chance - roll;
@@ -803,7 +961,9 @@ namespace TOR_Core.Models
             return AmbushOutcomeTier.TerribleFail;
         }
 
-        /// <summary>True when the ambusher's post-skirmish healthy count clears the follow-up threshold.</summary>
+        /// <summary>
+        /// True when the ambusher's post-skirmish healthy count clears the follow-up threshold.
+        /// </summary>
         public virtual bool ShouldPressAttackAfterSkirmish(MobileParty ambusher, MobileParty victim)
         {
             if (ambusher?.MemberRoster == null || victim?.MemberRoster == null) return false;
@@ -813,7 +973,9 @@ namespace TOR_Core.Models
             return ambusherHealthy >= victimHealthy * AmbushFollowupThreshold;
         }
 
-        /// <summary>Ambush propensity for a given AI party, composed of base value plus homeland and trait multipliers.</summary>
+        /// <summary>
+        /// Ambush propensity for a given AI party, composed of base value plus homeland and trait multipliers.
+        /// </summary>
         public virtual float GetAmbushPropensity(MobileParty party)
         {
             if (party == null) return 0f;
@@ -825,7 +987,9 @@ namespace TOR_Core.Models
                 * TraitAmbushMultiplier(party.LeaderHero);
         }
 
-        /// <summary>Base propensity before multipliers. Hero override beats culture value.</summary>
+        /// <summary>
+        /// Base propensity before multipliers. Hero override beats culture value.
+        /// </summary>
         protected virtual float GetBaseAmbushPropensity(MobileParty party)
         {
             var hero = party.LeaderHero;
@@ -841,16 +1005,24 @@ namespace TOR_Core.Models
 
         // Homeland awareness.
 
-        /// <summary>Scan radius around an AI party for the homeland density check.</summary>
+        /// <summary>
+        /// Scan radius around an AI party for the homeland density check.
+        /// </summary>
         public virtual float HomelandScanRadius => 25f;
 
-        /// <summary>Propensity multiplier when the ambusher's neighbourhood is 100% foreign.</summary>
+        /// <summary>
+        /// Propensity multiplier when the ambusher's neighbourhood is 100% foreign.
+        /// </summary>
         public virtual float HomelandForeignMultiplier => 0.5f;
 
-        /// <summary>Propensity multiplier when the ambusher's neighbourhood is 100% own-culture.</summary>
+        /// <summary>
+        /// Propensity multiplier when the ambusher's neighbourhood is 100% own-culture.
+        /// </summary>
         public virtual float HomelandOwnMultiplier => 1.5f;
 
-        /// <summary>Lerp from foreign to own multiplier based on homeland density.</summary>
+        /// <summary>
+        /// Lerp from foreign to own multiplier based on homeland density.
+        /// </summary>
         protected virtual float HomelandMultiplier(MobileParty party)
         {
             float density = party.GetHomelandDensity(HomelandScanRadius);
@@ -859,16 +1031,24 @@ namespace TOR_Core.Models
 
         // Personality traits.
 
-        /// <summary>Multiplier shift per ±1 trait step on Calculating / Honor / Valor.</summary>
+        /// <summary>
+        /// Multiplier shift per ±1 trait step on Calculating / Honor / Valor.
+        /// </summary>
         public virtual float TraitStepWeight => 0.1f;
 
-        /// <summary>Lower bound of the trait multiplier (honorable, valorous, straightforward lord).</summary>
+        /// <summary>
+        /// Lower bound of the trait multiplier (honorable, valorous, straightforward lord).
+        /// </summary>
         public virtual float TraitMultiplierMin => 0.4f;
 
-        /// <summary>Upper bound of the trait multiplier (scheming, dishonourable, cowardly lord).</summary>
+        /// <summary>
+        /// Upper bound of the trait multiplier (scheming, dishonourable, cowardly lord).
+        /// </summary>
         public virtual float TraitMultiplierMax => 1.6f;
 
-        /// <summary>Combine Calculating (bonus), Honor (penalty), Valor (penalty) traits into a multiplier.</summary>
+        /// <summary>
+        /// Combine Calculating (bonus), Honor (penalty), Valor (penalty) traits into a multiplier.
+        /// </summary>
         protected virtual float TraitAmbushMultiplier(Hero leader)
         {
             if (leader == null) return 1f;

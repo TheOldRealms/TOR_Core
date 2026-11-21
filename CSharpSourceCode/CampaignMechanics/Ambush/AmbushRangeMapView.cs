@@ -8,7 +8,9 @@ using TOR_Core.Extensions;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Draws a strike-range ring on the campaign map while the player is in stealth.</summary>
+    /// <summary>
+    /// Draws a strike-range ring on the campaign map while the player is in stealth.
+    /// </summary>
     public class AmbushRangeMapView : MapView
     {
         // Vanilla hover-ring material.

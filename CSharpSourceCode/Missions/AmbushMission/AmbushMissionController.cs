@@ -15,7 +15,9 @@ using TOR_Core.Utilities;
 
 namespace TOR_Core.Missions.AmbushMission
 {
-    /// <summary>Battle setup for ambush missions. Owns custom spawn, retreat-zone fallback, phase transition, and tactic registration.</summary>
+    /// <summary>
+    /// Battle setup for ambush missions. Owns custom spawn, retreat-zone fallback, phase transition, and tactic registration.
+    /// </summary>
     public class AmbushMissionController : MissionLogic
     {
         // Grace window before the procedural retreat-zone fallback applies.
@@ -50,13 +52,19 @@ namespace TOR_Core.Missions.AmbushMission
         private readonly List<Vec3> _legacyAttackerSpawnPositions = new List<Vec3>();
         private int _legacyAttackerSpawnIndex;
 
-        /// <summary>Auto-chunked formation list plus default spot assignments. Null when the scene uses the legacy flat tag.</summary>
+        /// <summary>
+        /// Auto-chunked formation list plus default spot assignments. Null when the scene uses the legacy flat tag.
+        /// </summary>
         public AmbushLayoutResult Layout { get; private set; }
 
-        /// <summary>Every attacker spot the scener placed, scene-order.</summary>
+        /// <summary>
+        /// Every attacker spot the scener placed, scene-order.
+        /// </summary>
         public List<AmbushSpot> SceneSpots { get; private set; } = new List<AmbushSpot>();
 
-        /// <summary>Stable 1-based spot number keyed by scene position.</summary>
+        /// <summary>
+        /// Stable 1-based spot number keyed by scene position.
+        /// </summary>
         public Dictionary<Vec3, int> SpotNumbers { get; private set; }
             = new Dictionary<Vec3, int>();
 
@@ -64,18 +72,26 @@ namespace TOR_Core.Missions.AmbushMission
         private readonly List<Agent> _initialPatrol = new List<Agent>();
         private bool _initialPatrolDefeated;
 
-        /// <summary>True once every member of the initial defender spawn is inactive.</summary>
+        /// <summary>
+        /// True once every member of the initial defender spawn is inactive.
+        /// </summary>
         public bool IsInitialPatrolDefeated => _initialPatrolDefeated;
 
-        /// <summary>Fires once when IsInitialPatrolDefeated flips to true.</summary>
+        /// <summary>
+        /// Fires once when IsInitialPatrolDefeated flips to true.
+        /// </summary>
         public event System.Action InitialPatrolDefeated;
 
-        /// <summary>True when the local player's party is the ambusher side.</summary>
+        /// <summary>
+        /// True when the local player's party is the ambusher side.
+        /// </summary>
         public bool IsPlayerAmbusher
             => _ambusherParty != null
                && _ambusherParty.MobileParty == MobileParty.MainParty;
 
-        /// <summary>Leader hero of the ambushed side, or null for leaderless parties.</summary>
+        /// <summary>
+        /// Leader hero of the ambushed side, or null for leaderless parties.
+        /// </summary>
         public Hero VictimLeaderHero => _victimParty?.LeaderHero;
 
         public MobileParty AmbusherParty => _ambusherParty?.MobileParty;
@@ -115,7 +131,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
-        /// <summary>Drain the ambusher supplier and place agents at AmbushFormation chunk spots.</summary>
+        /// <summary>
+        /// Drain the ambusher supplier and place agents at AmbushFormation chunk spots.
+        /// </summary>
         private void DoCustomAmbusherSpawn()
         {
             TORCommon.Log(LogLevel.Info, "[AmbushMission] DoCustomAmbusherSpawn entry");
@@ -262,7 +280,9 @@ namespace TOR_Core.Missions.AmbushMission
             return center;
         }
 
-        /// <summary>Attach a tactical-point anchor to a ranged formation so archers pin to the authored child entities.</summary>
+        /// <summary>
+        /// Attach a tactical-point anchor to a ranged formation so archers pin to the authored child entities.
+        /// </summary>
         private void TryAnchorRangedFormation(Formation formation,
                                                FormationClass cls,
                                                AmbushSpot spot)
@@ -303,7 +323,9 @@ namespace TOR_Core.Missions.AmbushMission
                 + " tactical points at spot " + spot.GroupTag);
         }
 
-        /// <summary>Rebind the tactical anchor after the spot picker reassigns a formation.</summary>
+        /// <summary>
+        /// Rebind the tactical anchor after the spot picker reassigns a formation.
+        /// </summary>
         public void OnFormationSpotReassigned(Formation formation,
                                                FormationClass cls,
                                                AmbushSpot newSpot)
@@ -338,7 +360,9 @@ namespace TOR_Core.Missions.AmbushMission
                 + " tactical points at spot " + newSpot.GroupTag);
         }
 
-        /// <summary>Reset every chunked formation to its default spot assignment. Deployment-phase only.</summary>
+        /// <summary>
+        /// Reset every chunked formation to its default spot assignment. Deployment-phase only.
+        /// </summary>
         public void ResetAssignments()
         {
             if (Layout == null || Layout.Formations == null) return;
@@ -376,7 +400,9 @@ namespace TOR_Core.Missions.AmbushMission
                 + " formations across " + touched.Count + " spots");
         }
 
-        /// <summary>Eagerly bind every layout chunk to its vanilla Formation; the lazy VM binding may not have ticked yet.</summary>
+        /// <summary>
+        /// Eagerly bind every layout chunk to its vanilla Formation; the lazy VM binding may not have ticked yet.
+        /// </summary>
         private void EagerBindVanillaFormations()
         {
             if (Layout?.Formations == null) return;
@@ -405,7 +431,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
-        /// <summary>Reposition every spot the layout touches to its authored scene position.</summary>
+        /// <summary>
+        /// Reposition every spot the layout touches to its authored scene position.
+        /// </summary>
         private void RepositionAllTouchedSpots()
         {
             if (Layout?.Formations == null) return;
@@ -428,7 +456,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
-        /// <summary>First assigned spot for a class, falling back to SceneSpots[0].</summary>
+        /// <summary>
+        /// First assigned spot for a class, falling back to SceneSpots[0].
+        /// </summary>
         private AmbushSpot? ChooseSpotForClass(FormationClass cls)
         {
             if (Layout?.Formations != null)
@@ -495,7 +525,9 @@ namespace TOR_Core.Missions.AmbushMission
             ValidatePostSpawnOrThrow();
         }
 
-        /// <summary>Preflight before vanilla's SetupTeams; throws with a scene-author-friendly message if the player agent is missing.</summary>
+        /// <summary>
+        /// Preflight before vanilla's SetupTeams; throws with a scene-author-friendly message if the player agent is missing.
+        /// </summary>
         private void ValidatePostSpawnOrThrow()
         {
             if (Mission.InitialPlayerAgent != null) return;
@@ -541,7 +573,9 @@ namespace TOR_Core.Missions.AmbushMission
         }
 
 
-        /// <summary>Drain the victim supplier and place agents at sp_defender_* scene entities.</summary>
+        /// <summary>
+        /// Drain the victim supplier and place agents at sp_defender_* scene entities.
+        /// </summary>
         private void DoCustomVictimSpawn()
         {
             TORCommon.Log(LogLevel.Info, "[AmbushMission] DoCustomVictimSpawn entry");
@@ -656,7 +690,9 @@ namespace TOR_Core.Missions.AmbushMission
                 + "/" + origins.Count);
         }
 
-        /// <summary>Look up the scener-authored ambush_camera_anchor entity; returns false if absent.</summary>
+        /// <summary>
+        /// Look up the scener-authored ambush_camera_anchor entity; returns false if absent.
+        /// </summary>
         public bool TryGetCameraAnchor(out Vec3 position, out Vec2 facing)
         {
             position = Vec3.Zero;
@@ -697,7 +733,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
-        /// <summary>Collect attacker spot entities, compute the layout, and build per-class teleport lists.</summary>
+        /// <summary>
+        /// Collect attacker spot entities, compute the layout, and build per-class teleport lists.
+        /// </summary>
         private void CollectAttackerSpawnPositions()
         {
             _attackerSpawnPositions.Clear();
@@ -776,7 +814,9 @@ namespace TOR_Core.Missions.AmbushMission
                     + " first=" + (kv.Value.Count > 0 ? kv.Value[0].ToString() : "n/a"));
         }
 
-        /// <summary>Read every attacker_ambush_spawnpoint entity and pair it with its group tag.</summary>
+        /// <summary>
+        /// Read every attacker_ambush_spawnpoint entity and pair it with its group tag.
+        /// </summary>
         private List<AmbushSpot> CollectAmbushSpots()
         {
             const string MarkerTag = "attacker_ambush_spawnpoint";
@@ -842,7 +882,9 @@ namespace TOR_Core.Missions.AmbushMission
             return list;
         }
 
-        /// <summary>Route attacker humans to a role-matching scener-tagged slot; defenders keep vanilla placement.</summary>
+        /// <summary>
+        /// Route attacker humans to a role-matching scener-tagged slot; defenders keep vanilla placement.
+        /// </summary>
         public override void OnAgentCreated(Agent agent)
         {
             base.OnAgentCreated(agent);

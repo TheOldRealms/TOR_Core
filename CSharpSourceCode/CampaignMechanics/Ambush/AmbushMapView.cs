@@ -6,7 +6,9 @@ using TaleWorlds.InputSystem;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Map-screen view that attaches the ambush stealth widget and polls the stealth hotkey.</summary>
+    /// <summary>
+    /// Map-screen view that attaches the ambush stealth widget and polls the stealth hotkey.
+    /// </summary>
     public class AmbushMapView : MapView
     {
         private AmbushButtonVM _vm;

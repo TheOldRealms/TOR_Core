@@ -15,7 +15,9 @@ using TOR_Core.Utilities;
 
 namespace TOR_Core.Missions.AmbushMission
 {
-    /// <summary>Mission end logic for the victim-side ambush. Player is defender; AI ambusher is attacker.</summary>
+    /// <summary>
+    /// Mission end logic for the victim-side ambush. Player is defender; AI ambusher is attacker.
+    /// </summary>
     /// <remarks>
     /// Priority order: hero inactive, defender wiped, attacker wiped, player across soft border for countdown seconds.
     /// </remarks>
@@ -120,7 +122,9 @@ namespace TOR_Core.Missions.AmbushMission
 
         }
 
-        /// <summary>Starts the single "survive the ambush" objective. No live enemy count, preserves the bluff.</summary>
+        /// <summary>
+        /// Starts the single "survive the ambush" objective. No live enemy count, preserves the bluff.
+        /// </summary>
         private void StartObjective()
         {
             if (_objectiveLogic == null) return;
@@ -132,7 +136,9 @@ namespace TOR_Core.Missions.AmbushMission
             _objectiveLogic.StartObjective(_objective);
         }
 
-        /// <summary>True while the reinforcement wave timer may still deliver another defender batch.</summary>
+        /// <summary>
+        /// True while the reinforcement wave timer may still deliver another defender batch.
+        /// </summary>
         private bool AreReinforcementsStillPending()
         {
             if (_reinforcementLogic == null) return false;
@@ -155,7 +161,9 @@ namespace TOR_Core.Missions.AmbushMission
             return true;
         }
 
-        /// <summary>Only AmbusherDefeated nudges the vanilla victory flow; other resolutions leave PlayerEncounter alive.</summary>
+        /// <summary>
+        /// Only AmbusherDefeated nudges the vanilla victory flow; other resolutions leave PlayerEncounter alive.
+        /// </summary>
         public override void OnMissionResultReady(MissionResult missionResult)
         {
             base.OnMissionResultReady(missionResult);
@@ -198,7 +206,9 @@ namespace TOR_Core.Missions.AmbushMission
                 + " (" + reason + ")");
         }
 
-        /// <summary>Teardown callback that always fires. Runs the Fled/HeroWounded cleanup and dispatches the record.</summary>
+        /// <summary>
+        /// Teardown callback that always fires. Runs the Fled/HeroWounded cleanup and dispatches the record.
+        /// </summary>
         protected override void OnEndMission()
         {
             base.OnEndMission();

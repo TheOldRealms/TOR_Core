@@ -18,7 +18,9 @@ using TOR_Core.Utilities;
 
 namespace TOR_Core.Missions.AmbushMission
 {
-    /// <summary>End-condition priority table and extraction bar for the ambusher-side mission.</summary>
+    /// <summary>
+    /// End-condition priority table and extraction bar for the ambusher-side mission.
+    /// </summary>
     /// <remarks>
     /// Priority: hero inactive, attacker wiped, defender wiped + reinforcements drained, extraction complete, stalemate timer.
     /// </remarks>
@@ -110,7 +112,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
-        /// <summary>Fill the extraction bar while the hero stands inside a retreat zone during Phase 2.</summary>
+        /// <summary>
+        /// Fill the extraction bar while the hero stands inside a retreat zone during Phase 2.
+        /// </summary>
         private void TickExtractionBar(float dt, Agent mainAgent)
         {
             // Suppress the bar in the frame before TotalVictory fires.
@@ -170,7 +174,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
         }
 
-        /// <summary>True while the reinforcement wave timer may still deliver another defender batch.</summary>
+        /// <summary>
+        /// True while the reinforcement wave timer may still deliver another defender batch.
+        /// </summary>
         private bool AreReinforcementsStillPending()
         {
             if (_reinforcementLogic == null) return false;
@@ -199,7 +205,9 @@ namespace TOR_Core.Missions.AmbushMission
             return n;
         }
 
-        /// <summary>Start the "defeat the patrol" objective; description is updated per tick with the live count.</summary>
+        /// <summary>
+        /// Start the "defeat the patrol" objective; description is updated per tick with the live count.
+        /// </summary>
         private void StartPhase1Objective()
         {
             if (_objectiveLogic == null) return;
@@ -215,7 +223,9 @@ namespace TOR_Core.Missions.AmbushMission
             _lastTotalPoolShown = int.MinValue;
         }
 
-        /// <summary>Start the Phase 2 "escape the ambush" objective and light the retreat-zone markers.</summary>
+        /// <summary>
+        /// Start the Phase 2 "escape the ambush" objective and light the retreat-zone markers.
+        /// </summary>
         private void StartPhase2Objective()
         {
             if (_objectiveLogic == null) return;
@@ -233,7 +243,9 @@ namespace TOR_Core.Missions.AmbushMission
             AmbushRetreatZone.ShowRuntimeMarker = true;
         }
 
-        /// <summary>Handle Phase 1 to Phase 2 transition and update objective description only when inputs change.</summary>
+        /// <summary>
+        /// Handle Phase 1 to Phase 2 transition and update objective description only when inputs change.
+        /// </summary>
         private void RefreshObjective(Agent mainAgent)
         {
             if (_objective == null || _controller == null) return;
@@ -272,7 +284,9 @@ namespace TOR_Core.Missions.AmbushMission
             _objective.SetDescription(phase2Desc);
         }
 
-        /// <summary>Phase 2 progress bar fill based on the cached in-zone flag.</summary>
+        /// <summary>
+        /// Phase 2 progress bar fill based on the cached in-zone flag.
+        /// </summary>
         private MissionObjectiveProgressInfo GetPhase2Progress()
         {
             if (!_lastInZoneShown) return default;

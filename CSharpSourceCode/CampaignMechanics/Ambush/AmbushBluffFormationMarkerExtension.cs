@@ -7,7 +7,9 @@ using TOR_Core.Extensions.UI;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Adds the IsBluffCountHidden flag to formation markers so the troop count hides during a bluff.</summary>
+    /// <summary>
+    /// Adds the IsBluffCountHidden flag to formation markers so the troop count hides during a bluff.
+    /// </summary>
     [ViewModelExtension(typeof(MissionFormationMarkerTargetVM), "Refresh")]
     public class AmbushBluffFormationMarkerExtension : BaseViewModelExtension
     {

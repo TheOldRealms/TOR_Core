@@ -7,13 +7,17 @@ using TOR_Core.Missions.AmbushMission;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Scoreboard overlay for ambush missions. Hides the result banner + Done button until the resolution is terminal.</summary>
+    /// <summary>
+    /// Scoreboard overlay for ambush missions. Hides the result banner + Done button until the resolution is terminal.
+    /// </summary>
     [ViewModelExtension(typeof(SPScoreboardVM), "OnTick")]
     public class AmbushScoreboardVMExtension : BaseViewModelExtension
     {
         private bool _isAmbushResultVisible = true;
 
-        /// <summary>True when the result banner + Done button should render.</summary>
+        /// <summary>
+        /// True when the result banner + Done button should render.
+        /// </summary>
         [DataSourceProperty]
         public bool IsAmbushResultVisible
         {

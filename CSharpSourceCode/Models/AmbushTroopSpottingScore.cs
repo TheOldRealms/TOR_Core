@@ -8,7 +8,9 @@ using static TOR_Core.Utilities.TORConstants;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Per-troop spotting suitability. Mirror of AmbushTroopStealthScore on the detection side.</summary>
+    /// <summary>
+    /// Per-troop spotting suitability. Mirror of AmbushTroopStealthScore on the detection side.
+    /// </summary>
     public static class AmbushTroopSpottingScore
     {
         private const float Baseline = 0.0f;
@@ -34,7 +36,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
         private static readonly Dictionary<string, float> _baseCache = new Dictionary<string, float>();
 
-        /// <summary>Precompute base scores for every CharacterObject. Called once per session.</summary>
+        /// <summary>
+        /// Precompute base scores for every CharacterObject. Called once per session.
+        /// </summary>
         public static void PrecomputeAll()
         {
             _baseCache.Clear();
@@ -45,7 +49,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Base spotting score for a single troop.</summary>
+        /// <summary>
+        /// Base spotting score for a single troop.
+        /// </summary>
         public static float GetBaseTroopScore(CharacterObject c)
         {
             if (c == null) return Baseline;
@@ -55,7 +61,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return v;
         }
 
-        /// <summary>Healthy-weighted party score with size damping.</summary>
+        /// <summary>
+        /// Healthy-weighted party score with size damping.
+        /// </summary>
         public static float GetBasePartyScore(MobileParty party, float sizeDampingReference)
         {
             if (party?.MemberRoster == null) return Baseline;

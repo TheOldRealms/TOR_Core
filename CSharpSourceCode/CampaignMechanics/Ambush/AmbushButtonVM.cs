@@ -15,7 +15,9 @@ using TOR_Core.Utilities;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>VM for the ambush HUD widget. Drives the eye sprite, event icons, terrain and context clusters, and the stealth toggle.</summary>
+    /// <summary>
+    /// VM for the ambush HUD widget. Drives the eye sprite, event icons, terrain and context clusters, and the stealth toggle.
+    /// </summary>
     public class AmbushButtonVM : ViewModel
     {
         private const string EyeSpritePrefix = "ambush_eye_";
@@ -24,13 +26,19 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
         // UI-layer thresholds; independent of the gameplay model.
 
-        /// <summary>Game-hours the Spotted icon stays lit after a detection roll success.</summary>
+        /// <summary>
+        /// Game-hours the Spotted icon stays lit after a detection roll success.
+        /// </summary>
         private const float SpottedDisplayHours = 0.5f;
 
-        /// <summary>Minimum simultaneous hostile observers before the Alert icon lights.</summary>
+        /// <summary>
+        /// Minimum simultaneous hostile observers before the Alert icon lights.
+        /// </summary>
         private const int AlertObserverCountThreshold = 2;
 
-        /// <summary>Map-unit distance within which a single observer lights the Enemies-Close icon.</summary>
+        /// <summary>
+        /// Map-unit distance within which a single observer lights the Enemies-Close icon.
+        /// </summary>
         private const float CloseEnemyProximityRadius = 3.5f;
 
         // ---- Backing fields ----
@@ -114,7 +122,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
         [DataSourceProperty] public bool IsOnCooldown { get => _isOnCooldown; set { if (_isOnCooldown == value) return; _isOnCooldown = value; OnPropertyChangedWithValue(value); } }
         [DataSourceProperty] public bool IsBorderRed { get => _isBorderRed; set { if (_isBorderRed == value) return; _isBorderRed = value; OnPropertyChangedWithValue(value); OnPropertyChanged(nameof(BorderColor)); } }
 
-        /// <summary>Tint for the triangle backdrop. Gold when committed to stealth, red when unavailable, dark neutral when available.</summary>
+        /// <summary>
+        /// Tint for the triangle backdrop. Gold when committed to stealth, red when unavailable, dark neutral when available.
+        /// </summary>
         [DataSourceProperty]
         public string BorderColor =>
             (_isStealthActive || _isStealthPreparing) ? "#D4A830FF" :  // gold, committed
@@ -154,13 +164,17 @@ namespace TOR_Core.CampaignMechanics.Ambush
         [DataSourceProperty] public BasicTooltipViewModel SettlementHostileTooltip { get => _settlementHostileTooltip; set { _settlementHostileTooltip = value; OnPropertyChangedWithValue(value); } }
         [DataSourceProperty] public BasicTooltipViewModel SettlementNeutralTooltip { get => _settlementNeutralTooltip; set { _settlementNeutralTooltip = value; OnPropertyChangedWithValue(value); } }
 
-        /// <summary>Click handler for the stealth toggle widget.</summary>
+        /// <summary>
+        /// Click handler for the stealth toggle widget.
+        /// </summary>
         public void ExecuteToggle()
         {
             Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>()?.OnStealthHotkeyPressed();
         }
 
-        /// <summary>Recompute all widget state. Called per map-screen update.</summary>
+        /// <summary>
+        /// Recompute all widget state. Called per map-screen update.
+        /// </summary>
         public void Refresh()
         {
             var ambush = Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>();
@@ -268,7 +282,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             IsContextSettlementNeutral = kind == SettlementProximityKind.Neutral;
         }
 
-        /// <summary>True when any cached hostile observer sits within radius of the main party.</summary>
+        /// <summary>
+        /// True when any cached hostile observer sits within radius of the main party.
+        /// </summary>
         private static bool HasObserverWithinRadius(AmbushCampaignBehavior ambush, float radius)
         {
             var main = MobileParty.MainParty;

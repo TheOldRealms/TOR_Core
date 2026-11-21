@@ -25,7 +25,9 @@ using TOR_Core.Utilities;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {
-    /// <summary>Player side of the ambush system. Manages stealth state, menus, cooldowns, and mission handoff for both ambusher and victim flows.</summary>
+    /// <summary>
+    /// Player side of the ambush system. Manages stealth state, menus, cooldowns, and mission handoff for both ambusher and victim flows.
+    /// </summary>
     public class AmbushCampaignBehavior : CampaignBehaviorBase
     {
         public const float StealthRadius = 15f;
@@ -33,7 +35,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
         public const int CooldownHours = 6;
         public const int MaxTargetSlots = 6;
 
-        /// <summary>Reserved for future terrain-aware detection checks.</summary>
+        /// <summary>
+        /// Reserved for future terrain-aware detection checks.
+        /// </summary>
         public const float StealthDetectionRadius = 3f;
 
         public static readonly InputKey StealthToggleKey = InputKey.X;
@@ -53,7 +57,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             "TOR_ambush_forest_003",
         };
 
-        /// <summary>Pick a random forest ambush scene.</summary>
+        /// <summary>
+        /// Pick a random forest ambush scene.
+        /// </summary>
         public static string PickAmbushScene()
         {
             var scene = AmbushScenes[MBRandom.RandomInt(AmbushScenes.Length)];
@@ -75,13 +81,19 @@ namespace TOR_Core.CampaignMechanics.Ambush
         private float _lastHotkeyRealTime = -10f;
         private const float HotkeyInputCooldownSeconds = 2f;
 
-        /// <summary>Loudness tally from the most recent ambush mission. Drives the cooldown length.</summary>
+        /// <summary>
+        /// Loudness tally from the most recent ambush mission. Drives the cooldown length.
+        /// </summary>
         public int LastAmbushLoudness { get; set; }
 
-        /// <summary>Timestamp of the last successful detection roll against the main party.</summary>
+        /// <summary>
+        /// Timestamp of the last successful detection roll against the main party.
+        /// </summary>
         private CampaignTime _spottedAt = CampaignTime.Zero;
 
-        /// <summary>Cached hostile observers in detection range. Rebuilt each quarter-hour tick.</summary>
+        /// <summary>
+        /// Cached hostile observers in detection range. Rebuilt each quarter-hour tick.
+        /// </summary>
         private readonly List<MobileParty> _cachedObserversInRange = new List<MobileParty>();
 
         public CampaignTime PlayerSpottedAt => _spottedAt;
@@ -98,32 +110,48 @@ namespace TOR_Core.CampaignMechanics.Ambush
             => Campaign.Current?.GetCampaignBehavior<AiAmbushBehavior>()
                 ?.IsOnAmbushCooldown(MobileParty.MainParty) ?? false;
 
-        /// <summary>Resolution of the most recent ambush mission. Consumed by the post-mission flow.</summary>
+        /// <summary>
+        /// Resolution of the most recent ambush mission. Consumed by the post-mission flow.
+        /// </summary>
         public AmbushResolution LastResolution { get; set; } = AmbushResolution.None;
 
-        /// <summary>True when the player was the ambusher on the most recent mission.</summary>
+        /// <summary>
+        /// True when the player was the ambusher on the most recent mission.
+        /// </summary>
         public bool PlayerWasAmbusher { get; set; }
 
-        /// <summary>Ambusher's hero went down during the engagement.</summary>
+        /// <summary>
+        /// Ambusher's hero went down during the engagement.
+        /// </summary>
         public bool LastAmbusherLeaderDown { get; set; }
 
-        /// <summary>Victim's hero went down during the engagement.</summary>
+        /// <summary>
+        /// Victim's hero went down during the engagement.
+        /// </summary>
         public bool LastVictimLeaderDown { get; set; }
 
-        /// <summary>Set when a TotalVictory fires. Drives the post-mission cleanup to unstall vanilla's encounter state machine.</summary>
+        /// <summary>
+        /// Set when a TotalVictory fires. Drives the post-mission cleanup to unstall vanilla's encounter state machine.
+        /// </summary>
         public bool PendingPostAmbushCleanup { get; set; }
 
         // Forced UnstoppablePlay for a short burst so vanilla's encounter state machine ticks to the loot UI.
         private const int PostAmbushForceTickCount = 10;
         private int _postAmbushForceTicksRemaining;
 
-        /// <summary>Attacker troops outside the retreat zone when extraction completed. Consumed to wound survivors.</summary>
+        /// <summary>
+        /// Attacker troops outside the retreat zone when extraction completed. Consumed to wound survivors.
+        /// </summary>
         public int ExtractionTroopsLeftBehind { get; set; }
 
-        /// <summary>Target of the most recent ambush, needed by the Escape menu since MapEvent is already torn down.</summary>
+        /// <summary>
+        /// Target of the most recent ambush, needed by the Escape menu since MapEvent is already torn down.
+        /// </summary>
         private MobileParty _lastAmbushTarget;
 
-        /// <summary>Flag so OnPlayerBattleEnd can recognise the follow-up field battle after a victim flee.</summary>
+        /// <summary>
+        /// Flag so OnPlayerBattleEnd can recognise the follow-up field battle after a victim flee.
+        /// </summary>
         private bool _followUpFieldBattlePending;
 
         // Bluff mechanic: flip IsInfoHidden on while ambushing so vanilla UI renders "?" for troop counts.
@@ -131,17 +159,25 @@ namespace TOR_Core.CampaignMechanics.Ambush
         // Roster snapshot captured at mission-start. Drives wound-on-flee and remove-on-double-flee.
         private Dictionary<CharacterObject, int> _ambushedRosterSnapshot;
 
-        /// <summary>Ambusher pending a follow-up battle. Deferred one tick to avoid racing vanilla encounter cleanup.</summary>
+        /// <summary>
+        /// Ambusher pending a follow-up battle. Deferred one tick to avoid racing vanilla encounter cleanup.
+        /// </summary>
         private MobileParty _pendingFollowUpAmbusher;
 
-        /// <summary>Queued victim-side resolution waiting for mission teardown before activating the outcome menu.</summary>
+        /// <summary>
+        /// Queued victim-side resolution waiting for mission teardown before activating the outcome menu.
+        /// </summary>
         private AmbushResolution _pendingAmbushedResolution = AmbushResolution.None;
         private MobileParty _pendingAmbushedAttacker;
 
-        /// <summary>Cached press-vs-vanish branch so the Continue option doesn't re-roll.</summary>
+        /// <summary>
+        /// Cached press-vs-vanish branch so the Continue option doesn't re-roll.
+        /// </summary>
         private bool _ambushedOutcomeMenuPressBranch;
 
-        /// <summary>Handle a stealth hotkey press. Branches on prep/stealth/cooldown and triggers the entry roll.</summary>
+        /// <summary>
+        /// Handle a stealth hotkey press. Branches on prep/stealth/cooldown and triggers the entry roll.
+        /// </summary>
         public void OnStealthHotkeyPressed()
         {
             // Real-time input cooldown against panic double-tap.
@@ -226,7 +262,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return result;
         }
 
-        /// <summary>Start the player's stealth prep window.</summary>
+        /// <summary>
+        /// Start the player's stealth prep window.
+        /// </summary>
         private void BeginPlayerStealthPrep(MobileParty party)
         {
             if (party != MobileParty.MainParty) return;
@@ -254,7 +292,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 + " size=" + (party.MemberRoster?.TotalHealthyCount ?? 0));
         }
 
-        /// <summary>Advance the prep window; finalize stealth once elapsed.</summary>
+        /// <summary>
+        /// Advance the prep window; finalize stealth once elapsed.
+        /// </summary>
         private void TickPlayerStealthPrep()
         {
             if (!_playerPreppingStealth) return;
@@ -280,7 +320,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 RefreshStealthMenuTargets();
         }
 
-        /// <summary>Cancel setup during the prep window. No cooldown is stamped.</summary>
+        /// <summary>
+        /// Cancel setup during the prep window. No cooldown is stamped.
+        /// </summary>
         private void CancelPlayerStealthPrep()
         {
             if (!_playerPreppingStealth) return;
@@ -300,7 +342,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TORCommon.Log(LogLevel.Info, "[Ambush] prep cancelled");
         }
 
-        /// <summary>Leave stealth stance and resume normal AI engagement.</summary>
+        /// <summary>
+        /// Leave stealth stance and resume normal AI engagement.
+        /// </summary>
         public void LeaveStealth(MobileParty party)
         {
             if (party != MobileParty.MainParty) return;
@@ -325,7 +369,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             GameMenu.ExitToLast();
         }
 
-        /// <summary>Enumerate ambush-eligible targets near the attacker within effective strike range.</summary>
+        /// <summary>
+        /// Enumerate ambush-eligible targets near the attacker within effective strike range.
+        /// </summary>
         public IReadOnlyList<MobileParty> GetAmbushTargets(MobileParty attacker)
         {
             if (attacker == null) return new List<MobileParty>();
@@ -378,7 +424,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             TORCampaignEvents.Instance.AmbushResolved += OnAmbushResolved;
         }
 
-        /// <summary>Append the record to history and dispatch shared post-strike effects on successful ambushes.</summary>
+        /// <summary>
+        /// Append the record to history and dispatch shared post-strike effects on successful ambushes.
+        /// </summary>
         private void OnAmbushResolved(object sender, AmbushResolvedEventArgs args)
         {
             var record = args?.Record;
@@ -449,7 +497,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Rebuild the cached hostile observer list.</summary>
+        /// <summary>
+        /// Rebuild the cached hostile observer list.
+        /// </summary>
         private void RefreshCachedObservers()
         {
             _cachedObserversInRange.Clear();
@@ -473,7 +523,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Player-side detection pass against nearby stealthed AI parties. One detection per tick.</summary>
+        /// <summary>
+        /// Player-side detection pass against nearby stealthed AI parties. One detection per tick.
+        /// </summary>
         private void RunPlayerDetectsAiPass()
         {
             var mainParty = MobileParty.MainParty;
@@ -516,7 +568,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 mapScreen.AddMapView<AmbushPrepOverlayMapView>();
         }
 
-        /// <summary>Drain PendingPostAmbushCleanup when the stealth menu reopens after a mission.</summary>
+        /// <summary>
+        /// Drain PendingPostAmbushCleanup when the stealth menu reopens after a mission.
+        /// </summary>
         private void OnGameMenuOpened(MenuCallbackArgs args)
         {
             if (!PendingPostAmbushCleanup) return;
@@ -571,28 +625,36 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Stash the mission-start roster snapshot for later wound/remove passes.</summary>
+        /// <summary>
+        /// Stash the mission-start roster snapshot for later wound/remove passes.
+        /// </summary>
         public void StashAmbushedRosterSnapshot(Dictionary<CharacterObject, int> snapshot)
         {
             _ambushedRosterSnapshot = (snapshot != null && snapshot.Count > 0)
                 ? new Dictionary<CharacterObject, int>(snapshot) : null;
         }
 
-        /// <summary>Flip IsInfoHidden on so vanilla UI shows "?" instead of troop counts. Idempotent.</summary>
+        /// <summary>
+        /// Flip IsInfoHidden on so vanilla UI shows "?" instead of troop counts. Idempotent.
+        /// </summary>
         public void BeginBluffOn(MobileParty party)
         {
             if (party == null || !party.IsActive) return;
             party.IsInfoHidden = true;
         }
 
-        /// <summary>Clear the bluff on this party.</summary>
+        /// <summary>
+        /// Clear the bluff on this party.
+        /// </summary>
         public void EndBluffOn(MobileParty party)
         {
             if (party == null || !party.IsActive) return;
             party.IsInfoHidden = false;
         }
 
-        /// <summary>True when the player's current MapEvent has a bluffing ambusher.</summary>
+        /// <summary>
+        /// True when the player's current MapEvent has a bluffing ambusher.
+        /// </summary>
         public bool IsCurrentMissionBluffed
         {
             get
@@ -609,7 +671,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Clear bluff on every party on the ambusher's side of a mapEvent.</summary>
+        /// <summary>
+        /// Clear bluff on every party on the ambusher's side of a mapEvent.
+        /// </summary>
         public void EndBluffOnAmbusherSide(MapEvent mapEvent)
         {
             if (mapEvent == null) return;
@@ -620,7 +684,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Bluff every party on the ambusher's side, including vanilla-joined reinforcements.</summary>
+        /// <summary>
+        /// Bluff every party on the ambusher's side, including vanilla-joined reinforcements.
+        /// </summary>
         public void BeginBluffOnAmbusherSide(MobileParty ambusher)
         {
             if (ambusher == null) return;
@@ -638,7 +704,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>First-flee cost. Wound a share of each tracked troop type on the current roster.</summary>
+        /// <summary>
+        /// First-flee cost. Wound a share of each tracked troop type on the current roster.
+        /// </summary>
         private void WoundAmbushedCommittedTroops()
         {
             if (_ambushedRosterSnapshot == null || _ambushedRosterSnapshot.Count == 0)
@@ -675,7 +743,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 + " (snapshot had " + _ambushedRosterSnapshot.Count + " types, share=" + share + ")");
         }
 
-        /// <summary>Double-flee cost. Remove a share of each tracked troop type, preferring wounded first.</summary>
+        /// <summary>
+        /// Double-flee cost. Remove a share of each tracked troop type, preferring wounded first.
+        /// </summary>
         private void RemoveAmbushedCommittedTroops()
         {
             if (_ambushedRosterSnapshot == null || _ambushedRosterSnapshot.Count == 0)
@@ -714,7 +784,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 + " (share=" + share + ")");
         }
 
-        /// <summary>Open a follow-up field battle with the ambusher as attacker.</summary>
+        /// <summary>
+        /// Open a follow-up field battle with the ambusher as attacker.
+        /// </summary>
         private void OpenFollowUpFieldBattle(MobileParty ambusher)
         {
             if (ambusher == null || !ambusher.IsActive) return;
@@ -745,7 +817,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             main.RecentEventsMorale += delta;
         }
 
-        /// <summary>Catches victim-side resolutions whose soft-border retreat skips OnPlayerBattleEnd.</summary>
+        /// <summary>
+        /// Catches victim-side resolutions whose soft-border retreat skips OnPlayerBattleEnd.
+        /// </summary>
         private void OnAnyMissionEnded(IMission mission)
         {
             if (PlayerWasAmbusher) return;
@@ -842,7 +916,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             // _lastAmbushTarget clears when the escape/engage option fires.
         }
 
-        /// <summary>Player-ambusher post-mission branch: fire the resolution event and open any follow-up menu.</summary>
+        /// <summary>
+        /// Player-ambusher post-mission branch: fire the resolution event and open any follow-up menu.
+        /// </summary>
         private void HandlePlayerAmbusherResolution()
         {
             if (LastResolution == AmbushResolution.None) return;
@@ -905,7 +981,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Player-victim post-mission branch: fire the resolution event and open any follow-up menu.</summary>
+        /// <summary>
+        /// Player-victim post-mission branch: fire the resolution event and open any follow-up menu.
+        /// </summary>
         private void HandlePlayerVictimResolution()
         {
             var aiBehavior = Campaign.Current?.GetCampaignBehavior<AiAmbushBehavior>();
@@ -957,7 +1035,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Queue the post-extraction menu synchronously from the mission, before the scoreboard races in.</summary>
+        /// <summary>
+        /// Queue the post-extraction menu synchronously from the mission, before the scoreboard races in.
+        /// </summary>
         public void BeginExtractionTransition(int leftBehind)
         {
             WoundLeftBehindTroops(leftBehind);
@@ -971,7 +1051,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             GameMenu.ActivateGameMenu(AmbushEscapeMenuId);
         }
 
-        /// <summary>Shared post-strike effects: disorganize the ambushed side, clear it off the ambusher.</summary>
+        /// <summary>
+        /// Shared post-strike effects: disorganize the ambushed side, clear it off the ambusher.
+        /// </summary>
         private static void ApplySuccessfulAmbushEffects(MobileParty ambusher, MobileParty ambushed)
         {
             if (ambushed != null && ambushed.IsActive
@@ -1078,7 +1160,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             RegisterAmbushedFledOutcomeMenu(starter);
         }
 
-        /// <summary>Victim-side intro menu: narrative beat then Prepare to fight. Gives the MapEvent an extra tick to finalize.</summary>
+        /// <summary>
+        /// Victim-side intro menu: narrative beat then Prepare to fight. Gives the MapEvent an extra tick to finalize.
+        /// </summary>
         private void RegisterAmbushedIntroMenu(CampaignGameStarter starter)
         {
             starter.AddGameMenu(
@@ -1096,7 +1180,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 isLeave: false, index: 0, isRepeatable: false);
         }
 
-        /// <summary>Close the intro menu and open the victim-side ambush mission.</summary>
+        /// <summary>
+        /// Close the intro menu and open the victim-side ambush mission.
+        /// </summary>
         private void OnAmbushedIntroPrepare()
         {
             GameMenu.ExitToLast();
@@ -1156,7 +1242,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 isLeave: false, index: 1, isRepeatable: false);
         }
 
-        /// <summary>Victim-side outcome menu for flee/hero-down resolutions. Branches on press-vs-vanish.</summary>
+        /// <summary>
+        /// Victim-side outcome menu for flee/hero-down resolutions. Branches on press-vs-vanish.
+        /// </summary>
         private void RegisterAmbushedFledOutcomeMenu(CampaignGameStarter starter)
         {
             starter.AddGameMenu(
@@ -1180,7 +1268,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
                 isLeave: true, index: 0, isRepeatable: false);
         }
 
-        /// <summary>Init delegate for the outcome menu: pick flavor, wound committed troops, cache the branch.</summary>
+        /// <summary>
+        /// Init delegate for the outcome menu: pick flavor, wound committed troops, cache the branch.
+        /// </summary>
         private void OnAmbushedFledOutcomeMenuInit(MenuCallbackArgs args)
         {
             var resolution = _pendingAmbushedResolution;
@@ -1233,7 +1323,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             MBTextManager.SetTextVariable("AMBUSH_OUTCOME_TEXT", flavor);
         }
 
-        /// <summary>Continue option: queue follow-up battle on press, apply morale penalty on vanish.</summary>
+        /// <summary>
+        /// Continue option: queue follow-up battle on press, apply morale penalty on vanish.
+        /// </summary>
         private void OnAmbushedFledOutcomeContinue()
         {
             var aiBehavior = Campaign.Current?.GetCampaignBehavior<AiAmbushBehavior>();
@@ -1327,7 +1419,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             RefreshStealthMenuTargets();
         }
 
-        /// <summary>Rebuild the strike-slot list from live world state.</summary>
+        /// <summary>
+        /// Rebuild the strike-slot list from live world state.
+        /// </summary>
         private void RefreshStealthMenuTargets()
         {
             _currentTargets.Clear();
@@ -1423,7 +1517,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Open the troop-selection overlay with a Tactics-scaled cap. Heroes excluded.</summary>
+        /// <summary>
+        /// Open the troop-selection overlay with a Tactics-scaled cap. Heroes excluded.
+        /// </summary>
         private void OpenAmbushTroopSelection()
         {
             var ctx = Campaign.Current?.CurrentMenuContext;

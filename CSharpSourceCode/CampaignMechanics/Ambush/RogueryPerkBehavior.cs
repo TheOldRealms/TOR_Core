@@ -27,13 +27,19 @@ namespace TOR_Core.CampaignMechanics.Ambush
     /// </summary>
     public class RogueryPerkBehavior : CampaignBehaviorBase
     {
-        /// <summary>Crime added on a neutral caravan ambush with witnesses.</summary>
+        /// <summary>
+        /// Crime added on a neutral caravan ambush with witnesses.
+        /// </summary>
         private const float NeutralCaravanAmbushCrimeDelta = 20f;
 
-        /// <summary>Relation drop with the caravan owner on a neutral caravan ambush.</summary>
+        /// <summary>
+        /// Relation drop with the caravan owner on a neutral caravan ambush.
+        /// </summary>
         private const int NeutralCaravanAmbushRelationDelta = -8;
 
-        /// <summary>Latch for the Parlay dialog roll result.</summary>
+        /// <summary>
+        /// Latch for the Parlay dialog roll result.
+        /// </summary>
         private bool _parlayLastRollSucceeded;
 
         private const string TryToGetAwayMenuId = "try_to_get_away";
@@ -132,7 +138,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             SweepVanillaRogueryPerks();
         }
 
-        /// <summary>Clear vanilla Roguery perks from every alive hero. Idempotent.</summary>
+        /// <summary>
+        /// Clear vanilla Roguery perks from every alive hero. Idempotent.
+        /// </summary>
         private static void SweepVanillaRogueryPerks()
         {
             foreach (var hero in Hero.AllAliveHeroes)
@@ -178,7 +186,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
             }
         }
 
-        /// <summary>Registers the Diversion options and the Parlay dialog.</summary>
+        /// <summary>
+        /// Registers the Diversion options and the Parlay dialog.
+        /// </summary>
         private void AddMenus(CampaignGameStarter starter)
         {
             string diversionOption = TORTextHelper.GetTextForNative(
