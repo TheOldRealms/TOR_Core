@@ -113,6 +113,10 @@ namespace TOR_Core.Missions.AmbushMission
         public override void OnBehaviorInitialize()
         {
             base.OnBehaviorInitialize();
+            // Vanilla Mission defaults IsFriendlyMission = true. The TOR
+            // AbilitySystem skips abilities on friendly missions, so without
+            // this the player can't cast and loudness never counts spells.
+            Mission.IsFriendlyMission = false;
             // Do NOT ResetRegistry here; scene OnInit already ran during scene load.
             _spawnLogic = Mission.GetMissionBehavior<AmbushMissionAgentSpawnLogic>();
             _reinforcementLogic = Mission.GetMissionBehavior<AmbushReinforcementMissionLogic>();
