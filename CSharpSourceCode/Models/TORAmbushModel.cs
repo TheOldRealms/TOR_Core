@@ -73,6 +73,10 @@ namespace TOR_Core.Models
         public virtual float MaxDetectionChance => 0.45f;
         public virtual float DetectionScanRadius => 10f;
 
+        /// <summary>Map-unit radius around the main party within which a repelled
+        /// ambusher of an ally stays revealed on the player's map.</summary>
+        public virtual float AlliedRevealRadius => 12f;
+
         /// <summary>Quarter-hour ticks that the eye widget extrapolates the per-tick detection roll over.</summary>
         public virtual int DetectionDisplayHorizonTicks => 4;
 

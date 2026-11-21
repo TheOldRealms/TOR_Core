@@ -172,18 +172,37 @@ namespace TOR_Core.CampaignMechanics.Ambush
             return latest;
         }
 
-        /// <summary>True if the party was a repelled ambusher within its cooldown window.</summary>
+        /// <summary>True if the party was a repelled ambusher within its cooldown window
+        /// and the player was involved, either as victim or as a nearby ally of the victim.</summary>
         public bool IsPartyRevealed(MobileParty party)
         {
             if (party == null) return false;
             var model = Campaign.Current?.Models?.GetAmbushModel();
             if (model == null) return false;
+            var mainParty = MobileParty.MainParty;
+            if (mainParty == null) return false;
+            var playerFaction = mainParty.MapFaction;
+            float allyRadiusSq = model.AlliedRevealRadius * model.AlliedRevealRadius;
             var now = CampaignTime.Now;
             for (int i = _ambushRecords.Count - 1; i >= 0; i--)
             {
                 var rec = _ambushRecords[i];
                 if (!(rec.AmbusherRepelled && rec.Ambusher == party)) continue;
-                if ((now - rec.At).ToHours < model.GetAmbushCooldownHours(rec)) return true;
+                if ((now - rec.At).ToHours >= model.GetAmbushCooldownHours(rec)) continue;
+
+                // Player was the one being ambushed.
+                if (rec.Victim == mainParty) return true;
+
+                // Ally of the player was ambushed, and the player is close enough
+                // to have plausibly witnessed it.
+                if (rec.Victim != null
+                    && playerFaction != null
+                    && rec.Victim.MapFaction == playerFaction
+                    && party.IsActive
+                    && party.Position.DistanceSquared(mainParty.Position) <= allyRadiusSq)
+                {
+                    return true;
+                }
             }
             return false;
         }
