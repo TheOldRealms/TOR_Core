@@ -5,7 +5,7 @@ using TaleWorlds.MountAndBlade;
 using TaleWorlds.MountAndBlade.ViewModelCollection.HUD.FormationMarker;
 using TOR_Core.Extensions.UI;
 
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.CampaignMechanics.Ambush.UI
 {
     /// <summary>
     /// Adds the IsBluffCountHidden flag to formation markers so the troop count hides during a bluff.
