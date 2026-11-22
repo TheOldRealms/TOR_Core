@@ -85,49 +85,20 @@ namespace TOR_Core.Missions.AmbushMission.UI
             }
         }
 
-        // Bumped whenever any panel reassigns a spot, so every extension
-        // instance can notice (next time its own RefreshValues runs) that
-        // somewhere a formation moved and re-dirty its cached plate
-        // position. This is how sibling formations keep their troop plate
-        // in sync when a share-spot reassignment shifts them laterally
-        // without them being the one the user clicked.
+        // Bumped on reassignment so sibling panels re-dirty their cached plate on the next tick.
         internal static int s_moveGeneration;
         private int _lastSeenMoveGeneration;
 
-        /// <summary>Bump the shared move-generation counter so every
-        /// panel extension re-dirties its cached plate position on the
-        /// next RefreshValues. Called by the controller after Reset
-        /// Deployment reassigns every formation.</summary>
+        /// <summary>
+        /// Bump the shared move-generation counter so every panel extension re-dirties its cached plate position on the next RefreshValues.
+        /// </summary>
         public static void BumpMoveGeneration() => s_moveGeneration++;
-
-        private bool _warnedLifecycleGone;
 
         public override void RefreshValues()
         {
             base.RefreshValues();
-            // Hooked on OrderOfBattleFormationItemVM.Tick so we fire per
-            // frame during deployment. After mission end the VMs are
-            // mid-teardown: Formation references become disposed, Mission
-            // .Current flips to null, and vanilla's own Tick inside those
-            // VMs starts reading dead state. Our Recompute reads from the
-            // same places (Mission.Current, panel.Formation, the ambush
-            // controller) and setting any [DataSourceProperty] on a
-            // tearing-down VM fires OnPropertyChangedWithValue into a
-            // Gauntlet layer that can wedge the UI thread. Bail the
-            // moment Mission.Current is gone — our chip / spot picker is
-            // a deployment-time widget, nothing we show matters after.
-            if (Mission.Current == null || _vm == null)
-            {
-                if (!_warnedLifecycleGone)
-                {
-                    _warnedLifecycleGone = true;
-                    NLog.LogManager.GetCurrentClassLogger().Info(
-                        "[AmbushFormationPanel] UI lifecycle gone (mission="
-                        + (Mission.Current != null) + " vm=" + (_vm != null)
-                        + ") — skipping updates");
-                }
-                return;
-            }
+            // Mission teardown invalidates VM state; bail before setting [DataSourceProperty]s on a disposed VM.
+            if (Mission.Current == null || _vm == null) return;
             Recompute();
             if (_lastSeenMoveGeneration != s_moveGeneration)
             {
@@ -136,8 +107,6 @@ namespace TOR_Core.Missions.AmbushMission.UI
             }
         }
 
-        private string _lastHideReason;
-
         /// <summary>
         /// Refresh the spot-chip label from the ambush layout, or hide it for empty formation slots.
         /// </summary>
@@ -145,17 +114,11 @@ namespace TOR_Core.Missions.AmbushMission.UI
         {
             var panel = _vm as OrderOfBattleFormationItemVM;
             var vanillaFormation = panel?.Formation;
-            // Hide the chip for empty / unassigned formation slots: the
-            // sidebar still renders a card for every FormationClass, but
-            // the ambush layout only cares about ones with troops in them.
             if (vanillaFormation == null || !PanelHasFormation(panel))
             {
                 HasSpotAssignment = false;
                 IsSpotPickerOpen = false;
                 SpotLabel = "";
-                LogHideTransition("empty-slot "
-                    + (vanillaFormation == null ? "noFormation" : "noHasFormation")
-                    + " class=" + vanillaFormation?.FormationIndex);
                 return;
             }
             var controller = Mission.Current?.GetMissionBehavior<AmbushMissionController>();
@@ -165,34 +128,11 @@ namespace TOR_Core.Missions.AmbushMission.UI
             {
                 HasSpotAssignment = false;
                 SpotLabel = "";
-                LogHideTransition("no-spot "
-                    + (controller == null ? "noController" :
-                       ambushFormation == null ? "noAmbushFormation" :
-                       spot == null ? "noAssignedSpot" : "emptyGroupTag")
-                    + " class=" + vanillaFormation.FormationIndex);
                 return;
             }
-            _lastHideReason = null;
             HasSpotAssignment = true;
             SpotLabel = LocalizedGroupName(spot.Value.GroupTag)
                        + " " + GlobalSpotNumber(controller, spot.Value);
-        }
-
-        /// <summary>
-        /// Fires an NLog line and an in-game message only when the hide
-        /// reason changes, so a chip that stays hidden across many ticks
-        /// produces one entry per state transition instead of 60 lines per
-        /// second. The in-game echo is loud on purpose for the current
-        /// debugging slice: split-formation panels aren't always showing
-        /// the chip and we need the user to see why live.
-        /// </summary>
-        private void LogHideTransition(string reason)
-        {
-            if (reason == _lastHideReason) return;
-            _lastHideReason = reason;
-            NLog.LogManager.GetCurrentClassLogger().Info(
-                "[AmbushFormationPanel] chip hidden: " + reason);
-            TORCommon.Say("[Ambush] chip hidden: " + reason);
         }
 
         /// <summary>
