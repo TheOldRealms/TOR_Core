@@ -3,6 +3,7 @@ using SandBox.View.Map;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Engine.GauntletUI;
 using TaleWorlds.InputSystem;
+using TOR_Core.CampaignMechanics.Ambush.UI;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {

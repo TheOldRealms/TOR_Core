@@ -6,7 +6,7 @@ using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TOR_Core.Extensions;
 
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.CampaignMechanics.Ambush.UI
 {
     /// <summary>
     /// Draws a strike-range ring on the campaign map while the player is in stealth.

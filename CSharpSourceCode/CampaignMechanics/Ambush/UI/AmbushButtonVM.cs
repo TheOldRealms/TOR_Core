@@ -14,7 +14,7 @@ using TOR_Core.Models;
 using TOR_Core.Utilities;
 using TOR_Core.Models.Ambush;
 
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.CampaignMechanics.Ambush.UI
 {
     /// <summary>
     /// VM for the ambush HUD widget. Drives the eye sprite, event icons, terrain and context clusters, and the stealth toggle.

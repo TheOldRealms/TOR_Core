@@ -7,7 +7,7 @@ using TaleWorlds.MountAndBlade.ViewModelCollection.Scoreboard;
 using TOR_Core.Extensions;
 using TOR_Core.Extensions.UI;
 
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.Missions.AmbushMission.UI
 {
     /// <summary>Scoreboard row mask for ambushed missions. Enemy rows show
     /// "?" instead of the troop name until the first casualty and instead of

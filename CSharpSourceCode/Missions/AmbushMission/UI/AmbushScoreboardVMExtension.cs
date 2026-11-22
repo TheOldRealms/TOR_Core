@@ -2,10 +2,11 @@ using SandBox.ViewModelCollection;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
+using TOR_Core.CampaignMechanics.Ambush;
 using TOR_Core.Extensions.UI;
 using TOR_Core.Missions.AmbushMission;
 
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.Missions.AmbushMission.UI
 {
     /// <summary>
     /// Scoreboard overlay for ambush missions. Hides the result banner + Done button until the resolution is terminal.
