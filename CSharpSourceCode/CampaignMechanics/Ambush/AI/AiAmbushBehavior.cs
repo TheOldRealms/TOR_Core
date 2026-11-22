@@ -312,11 +312,15 @@ namespace TOR_Core.CampaignMechanics.Ambush
 
         /// <summary>
         /// Timestamp a player-detection event on the party. Resets the reveal window.
+        /// Also clears the bluff so troop counts become visible, since detection
+        /// can fire before the stealth-exit path has a chance to.
         /// </summary>
         public void RecordPlayerDetection(MobileParty party)
         {
             if (party == null) return;
             _playerDetectedParties[party] = CampaignTime.Now;
+            Campaign.Current?.GetCampaignBehavior<AmbushCampaignBehavior>()
+                ?.EndBluffOn(party);
         }
 
         /// <summary>
