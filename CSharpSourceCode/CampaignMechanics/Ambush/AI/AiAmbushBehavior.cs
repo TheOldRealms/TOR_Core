@@ -622,7 +622,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
             float chance = model.CalculateAmbushSuccessChance(ambusher, victim, CampaignTime.Now);
             var tier = model.RollOutcomeTier(chance, MBRandom.RandomFloat);
 
-            var (ambusherWounds, victimWounds) = model.CalculateSkirmishCasualties(ambusher, victim, tier);
+            var (ambusherWounds, victimWounds) = model.CalculateAiSkirmishCasualties(ambusher, victim, tier);
             WoundTroops(ambusher.Party, ambusherWounds);
             WoundTroops(victim.Party, victimWounds);
 
