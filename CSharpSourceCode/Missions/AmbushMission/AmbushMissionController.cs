@@ -49,9 +49,6 @@ namespace TOR_Core.Missions.AmbushMission
             = new Dictionary<FormationClass, List<float>>();
         private readonly Dictionary<FormationClass, int> _attackerSpawnIndex
             = new Dictionary<FormationClass, int>();
-        // Legacy flat-tag fallback; populated only when role-specific lists are empty.
-        private readonly List<Vec3> _legacyAttackerSpawnPositions = new List<Vec3>();
-        private int _legacyAttackerSpawnIndex;
 
         /// <summary>
         /// Auto-chunked formation list plus default spot assignments. Null when the scene uses the legacy flat tag.
@@ -144,9 +141,10 @@ namespace TOR_Core.Missions.AmbushMission
             TORCommon.Log(LogLevel.Info, "[AmbushMission] DoCustomAmbusherSpawn entry");
             if (Layout == null || SceneSpots == null || SceneSpots.Count == 0)
             {
-                TORCommon.Log(LogLevel.Warn,
-                    "[AmbushMission] DoCustomAmbusherSpawn skipped: no layout/spots");
-                return;
+                throw new System.InvalidOperationException(
+                    "[AmbushMission] DoCustomAmbusherSpawn requires an attacker layout and "
+                    + "at least one scener-authored attacker spot. Silent return here used to "
+                    + "mask broken scenes; loud fail surfaces them immediately.");
             }
             if (_ambusherSupplier == null)
             {
@@ -851,8 +849,6 @@ namespace TOR_Core.Missions.AmbushMission
             _attackerSpawnPositions.Clear();
             _attackerSpawnYaws.Clear();
             _attackerSpawnIndex.Clear();
-            _legacyAttackerSpawnPositions.Clear();
-            _legacyAttackerSpawnIndex = 0;
             Layout = null;
             SceneSpots.Clear();
             SpotNumbers.Clear();
@@ -870,11 +866,9 @@ namespace TOR_Core.Missions.AmbushMission
             }
             if (spots.Count == 0)
             {
-                _legacyAttackerSpawnPositions.AddRange(CollectPositionsForTag("ambush_attacker"));
-                Debug.Print(
-                    "[AmbushMission] no typed attacker spots, legacy="
-                    + _legacyAttackerSpawnPositions.Count);
-                return;
+                throw new System.InvalidOperationException(
+                    "[AmbushMission] CollectAttackerSpawnPositions found no attacker_ambush_* "
+                    + "scene entities. Every ambush scene must author typed attacker spots.");
             }
 
             var roster = _ambusherParty?.MemberRoster;
@@ -985,17 +979,6 @@ namespace TOR_Core.Missions.AmbushMission
         }
 
         /// <summary>
-        /// Return the origin of every scene entity carrying the given tag.
-        /// </summary>
-        private List<Vec3> CollectPositionsForTag(string tag)
-        {
-            var list = new List<Vec3>();
-            foreach (var e in Mission.Scene.FindEntitiesWithTag(tag))
-                list.Add(e.GetGlobalFrame().origin);
-            return list;
-        }
-
-        /// <summary>
         /// Route attacker humans to a role-matching scener-tagged slot; defenders keep vanilla placement.
         /// </summary>
         public override void OnAgentCreated(Agent agent)
@@ -1054,28 +1037,12 @@ namespace TOR_Core.Missions.AmbushMission
                     }
                     return;
                 }
-                TORCommon.Log(LogLevel.Info,
-                    "[AmbushMission] NO class match for " + formationClass
-                    + " falling back to SceneSpots");
-
-            // Fallback: use any SceneSpot so unbound classes don't spawn at (0,0,0).
-            if (SceneSpots != null && SceneSpots.Count > 0)
-            {
-                var spot = SceneSpots[0];
-                agent.TeleportToPosition(spot.Position);
-                var dir = new Vec2((float)System.Math.Cos(spot.Yaw),
-                                   (float)System.Math.Sin(spot.Yaw));
-                agent.SetMovementDirection(in dir);
-                return;
-            }
-
-            // Legacy fallback: flat ambush_attacker tag list.
-            if (_legacyAttackerSpawnPositions.Count > 0)
-            {
-                int idx = _legacyAttackerSpawnIndex++;
-                agent.TeleportToPosition(
-                    _legacyAttackerSpawnPositions[idx % _legacyAttackerSpawnPositions.Count]);
-            }
+                throw new System.InvalidOperationException(
+                    "[AmbushMission] OnAgentCreated has no spawn positions for "
+                    + formationClass + ". CollectAttackerSpawnPositions must populate a list "
+                    + "for every FormationClass that can reach OnAgentCreated; reaching here "
+                    + "means an unbound troop class slipped through and would otherwise "
+                    + "teleport to (0,0,0).");
             }
             finally
             {
