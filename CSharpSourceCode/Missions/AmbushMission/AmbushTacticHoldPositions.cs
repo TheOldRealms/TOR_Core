@@ -83,6 +83,13 @@ namespace TOR_Core.Missions.AmbushMission
         /// just-arrived formation from being treated as "settled".</summary>
         public const float MinDwellSeconds = 5f;
 
+        /// <summary>Seconds after Battle mode begins before the tactic is
+        /// allowed to touch melee behavior weights. Prevents charge
+        /// orders from firing during the deployment-to-battle transition,
+        /// which otherwise lets vanilla snap the whole formation onto
+        /// the enemy's deployment plate.</summary>
+        public const float MeleeChargeGraceSeconds = 3f;
+
         private struct AnchorEntry
         {
             public AmbushSpot Spot;
@@ -95,6 +102,7 @@ namespace TOR_Core.Missions.AmbushMission
         private AmbushMissionController _controller;
         private AmbushTacticalAnchorLogic _anchorLogic;
         private bool _seededFromLayout;
+        private float _battleStartTime = -1f;
 
         public AmbushTacticHoldPositions(Team team) : base(team) { }
 
@@ -169,13 +177,23 @@ namespace TOR_Core.Missions.AmbushMission
             }
 
             float now = Mission.Current.CurrentTime;
+            // Latch battle-start time the first tick we see Battle mode.
+            // During Deployment we don't touch melee weights at all so
+            // vanilla's deployment pass can finalize formation plates
+            // without a charge order pulling them onto the enemy.
+            bool inBattle = Mission.Current.Mode == MissionMode.Battle;
+            if (inBattle && _battleStartTime < 0f) _battleStartTime = now;
+            bool meleeChargeAllowed = inBattle
+                && _battleStartTime >= 0f
+                && (now - _battleStartTime) >= MeleeChargeGraceSeconds;
+
             var claimed = new HashSet<int>();
             foreach (var f in FormationsIncludingEmpty)
             {
                 if (f == null || f.CountOfUnits == 0) continue;
                 if (IsRangedClass(f.PhysicalClass))
                     EvaluateFormation(f, now, claimed);
-                else
+                else if (meleeChargeAllowed)
                     ConfigureMeleeFormation(f);
             }
             if (!_loggedCurrent)

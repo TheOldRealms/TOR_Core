@@ -204,6 +204,15 @@ namespace TOR_Core.Missions.AmbushMission
                     if (takeCount <= 0) continue;
                     int cols = ColumnsForLayout(takeCount, spot.MaxWidth);
 
+                    TORCommon.Log(LogLevel.Info,
+                        "[AmbushSpawnDbg] chunk class=" + formationClass
+                        + " take=" + takeCount + " cols=" + cols
+                        + " spotTag=" + (spot.GroupTag ?? "null")
+                        + " spotPos=(" + spot.Position.X.ToString("F1")
+                        + "," + spot.Position.Y.ToString("F1")
+                        + "," + spot.Position.Z.ToString("F1") + ")"
+                        + " facingYaw=" + spot.Yaw.ToString("F2"));
+
                     Formation chunkFormation = null;
                     for (int i = 0; i < takeCount; i++)
                     {
@@ -274,6 +283,11 @@ namespace TOR_Core.Missions.AmbushMission
             TORCommon.Log(LogLevel.Info,
                 "[AmbushMission] DoCustomAmbusherSpawn: spawned=" + spawned
                 + "/" + origins.Count);
+
+            // Task24 immediate post-spawn snapshot: compare with OnDeploymentFinished
+            // to tell whether agents ever started at the ambush spot or whether
+            // some vanilla pass moved the plate+agents before deployment ends.
+            LogPostDeploymentPositions("post-ambusher-spawn");
         }
 
         // Shared layout math for attacker + defender spawns. Matches vanilla
@@ -662,6 +676,14 @@ namespace TOR_Core.Missions.AmbushMission
                     "[AmbushMission] DoCustomVictimSpawn skipped: no sp_defender_* entities in scene");
                 return;
             }
+            foreach (var kv in spots)
+            {
+                TORCommon.Log(LogLevel.Info,
+                    "[AmbushSpawnDbg] defender spot class=" + kv.Key
+                    + " pos=(" + kv.Value.Position.X.ToString("F1")
+                    + "," + kv.Value.Position.Y.ToString("F1")
+                    + "," + kv.Value.Position.Z.ToString("F1") + ")");
+            }
             // Partial drain; remainder arrives via reinforcement waves. Cap scales with victim leader's Tactics.
             int victimRequest = _model.ComputeVictimInMissionCap(_victimParty?.LeaderHero);
             if (victimRequest <= 0) victimRequest = int.MaxValue;
@@ -700,8 +722,11 @@ namespace TOR_Core.Missions.AmbushMission
                     var center = slot.Position;
                     var facing = FacingFromYaw(slot.Yaw);
                     var perp = new Vec2(-facing.Y, facing.X);
-                    // Victim entities have no MaxWidth script; single line.
+                    // Victim entities carry no MaxWidth; ColumnsForLayout falls
+                    // through to its sqrt heuristic so the formation is a grid,
+                    // not a wide line.
                     int cols = ColumnsForLayout(agents.Count, 0f);
+                    Formation chunkFormation = null;
 
                     for (int i = 0; i < agents.Count; i++)
                     {
@@ -739,6 +764,7 @@ namespace TOR_Core.Missions.AmbushMission
                         }
                         var agent = Mission.SpawnAgent(buildData, false);
                         _spawnLogic?.BumpSpawnedCount(_victimSide);
+                        if (chunkFormation == null) chunkFormation = agent.Formation;
                         if (isPlayerChar)
                         {
                             TORCommon.Log(LogLevel.Info,
@@ -746,6 +772,17 @@ namespace TOR_Core.Missions.AmbushMission
                                 + " initialPlayerAgent set=" + (Mission.InitialPlayerAgent != null));
                         }
                         spawned++;
+                    }
+
+                    // Mirror the ambusher-side FormOrder so vanilla's Line
+                    // arrangement wraps the victim formation into a grid.
+                    if (chunkFormation != null && Mission.Scene != null)
+                    {
+                        chunkFormation.SetPositioning(
+                            new WorldPosition(Mission.Scene, center),
+                            facing);
+                        float gridWidth = cols * AmbushSpawnUnitSpacing;
+                        chunkFormation.SetFormOrder(FormOrder.FormOrderCustom(gridWidth));
                     }
                 }
             }
@@ -1085,9 +1122,54 @@ namespace TOR_Core.Missions.AmbushMission
             // widths back to vanilla's wide default.
             ReapplyChunkGridFormOrders();
 
+            // Task24 post-deployment diagnostic: dump every attacker + defender
+            // agent's actual position and per-formation stats so we can see
+            // where units ended up AFTER vanilla's deployment-to-battle pass.
+            LogPostDeploymentPositions("OnDeploymentFinished");
+
+            // Also schedule a delayed second snapshot so we see positions
+            // after a few seconds of battle, not just the initial frame.
+            _postDeploymentDiagnosticTimer = new BasicMissionTimer();
+
             // Start the grace clock; the actual check runs in OnMissionTick after script OnInits settle.
             _fallbackGraceTimer = new BasicMissionTimer();
             TORCommon.Log(LogLevel.Info, "[AmbushMission] OnDeploymentFinished exit");
+        }
+
+        private BasicMissionTimer _postDeploymentDiagnosticTimer;
+        private bool _postDeploymentDiagnosticFired;
+
+        /// <summary>Dump each team's formations and agent-centroid positions so
+        /// we can see what the player actually sees on the ground.</summary>
+        private void LogPostDeploymentPositions(string trigger)
+        {
+            if (Mission.AttackerTeam == null || Mission.DefenderTeam == null) return;
+            foreach (var team in new[] { Mission.AttackerTeam, Mission.DefenderTeam })
+            {
+                string side = team == Mission.AttackerTeam ? "Attacker" : "Defender";
+                foreach (var f in team.FormationsIncludingSpecialAndEmpty)
+                {
+                    if (f == null || f.CountOfUnits == 0) continue;
+                    var plate = f.OrderPosition;
+                    Vec3 centroid = Vec3.Zero;
+                    int n = 0;
+                    f.ApplyActionOnEachUnit(a =>
+                    {
+                        if (a == null) return;
+                        centroid += a.Position;
+                        n++;
+                    });
+                    if (n > 0) centroid *= 1f / n;
+                    TORCommon.Log(LogLevel.Info,
+                        "[Task24Post] " + trigger + " " + side + "." + f.FormationIndex
+                        + " class=" + f.PhysicalClass
+                        + " units=" + f.CountOfUnits
+                        + " plate=(" + plate.X.ToString("F1") + "," + plate.Y.ToString("F1") + ")"
+                        + " centroid=(" + centroid.X.ToString("F1") + "," + centroid.Y.ToString("F1") + ")"
+                        + " width=" + f.Width.ToString("F1")
+                        + " arrangement=" + f.ArrangementOrder.OrderEnum);
+                }
+            }
         }
 
         /// <summary>
@@ -1118,6 +1200,16 @@ namespace TOR_Core.Missions.AmbushMission
         public override void OnMissionTick(float dt)
         {
             base.OnMissionTick(dt);
+
+            // Delayed post-deployment snapshot: fire once ~3 s after deployment
+            // finishes so vanilla's layout and any charge orders have settled.
+            if (!_postDeploymentDiagnosticFired
+                && _postDeploymentDiagnosticTimer != null
+                && _postDeploymentDiagnosticTimer.ElapsedTime >= 3f)
+            {
+                _postDeploymentDiagnosticFired = true;
+                LogPostDeploymentPositions("+3s");
+            }
 
             if (!_initialRepositionDone
                 && IsPlayerAmbusher
