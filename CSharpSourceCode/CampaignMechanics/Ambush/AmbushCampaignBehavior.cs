@@ -4,6 +4,7 @@ using System.Text;
 using NLog;
 using Helpers;
 using SandBox.View.Map;
+using TOR_Core.CampaignMechanics.Ambush.UI;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Encounters;
