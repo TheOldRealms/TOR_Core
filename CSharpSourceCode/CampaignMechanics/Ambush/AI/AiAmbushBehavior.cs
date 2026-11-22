@@ -14,6 +14,7 @@ using NLog;
 using TOR_Core.Extensions;
 using TOR_Core.Models;
 using TOR_Core.Utilities;
+using TOR_Core.Models.Ambush;
 
 namespace TOR_Core.CampaignMechanics.Ambush
 {

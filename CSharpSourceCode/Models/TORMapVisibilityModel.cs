@@ -14,6 +14,7 @@ using TOR_Core.CharacterDevelopment.CareerSystem;
 using TOR_Core.Extensions;
 using TOR_Core.Utilities;
 using static TOR_Core.Utilities.TORConstants;
+using TOR_Core.Models.Ambush;
 
 namespace TOR_Core.Models
 {

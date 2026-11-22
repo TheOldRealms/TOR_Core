@@ -2,7 +2,7 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TOR_Core.CharacterDevelopment;
 
-namespace TOR_Core.Models
+namespace TOR_Core.Models.Ambush
 {
     /// <summary>
     /// Mission-side tuning knobs for the ambush: reinforcement cadence, battle-size split, deploy advantage, retreat zones.

@@ -12,7 +12,7 @@ using TOR_Core.Extensions;
 using TOR_Core.Utilities;
 using static TOR_Core.Utilities.TORConstants;
 
-namespace TOR_Core.Models
+namespace TOR_Core.Models.Ambush
 {
     /// <summary>
     /// Campaign-map ambush math: entry, strike, detection, cooldown, and AI propensity.

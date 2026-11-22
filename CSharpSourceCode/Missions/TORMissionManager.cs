@@ -31,6 +31,7 @@ using TOR_Core.BattleMechanics.CustomArenaModes;
 using TOR_Core.CampaignMechanics.TORCustomSettlement;
 using TOR_Core.Missions.AmbushMission;
 using static TaleWorlds.MountAndBlade.Mission;
+using TOR_Core.Models.Ambush;
 
 namespace TOR_Core.Missions
 {
@@ -287,7 +288,7 @@ namespace TOR_Core.Missions
                 var ambushSpawnLogic = new AmbushMission.AmbushMissionAgentSpawnLogic(
                     suppliers, BattleSideEnum.Attacker, BattleSizeType.Battle);
                 var model = Campaign.Current?.Models?.GetMissionAmbushModel()
-                            ?? new TOR_Core.Models.TORMissionAmbushModel();
+                            ?? new TOR_Core.Models.Ambush.TORMissionAmbushModel();
                 List<MissionBehavior> list =
                 [
                     ambushSpawnLogic,
@@ -407,7 +408,7 @@ namespace TOR_Core.Missions
                 var ambushSpawnLogic = new AmbushMission.AmbushMissionAgentSpawnLogic(
                     suppliers, BattleSideEnum.Defender, BattleSizeType.Battle);
                 var model = Campaign.Current?.Models?.GetMissionAmbushModel()
-                            ?? new TOR_Core.Models.TORMissionAmbushModel();
+                            ?? new TOR_Core.Models.Ambush.TORMissionAmbushModel();
                 List<MissionBehavior> list =
                 [
                     ambushSpawnLogic,

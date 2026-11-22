@@ -1,4 +1,4 @@
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.Models.Ambush
 {
     /// <summary>
     /// Qualitative outcome tier for an ambush strike. Used by the AI-vs-AI skirmish resolver.

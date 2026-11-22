@@ -1,41 +1,38 @@
 using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
-using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.Core;
 using TaleWorlds.ObjectSystem;
 using TOR_Core.Extensions;
 using static TOR_Core.Utilities.TORConstants;
 
-namespace TOR_Core.CampaignMechanics.Ambush
+namespace TOR_Core.Models.Ambush
 {
     /// <summary>
-    /// Per-troop stealth suitability roughly in [0, 1]. Precomputed per session; combine with a dynamic bonus for the full party score.
+    /// Per-troop spotting suitability. Mirror of AmbushTroopStealthScore on the detection side.
     /// </summary>
-    public static class AmbushTroopStealthScore
+    public static class AmbushTroopSpottingScore
     {
-        private const float Baseline = 0.5f;
+        private const float Baseline = 0.0f;
 
         // Race factors.
-        private const float GoblinBodyBonus = 0.3f;
-        private const float OrcBodyPenalty = -0.2f;
-        private const float MonstrousPenalty = -0.5f;
-        private const float UndeadPenalty = -0.1f;
-        private const float TreeSpiritBonus = 0.2f;
+        private const float WoodElfSpottingBonus = 0.1f;
+        private const float DwarfSpottingBonus = 0.05f;
 
-        // Equipment / role factors.
-        private const float MountedPenalty = -0.3f;
-        private const float KnightlyPenalty = -0.2f;
-        // Weight scales linearly; cap keeps a single heavy piece from dominating.
+        // Role modifiers.
+        private const float RangedBonus = 0.1f;
+        private const float HorseArcherBonus = 0.1f;
+        private const float KnightlyPenalty = -0.3f;
+
+        // Smooth weight penalty on top of the knightly flag.
         private const float WeightPenaltyPerKg = 0.004f;
         private const float WeightPenaltyCap = 0.2f;
 
-        // MasterAmbusher floor.
-        private const float MasterAmbusherFloor = 0.6f;
+        // MasterScout floors the troop at specialist territory.
+        private const float MasterScoutFloor = 1.0f;
 
-        // Clamp bounds; negative scores allowed so heavy cav drags the party average down.
         private const float ScoreFloor = -0.5f;
-        private const float ScoreCeiling = 1.0f;
+        private const float ScoreCeiling = 1.5f;
 
         private static readonly Dictionary<string, float> _baseCache = new Dictionary<string, float>();
 
@@ -53,7 +50,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
         }
 
         /// <summary>
-        /// O(1) read from the precomputed base, falls back to compute if missing.
+        /// Base spotting score for a single troop.
         /// </summary>
         public static float GetBaseTroopScore(CharacterObject c)
         {
@@ -65,41 +62,45 @@ namespace TOR_Core.CampaignMechanics.Ambush
         }
 
         /// <summary>
-        /// Healthy-weighted party average of base troop scores.
+        /// Healthy-weighted party score with size damping.
         /// </summary>
-        public static float GetBasePartyScore(MobileParty party)
+        public static float GetBasePartyScore(MobileParty party, float sizeDampingReference)
         {
             if (party?.MemberRoster == null) return Baseline;
-            float sum = 0f;
-            int count = 0;
+            float weightedSum = 0f;
+            int totalHealthy = 0;
             for (int i = 0; i < party.MemberRoster.Count; i++)
             {
                 var elem = party.MemberRoster.GetElementCopyAtIndex(i);
                 if (elem.Character == null) continue;
                 int healthy = elem.Number - elem.WoundedNumber;
                 if (healthy <= 0) continue;
-                sum += GetBaseTroopScore(elem.Character) * healthy;
-                count += healthy;
+                weightedSum += GetBaseTroopScore(elem.Character) * healthy;
+                totalHealthy += healthy;
             }
-            return count > 0 ? sum / count : Baseline;
+            if (totalHealthy == 0) return Baseline;
+            float avg = weightedSum / totalHealthy;
+            float damp = sizeDampingReference / totalHealthy;
+            if (damp > 1f) damp = 1f;
+            return avg * damp;
         }
 
         /// <summary>
-        /// Build a single troop's stealth score from race, mount, knightly tier, and gear weight.
+        /// Build a single troop's spotting score from race, formation, knightly tier, and gear weight.
         /// </summary>
         private static float ComputeBase(CharacterObject c)
         {
             float score = Baseline;
             score += RaceFactor(c);
-            if (c.IsMounted) score += MountedPenalty;
+            score += FormationFactor(c);
             if (IsKnightlyTier(c)) score += KnightlyPenalty;
             score -= WeightPenalty(c);
-            // MasterAmbusher floor applies after penalties. Heroes excluded; it's a troop-template marker.
+            // MasterScout floor applies after penalties. Heroes excluded; it's a troop-template marker.
             if (!c.IsHero
-                && c.HasAttribute(CharacterAttributes.MASTER_AMBUSHER)
-                && score < MasterAmbusherFloor)
+                && c.HasAttribute(CharacterAttributes.MASTER_SCOUT)
+                && score < MasterScoutFloor)
             {
-                score = MasterAmbusherFloor;
+                score = MasterScoutFloor;
             }
             if (score < ScoreFloor) score = ScoreFloor;
             if (score > ScoreCeiling) score = ScoreCeiling;
@@ -107,7 +108,7 @@ namespace TOR_Core.CampaignMechanics.Ambush
         }
 
         /// <summary>
-        /// True when the troop carries any of TOR's culture-specific knightly-tier attribute tags.
+        /// True if the character is an Empire or Bretonnian knight tier.
         /// </summary>
         private static bool IsKnightlyTier(CharacterObject c)
         {
@@ -116,17 +117,27 @@ namespace TOR_Core.CampaignMechanics.Ambush
         }
 
         /// <summary>
-        /// Return the race-based stealth modifier for TOR body types.
+        /// Return the race-based spotting bonus for elves and dwarves.
         /// </summary>
         private static float RaceFactor(CharacterObject c)
         {
-            // Priority order, most specific first.
-            if (c.HasAttribute(CharacterAttributes.MONSTROUS)) return MonstrousPenalty;
-            if (c.HasAttribute(CharacterAttributes.TREE_SPIRIT)) return TreeSpiritBonus;
-            if (c.HasAttribute(CharacterAttributes.UNDEAD)) return UndeadPenalty;
-            if (c.IsGoblin()) return GoblinBodyBonus;
-            if (c.IsOrc()) return OrcBodyPenalty;
+            // Race via FaceGen-based IsElf / IsDwarf; both Wood Elves and Eonir fall under IsElf.
+            if (c.IsElf()) return WoodElfSpottingBonus;
+            if (c.IsDwarf()) return DwarfSpottingBonus;
             return 0f;
+        }
+
+        /// <summary>
+        /// Return the formation-based spotting bonus for ranged classes.
+        /// </summary>
+        private static float FormationFactor(CharacterObject c)
+        {
+            switch (c.DefaultFormationClass)
+            {
+                case FormationClass.HorseArcher: return HorseArcherBonus;
+                case FormationClass.Ranged: return RangedBonus;
+                default: return 0f;
+            }
         }
 
         /// <summary>
@@ -134,11 +145,9 @@ namespace TOR_Core.CampaignMechanics.Ambush
         /// </summary>
         private static float WeightPenalty(CharacterObject c)
         {
-            // Sum weights across the first battle equipment set.
             var equipment = c.FirstBattleEquipment;
             if (equipment == null) return 0f;
             float totalWeight = 0f;
-            // Iterate numerically to stay enum-agnostic.
             for (int i = 0; i < (int)EquipmentIndex.NumEquipmentSetSlots; i++)
             {
                 var slot = equipment[i];
