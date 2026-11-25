@@ -1,4 +1,5 @@
 using HarmonyLib;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.Core;
@@ -156,6 +157,15 @@ namespace TOR_Core.Extensions
 
             var props = item.GetTorSpecificDataReadOnly();
             return props?.ItemTraits != null && props.ItemTraits.Count > 0;
+        }
+
+        /// <summary>
+        /// Number of Dawi runes (dw_rune_* and dw_master_rune_* traits) inscribed on the item.
+        /// </summary>
+        public static int GetDawiRuneCount(this ItemObject item)
+        {
+            return item.GetTraits().Count(trait => trait.ItemTraitStringId.StartsWith("dw_rune_", StringComparison.Ordinal) ||
+                                                   trait.ItemTraitStringId.StartsWith("dw_master_rune_", StringComparison.Ordinal));
         }
 
         public static bool HasAnyLootTraits(this ItemObject item)
@@ -431,6 +441,132 @@ namespace TOR_Core.Extensions
             AccessTools.Property(typeof(ItemObject), "ScaleFactor").SetValue(item, other.ScaleFactor);
             AccessTools.Property(typeof(ItemObject), "WeaponDesign").SetValue(item, other.WeaponDesign);
             item.Type = other.Type;
+        }
+
+        public static HideHandType GetHideHandType(this ItemObject item)
+        {
+            if (item == null) return HideHandType.None;
+            var info = item.GetTorSpecificDataReadOnly();
+            return info != null ? info.HideHand : HideHandType.None;
+        }
+
+        public static string GetForearmMeshName(this ItemObject item)
+        {
+            if (item == null) return "";
+            var info = item.GetTorSpecificDataReadOnly();
+            return info != null && !string.IsNullOrEmpty(info.ForearmMesh) ? info.ForearmMesh : "";
+        }
+
+        /// <summary>
+        /// Left-arm variant of the forearm graft mesh. Used for the
+        /// offhand-side slot so the same item can graft a differently
+        /// rigged mesh onto the left arm when dual-wielded. Falls back
+        /// to empty when the item declares no left variant.
+        /// </summary>
+        public static string GetForearmMeshLeftName(this ItemObject item)
+        {
+            if (item == null) return "";
+            var info = item.GetTorSpecificDataReadOnly();
+            return info != null && !string.IsNullOrEmpty(info.ForearmMeshLeft) ? info.ForearmMeshLeft : "";
+        }
+
+        /// <summary>
+        /// True for weapon slots the engine treats as the left/offhand
+        /// side: slot 1 (vanilla left-hand / shield slot) and slot 4
+        /// (banner slot, repurposed by Yotthani's dual-wield reshuffle
+        /// in <c>DualWieldNpcBannerSlotPatch</c>). An item whose
+        /// <c>HideHand</c> points at Right (the natural mesh-replacement
+        /// side) still replaces the LEFT arm when wielded here, so the
+        /// hide-side must flip.
+        /// </summary>
+        private static bool IsOffhandSideSlot(EquipmentIndex i)
+        {
+            return i == EquipmentIndex.Weapon1 || i == EquipmentIndex.ExtraWeaponSlot;
+        }
+
+        /// <summary>
+        /// Combines the HideHand side across all four weapon slots with
+        /// per-slot awareness: a claw declaring <c>HideHand=Right</c>
+        /// hides the right hand in slot 0 and the left hand in slot 1
+        /// or 4. Lets the same item serve as either hand's prosthesis
+        /// without a separate "left-hand" variant.
+        /// </summary>
+        public static HideHandType GetCombinedHideHandType(this Equipment equipment)
+        {
+            if (equipment == null) return HideHandType.None;
+
+            bool hideRight = false;
+            bool hideLeft = false;
+
+            for (EquipmentIndex i = EquipmentIndex.WeaponItemBeginSlot; i < EquipmentIndex.NumAllWeaponSlots; i++)
+            {
+                var element = equipment[i];
+                if (element.IsEmpty || element.Item == null) continue;
+
+                AccumulateHideHand(element.Item, IsOffhandSideSlot(i), ref hideRight, ref hideLeft);
+            }
+
+            if (hideRight && hideLeft) return HideHandType.Both;
+            if (hideRight) return HideHandType.Right;
+            if (hideLeft) return HideHandType.Left;
+            return HideHandType.None;
+        }
+
+        /// <summary>
+        /// Mission-equipment overload of <see cref="GetCombinedHideHandType(Equipment)"/>.
+        /// </summary>
+        public static HideHandType GetCombinedHideHandType(this MissionEquipment equipment)
+        {
+            if (equipment == null) return HideHandType.None;
+
+            bool hideRight = false;
+            bool hideLeft = false;
+
+            for (EquipmentIndex i = EquipmentIndex.WeaponItemBeginSlot; i < EquipmentIndex.NumAllWeaponSlots; i++)
+            {
+                var element = equipment[i];
+                if (element.IsEmpty || element.Item == null) continue;
+
+                AccumulateHideHand(element.Item, IsOffhandSideSlot(i), ref hideRight, ref hideLeft);
+            }
+
+            if (hideRight && hideLeft) return HideHandType.Both;
+            if (hideRight) return HideHandType.Right;
+            if (hideLeft) return HideHandType.Left;
+            return HideHandType.None;
+        }
+
+        private static void AccumulateHideHand(ItemObject item, bool offhandSide, ref bool hideRight, ref bool hideLeft)
+        {
+            var mode = item.GetHideHandType();
+            if (mode == HideHandType.None) return;
+
+            bool itemHidesRight = mode == HideHandType.Right || mode == HideHandType.Both;
+            bool itemHidesLeft = mode == HideHandType.Left || mode == HideHandType.Both;
+
+            if (offhandSide)
+            {
+                (itemHidesRight, itemHidesLeft) = (itemHidesLeft, itemHidesRight);
+            }
+
+            if (itemHidesRight) hideRight = true;
+            if (itemHidesLeft) hideLeft = true;
+        }
+
+        /// <summary>
+        /// True if the item declares <c>GovernedBy=DualWield</c> in
+        /// <c>ExtendedItemObjectProperties</c>. Signals that this is
+        /// a dual-wield attack weapon: it should pair into an agent's
+        /// offhand via <c>DualWieldMissionLogic</c> and later earn
+        /// XP toward the DualWield skill instead of its weapon-class
+        /// default. Does NOT include defensive-forearm items; they're
+        /// not DualWield-governed.
+        /// </summary>
+        public static bool IsDualWieldItem(this ItemObject item)
+        {
+            if (item == null) return false;
+            var info = item.GetTorSpecificDataReadOnly();
+            return info != null && info.GovernedBy == WeaponGovernance.DualWield;
         }
     }
 }

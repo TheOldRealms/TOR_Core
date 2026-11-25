@@ -1,8 +1,11 @@
-﻿using TaleWorlds.CampaignSystem;
+﻿using System;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.CampaignSystem.GameComponents;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.Core;
+using TaleWorlds.MountAndBlade;
+using TOR_Core.BattleMechanics.DualWield;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.Extensions;
 using TOR_Core.Extensions.ExtendedInfoSystem;
@@ -20,6 +23,14 @@ namespace TOR_Core.Models
             return result;
         }
 
+        /// <summary>
+        /// Fraction of vanilla weapon-skill XP (OneHanded etc.) kept when the
+        /// main hero lands a hit while dual-wielding. The remaining share is
+        /// the price of routing most of the XP into DualWield via
+        /// <see cref="GrantDualWieldXpForHit"/>.
+        /// </summary>
+        private const float DualWieldMainHandXpShare = 0.25f;
+
         public override ExplainedNumber GetXpFromHit(CharacterObject attackerTroop, CharacterObject captain, CharacterObject attackedTroop, PartyBase party, int damage, bool isFatal, MissionTypeEnum missionType)
         {
             // Spell hits get their own XP via TORAbilityModel - skip vanilla weapon XP
@@ -27,6 +38,18 @@ namespace TOR_Core.Models
                 return new ExplainedNumber(0f);
 
             var xpAmount = base.GetXpFromHit(attackerTroop, captain, attackedTroop, party, damage, isFatal, missionType);
+
+            // Main hero landed this while dual-wielding: scale vanilla XP to 25%
+            // because DualWield is already getting the full damage-scaled XP in
+            // addition via DualWieldMissionBehavior.OnAgentHit -> GrantDualWieldXpForHit.
+            if (attackerTroop != null
+                && Hero.MainHero != null
+                && attackerTroop == Hero.MainHero.CharacterObject
+                && Agent.Main != null
+                && DualWieldStateManager.IsDualWielding(Agent.Main))
+            {
+                xpAmount.AddFactor(DualWieldMainHandXpShare - 1f, TORSkills.DualWield?.Name);
+            }
 
             var previousFactor = xpAmount.SumOfFactors;
             var inverseMultiplier = AdjustXpMultiplierToBattle(missionType);
@@ -73,6 +96,30 @@ namespace TOR_Core.Models
             }
 
             return xpAmount;
+        }
+
+        /// <summary>
+        /// Grant DualWield XP to the main hero on top of the vanilla weapon-skill
+        /// XP when they land a hit while dual-wielding. Called from
+        /// <c>DualWieldMissionBehavior.OnAgentHit</c>, which is the reliable
+        /// firing point for every hit including Yotthani's <c>LeftBladeStrike</c>
+        /// offhand path (that one bypasses <c>MissionLogic.OnScoreHit</c> via
+        /// a direct <c>Mission.MeleeHitCallback</c> invocation). Formula lives
+        /// here so DualWield tuning sits alongside the other combat-XP math.
+        /// </summary>
+        public void GrantDualWieldXpForHit(Agent affector, Agent affected, Blow blow)
+        {
+            if (affector == null || !affector.IsMainAgent || Hero.MainHero == null) return;
+            if (!DualWieldStateManager.IsDualWielding(affector)) return;
+            if (TORSkills.DualWield == null) return;
+            if (blow.IsMissile) return;
+
+            // Scale by inflicted damage (parity with the Roguery grant in
+            // CareerPerkMissionBehavior); lethal blows add a flat bonus.
+            int xp = Math.Max(1, (int)(blow.InflictedDamage * 0.5f));
+            if (affected != null && affected.Health < 1f) xp += 20;
+
+            Hero.MainHero.AddSkillXp(TORSkills.DualWield, xp);
         }
 
         /// <summary>

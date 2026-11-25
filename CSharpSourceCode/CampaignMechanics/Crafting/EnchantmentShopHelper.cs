@@ -147,10 +147,9 @@ public static class EnchantmentShopHelper
             return false;
         }
 
-        var arguments = trait.OnInventoryUseScript.InventoryScriptArguments;
-        if (arguments == null || arguments.Count < 3)
+        if (!BlueprintArguments.Read(item).IsSuccess)
         {
-            var argCount = arguments?.Count ?? 0;
+            var argCount = trait.OnInventoryUseScript.InventoryScriptArguments?.Count ?? 0;
             TORCommon.Log($"Enchantment blueprint {item.StringId} has insufficient arguments (expected at least 3, got {argCount})", LogLevel.Error);
             return false;
         }
@@ -183,13 +182,11 @@ public static class EnchantmentShopHelper
 
         var heroes = element.Item1;
         var item = element.Item2;
-        var trait = item.GetTraits().FirstOrDefault();
-        var arguments = trait.OnInventoryUseScript.InventoryScriptArguments;
+        // Only items that passed BlueprintArguments.Read reach the shop list.
+        var arguments = BlueprintArguments.Read(item).Value;
 
-        int.TryParse(arguments[2], out var skillValue);
-
-        GrantBlueprintOrAddToInventory(heroes, item, arguments[0]);
-        ChargeForPurchase(skillValue, item);
+        GrantBlueprintOrAddToInventory(heroes, item, arguments.BlueprintId);
+        ChargeForPurchase(arguments.SkillValue, item);
     }
 
     private static void GrantBlueprintOrAddToInventory(List<Hero> heroes, ItemObject item, string blueprintId)

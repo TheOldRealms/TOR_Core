@@ -12,7 +12,7 @@ namespace TOR_Core.Items
     public class ItemTraitManager
     {
         private static readonly Lazy<ItemTraitManager> _instance = new(() => new ItemTraitManager());
-        private static readonly string _fileName = "tor_itemtraits.xml";
+        public const string FileName = "tor_itemtraits.xml";
         private List<ItemTrait> _itemTraits;
         private Dictionary<string, ItemTrait> _itemTraitByStringId;
         private List<ItemTrait> _itemTraitCacheSource;
@@ -27,7 +27,7 @@ namespace TOR_Core.Items
 
         public static void LoadItemTraits()
         {
-            var path = TORPaths.TORCoreModuleExtendedDataPath + _fileName;
+            var path = TORPaths.TORCoreModuleExtendedDataPath + FileName;
             if (File.Exists(path))
             {
                 XmlSerializer serializer = new(typeof(List<ItemTrait>), new XmlRootAttribute("ItemTraits"));

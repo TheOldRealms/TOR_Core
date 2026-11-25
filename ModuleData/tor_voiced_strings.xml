@@ -2,7 +2,7 @@
 <strings>
   <!-- CULTIST LINES -->
   <string id="ccultist_robbery" text="{=ccultist_robbery}Another fool enters our domain. Surrender your gold or forfeit your life!" />
-  <!-- VAMPIRE LINES -->
+    <!-- VAMPIRE LINES -->
   <string id="str_context_line_vampire.first_meeting_cu" text="{=v_first_meeting}What do you want of me?">
     <tags>
       <tag tag_name="FirstMeetingTag" />
@@ -72,6 +72,225 @@
       <tag tag_name="FriendlyRelationshipTag" weight="-1" />
       <tag tag_name="CruelTag" weight="1" />
       <tag tag_name="VampireMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_renowned" text="{=v_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsVampireTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_kin" text="{=v_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="PlayerIsVampireTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.metbefore_kin" text="{=v_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="PlayerIsVampireTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.metbefore_friendly" text="{=v_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_wary_2" text="{=v_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="VampireMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_wary_3" text="{=v_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="PlayerIsVampireTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.hostile_1" text="{=v_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="VampireMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.hostile_2" text="{=v_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="VampireMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.defending_1" text="{=v_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.defending_2" text="{=v_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="VampireMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsVampireTag" />
+    </tags>
+  </string>
+
+  <!-- VAMPIRE FEMALE LINES -->
+  <string id="str_context_line_vampire.first_meeting_cu_female" text="{=v_first_meeting}What do you want of me?">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_wary_cu_female" text="{=v_annoyed_first_meeting}Who are you to approach me? Speak, my patience wears thin.">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_under_command_cu_female" text="{=v_fealty}{STR_SALUTATION}... I offer you my fealty.">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_attacking_cu_female" text="{=v_whoislay}Halt there! Who are you? I would know whom I slay.">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" weight="+4" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.metbefore_cu_female" text="{=v_beensometime}{STR_SALUTATION}. It has been some time.">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.under_command_cu_female" text="{=v_yourstocommand}{STR_SALUTATION}... I am yours to command.">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="+2" />
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.under_command_notable_cu_female" text="{=v_atyourservice}I am at your beckon call. How may I serve?">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="+2" />
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="AnyNotableTypeTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.dislike_nasty_cu_female" text="{=v_unburied}{STR_SALUTATION}... I will make sure you remain unburied after you fall.">
+    <tags>
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="CruelTag" weight="1" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.attacking_firstmeeting_cu_female" text="{=v_perish}Say what you will, afterwards you will perish.">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.dislike_threatening_cu_female" text="{=v_diejoinarmy}If you die well today, you will join my armies in death.">
+    <tags>
+      <tag tag_name="ImpoliteTag" />
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="FriendlyRelationshipTag" weight="-1" />
+      <tag tag_name="CruelTag" weight="1" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_renowned_female" text="{=v_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsVampireTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_kin_female" text="{=v_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="PlayerIsVampireTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.metbefore_kin_female" text="{=v_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="PlayerIsVampireTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.metbefore_friendly_female" text="{=v_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_wary_2_female" text="{=v_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.first_meeting_wary_3_female" text="{=v_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="PlayerIsVampireTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.hostile_1_female" text="{=v_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.hostile_2_female" text="{=v_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="VampireFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.defending_1_female" text="{=v_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_vampire.defending_2_female" text="{=v_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="VampireFemaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsVampireTag" />
     </tags>
   </string>
 
@@ -214,6 +433,1284 @@
       <tag tag_name="ElfMaleTag" />
       <tag tag_name="PlayerIsEnemyTag" />
       <tag tag_name="PlayerIsElfTag" />
+    </tags>
+  </string>
+
+  <!-- ELF FEMALE LINES -->
+  <string id="str_context_line_elf.first_meeting_female" text="{=e_first_meeting}You stand before the blessed, yet I know not who you are to do so. Speak, or begone from my sight.">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.first_meeting_renowned_female" text="{=e_first_meeting_renowned}We are aware of your meagre accomplishments. What do you require from the sons and daughters of Athel Loren, mayfly?">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsElfTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_elf.first_meeting_kin_female" text="{=e_first_meeting_kin}Isha welcomes you Kin.">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsElfTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.metbefore_female" text="{=e_met_before}Greetings. What brings you before the Asrai this day?">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.metbefore_kin_female" text="{=e_met_before_kin}Isha welcomes you Kin.">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsElfTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.metbefore_friendly_female" text="{=e_met_before_friendly}May Isha bless you friend. What is it?">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.first_meeting_wary_1_female" text="{=e_wary_1}Pray tell me what poor creature Morai-Heg has cursed unto my path.">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.first_meeting_wary_2_female" text="{=e_wary_2}The children of Orion and Ariel greet you. Speak quickly for i am busy.">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.first_meeting_wary_3_female" text="{=e_wary_3}Outlander, you waste precious time, but i will hear you. Speak. Quickly.">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsElfTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_elf.hostile_1_female" text="{=e_hostile_1}I thought Ereth Khial had taken you. What is it, fiend?">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.hostile_2_female" text="{=e_hostile_2}Lileath bids I hear your poisonous tongue, or I'd have cut it out already.">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.first_meeting_under_command_female" text="{=e_under_command}May Isha bless you friend. What is it?">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.attacking_1_female" text="{=e_attacking_1}Kurnous has bid us hunt today. It seems we have found it. Speak, while you can.">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.attacking_2_female" text="{=e_attacking_2}Eldrazor shall see battle today, if you seek it, the Asrai shall give it.">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="ElfFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.attacking_3_female" text="{=e_attacking_3}It is cruel that Khaine brings you to your death, what do you wish to say before your end.">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.attacking_4_female" text="{=e_attacking_4}I will hear your foul words, only yo make my vengence a sweeter offering to Drakira.">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.attacking_5_female" text="{=e_attacking_5}Praise Drakira! my most hated foe delivers himself to me, speak your last words then return to your army and await slaughter.">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.attacking_6_female" text="{=e_attacking_6}My kin argue whether you are a prize worthy of Kurnous or Anath Raema, speak while I decide which should have you.">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.defending_1_female" text="{=e_defending_1}Enemy of the Asrai, i shall not hurry the death of my kin, if you do not for yours. Let us speak.">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_elf.defending_2_female" text="{=e_defending_2}Lileath wishes us to see the truth of people, I pray the truth of you is peaceful.">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="ElfFemaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsElfTag" />
+    </tags>
+  </string>
+
+  <!-- BRETONNIAN LINES -->
+  <string id="str_context_line_bretonnian.first_meeting" text="{=b_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_renowned" text="{=b_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsBretonnianTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_kin" text="{=b_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsBretonnianTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.metbefore" text="{=b_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.metbefore_kin" text="{=b_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsBretonnianTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.metbefore_friendly" text="{=b_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_wary_1" text="{=b_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_wary_2" text="{=b_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_wary_3" text="{=b_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsBretonnianTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.hostile_1" text="{=b_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.hostile_2" text="{=b_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_under_command" text="{=b_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_1" text="{=b_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_2" text="{=b_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_3" text="{=b_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_4" text="{=b_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_5" text="{=b_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_6" text="{=b_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.defending_1" text="{=b_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.defending_2" text="{=b_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="BretonnianMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsBretonnianTag" />
+    </tags>
+  </string>
+
+  <!-- BRETONNIAN FEMALE LINES -->
+  <string id="str_context_line_bretonnian.first_meeting_female" text="{=b_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_renowned_female" text="{=b_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsBretonnianTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_kin_female" text="{=b_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsBretonnianTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.metbefore_female" text="{=b_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.metbefore_kin_female" text="{=b_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsBretonnianTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.metbefore_friendly_female" text="{=b_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_wary_1_female" text="{=b_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_wary_2_female" text="{=b_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_wary_3_female" text="{=b_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsBretonnianTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.hostile_1_female" text="{=b_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.hostile_2_female" text="{=b_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.first_meeting_under_command_female" text="{=b_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_1_female" text="{=b_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_2_female" text="{=b_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_3_female" text="{=b_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_4_female" text="{=b_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_5_female" text="{=b_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.attacking_6_female" text="{=b_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.defending_1_female" text="{=b_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_bretonnian.defending_2_female" text="{=b_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="BretonnianFemaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsBretonnianTag" />
+    </tags>
+  </string>
+
+  <!-- MARAUDER LINES -->
+  <string id="str_context_line_marauder.first_meeting" text="{=m_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.first_meeting_renowned" text="{=m_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsMarauderTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.first_meeting_kin" text="{=m_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsMarauderTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.metbefore" text="{=m_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.metbefore_kin" text="{=m_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsMarauderTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.metbefore_friendly" text="{=m_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.first_meeting_wary_1" text="{=m_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.first_meeting_wary_2" text="{=m_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.first_meeting_wary_3" text="{=m_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsMarauderTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.hostile_1" text="{=m_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.hostile_2" text="{=m_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.first_meeting_under_command" text="{=m_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.attacking_1" text="{=m_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.attacking_2" text="{=m_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="MarauderMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.attacking_3" text="{=m_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.attacking_4" text="{=m_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.attacking_5" text="{=m_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.attacking_6" text="{=m_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.defending_1" text="{=m_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_marauder.defending_2" text="{=m_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="MarauderMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsMarauderTag" />
+    </tags>
+  </string>
+
+  <!-- DWARF LINES -->
+  <string id="str_context_line_dwarf.first_meeting" text="{=d_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.first_meeting_renowned" text="{=d_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsDwarfTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.first_meeting_kin" text="{=d_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsDwarfTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.metbefore" text="{=d_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.metbefore_kin" text="{=d_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsDwarfTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.metbefore_friendly" text="{=d_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.first_meeting_wary_1" text="{=d_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.first_meeting_wary_2" text="{=d_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.first_meeting_wary_3" text="{=d_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsDwarfTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.hostile_1" text="{=d_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.hostile_2" text="{=d_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.first_meeting_under_command" text="{=d_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.attacking_1" text="{=d_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.attacking_2" text="{=d_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="DwarfMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.attacking_3" text="{=d_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.attacking_4" text="{=d_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.attacking_5" text="{=d_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.attacking_6" text="{=d_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.defending_1" text="{=d_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_dwarf.defending_2" text="{=d_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="DwarfMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsDwarfTag" />
+    </tags>
+  </string>
+
+  <!-- GOR LINES -->
+  <string id="str_context_line_gor.first_meeting" text="{=g_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.first_meeting_renowned" text="{=g_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsGorTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_gor.first_meeting_kin" text="{=g_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsGorTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.metbefore" text="{=g_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.metbefore_kin" text="{=g_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsGorTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.metbefore_friendly" text="{=g_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.first_meeting_wary_1" text="{=g_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.first_meeting_wary_2" text="{=g_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.first_meeting_wary_3" text="{=g_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsGorTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_gor.hostile_1" text="{=g_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.hostile_2" text="{=g_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.first_meeting_under_command" text="{=g_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.attacking_1" text="{=g_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.attacking_2" text="{=g_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GorMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.attacking_3" text="{=g_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.attacking_4" text="{=g_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.attacking_5" text="{=g_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.attacking_6" text="{=g_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.defending_1" text="{=g_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_gor.defending_2" text="{=g_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="GorMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsGorTag" />
+    </tags>
+  </string>
+
+  <!-- ORC LINES -->
+  <string id="str_context_line_orc.first_meeting" text="{=o_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.first_meeting_renowned" text="{=o_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsOrcTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_orc.first_meeting_kin" text="{=o_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsOrcTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.metbefore" text="{=o_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.metbefore_kin" text="{=o_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsOrcTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.metbefore_friendly" text="{=o_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.first_meeting_wary_1" text="{=o_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.first_meeting_wary_2" text="{=o_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.first_meeting_wary_3" text="{=o_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsOrcTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_orc.hostile_1" text="{=o_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.hostile_2" text="{=o_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.first_meeting_under_command" text="{=o_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.attacking_1" text="{=o_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.attacking_2" text="{=o_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="OrcMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.attacking_3" text="{=o_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.attacking_4" text="{=o_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.attacking_5" text="{=o_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.attacking_6" text="{=o_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.defending_1" text="{=o_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_orc.defending_2" text="{=o_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="OrcMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsOrcTag" />
+    </tags>
+  </string>
+
+  <!-- GOBLIN LINES -->
+  <string id="str_context_line_goblin.first_meeting" text="{=g_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.first_meeting_renowned" text="{=g_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsGoblinTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.first_meeting_kin" text="{=g_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsGoblinTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.metbefore" text="{=g_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.metbefore_kin" text="{=g_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsGoblinTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.metbefore_friendly" text="{=g_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.first_meeting_wary_1" text="{=g_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.first_meeting_wary_2" text="{=g_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.first_meeting_wary_3" text="{=g_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsGoblinTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.hostile_1" text="{=g_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.hostile_2" text="{=g_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.first_meeting_under_command" text="{=g_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.attacking_1" text="{=g_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.attacking_2" text="{=g_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GoblinMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.attacking_3" text="{=g_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.attacking_4" text="{=g_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.attacking_5" text="{=g_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.attacking_6" text="{=g_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.defending_1" text="{=g_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_goblin.defending_2" text="{=g_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="GoblinMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsGoblinTag" />
+    </tags>
+  </string>
+
+  <!-- HUMAN LINES -->
+  <string id="str_context_line_human.first_meeting" text="{=h_first_meeting}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.first_meeting_renowned" text="{=h_first_meeting_renowned}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+      <tag tag_name="PlayerIsHumanTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_human.first_meeting_kin" text="{=h_first_meeting_kin}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsHumanTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.metbefore" text="{=h_met_before}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.metbefore_kin" text="{=h_met_before_kin}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsHumanTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.metbefore_friendly" text="{=h_met_before_friendly}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.first_meeting_wary_1" text="{=h_wary_1}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.first_meeting_wary_2" text="{=h_wary_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.first_meeting_wary_3" text="{=h_wary_3}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="WaryTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsHumanTag" weight="-1"/>
+    </tags>
+  </string>
+  <string id="str_context_line_human.hostile_1" text="{=h_hostile_1}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.hostile_2" text="{=h_hostile_2}(...)">
+    <tags>
+      <tag tag_name="MetBeforeTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.first_meeting_under_command" text="{=h_under_command}(...)">
+    <tags>
+      <tag tag_name="UnderCommandTag" weight="15" />
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.attacking_1" text="{=h_attacking_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="+2" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.attacking_2" text="{=h_attacking_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="HumanMaleTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.attacking_3" text="{=h_attacking_3}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="FriendlyRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.attacking_4" text="{=h_attacking_4}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="HostileRelationshipTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.attacking_5" text="{=h_attacking_5}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="HostileRelationshipTag" weight="+4" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.attacking_6" text="{=h_attacking_6}(...)">
+    <tags>
+      <tag tag_name="FirstMeetingTag" />
+      <tag tag_name="AttackingTag" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsRenownedTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.defending_1" text="{=h_defending_1}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+    </tags>
+  </string>
+  <string id="str_context_line_human.defending_2" text="{=h_defending_2}(...)">
+    <tags>
+      <tag tag_name="AttackingTag" weight="-1" />
+      <tag tag_name="HumanMaleTag" />
+      <tag tag_name="PlayerIsEnemyTag" />
+      <tag tag_name="PlayerIsHumanTag" />
     </tags>
   </string>
 </strings>
