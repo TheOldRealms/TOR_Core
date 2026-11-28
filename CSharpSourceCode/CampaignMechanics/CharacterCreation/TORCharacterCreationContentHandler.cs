@@ -1139,6 +1139,10 @@ namespace TOR_Core.CampaignMechanics.CharacterCreation
                     hero.AddKnownLore("LoreOfLife");
                     hero.AddAbility("DrainLife");
                     break;
+                case "lore_of_shadow":
+                    hero.AddKnownLore("LoreOfShadow");
+                    hero.AddAbility("ShadowKnives");
+                    break;
             }
         }
 

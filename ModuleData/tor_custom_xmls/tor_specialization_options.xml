@@ -123,10 +123,27 @@
 										Seeding the world with metals and ore
 										The inscrutable enigma of matter to unlock
 										On the golden doors of knowledge forevermore knock
-										
+
 										Gold Wizards, or Alchemists, are masters of the Lore of Metal and deal with practical aspects of magic such as metallurgy, chemistry, alchemy, or even herbalism. Indeed, to be a Metal Wizard is to pursue logic and rationality above all. This focus on earthly matters is what elevated the Golden Order as the richest of all Imperial Colleges. However, more envious or suspicious minds often accuse Alchemists of turning lead into gold.</Description>
 		<PositiveEffect>{=tor_lore_metal_positive}</PositiveEffect>
 		<NegativeEffect>{=tor_lore_metal_negative}</NegativeEffect>
+		<SkillsToIncrease>
+			<string></string>
+			<string></string>
+		</SkillsToIncrease>
+		<AttributeToIncrease></AttributeToIncrease>
+	</SpecializationOption>
+
+	<SpecializationOption Id="lore_of_shadow" ProfessionRequirement="option_3_empire_magister_apprentice" EquipmentSetId="tor_cc_magister_apprentice_death_4" IconSprite="ulgu">
+		<Name>{=tor_lore_shadow_name}Ulgu, the Grey Wind</Name>
+		<Description>{=tor_lore_shadow_desc}Mist and shadow, veil and ruse
+										What eye sees, the mind may lose
+										Cloaked in doubt, one foot untrue
+										The Grey Wind shrouds the path from view
+
+										Grey Wizards, called Shadowmancers, study the furtive Wind of Ulgu — the magic of illusion, misdirection and hidden movement. Masters of the Grey College walk unseen through the courts of the Empire and the battlefields of the Old World alike, weaving shrouds of shadow and drawing daggers of condensed gloom from thin air. More than any other College, Grey Magisters are trusted with the quiet work the Empire cannot admit to doing.</Description>
+		<PositiveEffect>{=tor_lore_shadow_positive}</PositiveEffect>
+		<NegativeEffect>{=tor_lore_shadow_negative}</NegativeEffect>
 		<SkillsToIncrease>
 			<string></string>
 			<string></string>
