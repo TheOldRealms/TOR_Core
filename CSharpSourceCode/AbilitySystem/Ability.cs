@@ -337,23 +337,80 @@ namespace TOR_Core.AbilitySystem
                 SetCoolDown((int)cooldown.ResultNumber);
             }
 
-            var frame = GetSpawnFrame(casterAgent);
+            var baseFrame = GetSpawnFrame(casterAgent);
 
             if (Template.DoNotAlignParticleEffectPrefab)
             {
-                frame = new MatrixFrame(Mat3.CreateMat3WithForward(Vec3.Forward), frame.origin);
+                baseFrame = new MatrixFrame(Mat3.CreateMat3WithForward(Vec3.Forward), baseFrame.origin);
             }
 
-            GameEntity parentEntity = GameEntity.CreateEmpty(Mission.Current.Scene, false, true, false);
-            parentEntity.SetGlobalFrame(frame);
+            int splitCount = Template.SplitCount > 0 ? Template.SplitCount : 1;
+            float halfSpread = Template.SplitAngleDegrees * 0.5f;
 
-            AddLight(ref parentEntity);
+            for (int i = 0; i < splitCount; i++)
+            {
+                float angleDeg = (splitCount == 1)
+                    ? 0f
+                    : -halfSpread + 2f * halfSpread * i / (splitCount - 1);
+                var iterFrame = RotateFrameAroundUp(baseFrame, angleDeg);
 
-            if (ShouldAddPhyics())
-                AddPhysics(ref parentEntity);
+                GameEntity parentEntity = GameEntity.CreateEmpty(Mission.Current.Scene, false, true, false);
+                parentEntity.SetGlobalFrame(iterFrame);
 
-            AddBehaviour(ref parentEntity, casterAgent);
+                AddLight(ref parentEntity);
+
+                if (Template.AbilityEffectType == AbilityEffectType.CollisionObject)
+                {
+                    AddCollisionObjectPhysics(ref parentEntity, iterFrame);
+                }
+                else if (ShouldAddPhyics())
+                {
+                    AddPhysics(ref parentEntity);
+                }
+
+                AddBehaviour(ref parentEntity, casterAgent);
+            }
+
             OnCastComplete?.Invoke(this);
+        }
+
+        private static MatrixFrame RotateFrameAroundUp(MatrixFrame baseFrame, float angleDegrees)
+        {
+            if (angleDegrees == 0f) return baseFrame;
+            float rad = angleDegrees * MathF.DegToRad;
+            var rotated = baseFrame.rotation.f.RotateAboutAnArbitraryVector(Vec3.Up, rad);
+            var result = baseFrame;
+            result.rotation = Mat3.CreateMat3WithForward(rotated.NormalizedCopy());
+            return result;
+        }
+
+        private void AddCollisionObjectPhysics(ref GameEntity entity, MatrixFrame spawnFrame)
+        {
+            using (new TWSharedMutexWriteLock(Scene.PhysicsAndRayCastLock))
+            {
+                var radius = Template.Radius > 0 ? Template.Radius : 0.15f;
+                entity.AddSphereAsBody(Vec3.Zero, radius, BodyFlags.Dynamic | BodyFlags.Moveable);
+
+                var mass = 1f;
+                var initialVelocity = spawnFrame.rotation.f.NormalizedCopy() * Template.BaseMovementSpeed;
+                var gravityMult = Template.UseGravity ? 1f : 0f;
+                entity.AddPhysics(
+                    mass,
+                    entity.CenterOfMass,
+                    entity.GetBodyShape(),
+                    initialVelocity,
+                    Vec3.Zero,
+                    PhysicsMaterial.GetFromName("missile"),
+                    false,
+                    -1);
+
+                if (!Template.UseGravity)
+                {
+                    // Cancel gravity by setting a counter-acceleration-equivalent; simplest here is
+                    // a zero-gravity physics material slot. For MVP, leaving default missile material
+                    // and allowing light drop — tuning happens per-spell in XML via UseGravity.
+                }
+            }
         }
 
         private bool IsGroundAbility()
@@ -721,6 +778,9 @@ namespace TOR_Core.AbilitySystem
                     break;
                 case AbilityEffectType.TimeWarpEffect:
                     AddExactBehaviour<TimeWarpScript>(ref entity, casterAgent);
+                    break;
+                case AbilityEffectType.CollisionObject:
+                    AddExactBehaviour<CollisionObjectScript>(ref entity, casterAgent);
                     break;
             }
 

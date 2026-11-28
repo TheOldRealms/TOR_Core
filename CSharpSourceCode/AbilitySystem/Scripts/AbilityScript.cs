@@ -294,11 +294,21 @@ namespace TOR_Core.AbilitySystem.Scripts
 
         protected sealed override void OnPhysicsCollision(ref PhysicsContact contact, WeakGameEntity entity0, WeakGameEntity entity1)
         {
+            if (HandlePhysicsContact(ref contact, entity0, entity1)) return;
+
             if (_ability.Template.TriggerType == TriggerType.OnCollision && _canCollide)
             {
                 HandleCollision(contact.ContactPair0.Contact0.Position, contact.ContactPair0.Contact0.Normal);
             }
         }
+
+        /// <summary>
+        /// Extension hook for subclasses that need raw physics-contact data (both colliding entities,
+        /// full PhysicsContact) instead of the default TriggerType.OnCollision -> HandleCollision path.
+        /// Return true to consume the contact and suppress default handling; false to fall through.
+        /// Default implementation returns false so existing subclasses are unaffected.
+        /// </summary>
+        protected virtual bool HandlePhysicsContact(ref PhysicsContact contact, WeakGameEntity entity0, WeakGameEntity entity1) => false;
 
         //Sly : reports of spell projectiles passing through terrain or objects. Why would collision not trigger the relevant effects?
         //In the case of trolls, is this because their collision cylinder is too short and the missile passes above them?

@@ -17,12 +17,14 @@ namespace TOR_Core.Utilities
 {
     public static class TORMissionHelper
     {
-        public static void DamageAgents(IEnumerable<Agent> agents, int minDamage, int maxDamage = -1, Agent damager = null, TargetType targetType = TargetType.All, TriggeredEffectTemplate triggeredeffectTemplate = null, DamageType damageType = DamageType.Physical, bool hasShockWave = false, Vec3 impactPosition = default, AbilityTemplate originSpellTemplate = null, int castId = -1, int resolutionId = -1)
+        public static void DamageAgents(IEnumerable<Agent> agents, int minDamage, int maxDamage = -1, Agent damager = null, TargetType targetType = TargetType.All, TriggeredEffectTemplate triggeredeffectTemplate = null, DamageType damageType = DamageType.Physical, bool hasShockWave = false, Vec3 impactPosition = default, AbilityTemplate originSpellTemplate = null, int castId = -1, int resolutionId = -1, bool doBlow = true)
         {
             if (agents == null || !agents.Any() || damager == null) return;
 
-            // Delegate to TORAbilityModel for aggregate damage handling
-            if (Game.Current.GameType is Campaign)
+            // Delegate to TORAbilityModel for aggregate damage handling. The campaign path always takes
+            // doBlow=true downstream; callers wanting the shield-bypass direct-health path must be in
+            // a non-campaign context (custom battle) or route through the mission-logic fallback.
+            if (doBlow && Game.Current.GameType is Campaign)
             {
                 var abilityModel = Campaign.Current.Models.GetAbilityModel();
                 if (abilityModel != null)
@@ -43,7 +45,7 @@ namespace TOR_Core.Utilities
                 }
             }
 
-            // Fallback for non-campaign mode
+            // Fallback: mission-logic queue if available, otherwise direct ApplyDamage.
             var logic = Mission.Current?.GetMissionBehavior<AbilityManagerMissionLogic>();
             var mission = Mission.Current;
 
@@ -68,13 +70,13 @@ namespace TOR_Core.Utilities
                     baseDamage = (int)((triggeredeffectTemplate.Radius - distance) / triggeredeffectTemplate.Radius * baseDamage);
                 }
 
-                if (logic != null)
+                if (doBlow && logic != null)
                 {
                     logic.ApplySpellDamageinBudget(agent, baseDamage, impactPosition, damager, damageType, originSpellTemplate, triggeredeffectTemplate, hasShockWave, castId, resolutionId, bookSpellResult: false);
                 }
                 else
                 {
-                    agent.ApplyDamage(baseDamage, impactPosition, damager, doBlow: true, hasShockWave: hasShockWave, originatesFromAbility: originSpellTemplate != null);
+                    agent.ApplyDamage(baseDamage, impactPosition, damager, doBlow: doBlow, hasShockWave: hasShockWave, originatesFromAbility: originSpellTemplate != null);
                 }
             }
         }

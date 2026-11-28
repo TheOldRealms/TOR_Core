@@ -426,6 +426,8 @@
   <string id="tor_spell_stat_name_high" text="{=str_tor_spell_stat_name_high}High Magic" />
   <string id="tor_spell_stat_name_dark" text="{=str_tor_spell_stat_name_dark}Dark Magic" />
   <string id="tor_spell_stat_name_shadow" text="{=str_tor_spell_stat_name_shadow}Lore of Shadow" />
+  <string id="shadow_knives_label_str" text="{=shadow_knives_label_str}Shadow Knives" />
+  <string id="shadow_knives_description_str" text="{=shadow_knives_description_str}Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage." />
   <string id="tor_spell_stat_name_big_waaagh" text="{=str_tor_spell_stat_name_big_waaagh}Da Big WAAAGH!" />
 
   <!-- Spells -->

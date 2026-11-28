@@ -115,6 +115,10 @@ namespace TOR_Core.AbilitySystem
         public bool DoNotAlignParticleEffectPrefab { get; set; } = false;
         [XmlAttribute]
         public bool UseGravity { get; set; } = false;
+        [XmlAttribute]
+        public int SplitCount { get; set; } = 1;
+        [XmlAttribute]
+        public float SplitAngleDegrees { get; set; } = 0f;
         [XmlElement]
         public SeekerParameters SeekerParameters { get; set; } = null;
         [XmlIgnore]
@@ -245,7 +249,9 @@ namespace TOR_Core.AbilitySystem
                 ShouldRotateVisuals = ShouldRotateVisuals,
                 VisualsRotationVelocity = VisualsRotationVelocity,
                 ScaleVariable1 = ScaleVariable1,
-                UseGravity = UseGravity
+                UseGravity = UseGravity,
+                SplitCount = SplitCount,
+                SplitAngleDegrees = SplitAngleDegrees
             };
         }
     }
