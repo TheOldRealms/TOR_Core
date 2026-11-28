@@ -426,6 +426,9 @@
   <string id="tor_spell_stat_name_high" text="{=str_tor_spell_stat_name_high}High Magic" />
   <string id="tor_spell_stat_name_dark" text="{=str_tor_spell_stat_name_dark}Dark Magic" />
   <string id="tor_spell_stat_name_shadow" text="{=str_tor_spell_stat_name_shadow}Lore of Shadow" />
+  <string id="illusionary_enemy_label_str" text="{=illusionary_enemy_label_str}Illusionary Enemy" />
+  <string id="illusionary_enemy_description_str" text="{=illusionary_enemy_description_str}[TODO] Weaves a shadow-double of the caster at the target spot. The decoy mirrors the caster's appearance, draws enemy attention, and fades after 20 seconds or if the caster falls." />
+  <string id="str_tor_decoy_illusion" text="{=str_tor_decoy_illusion}[TODO] Illusionary Decoy" />
   <string id="shadow_knives_label_str" text="{=shadow_knives_label_str}Shadow Knives" />
   <string id="shadow_knives_description_str" text="{=shadow_knives_description_str}[TODO] Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage." />
   <string id="tor_lore_shadow_name" text="{=tor_lore_shadow_name}Ulgu, the Grey Wind" />

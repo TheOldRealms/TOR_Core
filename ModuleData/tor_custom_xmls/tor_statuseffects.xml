@@ -3151,4 +3151,21 @@
 		type="AttackSpeedManipulation"
 		damage_type="Physical">
 	</StatusEffectTemplate>
+
+	<!-- Lore of Shadow / Illusionary Enemy decoy wrap. Pattern cribbed from
+		 aura_of_lady_magic (damsel ward): the temporary_attribute makes the
+		 decoy bleed-free for the duration; the particle layers a shadowy
+		 cue so the decoy reads as "something off" even before engagement.
+		 Applied by IllusionaryEnemyScript post-spawn, duration locked to
+		 the spell's lifetime cap (currently 20s). -->
+	<StatusEffectTemplate
+		id="illusion_shroud"
+		particle_id="breath_of_darkness"
+		particle_intensity="Low"
+		do_not_attach_to_agent_skeleton="true"
+		base_effect_value="0"
+		type="Resistance"
+		damage_type="Physical">
+		<temporary_attribute>ClearBloodBurst</temporary_attribute>
+	</StatusEffectTemplate>
 </StatusEffects>

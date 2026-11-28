@@ -27,7 +27,8 @@ namespace TOR_Core.AbilitySystem
         TimeWarpEffect,
         CareerAbilityEffect,
         TacticalReposition,
-        CollisionObject
+        CollisionObject,
+        IllusionarySummon
     }
 
     public enum AbilityTargetType

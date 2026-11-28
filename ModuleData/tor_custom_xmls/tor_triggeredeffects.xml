@@ -722,6 +722,27 @@
                              TargetType="All"
                              DamageVariance="0.1"
                              ScriptNameToTrigger="none" />
+    <!-- Illusionary Enemy decoy. Carries the summon data (troop, count, lifecycle
+         flags) that IllusionaryEnemyScript reads from Ability.Template.
+         AssociatedTriggeredEffectTemplates. ScriptNameToTrigger is intentionally
+         "none" because the IllusionarySummon dispatch invokes the script
+         directly in Ability.AddBehaviour; this template is a data carrier,
+         not a TriggerEffects target. -->
+    <TriggeredEffectTemplate StringID="illusion_summon"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             DamageAmount="0"
+                             Radius="1"
+                             HasShockWave="false"
+                             TargetType="All"
+                             DamageVariance="0"
+                             TroopIdToSummon="tor_decoy_illusion"
+                             NumberToSummon="1"
+                             FadeSummonOnDeath="true"
+                             SummonStatusEffectId="illusion_shroud"
+                             ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="shadow_knives_impact"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="blood_explosion"

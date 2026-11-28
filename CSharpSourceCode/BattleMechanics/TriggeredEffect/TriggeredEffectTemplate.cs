@@ -42,6 +42,10 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
         public string TroopIdToSummon { get; set; } = "none";
         [XmlAttribute]
         public int NumberToSummon { get; set; } = 0;
+        [XmlAttribute]
+        public bool FadeSummonOnDeath { get; set; } = false;
+        [XmlAttribute]
+        public string SummonStatusEffectId { get; set; } = "";
         [XmlElement("ImbuedStatusEffect")]
         public List<string> ImbuedStatusEffects { get; set; } = new List<string>();
         [XmlIgnore]
@@ -66,7 +70,9 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
                 ScriptNameToTrigger = ScriptNameToTrigger,
                 SpawnPrefabName = SpawnPrefabName,
                 TroopIdToSummon = TroopIdToSummon,
-                NumberToSummon = NumberToSummon
+                NumberToSummon = NumberToSummon,
+                FadeSummonOnDeath = FadeSummonOnDeath,
+                SummonStatusEffectId = SummonStatusEffectId
             };
         }
     }

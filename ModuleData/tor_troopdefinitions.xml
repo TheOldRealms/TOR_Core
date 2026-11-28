@@ -38,6 +38,21 @@
       <EquipmentSet id="tor_empire_state_troop_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
+  <!--
+    Shadow Magic / Illusionary Enemy decoy vessel. Visuals, gender, body
+    properties and equipment are all overridden at spawn time by
+    IllusionaryEnemyScript, copying the caster's loadout. The face template
+    and skill set below are placeholders; the agent never actually renders
+    with them.
+  -->
+  <NPCCharacter id="tor_decoy_illusion" default_group="infantry" level="11" name="{=str_tor_decoy_illusion}[TODO] Illusionary Decoy" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_unitskills_empire_state_troop">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <Equipments>
+      <EquipmentSet id="tor_empire_state_troop_template" />
+    </Equipments>
+  </NPCCharacter>
   <NPCCharacter id="tor_empire_swordsman" default_group="infantry" level="16" name="{=str_tor_empire_swordsman}Empire Swordsman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_unitskills_empire_swordsman" localizationId="str_tor_empire_swordsman">
     <face>
       <face_key_template value="BodyProperty.fighter_empireofman" />
