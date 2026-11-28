@@ -306,7 +306,8 @@
     <Compile Include="CampaignMechanics\Assimilation\RaceFixCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\BountyMaster\BountyMasterCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\AiThinkLod.cs" />
-    <Compile Include="CampaignMechanics\CampaignShadowSettings.cs" />
+    <Compile Include="CampaignMechanics\TORNumericOptionData.cs" />
+    <Compile Include="CampaignMechanics\TORPerformancePreferences.cs" />
     <Compile Include="CampaignMechanics\TORShadowOptionData.cs" />
     <Compile Include="CampaignMechanics\CampaignEventHelpers.cs" />
     <Compile Include="CampaignMechanics\Careers\CareerButtonDialogs.cs" />
@@ -562,6 +563,7 @@
     <Compile Include="Extensions\TeamExtensions.cs" />
     <Compile Include="Extensions\UI\BaseViewModelExtension.cs" />
     <Compile Include="Extensions\UI\CharacterDeveloperVMExtension.cs" />
+    <Compile Include="Extensions\UI\OptionGroupVMExtension.cs" />
     <Compile Include="Extensions\UI\ConversationItemVMExtension.cs" />
     <Compile Include="Extensions\UI\HeroEncyclopediaVMExtension.cs" />
     <Compile Include="Extensions\UI\MainMenu\TORMainMenuLinkLauncher.cs" />

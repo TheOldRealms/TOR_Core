@@ -494,10 +494,6 @@
   <string id="tor_main_menu_recommended_settings_apply_button" text="{=str_tor_main_menu_recommended_settings_apply_button}Apply" />
   <string id="tor_main_menu_recommended_settings_cancel_button" text="{=str_tor_main_menu_recommended_settings_cancel_button}Cancel" />
   <string id="tor_performance_group" text="{=str_tor_performance_group}The Old Realms" />
-  <string id="tor_performance_reduced_shadow_radius_name" text="{=str_tor_performance_reduced_shadow_radius_name}TOR Reduced Campaign Shadow Radius" />
-  <string id="tor_performance_reduced_shadow_radius_desc" text="{=str_tor_performance_reduced_shadow_radius_desc}Campaign map only. Reduces the dynamic shadow cascade radius multiplier from 1.0 to 0.25. Small FPS gain with a subtle visual trade-off. Does not affect battles." />
-  <string id="tor_performance_disable_campaign_shadows_name" text="{=str_tor_performance_disable_campaign_shadows_name}TOR Disable Campaign Shadows" />
-  <string id="tor_performance_disable_campaign_shadows_desc" text="{=str_tor_performance_disable_campaign_shadows_desc}Campaign map only. Turns all campaign-map shadows off. Large FPS gain, but removes visual lighting cues. Does not affect battles." />
 
   <!-- Ink Stories -->
   <string id="tor_ink_end" text="{=str_tor_ink_end}End" />

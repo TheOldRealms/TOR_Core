@@ -6,7 +6,7 @@ namespace TOR_Core.CampaignMechanics
 {
     /// <summary>
     /// <see cref="IBooleanOptionData"/> adapter that backs a vanilla Performance-tab
-    /// toggle with a mod-owned static bool in <see cref="CampaignShadowSettings"/>.
+    /// toggle with a mod-owned static bool in <see cref="TORPerformancePreferences"/>.
     /// </summary>
     /// <remarks>
     /// Vanilla <c>OptionsVM.SetConfig</c> unconditionally casts <see cref="GetOptionType"/>

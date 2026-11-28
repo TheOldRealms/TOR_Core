@@ -19,5 +19,24 @@
 	        text="{=str_tor_str_key_name.TORGameKeyContext_CareerAbilityCast}Career Ability"/>
 	<string id="str_key_description.TORGameKeyContext_CareerAbilityCast"
 	        text="{=str_tor_str_key_description.TORGameKeyContext_CareerAbilityCast}Starting Career ability, like the mistform for the Vampire Counts, or Knightly strike of the Grailknight"/>
-					
+
+	<!-- Options -> Performance synthetic option-type IDs used by TORShadowOptionData / TORNumericOptionData.
+	     Lives here (not tor_strings.xml) because Options can open from the main menu before GameTextManager is ready. -->
+	<string id="str_options_type.90001"
+	        text="{=str_tor_options_type_shadow_radius}Campaign Shadow Radius"/>
+	<string id="str_options_description.90001"
+	        text="{=str_tor_options_description_shadow_radius}Campaign map only. Dynamic shadow cascade radius multiplier. Lower = smaller shadow cascades, higher FPS, subtler visual trade-off. Default 0.25. Vanilla engine default is 1.0. Does not affect battles."/>
+	<string id="str_options_type.90002"
+	        text="{=str_tor_options_type_disable_shadows}Disable Campaign Shadows"/>
+	<string id="str_options_description.90002"
+	        text="{=str_tor_options_description_disable_shadows}Campaign map only. Turns all campaign-map shadows off. Large FPS gain, but removes visual lighting cues. Does not affect battles."/>
+	<string id="str_options_type.90003"
+	        text="{=str_tor_options_type_ai_lod_near}AI LOD Near Radius"/>
+	<string id="str_options_description.90003"
+	        text="{=str_tor_options_description_ai_lod_near}Campaign map AI cutoff: parties and settlements within this radius of the player keep full update cadence. Lower = more aggressive LOD, more FPS, worse AI responsiveness near you. Default 185."/>
+	<string id="str_options_type.90004"
+	        text="{=str_tor_options_type_ai_lod_mid}AI LOD Mid Radius"/>
+	<string id="str_options_description.90004"
+	        text="{=str_tor_options_description_ai_lod_mid}Campaign map AI cutoff: beyond this distance from the player, AI parties and settlements run on a coarser schedule. Lower = more aggressive LOD, more FPS, worse distant-AI responsiveness. Default 300."/>
+
 </strings>

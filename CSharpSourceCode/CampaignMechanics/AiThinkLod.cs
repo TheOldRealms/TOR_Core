@@ -12,25 +12,47 @@ namespace TOR_Core.CampaignMechanics;
 /// that wants to self-gate.
 /// </summary>
 /// <remarks>
-/// Thresholds derived from campaign-map landmarks:
+/// Default thresholds derived from campaign-map landmarks:
 /// <list type="bullet">
-///   <item>Near (≤ 185): Altdorf → Middenheim distance. Player can plausibly see
-///   or interact with entities within this range.</item>
-///   <item>Mid (≤ 300): roughly "a neighbouring kingdom away". Updates still matter
+///   <item>Near (default 185): Altdorf to Middenheim distance. Player can plausibly
+///   see or interact with entities within this range.</item>
+///   <item>Mid (default 300): roughly "a neighbouring kingdom away". Updates still matter
 ///   for background AI consistency.</item>
-///   <item>Far (> 300): distant from the player. Safe to coarsen or skip
+///   <item>Far (beyond Mid): distant from the player. Safe to coarsen or skip
 ///   updates whose output only matters to AI, not visibility.</item>
 /// </list>
+/// Radii are tunable at runtime via Options -> Performance (wired through
+/// <see cref="TORPerformancePreferences"/>). Setters recompute the squared value
+/// so <see cref="FromDistanceSq"/> stays branch-friendly.
 /// No cache: a single <c>DistanceSquared</c> compute per call is already in the
-/// low-nanoseconds range, and a dictionary lookup would be equal or slower.
+/// low-nanoseconds range.
 /// </remarks>
 public static class AiThinkLod
 {
-    public const float NearRadius = 185f;
-    public const float MidRadius = 300f;
+    private static float _nearRadius = TORPerformancePreferences.DefaultAiLodNearRadius;
+    private static float _midRadius = TORPerformancePreferences.DefaultAiLodMidRadius;
+    private static float _nearRadiusSq = TORPerformancePreferences.DefaultAiLodNearRadius * TORPerformancePreferences.DefaultAiLodNearRadius;
+    private static float _midRadiusSq = TORPerformancePreferences.DefaultAiLodMidRadius * TORPerformancePreferences.DefaultAiLodMidRadius;
 
-    private const float NearRadiusSq = NearRadius * NearRadius;
-    private const float MidRadiusSq = MidRadius * MidRadius;
+    public static float NearRadius
+    {
+        get => _nearRadius;
+        set
+        {
+            _nearRadius = value;
+            _nearRadiusSq = value * value;
+        }
+    }
+
+    public static float MidRadius
+    {
+        get => _midRadius;
+        set
+        {
+            _midRadius = value;
+            _midRadiusSq = value * value;
+        }
+    }
 
     public enum Tier
     {
@@ -78,8 +100,8 @@ public static class AiThinkLod
 
     private static Tier FromDistanceSq(float distSq)
     {
-        if (distSq < NearRadiusSq) return Tier.Near;
-        if (distSq < MidRadiusSq) return Tier.Mid;
+        if (distSq < _nearRadiusSq) return Tier.Near;
+        if (distSq < _midRadiusSq) return Tier.Mid;
         return Tier.Far;
     }
 }
