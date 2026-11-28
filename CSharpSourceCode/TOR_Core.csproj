@@ -306,6 +306,8 @@
     <Compile Include="CampaignMechanics\Assimilation\RaceFixCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\BountyMaster\BountyMasterCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\AiThinkLod.cs" />
+    <Compile Include="CampaignMechanics\CampaignShadowSettings.cs" />
+    <Compile Include="CampaignMechanics\TORShadowOptionData.cs" />
     <Compile Include="CampaignMechanics\CampaignEventHelpers.cs" />
     <Compile Include="CampaignMechanics\Careers\CareerButtonDialogs.cs" />
     <Compile Include="CampaignMechanics\Careers\CareerDialogOptionsCampaignBehavior.cs" />
@@ -634,6 +636,7 @@
     <Compile Include="HarmonyPatches\NegotiatorEscapePatch.cs" />
     <Compile Include="HarmonyPatches\NotablesCampaignBehaviorPatches.cs" />
     <Compile Include="HarmonyPatches\ObjectManagerPatches.cs" />
+    <Compile Include="HarmonyPatches\OptionsPerformanceTabPatch.cs" />
     <Compile Include="HarmonyPatches\PartyScreenPerformancePatches.cs" />
     <Compile Include="HarmonyPatches\PerkResetRelatedPatch.cs" />
     <Compile Include="HarmonyPatches\RaceFixPatches.cs" />
