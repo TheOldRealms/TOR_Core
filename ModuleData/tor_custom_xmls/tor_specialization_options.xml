@@ -135,13 +135,13 @@
 	</SpecializationOption>
 
 	<SpecializationOption Id="lore_of_shadow" ProfessionRequirement="option_3_empire_magister_apprentice" EquipmentSetId="tor_cc_magister_apprentice_death_4" IconSprite="ulgu">
-		<Name>{=tor_lore_shadow_name}Ulgu, the Grey Wind</Name>
-		<Description>{=tor_lore_shadow_desc}Mist and shadow, veil and ruse
+		<Name>{=tor_lore_shadow_name}[TODO] Ulgu, the Grey Wind</Name>
+		<Description>{=tor_lore_shadow_desc}[TODO] Mist and shadow, veil and ruse
 										What eye sees, the mind may lose
 										Cloaked in doubt, one foot untrue
 										The Grey Wind shrouds the path from view
 
-										Grey Wizards, called Shadowmancers, study the furtive Wind of Ulgu — the magic of illusion, misdirection and hidden movement. Masters of the Grey College walk unseen through the courts of the Empire and the battlefields of the Old World alike, weaving shrouds of shadow and drawing daggers of condensed gloom from thin air. More than any other College, Grey Magisters are trusted with the quiet work the Empire cannot admit to doing.</Description>
+										Grey Wizards, called Shadowmancers, study the furtive Wind of Ulgu, the magic of illusion, misdirection and hidden movement. Masters of the Grey College walk unseen through the courts of the Empire and the battlefields of the Old World alike, weaving shrouds of shadow and drawing daggers of condensed gloom from thin air. More than any other College, Grey Magisters are trusted with the quiet work the Empire cannot admit to doing.</Description>
 		<PositiveEffect>{=tor_lore_shadow_positive}</PositiveEffect>
 		<NegativeEffect>{=tor_lore_shadow_negative}</NegativeEffect>
 		<SkillsToIncrease>

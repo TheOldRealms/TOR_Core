@@ -427,9 +427,9 @@
   <string id="tor_spell_stat_name_dark" text="{=str_tor_spell_stat_name_dark}Dark Magic" />
   <string id="tor_spell_stat_name_shadow" text="{=str_tor_spell_stat_name_shadow}Lore of Shadow" />
   <string id="shadow_knives_label_str" text="{=shadow_knives_label_str}Shadow Knives" />
-  <string id="shadow_knives_description_str" text="{=shadow_knives_description_str}Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage." />
+  <string id="shadow_knives_description_str" text="{=shadow_knives_description_str}[TODO] Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage." />
   <string id="tor_lore_shadow_name" text="{=tor_lore_shadow_name}Ulgu, the Grey Wind" />
-  <string id="tor_lore_shadow_desc" text="{=tor_lore_shadow_desc}Mist and shadow, veil and ruse&#10;What eye sees, the mind may lose&#10;Cloaked in doubt, one foot untrue&#10;The Grey Wind shrouds the path from view&#10;&#10;Grey Wizards, called Shadowmancers, study the furtive Wind of Ulgu — the magic of illusion, misdirection and hidden movement. Masters of the Grey College walk unseen through the courts of the Empire and the battlefields of the Old World alike, weaving shrouds of shadow and drawing daggers of condensed gloom from thin air. More than any other College, Grey Magisters are trusted with the quiet work the Empire cannot admit to doing." />
+  <string id="tor_lore_shadow_desc" text="{=tor_lore_shadow_desc}[TODO] Mist and shadow, veil and ruse&#10;What eye sees, the mind may lose&#10;Cloaked in doubt, one foot untrue&#10;The Grey Wind shrouds the path from view&#10;&#10;Grey Wizards, called Shadowmancers, study the furtive Wind of Ulgu, the magic of illusion, misdirection and hidden movement. Masters of the Grey College walk unseen through the courts of the Empire and the battlefields of the Old World alike, weaving shrouds of shadow and drawing daggers of condensed gloom from thin air. More than any other College, Grey Magisters are trusted with the quiet work the Empire cannot admit to doing." />
   <string id="tor_spell_stat_name_big_waaagh" text="{=str_tor_spell_stat_name_big_waaagh}Da Big WAAAGH!" />
 
   <!-- Spells -->

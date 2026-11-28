@@ -3239,7 +3239,7 @@
                      SplitCount="5"
                      SplitAngleDegrees="25"
                      BelongsToLoreID="LoreOfShadow"
-                     TooltipDescription="{=shadow_knives_description_str}Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage.">
+                     TooltipDescription="{=shadow_knives_description_str}[TODO] Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage.">
         <TriggeredEffect>shadow_knives_impact</TriggeredEffect>
     </AbilityTemplate>
     <AbilityTemplate StringID="AmberSpear"
