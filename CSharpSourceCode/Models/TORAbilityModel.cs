@@ -812,7 +812,7 @@ namespace TOR_Core.Models
                 return true;
             }
 
-            return !loreObject.DisabledForCultures.Contains(hero.Culture.StringId);
+            return loreObject.AllowedForCultures.Contains(hero.Culture.StringId);
         }
 
         /// <summary>

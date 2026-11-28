@@ -403,7 +403,7 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
                 //OnPerkPicked occurs before hero info is created so we verify manually after its creation
                 if (hero.IsSpellCaster())
                 {
-                    if (!LoreObject.GetLore("MinorMagic").DisabledForCultures.Contains(hero.Culture.StringId))
+                    if (LoreObject.GetLore("MinorMagic").AllowedForCultures.Contains(hero.Culture.StringId))
                     {
                         hero.AddKnownLore("MinorMagic");
                     }

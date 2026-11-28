@@ -243,7 +243,7 @@ namespace TOR_Core.CampaignMechanics.SpellTrainers
             foreach (var item in LoreObject.GetAll())
             {
                 if (item.StringId != "MinorMagic" &&
-                    !item.DisabledForCultures.Contains(partnerCulture) &&
+                    item.AllowedForCultures.Contains(partnerCulture) &&
                     !info.HasKnownLore(item.StringId) &&
                     !(item.IsRestrictedToVampires && !Hero.MainHero.IsVampire())) possibleLores.Add(item);
             }

@@ -172,7 +172,7 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             {
                 var list = new List<InquiryElement>();
                 var additionalLores = LoreObject.GetAll()
-                    .WhereQ(x => !x.DisabledForCultures.Contains(TORConstants.Cultures.ASRAI))
+                    .WhereQ(x => x.AllowedForCultures.Contains(TORConstants.Cultures.ASRAI))
                     .WhereQ(x => x.StringId != "DarkMagic" && x.StringId != "HighMagic")
                     .ToList();
                 foreach (var item in additionalLores)
