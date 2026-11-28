@@ -229,7 +229,8 @@ namespace TOR_Core.Extensions
             return IsAmmoItem(itemObject) && itemObject.WeaponComponent.PrimaryWeapon.WeaponFlags.HasAnyFlag(WeaponFlags.AffectsArea | WeaponFlags.AffectsAreaBig);
         }
 
-        //Sly : this should be used by a gunpowder perk but the code is currently missing.
+        // Temporarily preserved (Issue #52 wired BulletProof in TORAgentApplyDamageModel.ApplyDamageReductions):
+        // //Sly : this should be used by a gunpowder perk but the code is currently missing.
         /// <summary>
         /// True if the the item is a simple projectile shot from a ranged weapon, and has no AffectArea flag.
         /// </summary>

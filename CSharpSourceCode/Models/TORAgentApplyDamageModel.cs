@@ -361,6 +361,55 @@ namespace TOR_Core.Models
             return value;
         }
 
+        public override float ApplyDamageAmplifications(
+            in AttackInformation attackInformation,
+            in AttackCollisionData collisionData,
+            float baseDamage)
+        {
+            var amplifiedDamage = base.ApplyDamageAmplifications(attackInformation, collisionData, baseDamage);
+            var attacker = (attackInformation.IsAttackerAgentMount
+                ? attackInformation.AttackerRiderAgentCharacter
+                : attackInformation.AttackerAgentCharacter) as CharacterObject;
+            var defender = (attackInformation.IsVictimAgentMount
+                ? attackInformation.VictimRiderAgentCharacter
+                : attackInformation.VictimAgentCharacter) as CharacterObject;
+            var weapon = attackInformation.AttackerWeapon;
+
+            if (attacker == null || defender == null || weapon.IsEmpty || weapon.Item == null)
+            {
+                return amplifiedDamage;
+            }
+
+            var resultDamage = new ExplainedNumber(amplifiedDamage);
+
+            if (attacker.GetPerkValue(TORPerks.GunPowder.CloseQuarters) &&
+                weapon.CurrentUsageItem?.WeaponClass == WeaponClass.Cartridge)
+            {
+                var shotLength = (collisionData.CollisionGlobalPosition - collisionData.MissileStartingPosition).Length;
+                if (shotLength <= 7f)
+                {
+                    PerkHelper.AddPerkBonusForCharacter(
+                        TORPerks.GunPowder.CloseQuarters,
+                        attacker,
+                        true,
+                        ref resultDamage,
+                        attackInformation.AttackerBattleEnvironment);
+                }
+            }
+            else if (weapon.Item.StringId.Contains("longrifle") &&
+                attacker.GetPerkValue(TORPerks.GunPowder.DeadEye))
+            {
+                PerkHelper.AddPerkBonusForCharacter(
+                    TORPerks.GunPowder.DeadEye,
+                    attacker,
+                    true,
+                    ref resultDamage,
+                    attackInformation.AttackerBattleEnvironment);
+            }
+
+            return resultDamage.ResultNumber;
+        }
+
         public override float ApplyDamageReductions(
             in AttackInformation attackInformation,
             in AttackCollisionData collisionData,
@@ -376,6 +425,61 @@ namespace TOR_Core.Models
             if (victimAgent == null || !victimAgent.IsHuman)
             {
                 return reducedDamage;
+            }
+
+            var weapon = attackInformation.AttackerWeapon;
+            if (!weapon.IsEmpty && weapon.Item != null)
+            {
+                var defender = (attackInformation.IsVictimAgentMount
+                    ? attackInformation.VictimRiderAgentCharacter
+                    : attackInformation.VictimAgentCharacter) as CharacterObject;
+                var defenderCaptain = attackInformation.VictimCaptainCharacter as CharacterObject;
+                var reductionResult = new ExplainedNumber(reducedDamage);
+
+                if (weapon.Item.IsSmallArmsAmmunition())
+                {
+                    if (defender != null && defender.GetPerkValue(TORPerks.GunPowder.BulletProof))
+                    {
+                        PerkHelper.AddPerkBonusForCharacter(
+                            TORPerks.GunPowder.BulletProof,
+                            defender,
+                            true,
+                            ref reductionResult,
+                            victimAgent.CurrentBattleEnvironment);
+                    }
+
+                    if (defenderCaptain != null && defenderCaptain.GetPerkValue(TORPerks.GunPowder.BulletProof))
+                    {
+                        PerkHelper.AddPerkBonusFromCaptain(
+                            TORPerks.GunPowder.BulletProof,
+                            defenderCaptain,
+                            ref reductionResult,
+                            victimAgent.CurrentBattleEnvironment);
+                    }
+                }
+                else if (weapon.Item.IsExplosiveAmmunition())
+                {
+                    if (defender != null && defender.GetPerkValue(TORPerks.GunPowder.BombingSuit))
+                    {
+                        PerkHelper.AddPerkBonusForCharacter(
+                            TORPerks.GunPowder.BombingSuit,
+                            defender,
+                            true,
+                            ref reductionResult,
+                            victimAgent.CurrentBattleEnvironment);
+                    }
+
+                    if (defenderCaptain != null && defenderCaptain.GetPerkValue(TORPerks.GunPowder.BombingSuit))
+                    {
+                        PerkHelper.AddPerkBonusFromCaptain(
+                            TORPerks.GunPowder.BombingSuit,
+                            defenderCaptain,
+                            ref reductionResult,
+                            victimAgent.CurrentBattleEnvironment);
+                    }
+                }
+
+                reducedDamage = reductionResult.ResultNumber;
             }
 
             var rangedDamageReduction = victimAgent.GetBulwarkRangedDamageReduction();
