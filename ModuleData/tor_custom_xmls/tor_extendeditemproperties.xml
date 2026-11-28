@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ArrayOfExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_neutral_head_helm_001" RaceLock="human">
     <ItemTraits />
@@ -1623,22 +1623,22 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_gor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>  
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_001" RaceLock="gor2">
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_gor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_002" RaceLock="gor2">
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_003" RaceLock="gor2">
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_002" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties>   
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_003" RaceLock="gor2">
+    <ItemTraits />
+    <Description />
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_truegor_shoulderpads_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
@@ -1646,7 +1646,7 @@
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_truegor_shoulderpads_002" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties>   
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_truegor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
@@ -1654,19 +1654,19 @@
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_truegor_002" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties>   
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_truegor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties> 
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_truegor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties>    
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_young_gor" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties> 
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_young_gor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
@@ -1674,11 +1674,11 @@
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_young_gor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties> 
-    <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_young_gor_001" RaceLock="gor2">
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_young_gor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties> 
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_helmet_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
@@ -1762,7 +1762,7 @@
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_slaangor_hood_003" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties>  
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_slaangor_shoulderpads_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
@@ -7548,8 +7548,51 @@
     </ItemTraits>
     <Description />
   </ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_bretonnian_lost_sons_trident_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_lance_lost_sons_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_we_weapon_orion_spear"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_bret_weapon_mace_fish_hook_flail"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_vc_ghoul_1h_mace_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_vc_ghoul_1h_mace_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_empire_weapon_axe_kotww_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_greatsword_knight_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="cygor_boulder"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_greenskin_bow_003_copy"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-  <!-- Right-Hand Attack Claw: Hides ONLY Right Hand (gor_hands_v2) and renders forearm-skinned claw mesh -->
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_lost_sons_trident_001">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_lance_lost_sons_001">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_we_weapon_orion_spear">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_bret_weapon_mace_fish_hook_flail">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_vc_ghoul_1h_mace_001">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_vc_ghoul_1h_mace_002">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_weapon_axe_kotww_001">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_greatsword_knight_001">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="cygor_boulder">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_weapon_slaangor_claw_001" RaceLock="gor2">
     <HideHand>Right</HideHand>
     <ForearmMesh>slaangor_claw_forearm_mesh</ForearmMesh>
@@ -7566,4 +7609,271 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_flagellant_004" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_flagellant_005" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_flagellant_006" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_knight_generic_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_knight_generic_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_knight_generic_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_head_helm_knight_generic_004" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_hallow_helm_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_nurgle_mutant_helm_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_head_helm_kotr_005" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_007" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_006" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_005" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_004" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_head_helm_lost_sons_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_head_fay_enchantress" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_head_herrimault_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_001" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_009" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_002" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_003" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_004" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_005" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_006" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_007" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_006" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_008" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_004" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_008" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_007" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_009" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_007" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_008" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_009" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_010" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_011" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_011" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_007" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_011" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_011" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_012" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_012" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_012" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_008" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_012" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_013" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_013" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_013" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_009" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_014" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_015" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_015" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_015" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_011" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_shoulder_hood_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_shoulder_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_1" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_2" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_3" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_4" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_5" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_6" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_7" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_8" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_9" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_10" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_11" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_12" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_13" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_14" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_15" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_16" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_17" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_18" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_19" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_20" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_21" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_skeleton_22" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_1" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_2" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_3" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_4" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_5" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_6" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_7" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_8" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_9" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_10" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_11" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_12" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_13" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_head_helm_ushabti_14" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_shoulder_pauldron_knight_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_shoulder_pauldron_knight_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_hallow_shoulder_01" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_shoulder_pauldron_lost_sons_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_001" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_002" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_003" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_005" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_013" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_014" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_014" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_014" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_010" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_1" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_2" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_3" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_4" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_5" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_6" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_7" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_shoulder_armor_ushabti_8" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_body_armor_knight_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_005" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_006" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_007" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_008" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_009" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_010" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_011" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_012" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_013" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_014" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_015" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_016" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_017" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_018" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_flagellant_armor_019" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_hallow_body_armor_01" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_body_armour_lost_sons" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_body_armor_fay_enchantress" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_001" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_002" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_003" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_004" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_005" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_arm_bracers_flagellant_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_arm_bracers_flagellant_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_ushabti_002" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_ushabti_001" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_22" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_21" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_20" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_19" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_18" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_17" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_16" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_15" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_14" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_13" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_12" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_11" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_10" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_9" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_8" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_7" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_6" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_5" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_4" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_3" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_2" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_body_armor_skeleton_1" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_arm_gauntlet_knight_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_arm_gauntlet_lost_sons" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_001" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_002" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_003" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_004" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_006" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_008" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_arms_gloves_009" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_body_armor_010" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_head_helmet_010" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_010" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_shoulders_pauldrons_006" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_004" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_005" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_006" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_007" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_008" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_009" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_010" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_011" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_arm_bracers_witchelf_012" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_empire_leg_boots_greatsword_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_008" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_007" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_006" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_005" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_004" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_003" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_002" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_ushabti_001" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_022" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_021" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_020" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_019" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_018" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_017" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_016" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_015" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_014" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_013" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_012" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_011" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_010" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_009" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_008" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_007" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_006" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_005" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_004" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_003" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_002" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_001" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_leg_boots_lost_sons" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_001" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_002" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_003" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_004" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_005" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_006" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_007" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_008" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_009" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_010" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_011" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_012" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_leg_boots_001" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_leg_boots_002" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_leg_boots_003" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_004" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_005" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_006" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_legs_boots_007" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_ushabti_004" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_ushabti_003" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_ushabti_002" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_ushabti_001" RaceLock="ushabti" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_022" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_021" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_020" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_019" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_018" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_017" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_016" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_015" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_014" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_013" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_012" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_010" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_011" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_009" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_008" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_007" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_006" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_005" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_004" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_003" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_002" RaceLock="tk_skeleton" />
+  <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_001" RaceLock="tk_skeleton" />
 </ArrayOfExtendedItemObjectProperties>
