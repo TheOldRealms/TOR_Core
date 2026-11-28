@@ -393,7 +393,6 @@ namespace TOR_Core.AbilitySystem
 
                 var mass = 1f;
                 var initialVelocity = spawnFrame.rotation.f.NormalizedCopy() * Template.BaseMovementSpeed;
-                var gravityMult = Template.UseGravity ? 1f : 0f;
                 entity.AddPhysics(
                     mass,
                     entity.CenterOfMass,
@@ -406,9 +405,7 @@ namespace TOR_Core.AbilitySystem
 
                 if (!Template.UseGravity)
                 {
-                    // Cancel gravity by setting a counter-acceleration-equivalent; simplest here is
-                    // a zero-gravity physics material slot. For MVP, leaving default missile material
-                    // and allowing light drop — tuning happens per-spell in XML via UseGravity.
+                    entity.DisableGravity();
                 }
             }
         }

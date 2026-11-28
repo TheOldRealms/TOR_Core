@@ -119,6 +119,8 @@ namespace TOR_Core.AbilitySystem
         public int SplitCount { get; set; } = 1;
         [XmlAttribute]
         public float SplitAngleDegrees { get; set; } = 0f;
+        [XmlAttribute]
+        public float DriftDownAcceleration { get; set; } = 0f;
         [XmlElement]
         public SeekerParameters SeekerParameters { get; set; } = null;
         [XmlIgnore]
@@ -251,7 +253,8 @@ namespace TOR_Core.AbilitySystem
                 ScaleVariable1 = ScaleVariable1,
                 UseGravity = UseGravity,
                 SplitCount = SplitCount,
-                SplitAngleDegrees = SplitAngleDegrees
+                SplitAngleDegrees = SplitAngleDegrees,
+                DriftDownAcceleration = DriftDownAcceleration
             };
         }
     }

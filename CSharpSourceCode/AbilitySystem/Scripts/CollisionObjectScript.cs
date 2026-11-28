@@ -1,115 +1,111 @@
-using System.Linq;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
-using TOR_Core.BattleMechanics.TriggeredEffect;
 using TOR_Core.Utilities;
 
 namespace TOR_Core.AbilitySystem.Scripts
 {
     /// <summary>
     /// Projectile script backed by a real Havok rigid body on the parent entity.
-    /// Position is driven by the physics engine (gravity, initial velocity, bounce).
-    /// Agent hits land through OnPhysicsContact; damage is applied directly via
-    /// TORMissionHelper.DamageAgents with doBlow:false so shields, armor, and
-    /// arrow/weapon traits are structurally bypassed.
+    /// Position is driven by the physics engine (initial velocity, optional gravity
+    /// or manual drift via <see cref="AbilityTemplate.DriftDownAcceleration"/>).
+    /// On first physics contact, delegates to the base
+    /// <see cref="AbilityScript.HandleCollision"/> pipeline so damage, spell-session
+    /// bookkeeping, VFX/SFX, and status effects all run through the same
+    /// TriggeredEffect path the rest of the spell system uses.
     /// Used by AbilityEffectType.CollisionObject spells (Shadow Knives, Searing Doom).
     /// </summary>
     public class CollisionObjectScript : AbilityScript
     {
-        private const float AgentContactLateralRadius = 1.2f;
-        private const float AgentContactVerticalSlack = 1.5f;
-
-        private bool _consumed;
+        private int _tickCount;
 
         /// <summary>
         /// Physics engine owns position; we do not manually advance each tick.
         /// </summary>
         protected override bool ShouldMove() => false;
 
+        public override void Initialize(Ability ability, ref GameEntity entity)
+        {
+            base.Initialize(ability, ref entity);
+            if (entity != null)
+            {
+                var pos = entity.GetGlobalFrame().origin;
+                string name = ability?.Template?.StringID ?? "?";
+                TORCommon.Log($"CollisionObjectScript spawn: {name} at ({pos.X:0.0},{pos.Y:0.0},{pos.Z:0.0})", NLog.LogLevel.Info);
+            }
+        }
+
+        /// <summary>
+        /// Periodic sanity log + optional manual-gravity drift. Runs every tick but
+        /// only emits a log line on tick 1 and every 30th tick so the log file
+        /// doesn't drown in per-frame output.
+        /// </summary>
+        protected override void OnBeforeTick(float dt)
+        {
+            if (Ability?.Template == null) return;
+
+            _tickCount++;
+            if (_tickCount == 1 || _tickCount % 30 == 0)
+            {
+                var pos = GameEntity.GetGlobalFrame().origin;
+                var vel = GameEntity.GetLinearVelocity();
+                TORCommon.Log($"CollisionObjectScript tick {_tickCount}: pos=({pos.X:0.0},{pos.Y:0.0},{pos.Z:0.0}) vel=({vel.X:0.0},{vel.Y:0.0},{vel.Z:0.0}) canCollide={CanCollide}", NLog.LogLevel.Info);
+            }
+
+            if (Ability.Template.UseGravity) return;
+
+            float driftAccel = Ability.Template.DriftDownAcceleration;
+            if (driftAccel <= 0f) return;
+
+            var velocity = GameEntity.GetLinearVelocity();
+            velocity.z -= driftAccel * dt;
+            GameEntity.SetLinearVelocity(velocity);
+        }
+
         protected override bool HandlePhysicsContact(ref PhysicsContact contact, WeakGameEntity entity0, WeakGameEntity entity1)
         {
-            if (_consumed || !CanCollide || CasterAgent == null || Ability == null) return false;
+            if (!CanCollide || Ability?.Template == null) return false;
 
-            var contactPosition = contact.ContactPair0.Contact0.Position;
-            var hitAgent = ResolveAgentAt(contactPosition);
-            if (hitAgent == null) return false;
+            var contactPos = contact.ContactPair0.Contact0.Position;
+            var contactNormal = contact.ContactPair0.Contact0.Normal;
+            var mat = contact.ContactPair0.Contact0.PhysicsMaterial1;
+            string matName = mat.IsValid ? mat.Name : "none";
 
-            ApplyDamage(hitAgent, contactPosition);
-            _consumed = true;
-            Stop();
+            var other = PickOtherEntity(entity0, entity1);
+            BodyFlags flags = other.IsValid ? other.PhysicsDescBodyFlag : BodyFlags.None;
+            string line = $"ShadowKnives physics contact: {ClassifyBody(flags)} (flags={flags}) at ({contactPos.X:0.0},{contactPos.Y:0.0},{contactPos.Z:0.0}) material={matName}";
+            TORCommon.Say(line);
+            TORCommon.Log(line, NLog.LogLevel.Info);
+
+            // Delegate to the base pipeline: HandleCollision -> TriggerEffects ->
+            // TriggeredEffect.Trigger finds nearby targets in Radius, applies damage via
+            // TORMissionHelper.DamageAgents (which respects the shield-flag-false blow
+            // synthesis), plays sound + burst particles, applies status effects, and
+            // commits the result to the spell session. _hasCollided in the base class
+            // guards against double-fire if OnTick's CollidedWithAgent also triggers.
+            HandleCollision(contactPos, contactNormal);
             return true;
         }
 
         /// <summary>
-        /// Find the closest enemy agent to the contact point. Projects to 2D for the
-        /// scene query (Bannerlord's GetNearbyAgents is XY-based), then filters by
-        /// vertical slack so a knife that hits an agent's torso height doesn't claim
-        /// a kill on someone standing on a mezzanine directly above.
+        /// Of the two entities in a physics contact, return the one that isn't us.
+        /// Falls back to entity1 if neither pointer matches ours (shouldn't happen).
         /// </summary>
-        private Agent ResolveAgentAt(Vec3 contactPosition)
+        private WeakGameEntity PickOtherEntity(WeakGameEntity e0, WeakGameEntity e1)
         {
-            var mission = Mission.Current;
-            if (mission == null) return null;
-
-            MBList<Agent> buffer = new MBList<Agent>();
-            buffer = mission.GetNearbyAgents(contactPosition.AsVec2, AgentContactLateralRadius, buffer);
-            if (buffer.Count == 0) return null;
-
-            Agent best = null;
-            float bestSqr = float.MaxValue;
-            foreach (var candidate in buffer)
-            {
-                if (candidate == null) continue;
-                if (candidate == CasterAgent) continue;
-                if (candidate == CasterAgent.MountAgent) continue;
-                if (!candidate.IsHuman) continue;
-                if (!candidate.IsActive()) continue;
-                if (candidate.Health < 1f) continue;
-                if (candidate.IsEnemyOf(CasterAgent) == false) continue;
-
-                var delta = candidate.Position - contactPosition;
-                if (MathF.Abs(delta.z) > AgentContactVerticalSlack) continue;
-
-                float sqr = delta.LengthSquared;
-                if (sqr < bestSqr)
-                {
-                    best = candidate;
-                    bestSqr = sqr;
-                }
-            }
-
-            return best;
+            var self = GameEntity;
+            if (self == null) return e1;
+            if (e0.IsValid && e0.Pointer == self.Pointer) return e1;
+            return e0;
         }
 
-        private void ApplyDamage(Agent hitAgent, Vec3 contactPosition)
+        private static string ClassifyBody(BodyFlags flags)
         {
-            var effect = Ability.Template.AssociatedTriggeredEffectTemplates.FirstOrDefault();
-            if (effect == null)
-            {
-                TORCommon.Log($"CollisionObjectScript: ability '{Ability.Template.StringID}' has no TriggeredEffect; skipping damage.", NLog.LogLevel.Warn);
-                return;
-            }
-
-            int baseAmount = effect.DamageAmount;
-            float variance = effect.DamageVariance;
-            int minDamage = (int)(baseAmount * (1f - variance));
-            int maxDamage = (int)(baseAmount * (1f + variance));
-            if (maxDamage < minDamage) maxDamage = minDamage;
-
-            TORMissionHelper.DamageAgents(
-                new[] { hitAgent },
-                minDamage,
-                maxDamage,
-                CasterAgent,
-                TargetType.Enemy,
-                effect,
-                effect.DamageType,
-                hasShockWave: false,
-                impactPosition: contactPosition,
-                originSpellTemplate: Ability.Template,
-                castId: CastID,
-                doBlow: false);
+            if ((flags & BodyFlags.AgentOnly) != 0) return "agent capsule";
+            if ((flags & BodyFlags.BodyOwnerTerrain) != 0) return "terrain";
+            if ((flags & BodyFlags.BodyOwnerFlora) != 0) return "flora";
+            if ((flags & BodyFlags.BodyOwnerEntity) != 0) return "scene prop";
+            return "unknown body";
         }
     }
 }
