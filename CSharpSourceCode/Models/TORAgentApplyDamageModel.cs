@@ -374,6 +374,11 @@ namespace TOR_Core.Models
                 ? attackInformation.VictimRiderAgentCharacter
                 : attackInformation.VictimAgentCharacter) as CharacterObject;
             var weapon = attackInformation.AttackerWeapon;
+            // AttackerWeapon is the projectile/ammo for ranged hits; the firing gun is the attacker's wielded item.
+            var attackerAgent = attackInformation.IsAttackerAgentMount
+                ? attackInformation.AttackerAgent?.RiderAgent
+                : attackInformation.AttackerAgent;
+            var firingWeaponItem = attackerAgent?.WieldedWeapon.Item;
 
             if (attacker == null || defender == null || weapon.IsEmpty || weapon.Item == null)
             {
@@ -396,7 +401,7 @@ namespace TOR_Core.Models
                         attackInformation.AttackerBattleEnvironment);
                 }
             }
-            else if (weapon.Item.StringId.Contains("longrifle") &&
+            else if (firingWeaponItem != null && firingWeaponItem.StringId.Contains("longrifle") &&
                 attacker.GetPerkValue(TORPerks.GunPowder.DeadEye))
             {
                 PerkHelper.AddPerkBonusForCharacter(
