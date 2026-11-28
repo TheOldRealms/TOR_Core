@@ -425,6 +425,7 @@
   <string id="tor_spell_stat_name_necromancy" text="{=str_tor_spell_stat_name_necromancy}Necromancy" />
   <string id="tor_spell_stat_name_high" text="{=str_tor_spell_stat_name_high}High Magic" />
   <string id="tor_spell_stat_name_dark" text="{=str_tor_spell_stat_name_dark}Dark Magic" />
+  <string id="tor_spell_stat_name_shadow" text="{=str_tor_spell_stat_name_shadow}Lore of Shadow" />
   <string id="tor_spell_stat_name_big_waaagh" text="{=str_tor_spell_stat_name_big_waaagh}Da Big WAAAGH!" />
 
   <!-- Spells -->

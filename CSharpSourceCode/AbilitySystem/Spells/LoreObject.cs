@@ -41,6 +41,8 @@ namespace TOR_Core.AbilitySystem.Spells
                 _lores.Add("LoreOfMetal", new LoreObject("LoreOfMetal", TORTextHelper.GetText("tor_spell_stat_name_metal", "Lore of Metal"), "metalmagic_symbol", new List<string>() { TORConstants.Cultures.EMPIRE, TORConstants.Cultures.ASRAI, TORConstants.Cultures.EONIR }));
                 _lores.Add("LoreOfBeasts", new LoreObject("LoreOfBeasts", TORTextHelper.GetText("tor_spell_stat_name_beasts", "Lore of Beasts"), "beastmagic_symbol", new List<string>() { TORConstants.Cultures.EMPIRE, TORConstants.Cultures.BRETONNIA, TORConstants.Cultures.ASRAI, TORConstants.Cultures.EONIR }));
                 _lores.Add("LoreOfDeath", new LoreObject("LoreOfDeath", TORTextHelper.GetText("tor_spell_stat_name_death", "Lore of Death"), "deathmagic_symbol", new List<string>() { TORConstants.Cultures.EMPIRE, TORConstants.Cultures.SYLVANIA, TORConstants.Cultures.MOUSILLON, TORConstants.Cultures.ASRAI, TORConstants.Cultures.EONIR }));
+                // Placeholder sprite: reuses darkmagic_symbol until shadowmagic_symbol atlas entry ships.
+                _lores.Add("LoreOfShadow", new LoreObject("LoreOfShadow", TORTextHelper.GetText("tor_spell_stat_name_shadow", "Lore of Shadow"), "darkmagic_symbol", new List<string>() { TORConstants.Cultures.EMPIRE, TORConstants.Cultures.ASRAI, TORConstants.Cultures.EONIR }));
 
                 // NOTE: High Magic and Dark Magic are gated to Spellsingers (ASRAI) via the Spellweaver dialog in
                 // SpellsingersGrovePOI.RegisterDialogs, which offers both lores despite ASRAI not being in these
