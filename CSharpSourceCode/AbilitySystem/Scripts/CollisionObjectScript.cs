@@ -24,7 +24,7 @@ namespace TOR_Core.AbilitySystem.Scripts
         private const float StalledSpeedThreshold = 0.5f;
         private const int StalledTickGrace = 30;
         private const float TerrainBounceDebounceSeconds = 0.3f;
-        private const float AgentSweepRayThickness = 0.1f;
+        private const float AgentSweepRayThickness = 0.3f;
 
         private int _tickCount;
         private int _stalledTicks;
@@ -39,17 +39,6 @@ namespace TOR_Core.AbilitySystem.Scripts
         /// Physics engine owns position; we do not manually advance each tick.
         /// </summary>
         protected override bool ShouldMove() => false;
-
-        /// <summary>
-        /// Opt into the engine's fixed-interval physics tick in addition to the
-        /// frame-rate OnTick. OnFixedTick fires at a deterministic rate (one call
-        /// per physics step), so the swept-volume agent raycast and gravity drift
-        /// produce consistent trajectories regardless of render frame rate.
-        /// </summary>
-        public override TickRequirement GetTickRequirement()
-        {
-            return base.GetTickRequirement() | TickRequirement.FixedTick;
-        }
 
         public override void Initialize(Ability ability, ref GameEntity entity)
         {
@@ -67,33 +56,25 @@ namespace TOR_Core.AbilitySystem.Scripts
         /// only emits a log line on tick 1 and every 30th tick so the log file
         /// doesn't drown in per-frame output.
         /// </summary>
+        /// <summary>
+        /// Per-frame tick. Runs motion-dependent logic at render frame rate (typically
+        /// 60-120 Hz). An earlier version put this in OnFixedTick (expecting 60 Hz
+        /// physics step) but the engine's FixedTick turned out to fire at only ~3 Hz,
+        /// which was too slow for reliable swept-raycast collision at 50 m/s.
+        /// Drift, sweep, and stall all live here.
+        /// </summary>
         protected override void OnBeforeTick(float dt)
         {
             if (_consumed || Ability?.Template == null) return;
 
             _tickCount++;
-            if (_tickCount == 1 || _tickCount % 30 == 0)
-            {
-                var pos = GameEntity.GetGlobalFrame().origin;
-                var vel = GameEntity.GetLinearVelocity();
-                TORCommon.Log($"CollisionObjectScript tick {_tickCount}: pos=({pos.X:0.0},{pos.Y:0.0},{pos.Z:0.0}) vel=({vel.X:0.0},{vel.Y:0.0},{vel.Z:0.0}) canCollide={CanCollide}", NLog.LogLevel.Info);
-            }
-        }
-
-        /// <summary>
-        /// Fixed-interval physics step. All motion-dependent logic lives here so it runs
-        /// at a deterministic rate independent of render framerate:
-        /// 1. Swept-volume raycast from previous-step position to current to catch any
-        ///    agent capsule the sphere tunneled through between physics steps.
-        /// 2. Stall detection (body has come to rest).
-        /// 3. Manual gravity drift when UseGravity is false.
-        /// </summary>
-        protected override void OnFixedTick(float fixedDt)
-        {
-            if (_consumed || Ability?.Template == null) return;
-
             var velocity = GameEntity.GetLinearVelocity();
             var currentPos = GameEntity.GetGlobalFrame().origin;
+
+            if (_tickCount == 1 || _tickCount % 30 == 0)
+            {
+                TORCommon.Log($"CollisionObjectScript tick {_tickCount}: pos=({currentPos.X:0.0},{currentPos.Y:0.0},{currentPos.Z:0.0}) vel=({velocity.X:0.0},{velocity.Y:0.0},{velocity.Z:0.0}) canCollide={CanCollide}", NLog.LogLevel.Info);
+            }
 
             if (CanCollide && _haveLastSweepPos)
             {
@@ -109,7 +90,7 @@ namespace TOR_Core.AbilitySystem.Scripts
                 _stalledTicks++;
                 if (_stalledTicks == StalledTickGrace)
                 {
-                    Consume($"stalled (speed<{StalledSpeedThreshold} for {StalledTickGrace} fixed ticks)");
+                    Consume($"stalled (speed<{StalledSpeedThreshold} for {StalledTickGrace} ticks)");
                     return;
                 }
             }
@@ -123,7 +104,7 @@ namespace TOR_Core.AbilitySystem.Scripts
             float driftAccel = Ability.Template.DriftDownAcceleration;
             if (driftAccel <= 0f) return;
 
-            velocity.z -= driftAccel * fixedDt;
+            velocity.z -= driftAccel * dt;
             GameEntity.SetLinearVelocity(velocity);
         }
 

@@ -723,7 +723,7 @@
                              DamageVariance="0.1"
                              ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="shadow_knives_impact"
-                             BurstParticleEffectPrefab="shadowblood_explosion"
+                             BurstParticleEffectPrefab="none"
                              SoundEffectId="blood_explosion"
                              SoundEffectLength="1.5"
                              DamageType="Magical"
