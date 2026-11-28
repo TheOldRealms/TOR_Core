@@ -1185,7 +1185,7 @@
                      CrosshairType="TargetedAOE"
                      SpellTier="2"
                      BelongsToLoreID="LoreOfLight"
-                     TooltipDescription="{=healing_light_description_str}Immediately restores 16 health to allies in a 4 meter radius and restores 2 health per tick for 9 seconds.">
+                     TooltipDescription="{=healing_light_description_str}Allies within a 4-meter radius immediately recover 16 health and gain regeneration for 9 seconds. Regeneration restores 2 health per second.">
         <LightColorRGB x="255"
                        y="170"
                        z="0"
