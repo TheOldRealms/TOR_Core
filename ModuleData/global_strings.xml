@@ -33,10 +33,10 @@
 	<string id="str_options_type.90003"
 	        text="{=str_tor_options_type_ai_lod_near}AI LOD Near Radius"/>
 	<string id="str_options_description.90003"
-	        text="{=str_tor_options_description_ai_lod_near}Campaign map AI cutoff: parties and settlements within this radius of the player keep full update cadence. Lower = more aggressive LOD, more FPS, worse AI responsiveness near you. Default 185."/>
+	        text="{=str_tor_options_description_ai_lod_near}Campaign map AI cutoff: parties and settlements within this radius of the player keep full update cadence. Lower = more aggressive LOD, more FPS, worse AI responsiveness near you. Default 185. If Mid is set below Near, the Mid tier is skipped and entities jump straight from Near to Far."/>
 	<string id="str_options_type.90004"
 	        text="{=str_tor_options_type_ai_lod_mid}AI LOD Mid Radius"/>
 	<string id="str_options_description.90004"
-	        text="{=str_tor_options_description_ai_lod_mid}Campaign map AI cutoff: beyond this distance from the player, AI parties and settlements run on a coarser schedule. Lower = more aggressive LOD, more FPS, worse distant-AI responsiveness. Default 300."/>
+	        text="{=str_tor_options_description_ai_lod_mid}Campaign map AI cutoff: beyond this distance from the player, AI parties and settlements run on a coarser schedule. Lower = more aggressive LOD, more FPS, worse distant-AI responsiveness. Default 300. If set below the Near radius, this tier is ignored and entities jump straight from Near to Far."/>
 
 </strings>
