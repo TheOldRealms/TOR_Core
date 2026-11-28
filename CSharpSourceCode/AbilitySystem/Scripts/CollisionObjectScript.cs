@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TOR_Core.Utilities;
+using MathF = TaleWorlds.Library.MathF;
 
 namespace TOR_Core.AbilitySystem.Scripts
 {
@@ -17,12 +19,37 @@ namespace TOR_Core.AbilitySystem.Scripts
     /// </summary>
     public class CollisionObjectScript : AbilityScript
     {
+        private const float AgentContactLateralRadius = 1.2f;
+        private const float AgentContactVerticalSlack = 1.5f;
+        private const float StalledSpeedThreshold = 0.5f;
+        private const int StalledTickGrace = 30;
+        private const float TerrainBounceDebounceSeconds = 0.3f;
+        private const float AgentSweepRayThickness = 0.1f;
+
         private int _tickCount;
+        private int _stalledTicks;
+        private int _terrainBounceCount;
+        private float _lastTerrainContactTime = -1f;
+        private bool _consumed;
+        private Vec3 _lastSweepPos;
+        private bool _haveLastSweepPos;
+        private readonly HashSet<int> _damagedAgentIndices = new HashSet<int>();
 
         /// <summary>
         /// Physics engine owns position; we do not manually advance each tick.
         /// </summary>
         protected override bool ShouldMove() => false;
+
+        /// <summary>
+        /// Opt into the engine's fixed-interval physics tick in addition to the
+        /// frame-rate OnTick. OnFixedTick fires at a deterministic rate (one call
+        /// per physics step), so the swept-volume agent raycast and gravity drift
+        /// produce consistent trajectories regardless of render frame rate.
+        /// </summary>
+        public override TickRequirement GetTickRequirement()
+        {
+            return base.GetTickRequirement() | TickRequirement.FixedTick;
+        }
 
         public override void Initialize(Ability ability, ref GameEntity entity)
         {
@@ -42,7 +69,7 @@ namespace TOR_Core.AbilitySystem.Scripts
         /// </summary>
         protected override void OnBeforeTick(float dt)
         {
-            if (Ability?.Template == null) return;
+            if (_consumed || Ability?.Template == null) return;
 
             _tickCount++;
             if (_tickCount == 1 || _tickCount % 30 == 0)
@@ -51,20 +78,104 @@ namespace TOR_Core.AbilitySystem.Scripts
                 var vel = GameEntity.GetLinearVelocity();
                 TORCommon.Log($"CollisionObjectScript tick {_tickCount}: pos=({pos.X:0.0},{pos.Y:0.0},{pos.Z:0.0}) vel=({vel.X:0.0},{vel.Y:0.0},{vel.Z:0.0}) canCollide={CanCollide}", NLog.LogLevel.Info);
             }
+        }
+
+        /// <summary>
+        /// Fixed-interval physics step. All motion-dependent logic lives here so it runs
+        /// at a deterministic rate independent of render framerate:
+        /// 1. Swept-volume raycast from previous-step position to current to catch any
+        ///    agent capsule the sphere tunneled through between physics steps.
+        /// 2. Stall detection (body has come to rest).
+        /// 3. Manual gravity drift when UseGravity is false.
+        /// </summary>
+        protected override void OnFixedTick(float fixedDt)
+        {
+            if (_consumed || Ability?.Template == null) return;
+
+            var velocity = GameEntity.GetLinearVelocity();
+            var currentPos = GameEntity.GetGlobalFrame().origin;
+
+            if (CanCollide && _haveLastSweepPos)
+            {
+                TryAgentSweep(_lastSweepPos, currentPos);
+            }
+            _lastSweepPos = currentPos;
+            _haveLastSweepPos = true;
+
+            if (_consumed) return;
+
+            if (CanCollide && velocity.Length < StalledSpeedThreshold)
+            {
+                _stalledTicks++;
+                if (_stalledTicks == StalledTickGrace)
+                {
+                    Consume($"stalled (speed<{StalledSpeedThreshold} for {StalledTickGrace} fixed ticks)");
+                    return;
+                }
+            }
+            else
+            {
+                _stalledTicks = 0;
+            }
 
             if (Ability.Template.UseGravity) return;
 
             float driftAccel = Ability.Template.DriftDownAcceleration;
             if (driftAccel <= 0f) return;
 
-            var velocity = GameEntity.GetLinearVelocity();
-            velocity.z -= driftAccel * dt;
+            velocity.z -= driftAccel * fixedDt;
             GameEntity.SetLinearVelocity(velocity);
+        }
+
+        /// <summary>
+        /// Cast a thin ray from lastPos to currentPos looking for the closest enemy agent.
+        /// If found and not already damaged by this knife, apply damage via the standard
+        /// TriggerEffects pipeline and bump the penetration counter.
+        /// </summary>
+        private void TryAgentSweep(Vec3 lastPos, Vec3 currentPos)
+        {
+            var mission = Mission.Current;
+            if (mission == null || CasterAgent == null) return;
+
+            var movement = currentPos - lastPos;
+            if (movement.LengthSquared < 0.0001f) return;
+
+            int casterIdx = CasterAgent.Health <= 0 ? -1 : CasterAgent.Index;
+            Agent hit;
+            float dist;
+            using (new TWSharedMutexReadLock(Scene.PhysicsAndRayCastLock))
+            {
+                hit = mission.RayCastForClosestAgent(lastPos, currentPos, casterIdx, AgentSweepRayThickness, out dist);
+            }
+
+            if (hit == null) return;
+            if (hit == CasterAgent) return;
+            if (hit == CasterAgent.MountAgent) return;
+            if (!hit.IsHuman || !hit.IsActive() || hit.Health < 1f) return;
+            if (!hit.IsEnemyOf(CasterAgent)) return;
+            if (_damagedAgentIndices.Contains(hit.Index)) return;
+
+            var hitPos = lastPos + movement.NormalizedCopy() * dist;
+            _damagedAgentIndices.Add(hit.Index);
+            int max = Ability.Template.PenetrationCount <= 0 ? 1 : Ability.Template.PenetrationCount;
+
+            string hitLine = $"Shadow Knives hit (sweep): {hit.Name?.ToString() ?? "enemy"} ({_damagedAgentIndices.Count}/{max})";
+            TORCommon.Say(hitLine);
+            TORCommon.Log(hitLine, NLog.LogLevel.Info);
+
+            var targets = new MBList<Agent> { hit };
+            SetExplicitTargetAgents(targets);
+            ApplyEffectsAtPosition(hitPos, movement.NormalizedCopy(), targets);
+
+            if (_damagedAgentIndices.Count >= max)
+            {
+                Consume($"penetration limit reached via sweep ({_damagedAgentIndices.Count}/{max})");
+            }
         }
 
         protected override bool HandlePhysicsContact(ref PhysicsContact contact, WeakGameEntity entity0, WeakGameEntity entity1)
         {
-            if (!CanCollide || Ability?.Template == null) return false;
+            if (_consumed || !CanCollide || Ability?.Template == null) return false;
 
             var contactPos = contact.ContactPair0.Contact0.Position;
             var contactNormal = contact.ContactPair0.Contact0.Normal;
@@ -73,18 +184,113 @@ namespace TOR_Core.AbilitySystem.Scripts
 
             var other = PickOtherEntity(entity0, entity1);
             BodyFlags flags = other.IsValid ? other.PhysicsDescBodyFlag : BodyFlags.None;
-            string line = $"ShadowKnives physics contact: {ClassifyBody(flags)} (flags={flags}) at ({contactPos.X:0.0},{contactPos.Y:0.0},{contactPos.Z:0.0}) material={matName}";
+            var nearbyAgent = ResolveAgentAt(contactPos);
+            string descriptor = nearbyAgent != null
+                ? $"agent '{nearbyAgent.Name?.ToString() ?? "unknown"}' (physics body: {ClassifyBody(flags)})"
+                : $"{ClassifyBody(flags)} (flags={flags})";
+            string diagLine = $"ShadowKnives physics contact: {descriptor} at ({contactPos.X:0.0},{contactPos.Y:0.0},{contactPos.Z:0.0}) material={matName}";
+            TORCommon.Log(diagLine, NLog.LogLevel.Info);
+
+            if (nearbyAgent == null)
+            {
+                // Terrain / scene-prop contact. Debounce by time so a sliding knife that
+                // fires 5+ contact events per frame counts as one bounce, not five. After
+                // MaxTerrainBounces distinct bounces, consume the knife.
+                var mission = Mission.Current;
+                float now = mission != null ? mission.CurrentTime : -1f;
+                if (now >= 0f && (_lastTerrainContactTime < 0f || now - _lastTerrainContactTime > TerrainBounceDebounceSeconds))
+                {
+                    _terrainBounceCount++;
+                    string bounceLine = $"Shadow Knives bounce {_terrainBounceCount}/{Ability.Template.MaxTerrainBounces + 1} (material={matName})";
+                    TORCommon.Say(bounceLine);
+                    TORCommon.Log(bounceLine, NLog.LogLevel.Info);
+                    if (_terrainBounceCount > Ability.Template.MaxTerrainBounces)
+                    {
+                        Consume("terrain bounce limit");
+                    }
+                }
+                _lastTerrainContactTime = now;
+                return true;
+            }
+
+            // Agent hit. Skip if we already damaged this one (penetration guard: a single
+            // knife should not double-tap the same enemy as it slides through).
+            if (_damagedAgentIndices.Contains(nearbyAgent.Index))
+            {
+                return true;
+            }
+
+            _damagedAgentIndices.Add(nearbyAgent.Index);
+            int max = Ability.Template.PenetrationCount <= 0 ? 1 : Ability.Template.PenetrationCount;
+
+            // In-game hit confirmation so the player sees which targets got tagged.
+            string hitLine = $"Shadow Knives hit: {nearbyAgent.Name?.ToString() ?? "enemy"} ({_damagedAgentIndices.Count}/{max})";
+            TORCommon.Say(hitLine);
+            TORCommon.Log(hitLine, NLog.LogLevel.Info);
+
+            // Apply damage via the base pipeline but WITHOUT triggering the HandleCollision
+            // Stop() path, so the knife continues flying for further penetrations.
+            var targets = new MBList<Agent> { nearbyAgent };
+            SetExplicitTargetAgents(targets);
+            ApplyEffectsAtPosition(contactPos, contactNormal, targets);
+
+            if (_damagedAgentIndices.Count >= max)
+            {
+                Consume($"penetration limit reached ({_damagedAgentIndices.Count}/{max})");
+            }
+
+            return true;
+        }
+
+        private void Consume(string reason)
+        {
+            if (_consumed) return;
+            _consumed = true;
+            string line = $"Shadow Knives spent ({reason})";
             TORCommon.Say(line);
             TORCommon.Log(line, NLog.LogLevel.Info);
+            Stop();
+        }
 
-            // Delegate to the base pipeline: HandleCollision -> TriggerEffects ->
-            // TriggeredEffect.Trigger finds nearby targets in Radius, applies damage via
-            // TORMissionHelper.DamageAgents (which respects the shield-flag-false blow
-            // synthesis), plays sound + burst particles, applies status effects, and
-            // commits the result to the spell session. _hasCollided in the base class
-            // guards against double-fire if OnTick's CollidedWithAgent also triggers.
-            HandleCollision(contactPos, contactNormal);
-            return true;
+        /// <summary>
+        /// Find the closest enemy agent to the contact point. Projects to 2D for
+        /// the scene query (GetNearbyAgents is XY-based), then filters by vertical
+        /// slack so a ground hit doesn't claim a kill on an agent on a mezzanine
+        /// directly above.
+        /// </summary>
+        private Agent ResolveAgentAt(Vec3 contactPosition)
+        {
+            var mission = Mission.Current;
+            if (mission == null || CasterAgent == null) return null;
+
+            MBList<Agent> buffer = new MBList<Agent>();
+            buffer = mission.GetNearbyAgents(contactPosition.AsVec2, AgentContactLateralRadius, buffer);
+            if (buffer.Count == 0) return null;
+
+            Agent best = null;
+            float bestSqr = float.MaxValue;
+            foreach (var candidate in buffer)
+            {
+                if (candidate == null) continue;
+                if (candidate == CasterAgent) continue;
+                if (candidate == CasterAgent.MountAgent) continue;
+                if (!candidate.IsHuman) continue;
+                if (!candidate.IsActive()) continue;
+                if (candidate.Health < 1f) continue;
+                if (!candidate.IsEnemyOf(CasterAgent)) continue;
+
+                var delta = candidate.Position - contactPosition;
+                if (MathF.Abs(delta.z) > AgentContactVerticalSlack) continue;
+
+                float sqr = delta.LengthSquared;
+                if (sqr < bestSqr)
+                {
+                    best = candidate;
+                    bestSqr = sqr;
+                }
+            }
+
+            return best;
         }
 
         /// <summary>

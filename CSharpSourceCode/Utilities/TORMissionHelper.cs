@@ -72,7 +72,7 @@ namespace TOR_Core.Utilities
 
                 if (doBlow && logic != null)
                 {
-                    logic.ApplySpellDamageinBudget(agent, baseDamage, impactPosition, damager, damageType, originSpellTemplate, triggeredeffectTemplate, hasShockWave, castId, resolutionId, bookSpellResult: false);
+                    logic.ApplySpellDamageinBudget(agent, baseDamage, impactPosition, damager, damageType, originSpellTemplate, triggeredeffectTemplate, hasShockWave, castId, resolutionId, bookSpellResult: true);
                 }
                 else
                 {

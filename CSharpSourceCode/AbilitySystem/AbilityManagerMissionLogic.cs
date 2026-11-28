@@ -2361,7 +2361,7 @@ namespace TOR_Core.AbilitySystem
             }
 
             TORCommon.Log(
-                $"spell session end | castId={session.CastID} | spell={spellName} | caster={casterName} | duration={session.EffectiveDurationSeconds:0.0}s | hasData={session.HasData} | kills={session.AgentsKilledCount} | friendlyKills={session.AgentsFriendlyKilledCount} | damaged={session.AgentsDamagedCount} | healed={session.AgentsHealedCount} | statusTargets={session.AgentsAffectedByStatusEffectsCount} | statusApplications={session.StatusEffectsApplied}",
+                $"spell session end | castId={session.CastID} | spell={spellName} | caster={casterName} | duration={session.EffectiveDurationSeconds:0.0}s | hasData={session.HasData} | kills={session.AgentsKilledCount} | friendlyKills={session.AgentsFriendlyKilledCount} | damaged={session.AgentsDamagedCount} | totalDmg={session.TotalDamageDealt} | friendlyDmg={session.TotalFriendlyFireDamage} | healed={session.AgentsHealedCount} | totalHeal={session.TotalHealingDone} | statusTargets={session.AgentsAffectedByStatusEffectsCount} | statusApplications={session.StatusEffectsApplied}",
                 NLog.LogLevel.Info);
         }
 

@@ -727,7 +727,7 @@
                              SoundEffectId="blood_explosion"
                              SoundEffectLength="1.5"
                              DamageType="Magical"
-                             DamageAmount="35"
+                             DamageAmount="50"
                              Radius="0.5"
                              HasShockWave="false"
                              TargetType="Enemy"

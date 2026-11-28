@@ -121,6 +121,10 @@ namespace TOR_Core.AbilitySystem
         public float SplitAngleDegrees { get; set; } = 0f;
         [XmlAttribute]
         public float DriftDownAcceleration { get; set; } = 0f;
+        [XmlAttribute]
+        public int PenetrationCount { get; set; } = 1;
+        [XmlAttribute]
+        public int MaxTerrainBounces { get; set; } = 0;
         [XmlElement]
         public SeekerParameters SeekerParameters { get; set; } = null;
         [XmlIgnore]
@@ -254,7 +258,9 @@ namespace TOR_Core.AbilitySystem
                 UseGravity = UseGravity,
                 SplitCount = SplitCount,
                 SplitAngleDegrees = SplitAngleDegrees,
-                DriftDownAcceleration = DriftDownAcceleration
+                DriftDownAcceleration = DriftDownAcceleration,
+                PenetrationCount = PenetrationCount,
+                MaxTerrainBounces = MaxTerrainBounces
             };
         }
     }

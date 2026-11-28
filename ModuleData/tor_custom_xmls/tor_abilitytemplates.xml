@@ -3220,7 +3220,7 @@
                      AbilityEffectType="CollisionObject"
                      BaseMovementSpeed="50"
                      TickInterval="-1"
-                     TriggerType="OnCollision"
+                     TriggerType="None"
                      HasLight="false"
                      ShadowCastEnabled="false"
                      ParticleEffectPrefab="fireball_prefab"
@@ -3236,9 +3236,11 @@
                      MaxDistance="40"
                      SpellTier="2"
                      UseGravity="false"
-                     DriftDownAcceleration="2.0"
+                     DriftDownAcceleration="6.0"
                      SplitCount="5"
                      SplitAngleDegrees="14"
+                     PenetrationCount="3"
+                     MaxTerrainBounces="1"
                      BelongsToLoreID="LoreOfShadow"
                      TooltipDescription="{=shadow_knives_description_str}[TODO] Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage.">
         <TriggeredEffect>shadow_knives_impact</TriggeredEffect>

@@ -324,25 +324,34 @@ namespace TOR_Core.AbilitySystem.Scripts
             }
         }
 
-        private void TriggerEffects(Vec3 position, Vec3 normal)
+        private void TriggerEffects(Vec3 position, Vec3 normal) =>
+            ApplyEffectsAtPosition(position, normal, _targetAgents);
+
+        /// <summary>
+        /// Run every TriggeredEffect at the given position with the supplied target list
+        /// (or fall back to TargetType.Self / radius query if null). Creates the spell
+        /// session lazily. Does NOT set _hasCollided or call Stop, so subclasses can
+        /// call this repeatedly across multiple contacts (e.g. penetrating projectiles).
+        /// </summary>
+        protected void ApplyEffectsAtPosition(Vec3 position, Vec3 normal, MBList<Agent> explicitTargets)
         {
-            // Create spell session lazily on first trigger
             EnsureSpellSession();
 
             var effects = GetEffectsToTrigger();
             foreach (var effect in effects)
             {
-                if (effect != null)
+                if (effect == null) continue;
+                if (_ability.Template.AbilityTargetType == AbilityTargetType.Self)
                 {
-                    if (_ability.Template.AbilityTargetType == AbilityTargetType.Self)
-                    {
-                        effect.Trigger(position, normal, _casterAgent, _ability.Template, [_casterAgent], _castId);
-                    }
-                    else if (_targetAgents != null && _targetAgents.Count() > 0)
-                    {
-                        effect.Trigger(position, normal, _casterAgent, _ability.Template, _targetAgents.ToMBList(), _castId);
-                    }
-                    else effect.Trigger(position, normal, _casterAgent, _ability.Template, null, _castId);
+                    effect.Trigger(position, normal, _casterAgent, _ability.Template, [_casterAgent], _castId);
+                }
+                else if (explicitTargets != null && explicitTargets.Count() > 0)
+                {
+                    effect.Trigger(position, normal, _casterAgent, _ability.Template, explicitTargets.ToMBList(), _castId);
+                }
+                else
+                {
+                    effect.Trigger(position, normal, _casterAgent, _ability.Template, null, _castId);
                 }
             }
             _hasTriggered = true;
