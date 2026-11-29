@@ -46,6 +46,8 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
         public bool FadeSummonOnDeath { get; set; } = false;
         [XmlAttribute]
         public string SummonStatusEffectId { get; set; } = "";
+        [XmlAttribute]
+        public bool LinkSummonToCaster { get; set; } = true;
         [XmlElement("ImbuedStatusEffect")]
         public List<string> ImbuedStatusEffects { get; set; } = new List<string>();
         [XmlIgnore]
@@ -72,7 +74,8 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
                 TroopIdToSummon = TroopIdToSummon,
                 NumberToSummon = NumberToSummon,
                 FadeSummonOnDeath = FadeSummonOnDeath,
-                SummonStatusEffectId = SummonStatusEffectId
+                SummonStatusEffectId = SummonStatusEffectId,
+                LinkSummonToCaster = LinkSummonToCaster
             };
         }
     }

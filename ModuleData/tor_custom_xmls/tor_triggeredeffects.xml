@@ -801,8 +801,7 @@
                              TargetType="All"
                              DamageVariance="0"
                              TroopIdToSummon="tor_vc_skeleton_warrior"
-                             NumberToSummon="15"
-                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
+                             NumberToSummon="15" />
     <TriggeredEffectTemplate StringID="summon_champion"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
@@ -866,8 +865,7 @@
                              TargetType="All"
                              DamageVariance="0"
                              TroopIdToSummon="tor_vc_grave_guard_warrior"
-                             NumberToSummon="20"
-                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
+                             NumberToSummon="20" />
     <TriggeredEffectTemplate StringID="unholy_power_grave_guard"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
