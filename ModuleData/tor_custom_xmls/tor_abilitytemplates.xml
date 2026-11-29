@@ -3271,6 +3271,37 @@
                      TooltipDescription="{=shroud_of_invisibility_description_str}[TODO] Wraps the caster in shadow, slipping them from sight for up to 18 seconds. Enemies currently tracking the caster lose interest. The shroud shatters the instant the caster attacks.">
         <TriggeredEffect>shroud_apply</TriggeredEffect>
     </AbilityTemplate>
+    <AbilityTemplate StringID="WalkBetweenWorlds"
+                     Name="{=walk_between_worlds_label_str}Walk between Worlds"
+                     SpriteName="shadowblood_icon"
+                     CoolDown="35"
+                     WindsOfMagicCost="10"
+                     BaseMisCastChance="0.1"
+                     Duration="6"
+                     Radius="1"
+                     AbilityType="Spell"
+                     AbilityEffectType="Augment"
+                     BaseMovementSpeed="0"
+                     TickInterval="-1"
+                     TriggerType="TickOnce"
+                     HasLight="false"
+                     ShadowCastEnabled="false"
+                     ParticleEffectPrefab="none"
+                     ParticleEffectSizeModifier="1"
+                     SoundEffectToPlay="rocks_grinding"
+                     CastType="WindUp"
+                     CastTime="1.0"
+                     AnimationActionName="act_tor_cast_minor_01"
+                     Offset="0.5"
+                     AbilityTargetType="Self"
+                     CrosshairType="Self"
+                     MinDistance="1"
+                     MaxDistance="1"
+                     SpellTier="2"
+                     BelongsToLoreID="HighMagic"
+                     TooltipDescription="{=walk_between_worlds_description_str}[TODO] The caster slips briefly into the ghost-realm, taking their formation with them. Enemies lose track of the covered agents for 6 seconds. The spell breaks the instant any shrouded agent attacks.">
+        <TriggeredEffect>walk_between_worlds_apply</TriggeredEffect>
+    </AbilityTemplate>
     <AbilityTemplate StringID="MelkothsMiasma"
                      Name="{=melkoths_miasma_label_str}Melkoth's Mystifying Miasma"
                      SpriteName="shadowblood_icon"

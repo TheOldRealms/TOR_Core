@@ -779,6 +779,22 @@
                              ImbuedStatusEffectDuration="18"
                              DamageVariance="0"
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ShroudApplyScript" />
+    <!-- High Magic / Walk between Worlds. Same ShroudApplyScript dispatch as
+         shroud_apply, just a shorter 6-second duration passed to the status
+         effect. Caster + commanded formation go invisible until the duration
+         expires or any shrouded agent attacks. -->
+    <TriggeredEffectTemplate StringID="walk_between_worlds_apply"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             DamageAmount="0"
+                             Radius="1"
+                             HasShockWave="false"
+                             TargetType="Self"
+                             ImbuedStatusEffectDuration="6"
+                             DamageVariance="0"
+                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ShroudApplyScript" />
     <!-- Lore of Shadow / Melkoth's Mystifying Miasma. AOE DOT + physical resist
          reduction on enemies in the target zone. Shape cloned from flock_of_doom. -->
     <TriggeredEffectTemplate StringID="melkoths_miasma"

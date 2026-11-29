@@ -430,6 +430,8 @@
   <string id="illusionary_enemy_description_str" text="{=illusionary_enemy_description_str}[TODO] Weaves a shadow-double of the caster at the target spot. The decoy mirrors the caster's appearance, draws enemy attention, and fades after 20 seconds or if the caster falls." />
   <string id="shroud_of_invisibility_label_str" text="{=shroud_of_invisibility_label_str}Shroud of Invisibility" />
   <string id="shroud_of_invisibility_description_str" text="{=shroud_of_invisibility_description_str}[TODO] Wraps the caster in shadow, slipping them from sight for up to 18 seconds. Enemies currently tracking the caster lose interest. The shroud shatters the instant the caster attacks." />
+  <string id="walk_between_worlds_label_str" text="{=walk_between_worlds_label_str}Walk between Worlds" />
+  <string id="walk_between_worlds_description_str" text="{=walk_between_worlds_description_str}[TODO] The caster slips briefly into the ghost-realm, taking their formation with them. Enemies lose track of the covered agents for 6 seconds. The spell breaks the instant any shrouded agent attacks." />
   <string id="melkoths_miasma_label_str" text="{=melkoths_miasma_label_str}Melkoth's Mystifying Miasma" />
   <string id="melkoths_miasma_description_str" text="{=melkoths_miasma_description_str}[TODO] A choking shadow mist descends on the target area. Enemies caught inside take 6 magical damage per second for 10 seconds and their physical resistance drops by 15%." />
   <string id="okkams_mindrazor_label_str" text="{=okkams_mindrazor_label_str}Okkam's Mindrazor" />
