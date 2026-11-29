@@ -3230,10 +3230,11 @@
                      CastTime="1.4"
                      AnimationActionName="act_tor_cast_missile_2h_kamehameha"
                      Offset="0.5"
-                     CrosshairType="Self"
+                     CrosshairType="TargetedAOE"
                      AbilityTargetType="GroundAtPosition"
                      MinDistance="3"
                      MaxDistance="40"
+                     TargetCapturingRadius="5"
                      SpellTier="3"
                      BelongsToLoreID="LoreOfShadow"
                      TooltipDescription="{=illusionary_enemy_description_str}[TODO] Weaves a shadow-double of the caster at the target spot. The decoy mirrors the caster's appearance, draws enemy attention, and fades after 20 seconds or if the caster falls.">

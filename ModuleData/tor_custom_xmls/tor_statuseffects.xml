@@ -3168,4 +3168,16 @@
 		damage_type="Physical">
 		<temporary_attribute>ClearBloodBurst</temporary_attribute>
 	</StatusEffectTemplate>
+	<!-- Lore of Shadow / Illusionary Enemy decoy pacifier. -100% outgoing
+	     physical damage across melee / ranged / spell swings. The decoy
+	     still swings its weapons (so the AI reads it as a combatant) but
+	     landed blows do no actual damage. Applied by IllusionaryEnemyScript
+	     for the spell's duration. -->
+	<StatusEffectTemplate
+		id="illusion_harmless"
+		particle_id="none"
+		base_effect_value="-1"
+		type="DamageAmplification"
+		damage_type="Physical"
+		applies_for_attack_type="Melee, Ranged, Spell" />
 </StatusEffects>
