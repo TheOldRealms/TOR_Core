@@ -1027,7 +1027,27 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 float a = active.Template.AlphaMultiplier;
                 if (a < alpha) alpha = a;
             }
+            // Known limitation: GameEntity.SetAlpha only fades materials that are
+            // already in an alpha-blend mode. Vanilla armor meshes ship blend-ready,
+            // TOR_Armory custom armor often doesn't, so TOR-armored troops render
+            // opaque under Shroud. Shaw also flagged "disable vertex alpha" on the
+            // custom shaders as a probable contributor. Runtime fix would mean
+            // per-material blend-mode snapshot + restore across every shrouded agent
+            // (no vanilla precedent, multiple materials per mesh, Z-sort risk);
+            // the practical fix is an asset-level material pass in TOR_Armory
+            // (enable alpha blend + clear "disable vertex alpha" on affected shaders).
+            ApplyAlphaRecursive(entity, alpha);
+        }
+
+        private static void ApplyAlphaRecursive(GameEntity entity, float alpha)
+        {
             entity.SetAlpha(alpha);
+            var count = entity.ChildCount;
+            for (int i = 0; i < count; i++)
+            {
+                var child = entity.GetChild(i);
+                if (child != null) ApplyAlphaRecursive(child, alpha);
+            }
         }
 
         private void CleanUp()
