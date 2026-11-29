@@ -761,11 +761,12 @@
                              FadeSummonOnDeath="true"
                              SummonStatusEffectId="illusion_shroud"
                              ScriptNameToTrigger="none" />
-    <!-- Lore of Shadow / Shroud of Invisibility. Attaches the
-         shroud_of_invisibility status effect to the caster (Self) for the
-         ability's Duration. ShroudOfInvisibilityScript handles the mesh fade
-         and enemy-AI suppression via ShroudMissionBehavior; this template is
-         a pure status-effect vehicle. -->
+    <!-- Lore of Shadow / Shroud of Invisibility. Dispatches to ShroudApplyScript
+         which decides caster-only vs caster-plus-formation based on distance
+         and size gates, then applies shroud_of_invisibility to each affected
+         agent. The status effect carries alpha fade, shimmer particle, and
+         self-remove-on-attack flags; AbilityManagerMissionLogic.Shroud owns
+         the group tracking, enemy-AI suppression, and formation hold. -->
     <TriggeredEffectTemplate StringID="shroud_apply"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
@@ -777,9 +778,7 @@
                              TargetType="Self"
                              ImbuedStatusEffectDuration="18"
                              DamageVariance="0"
-                             ScriptNameToTrigger="none">
-        <ImbuedStatusEffect>shroud_of_invisibility</ImbuedStatusEffect>
-    </TriggeredEffectTemplate>
+                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ShroudApplyScript" />
     <TriggeredEffectTemplate StringID="shadow_knives_impact"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="blood_explosion"

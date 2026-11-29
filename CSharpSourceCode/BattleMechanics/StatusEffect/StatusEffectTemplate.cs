@@ -37,6 +37,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
 
         [XmlAttribute("rotation")] public bool Rotation { get; set; } = false;
         [XmlAttribute("rotation_speed")] public int RotationSpeed { get; set; } = 100;
+        [XmlAttribute("alpha_multiplier")] public float AlphaMultiplier { get; set; } = 1f;
+        [XmlAttribute("removed_on")] public RemovalTrigger RemovedOn { get; set; } = RemovalTrigger.None;
 
 
         public enum EffectType
@@ -53,6 +55,23 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             TemporaryAttributeOnly,
             Invalid
         };
+
+        /// <summary>
+        /// Actions by the status effect's owning agent that remove the effect
+        /// from them. Shroud of Invisibility uses <see cref="Any"/>; a targeted
+        /// effect that only breaks on ranged fire can set MissileFire alone.
+        /// Flags enum: XML takes the single union name (e.g. removed_on="Any")
+        /// rather than comma-joined values.
+        /// </summary>
+        [Flags]
+        public enum RemovalTrigger
+        {
+            None = 0,
+            MeleeHit = 1,
+            MissileFire = 2,
+            SpellCast = 4,
+            Any = MeleeHit | MissileFire | SpellCast
+        }
 
         public bool IsBuffEffect => Type != EffectType.Invalid && Type != EffectType.DamageOverTime;//Sly : insufficiently precise name and therefore use - this includes Hex spells and must therefore be checked subsequently for the triggeredEffects targetType
 
@@ -90,7 +109,9 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 Type = Type,
                 AttackTypeMask = AttackTypeMask,
                 DamageType = DamageType,
-                TemporaryAttributes = TemporaryAttributes
+                TemporaryAttributes = TemporaryAttributes,
+                AlphaMultiplier = AlphaMultiplier,
+                RemovedOn = RemovedOn
             };
         }
     }

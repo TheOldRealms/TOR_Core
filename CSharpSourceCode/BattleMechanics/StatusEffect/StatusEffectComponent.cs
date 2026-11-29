@@ -37,6 +37,15 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             _baseValues = new Dictionary<DrivenProperty, float>();
         }
 
+        /// <summary>
+        /// Global notification channel so cross-cutting systems (e.g. Shroud of
+        /// Invisibility's group manager) can observe status-effect lifecycle
+        /// without touching every component. Fires AFTER the effect is live /
+        /// gone on the owning agent.
+        /// </summary>
+        public static event Action<Agent, StatusEffect> OnEffectAddedGlobal;
+        public static event Action<Agent, StatusEffect> OnEffectRemovedGlobal;
+
         public void SynchronizeBaseValues(bool mountOnly = false)
         {
             if (Agent == null) return;
@@ -748,6 +757,9 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             {
                 RefreshStatusStateAfterRemoval();
             }
+
+            RefreshMeshAlpha();
+            OnEffectRemovedGlobal?.Invoke(Agent, effect);
         }
 
         private void RemoveDetachedDummyIfEmpty()
@@ -966,6 +978,56 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 //avoid sync newer over time effects on the same delayed tick
                 _deltaSinceLastTick = MBRandom.RandomFloatRanged(0, _updateFrequency);
             }
+
+            RefreshMeshAlpha();
+            OnEffectAddedGlobal?.Invoke(Agent, effect);
+        }
+
+        /// <summary>
+        /// Data-driven removal trigger. StatusEffectMissionLogic calls this when
+        /// the owning agent performs an action (melee hit, missile fire, spell
+        /// cast). Every active effect whose template opted into the matching
+        /// RemovalTrigger flag is removed; RefreshMeshAlpha fires per removal
+        /// so alpha restores automatically.
+        /// </summary>
+        public void OnOwnerAction(StatusEffectTemplate.RemovalTrigger trigger)
+        {
+            if (trigger == StatusEffectTemplate.RemovalTrigger.None) return;
+            if (_currentEffects.Count == 0) return;
+            List<StatusEffect> toRemove = null;
+            foreach (var effect in _currentEffects.Keys)
+            {
+                if ((effect.Template.RemovedOn & trigger) != 0)
+                {
+                    (toRemove ??= new List<StatusEffect>()).Add(effect);
+                }
+            }
+            if (toRemove == null) return;
+            foreach (var effect in toRemove) RemoveEffect(effect);
+        }
+
+        /// <summary>
+        /// Recompute the agent's mesh alpha from the minimum AlphaMultiplier
+        /// across all currently active status effects. Called after Add/Remove
+        /// so Shroud of Invisibility and similar ghost-ness effects don't need
+        /// to touch the agent visuals directly. Default per template is 1.0,
+        /// so this is a no-op for the common case.
+        /// </summary>
+        private void RefreshMeshAlpha()
+        {
+            if (Agent == null || !Agent.IsActive()) return;
+            var visuals = Agent.AgentVisuals;
+            if (visuals == null || !visuals.IsValid()) return;
+            var entity = visuals.GetEntity();
+            if (entity == null) return;
+
+            float alpha = 1f;
+            foreach (var active in _currentEffects.Keys)
+            {
+                float a = active.Template.AlphaMultiplier;
+                if (a < alpha) alpha = a;
+            }
+            entity.SetAlpha(alpha);
         }
 
         private void CleanUp()

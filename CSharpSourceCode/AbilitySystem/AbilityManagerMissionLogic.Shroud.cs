@@ -2,103 +2,166 @@ using System.Collections.Generic;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
+using TOR_Core.BattleMechanics.StatusEffect;
+using TOR_Core.Extensions;
 
 namespace TOR_Core.AbilitySystem
 {
     /// <summary>
-    /// Shroud of Invisibility / Walk between Worlds stealth state. Lives on the
-    /// existing AbilityManagerMissionLogic rather than a dedicated behavior:
-    /// stealth is an ability-system concept and the manager already owns the
-    /// relevant mission hooks (OnAgentHit, OnAgentRemoved, OnMissionTick,
-    /// OnEndMission, OnCastComplete). Attack-based break triggers live in the
-    /// main partial file where those overrides are defined; this file holds
-    /// the stealth set, visuals, and enemy-AI suppression sweep.
+    /// Shroud of Invisibility group management. Lives on
+    /// AbilityManagerMissionLogic because the ability system already owns the
+    /// per-tick hook and end-of-mission cleanup we need. The visual (alpha,
+    /// shimmer particle) and self-reveal on attack are driven entirely by the
+    /// status effect subsystem via alpha_multiplier + removed_on on the
+    /// shroud_of_invisibility template; this partial handles only the
+    /// cross-cutting group concerns: group membership tracking, enemy-AI
+    /// suppression sweep, formation hold with proximity release, and group
+    /// break propagation when any one member's status effect is removed.
+    ///
+    /// Everything here is driven by status-effect add/remove events, so the
+    /// Shroud ability doesn't need its own AbilityScript. Its TriggeredEffect
+    /// calls ShroudApplyScript (an ITriggeredScript), which applies the
+    /// status effect and installs the formation hold.
     /// </summary>
     public partial class AbilityManagerMissionLogic
     {
-        /// <summary>
-        /// Which spell put an agent into stealth. Lets Walk between Worlds
-        /// reuse the same infrastructure without colliding with Shroud.
-        /// </summary>
-        public enum StealthSource
+        private const float ShroudEnemyScanRadius = 40f;
+        private const float ShroudBreakProximity = 5f;
+        private const string ShroudStatusEffectId = "shroud_of_invisibility";
+
+        private class ShroudFormationHold
         {
-            ShroudOfInvisibility,
-            WalkBetweenWorlds
+            public FiringOrder PreviousFiringOrder;
+            public MovementOrder PreviousMovementOrder;
+            public Agent GroupLeader;
         }
 
-        private const float ShroudStealthedAlpha = 0.25f;
-        private const float ShroudFullAlpha = 1.0f;
-        private const float ShroudEnemyScanRadius = 40f;
-
-        private readonly Dictionary<Agent, StealthSource> _shroudStealthed = new Dictionary<Agent, StealthSource>();
+        /// <summary>member -> group leader (the caster).</summary>
+        private readonly Dictionary<Agent, Agent> _shroudGroup = new Dictionary<Agent, Agent>();
+        private readonly Dictionary<Formation, ShroudFormationHold> _shroudFormationHolds = new Dictionary<Formation, ShroudFormationHold>();
         private readonly HashSet<Agent> _shroudSuppressedEnemies = new HashSet<Agent>();
         private readonly MBList<Agent> _shroudScratchEnemies = new MBList<Agent>();
+        private bool _shroudSubscribed;
+        private bool _shroudPropagatingBreak;
+
+        public bool IsStealthed(Agent agent) => agent != null && _shroudGroup.ContainsKey(agent);
 
         /// <summary>
-        /// Enter stealth for a single agent. Idempotent: calling twice with the
-        /// same agent keeps it stealthed under the first source.
+        /// Install formation hold: snapshot the current firing + movement orders
+        /// and force HoldYourFire + Stop. Called by ShroudApplyScript when the
+        /// gate passes. Released by the proximity tick, by the group break
+        /// propagation, or by OnEndMissionShroud as a safety net.
         /// </summary>
-        public void EnterStealth(Agent agent, StealthSource source)
+        public void ApplyShroudFormationHold(Formation formation, Agent caster)
         {
-            if (agent == null || !agent.IsActive()) return;
-            if (_shroudStealthed.ContainsKey(agent)) return;
+            if (formation == null || caster == null) return;
+            if (_shroudFormationHolds.ContainsKey(formation)) return;
 
-            _shroudStealthed[agent] = source;
-            ApplyShroudVisual(agent);
+            _shroudFormationHolds[formation] = new ShroudFormationHold
+            {
+                PreviousFiringOrder = formation.FiringOrder,
+                PreviousMovementOrder = formation.GetReadonlyMovementOrderReference(),
+                GroupLeader = caster,
+            };
+
+            formation.SetFiringOrder(FiringOrder.FiringOrderHoldYourFire);
+            formation.SetMovementOrder(MovementOrder.MovementOrderStop);
+        }
+
+        private void ReleaseShroudFormationHold(Formation formation)
+        {
+            if (!_shroudFormationHolds.TryGetValue(formation, out var hold)) return;
+            if (formation != null)
+            {
+                formation.SetFiringOrder(hold.PreviousFiringOrder);
+                formation.SetMovementOrder(hold.PreviousMovementOrder);
+            }
+            _shroudFormationHolds.Remove(formation);
         }
 
         /// <summary>
-        /// Exit stealth cleanly: restore visuals and release any enemy
-        /// suppression anchored on this agent.
+        /// Subscribe to the global status-effect lifecycle events. Called from
+        /// AfterStart in the main partial so the StatusEffectMissionLogic has
+        /// been registered first.
         /// </summary>
-        public void ExitStealth(Agent agent)
+        internal void InitShroudSubscriptions()
         {
+            if (_shroudSubscribed) return;
+            StatusEffectComponent.OnEffectAddedGlobal += OnStatusEffectAddedForShroud;
+            StatusEffectComponent.OnEffectRemovedGlobal += OnStatusEffectRemovedForShroud;
+            _shroudSubscribed = true;
+        }
+
+        private void TeardownShroudSubscriptions()
+        {
+            if (!_shroudSubscribed) return;
+            StatusEffectComponent.OnEffectAddedGlobal -= OnStatusEffectAddedForShroud;
+            StatusEffectComponent.OnEffectRemovedGlobal -= OnStatusEffectRemovedForShroud;
+            _shroudSubscribed = false;
+        }
+
+        /// <summary>
+        /// shroud_of_invisibility added to an agent: register them under the
+        /// applier as the group leader. Caster self-applies so its leader is
+        /// itself; formation members applied by the caster share the same leader.
+        /// </summary>
+        private void OnStatusEffectAddedForShroud(Agent agent, StatusEffect effect)
+        {
+            if (effect?.Template?.StringID != ShroudStatusEffectId) return;
             if (agent == null) return;
-            if (!_shroudStealthed.Remove(agent)) return;
+            var leader = effect.ApplierAgent ?? agent;
+            _shroudGroup[agent] = leader;
+        }
 
-            RestoreShroudVisual(agent);
+        /// <summary>
+        /// shroud_of_invisibility removed from an agent (attack-break via
+        /// removed_on, duration expiry, death, or explicit RemoveStatusEffect).
+        /// Propagates the break to every other group member and releases any
+        /// formation holds owned by the same leader. Guarded so the cascading
+        /// removes from propagation don't re-enter and double-process.
+        /// </summary>
+        private void OnStatusEffectRemovedForShroud(Agent agent, StatusEffect effect)
+        {
+            if (effect?.Template?.StringID != ShroudStatusEffectId) return;
+            if (agent == null) return;
+            if (!_shroudGroup.TryGetValue(agent, out var leader)) return;
+            _shroudGroup.Remove(agent);
+
+            if (_shroudPropagatingBreak)
+            {
+                ReleaseShroudSuppressionIfNoLongerNeeded();
+                return;
+            }
+
+            _shroudPropagatingBreak = true;
+            try
+            {
+                var siblings = new List<Agent>();
+                foreach (var pair in _shroudGroup)
+                {
+                    if (pair.Value == leader) siblings.Add(pair.Key);
+                }
+                foreach (var sibling in siblings)
+                {
+                    if (sibling.IsActive()) sibling.RemoveStatusEffect(ShroudStatusEffectId);
+                    // The recursive remove event fires for each sibling and the
+                    // guard above drops it, but _shroudGroup still needs cleanup.
+                    _shroudGroup.Remove(sibling);
+                }
+
+                var holdsToRelease = new List<Formation>();
+                foreach (var pair in _shroudFormationHolds)
+                {
+                    if (pair.Value.GroupLeader == leader) holdsToRelease.Add(pair.Key);
+                }
+                foreach (var formation in holdsToRelease) ReleaseShroudFormationHold(formation);
+            }
+            finally
+            {
+                _shroudPropagatingBreak = false;
+            }
+
             ReleaseShroudSuppressionIfNoLongerNeeded();
-        }
-
-        /// <summary>
-        /// External break trigger (ability script timed out, caster attacked,
-        /// save/load, etc.). Currently equivalent to ExitStealth; separate
-        /// method so future side effects (sound, VFX flash) have a home.
-        /// </summary>
-        public void BreakStealthFor(Agent agent)
-        {
-            ExitStealth(agent);
-        }
-
-        public bool IsStealthed(Agent agent)
-        {
-            return agent != null && _shroudStealthed.ContainsKey(agent);
-        }
-
-        /// <summary>
-        /// Apply mesh alpha fade. Shimmer particle is applied by the status
-        /// effect subsystem so we only touch alpha here.
-        /// </summary>
-        private void ApplyShroudVisual(Agent agent)
-        {
-            var visuals = agent.AgentVisuals;
-            if (visuals == null || !visuals.IsValid()) return;
-            var entity = visuals.GetEntity();
-            if (entity == null) return;
-            entity.SetAlpha(ShroudStealthedAlpha);
-        }
-
-        /// <summary>
-        /// Restore mesh alpha to 1.0. Safe to call if the agent is already gone.
-        /// </summary>
-        private void RestoreShroudVisual(Agent agent)
-        {
-            if (agent == null || !agent.IsActive()) return;
-            var visuals = agent.AgentVisuals;
-            if (visuals == null || !visuals.IsValid()) return;
-            var entity = visuals.GetEntity();
-            if (entity == null) return;
-            entity.SetAlpha(ShroudFullAlpha);
         }
 
         /// <summary>
@@ -106,21 +169,56 @@ namespace TOR_Core.AbilitySystem
         /// </summary>
         internal void TickShroud(float dt)
         {
-            if (_shroudStealthed.Count == 0)
+            if (_shroudGroup.Count == 0)
             {
                 if (_shroudSuppressedEnemies.Count > 0) ReleaseShroudSuppressionIfNoLongerNeeded();
                 return;
             }
 
-            foreach (var stealthedAgent in _shroudStealthed.Keys)
+            foreach (var stealthedAgent in _shroudGroup.Keys)
             {
                 if (stealthedAgent == null || !stealthedAgent.IsActive()) continue;
                 SuppressEnemiesTargeting(stealthedAgent);
             }
+
+            ReleaseFormationHoldsOnProximity();
         }
 
         /// <summary>
-        /// Scan nearby enemies of the stealthed agent; for every enemy whose
+        /// Per-tick scan: for every held formation, release the hold if any
+        /// member is within ShroudBreakProximity of an enemy. Individual stealth
+        /// stays on the members so they can engage from invisibility; their
+        /// first attack action self-removes their status effect which propagates
+        /// the group break.
+        /// </summary>
+        private void ReleaseFormationHoldsOnProximity()
+        {
+            if (_shroudFormationHolds.Count == 0) return;
+
+            List<Formation> toRelease = null;
+            foreach (var pair in _shroudFormationHolds)
+            {
+                var formation = pair.Key;
+                if (formation == null || formation.CountOfUnits == 0) { (toRelease ??= new List<Formation>()).Add(formation); continue; }
+                bool close = false;
+                formation.ApplyActionOnEachUnit(member =>
+                {
+                    if (close) return;
+                    if (member == null || !member.IsActive()) return;
+                    _shroudScratchEnemies.Clear();
+                    Mission.Current.GetNearbyEnemyAgents(member.Position.AsVec2, ShroudBreakProximity, member.Team, _shroudScratchEnemies);
+                    if (_shroudScratchEnemies.Count > 0) close = true;
+                });
+                if (close) (toRelease ??= new List<Formation>()).Add(formation);
+            }
+            if (toRelease != null)
+            {
+                foreach (var f in toRelease) ReleaseShroudFormationHold(f);
+            }
+        }
+
+        /// <summary>
+        /// Scan nearby enemies of a stealthed agent; for every enemy whose
         /// current native target IS this stealthed agent, flip off automatic
         /// target selection and clear the target. The engine stops re-picking
         /// the stealthed agent for them until we restore auto-select.
@@ -137,7 +235,7 @@ namespace TOR_Core.AbilitySystem
                 if (enemy == null || !enemy.IsActive()) continue;
                 var target = enemy.GetTargetAgent();
                 if (target == null) continue;
-                if (!_shroudStealthed.ContainsKey(target)) continue;
+                if (!_shroudGroup.ContainsKey(target)) continue;
 
                 enemy.SetAutomaticTargetSelection(false);
                 enemy.SetTargetAgent(null);
@@ -152,7 +250,7 @@ namespace TOR_Core.AbilitySystem
         /// </summary>
         private void ReleaseShroudSuppressionIfNoLongerNeeded()
         {
-            if (_shroudStealthed.Count > 0) return;
+            if (_shroudGroup.Count > 0) return;
             if (_shroudSuppressedEnemies.Count == 0) return;
 
             foreach (var enemy in _shroudSuppressedEnemies)
@@ -166,37 +264,41 @@ namespace TOR_Core.AbilitySystem
         }
 
         /// <summary>
-        /// Called from OnAgentRemoved in the main partial to clean up stealth
-        /// state for removed agents (dead stealthed caster, dead suppressed
-        /// enemy).
+        /// Called from OnAgentRemoved in the main partial. Agent death cleans up
+        /// bookkeeping; the StatusEffectComponent fires its own removed event
+        /// on the dead agent so group-break propagation runs via the normal path.
         /// </summary>
         internal void OnAgentRemovedShroud(Agent affectedAgent)
         {
             if (affectedAgent == null) return;
-            if (_shroudStealthed.ContainsKey(affectedAgent))
-            {
-                _shroudStealthed.Remove(affectedAgent);
-                ReleaseShroudSuppressionIfNoLongerNeeded();
-            }
             _shroudSuppressedEnemies.Remove(affectedAgent);
         }
 
         /// <summary>
-        /// Called from OnEndMission in the main partial. Restores all alphas
-        /// and re-enables all suppressed auto-targets as a safety net.
+        /// Called from OnEndMission in the main partial. Clears group state,
+        /// re-enables suppressed auto-targets, releases any still-held
+        /// formations, and tears down the status-effect event subscriptions as
+        /// a safety net. Alpha restoration is handled by StatusEffectComponent.
         /// </summary>
         internal void OnEndMissionShroud()
         {
-            foreach (var agent in _shroudStealthed.Keys)
-            {
-                RestoreShroudVisual(agent);
-            }
-            _shroudStealthed.Clear();
+            TeardownShroudSubscriptions();
+            _shroudGroup.Clear();
             foreach (var enemy in _shroudSuppressedEnemies)
             {
                 if (enemy != null && enemy.IsActive()) enemy.SetAutomaticTargetSelection(true);
             }
             _shroudSuppressedEnemies.Clear();
+            foreach (var pair in _shroudFormationHolds)
+            {
+                var formation = pair.Key;
+                if (formation != null)
+                {
+                    formation.SetFiringOrder(pair.Value.PreviousFiringOrder);
+                    formation.SetMovementOrder(pair.Value.PreviousMovementOrder);
+                }
+            }
+            _shroudFormationHolds.Clear();
         }
     }
 }

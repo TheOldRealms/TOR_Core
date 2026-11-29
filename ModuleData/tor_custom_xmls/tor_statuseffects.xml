@@ -3205,15 +3205,16 @@
 		type="DamageAmplification"
 		damage_type="Physical"
 		applies_for_attack_type="All" />
-	<!-- Lore of Shadow / Shroud of Invisibility. Carrier for the shadow
-	     shimmer particle on the shrouded caster. Mesh alpha + enemy-AI
-	     suppression are driven by ShroudMissionBehavior; the mechanical
-	     side of the spell does not live on this status effect. -->
+	<!-- Lore of Shadow / Shroud of Invisibility. Fades the mesh to 25%
+	     alpha and overlays a shadow shimmer particle. Any attack action
+	     (melee hit, missile fire, spell cast) by the wearer self-removes
+	     the effect. Enemy-AI suppression and group break propagation live
+	     in AbilityManagerMissionLogic.Shroud.cs. -->
 	<StatusEffectTemplate
 		id="shroud_of_invisibility"
-		particle_id="breath_of_darkness"
-		particle_intensity="Low"
-		do_not_attach_to_agent_skeleton="true"
+		particle_id="none"
 		base_effect_value="0"
+		alpha_multiplier="0.25"
+		removed_on="Any"
 		type="TemporaryAttributeOnly" />
 </StatusEffects>

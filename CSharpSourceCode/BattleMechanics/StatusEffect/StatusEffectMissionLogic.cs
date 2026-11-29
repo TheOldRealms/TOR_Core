@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
+using TOR_Core.AbilitySystem;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.CharacterDevelopment.CareerSystem;
 using TOR_Core.Extensions;
@@ -14,6 +16,62 @@ namespace TOR_Core.BattleMechanics.StatusEffect
     public class StatusEffectMissionLogic : MissionLogic
     {
         private Queue<Agent> _unprocessedAgents = new Queue<Agent>();
+        private AbilityManagerMissionLogic _abilityManager;
+        private bool _abilityCastSubscribed;
+
+        /// <summary>
+        /// Subscribe to ability-cast-complete in AfterStart because
+        /// AbilityManagerMissionLogic is registered later in the same init pass
+        /// and may not be present during OnBehaviorInitialize.
+        /// </summary>
+        public override void AfterStart()
+        {
+            base.AfterStart();
+            _abilityManager = Mission.Current?.GetMissionBehavior<AbilityManagerMissionLogic>();
+            if (_abilityManager != null)
+            {
+                _abilityManager.OnAbilityCastComplete += OnAnyAbilityCastComplete;
+                _abilityCastSubscribed = true;
+            }
+        }
+
+        /// <summary>
+        /// Data-driven removal trigger. Any active status effect on the attacker
+        /// whose template has removed_on including MeleeHit gets removed.
+        /// </summary>
+        public override void OnAgentHit(Agent affectedAgent, Agent affectorAgent, in MissionWeapon affectorWeapon, in Blow blow, in AttackCollisionData attackCollisionData)
+        {
+            affectorAgent?.GetComponent<StatusEffectComponent>()?.OnOwnerAction(StatusEffectTemplate.RemovalTrigger.MeleeHit);
+        }
+
+        /// <summary>
+        /// Removal trigger on missile release (not impact). "Firing an arrow
+        /// unveils even if the shot misses" cases set MissileFire.
+        /// </summary>
+        public override void OnAgentShootMissile(Agent shooterAgent, EquipmentIndex weaponIndex, Vec3 position, Vec3 velocity, Mat3 orientation, bool hasRigidBody, int forcedMissileIndex)
+        {
+            shooterAgent?.GetComponent<StatusEffectComponent>()?.OnOwnerAction(StatusEffectTemplate.RemovalTrigger.MissileFire);
+        }
+
+        /// <summary>
+        /// Removal trigger on ability cast completion. Shroud of Invisibility's
+        /// own cast is safe: the status effect is applied to the caster AFTER
+        /// OnCastComplete fires, so the shroud doesn't self-break.
+        /// </summary>
+        private void OnAnyAbilityCastComplete(Ability ability, Agent agent)
+        {
+            agent?.GetComponent<StatusEffectComponent>()?.OnOwnerAction(StatusEffectTemplate.RemovalTrigger.SpellCast);
+        }
+
+        protected override void OnEndMission()
+        {
+            base.OnEndMission();
+            if (_abilityCastSubscribed && _abilityManager != null)
+            {
+                _abilityManager.OnAbilityCastComplete -= OnAnyAbilityCastComplete;
+                _abilityCastSubscribed = false;
+            }
+        }
 
         public override void OnAgentCreated(Agent agent)
         {

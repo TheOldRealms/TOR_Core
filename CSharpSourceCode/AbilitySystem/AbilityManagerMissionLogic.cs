@@ -154,8 +154,14 @@ namespace TOR_Core.AbilitySystem
             OnInitHideOutBossFight = null;
             _abilityView = Mission.Current.GetMissionBehavior<AbilityHUDMissionView>();
             Game.Current.EventManager.RegisterEvent(new Action<MissionPlayerToggledOrderViewEvent>(OnPlayerToggleOrder));
-            
+
             _keyContext.GetGameKey((int)GameKeyDefinition.ViewCharacter).ControllerKey.ChangeKey(InputKey.Invalid); // Unbind ViewCharacter Controller key
+        }
+
+        public override void AfterStart()
+        {
+            base.AfterStart();
+            InitShroudSubscriptions();
         }
 
         public override void OnPreMissionTick(float dt)
@@ -440,15 +446,6 @@ namespace TOR_Core.AbilitySystem
 
         internal void OnCastComplete(Ability ability, Agent agent)
         {
-            // Shroud of Invisibility break trigger: shrouded caster casting any ability unveils.
-            // The Shroud cast itself fires here BEFORE the shroud script's first OnBeforeTick
-            // (so before EnterStealth runs), meaning the caster is not yet stealthed at the
-            // Shroud cast-complete moment and the spell doesn't self-break.
-            if (agent != null && IsStealthed(agent))
-            {
-                BreakStealthFor(agent);
-            }
-
             // Decrement artillery slots
             if (ability.Template.AbilityEffectType == AbilityEffectType.ArtilleryPlacement)
             {
@@ -875,12 +872,6 @@ namespace TOR_Core.AbilitySystem
 
         public override void OnAgentHit(Agent affectedAgent, Agent affectorAgent, in MissionWeapon affectorWeapon, in Blow blow, in AttackCollisionData attackCollisionData)
         {
-            // Shroud of Invisibility break trigger: shrouded attacker unveils on contact.
-            if (affectorAgent != null && IsStealthed(affectorAgent))
-            {
-                BreakStealthFor(affectorAgent);
-            }
-
             if (CareerHelper.IsValidCareerMissionInteractionBetweenAgents(affectorAgent, affectedAgent))
             {
                 var attackMask = TORDamageHelper.DetermineMask(blow);
@@ -890,18 +881,6 @@ namespace TOR_Core.AbilitySystem
                 }
 
                 CareerHelper.ApplyCareerAbilityCharge(blow.InflictedDamage, ChargeType.DamageTaken, attackMask, affectorAgent, affectedAgent, attackCollisionData);
-            }
-        }
-
-        /// <summary>
-        /// Shroud of Invisibility break trigger: shrouded shooter unveils at missile release
-        /// even if the shot misses.
-        /// </summary>
-        public override void OnAgentShootMissile(Agent shooterAgent, EquipmentIndex weaponIndex, Vec3 position, Vec3 velocity, Mat3 orientation, bool hasRigidBody, int forcedMissileIndex)
-        {
-            if (shooterAgent != null && IsStealthed(shooterAgent))
-            {
-                BreakStealthFor(shooterAgent);
             }
         }
 
