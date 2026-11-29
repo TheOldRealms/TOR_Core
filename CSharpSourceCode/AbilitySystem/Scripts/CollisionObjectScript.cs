@@ -173,7 +173,7 @@ namespace TOR_Core.AbilitySystem.Scripts
         /// </summary>
         private bool TryBreakShield(Agent victim)
         {
-            if (!Ability.Template.BreaksShieldsOnHit || victim == null) return false;
+            if (Ability.Template.ShieldInteraction != ShieldInteraction.Break || victim == null) return false;
 
             var offHandIdx = victim.GetOffhandWieldedItemIndex();
             if (offHandIdx != EquipmentIndex.None)

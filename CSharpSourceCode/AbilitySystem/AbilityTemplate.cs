@@ -126,7 +126,9 @@ namespace TOR_Core.AbilitySystem
         [XmlAttribute]
         public int MaxTerrainBounces { get; set; } = 0;
         [XmlAttribute]
-        public bool BreaksShieldsOnHit { get; set; } = false;
+        public ShieldInteraction ShieldInteraction { get; set; } = ShieldInteraction.PassThrough;
+        [XmlAttribute]
+        public SplitPattern SplitPattern { get; set; } = SplitPattern.Single;
         [XmlElement]
         public SeekerParameters SeekerParameters { get; set; } = null;
         [XmlIgnore]
@@ -263,7 +265,8 @@ namespace TOR_Core.AbilitySystem
                 DriftDownAcceleration = DriftDownAcceleration,
                 PenetrationCount = PenetrationCount,
                 MaxTerrainBounces = MaxTerrainBounces,
-                BreaksShieldsOnHit = BreaksShieldsOnHit
+                ShieldInteraction = ShieldInteraction,
+                SplitPattern = SplitPattern
             };
         }
     }

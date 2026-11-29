@@ -441,7 +441,7 @@
   <string id="pit_of_shades_label_str" text="{=pit_of_shades_label_str}Pit of Shades" />
   <string id="pit_of_shades_description_str" text="{=pit_of_shades_description_str}[TODO] A yawning abyss opens beneath the target area, its pull dragging on enemies who stray too close. Deals 40 magical damage per half-second to enemies within for 8 seconds. Placeholder visuals share the Purple Sun effect for now." />
   <string id="searing_doom_label_str" text="{=searing_doom_label_str}Searing Doom" />
-  <string id="searing_doom_description_str" text="{=searing_doom_description_str}[TODO] Caster flings three molten bolts of searing metal in the aimed direction. Shielded targets have their shields obliterated and the bolt is spent; unshielded targets are melted through, with the bolt continuing to the next enemy behind." />
+  <string id="searing_doom_description_str" text="{=searing_doom_description_str}[TODO] Caster flings five molten bolts of searing metal in the aimed direction. Shielded targets have their shields obliterated and the bolt is spent; unshielded targets are melted through, with the bolt continuing to the next enemy behind." />
   <string id="str_tor_decoy_illusion" text="{=str_tor_decoy_illusion}[TODO] Illusionary Decoy" />
   <string id="shadow_knives_label_str" text="{=shadow_knives_label_str}Shadow Knives" />
   <string id="shadow_knives_description_str" text="{=shadow_knives_description_str}[TODO] Caster hurls a fan of five shadow-forged knives in the aimed direction. The knives drive themselves through armour and shield alike. Does magic damage." />

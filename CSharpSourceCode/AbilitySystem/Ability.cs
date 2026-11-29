@@ -344,15 +344,14 @@ namespace TOR_Core.AbilitySystem
                 baseFrame = new MatrixFrame(Mat3.CreateMat3WithForward(Vec3.Forward), baseFrame.origin);
             }
 
-            int splitCount = Template.SplitCount > 0 ? Template.SplitCount : 1;
+            int splitCount = Template.SplitPattern == SplitPattern.Single
+                ? 1
+                : (Template.SplitCount > 0 ? Template.SplitCount : 1);
             float halfSpread = Template.SplitAngleDegrees * 0.5f;
 
             for (int i = 0; i < splitCount; i++)
             {
-                float angleDeg = (splitCount == 1)
-                    ? 0f
-                    : -halfSpread + 2f * halfSpread * i / (splitCount - 1);
-                var iterFrame = RotateFrameAroundUp(baseFrame, angleDeg);
+                MatrixFrame iterFrame = ComputeSplitFrame(baseFrame, Template.SplitPattern, splitCount, i, halfSpread);
 
                 GameEntity parentEntity = GameEntity.CreateEmpty(Mission.Current.Scene, false, true, false);
                 parentEntity.SetGlobalFrame(iterFrame);
@@ -374,6 +373,36 @@ namespace TOR_Core.AbilitySystem
             OnCastComplete?.Invoke(this);
         }
 
+        /// <summary>
+        /// Build the spawn frame for a single bolt at index i of splitCount under
+        /// the chosen pattern. Fan evenly spaces bolts across the yaw arc; Shotgun
+        /// jitters each bolt in yaw AND pitch within a cone (pitch spread is half
+        /// the yaw spread so bolts stay roughly horizontal). Single ignores the
+        /// index and returns the base frame.
+        /// </summary>
+        private static MatrixFrame ComputeSplitFrame(MatrixFrame baseFrame, SplitPattern pattern, int splitCount, int index, float halfSpread)
+        {
+            switch (pattern)
+            {
+                case SplitPattern.Shotgun:
+                {
+                    float yawDeg = MBRandom.RandomFloatRanged(-halfSpread, halfSpread);
+                    float pitchDeg = MBRandom.RandomFloatRanged(-halfSpread * 0.5f, halfSpread * 0.5f);
+                    return RotateFrameYawPitch(baseFrame, yawDeg, pitchDeg);
+                }
+                case SplitPattern.Single:
+                    return baseFrame;
+                case SplitPattern.Fan:
+                default:
+                {
+                    float angleDeg = (splitCount == 1)
+                        ? 0f
+                        : -halfSpread + 2f * halfSpread * index / (splitCount - 1);
+                    return RotateFrameAroundUp(baseFrame, angleDeg);
+                }
+            }
+        }
+
         private static MatrixFrame RotateFrameAroundUp(MatrixFrame baseFrame, float angleDegrees)
         {
             if (angleDegrees == 0f) return baseFrame;
@@ -381,6 +410,29 @@ namespace TOR_Core.AbilitySystem
             var rotated = baseFrame.rotation.f.RotateAboutAnArbitraryVector(Vec3.Up, rad);
             var result = baseFrame;
             result.rotation = Mat3.CreateMat3WithForward(rotated.NormalizedCopy());
+            return result;
+        }
+
+        /// <summary>
+        /// Rotate the frame's forward vector first around world-up by yawDegrees,
+        /// then around the local side-axis by pitchDegrees. Used for shotgun
+        /// cone-jitter; yaw alone would keep all bolts on the same horizontal plane.
+        /// </summary>
+        private static MatrixFrame RotateFrameYawPitch(MatrixFrame baseFrame, float yawDegrees, float pitchDegrees)
+        {
+            if (yawDegrees == 0f && pitchDegrees == 0f) return baseFrame;
+            var forward = baseFrame.rotation.f;
+            if (yawDegrees != 0f)
+            {
+                forward = forward.RotateAboutAnArbitraryVector(Vec3.Up, yawDegrees * MathF.DegToRad);
+            }
+            if (pitchDegrees != 0f)
+            {
+                var sideAxis = Vec3.CrossProduct(Vec3.Up, forward).NormalizedCopy();
+                forward = forward.RotateAboutAnArbitraryVector(sideAxis, pitchDegrees * MathF.DegToRad);
+            }
+            var result = baseFrame;
+            result.rotation = Mat3.CreateMat3WithForward(forward.NormalizedCopy());
             return result;
         }
 

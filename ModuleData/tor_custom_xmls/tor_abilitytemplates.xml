@@ -3472,13 +3472,14 @@
                      SpellTier="2"
                      UseGravity="false"
                      DriftDownAcceleration="4.0"
-                     SplitCount="3"
+                     SplitCount="5"
                      SplitAngleDegrees="10"
+                     SplitPattern="Shotgun"
                      PenetrationCount="2"
                      MaxTerrainBounces="1"
-                     BreaksShieldsOnHit="true"
+                     ShieldInteraction="Break"
                      BelongsToLoreID="LoreOfMetal"
-                     TooltipDescription="{=searing_doom_description_str}[TODO] Caster flings three molten bolts of searing metal in the aimed direction. Shielded targets have their shields obliterated and the bolt is spent; unshielded targets are melted through, with the bolt continuing to the next enemy behind.">
+                     TooltipDescription="{=searing_doom_description_str}[TODO] Caster flings five molten bolts of searing metal in the aimed direction. Shielded targets have their shields obliterated and the bolt is spent; unshielded targets are melted through, with the bolt continuing to the next enemy behind.">
         <TriggeredEffect>searing_doom_impact</TriggeredEffect>
     </AbilityTemplate>
     <AbilityTemplate StringID="ShadowKnives"
@@ -3512,6 +3513,7 @@
                      DriftDownAcceleration="6.0"
                      SplitCount="5"
                      SplitAngleDegrees="14"
+                     SplitPattern="Fan"
                      PenetrationCount="3"
                      MaxTerrainBounces="1"
                      BelongsToLoreID="LoreOfShadow"
