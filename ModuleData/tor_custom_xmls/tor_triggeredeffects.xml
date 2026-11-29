@@ -743,6 +743,25 @@
                              FadeSummonOnDeath="true"
                              SummonStatusEffectId="illusion_shroud"
                              ScriptNameToTrigger="none" />
+    <!-- Lore of Shadow / Shroud of Invisibility. Attaches the
+         shroud_of_invisibility status effect to the caster (Self) for the
+         ability's Duration. ShroudOfInvisibilityScript handles the mesh fade
+         and enemy-AI suppression via ShroudMissionBehavior; this template is
+         a pure status-effect vehicle. -->
+    <TriggeredEffectTemplate StringID="shroud_apply"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             DamageAmount="0"
+                             Radius="1"
+                             HasShockWave="false"
+                             TargetType="Self"
+                             ImbuedStatusEffectDuration="18"
+                             DamageVariance="0"
+                             ScriptNameToTrigger="none">
+        <ImbuedStatusEffect>shroud_of_invisibility</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="shadow_knives_impact"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="blood_explosion"

@@ -782,6 +782,9 @@ namespace TOR_Core.AbilitySystem
                 case AbilityEffectType.IllusionarySummon:
                     AddExactBehaviour<IllusionaryEnemyScript>(ref entity, casterAgent);
                     break;
+                case AbilityEffectType.Shroud:
+                    AddExactBehaviour<ShroudOfInvisibilityScript>(ref entity, casterAgent);
+                    break;
             }
 
             if (IsSingleTarget)

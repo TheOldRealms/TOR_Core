@@ -3179,5 +3179,16 @@
 		base_effect_value="-1"
 		type="DamageAmplification"
 		damage_type="Physical"
-		applies_for_attack_type="Melee, Ranged, Spell" />
+		applies_for_attack_type="All" />
+	<!-- Lore of Shadow / Shroud of Invisibility. Carrier for the shadow
+	     shimmer particle on the shrouded caster. Mesh alpha + enemy-AI
+	     suppression are driven by ShroudMissionBehavior; the mechanical
+	     side of the spell does not live on this status effect. -->
+	<StatusEffectTemplate
+		id="shroud_of_invisibility"
+		particle_id="breath_of_darkness"
+		particle_intensity="Low"
+		do_not_attach_to_agent_skeleton="true"
+		base_effect_value="0"
+		type="TemporaryAttributeOnly" />
 </StatusEffects>
