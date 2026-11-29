@@ -779,6 +779,81 @@
                              ImbuedStatusEffectDuration="18"
                              DamageVariance="0"
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ShroudApplyScript" />
+    <!-- Lore of Shadow / Melkoth's Mystifying Miasma. AOE DOT + physical resist
+         reduction on enemies in the target zone. Shape cloned from flock_of_doom. -->
+    <TriggeredEffectTemplate StringID="melkoths_miasma"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Magical"
+                             ImbuedStatusEffectDuration="10"
+                             DamageAmount="0"
+                             Radius="8"
+                             HasShockWave="false"
+                             TargetType="Enemy"
+                             DamageVariance="0.0"
+                             ScriptNameToTrigger="none">
+        <ImbuedStatusEffect>melkoths_miasma_dot</ImbuedStatusEffect>
+        <ImbuedStatusEffect>melkoths_miasma_phy_red</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
+    <!-- Lore of Shadow / Okkam's Mindrazor. AOE damage-amplification buff on
+         friendlies in the target zone. -->
+    <TriggeredEffectTemplate StringID="okkams_mindrazor"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             ImbuedStatusEffectDuration="15"
+                             DamageAmount="0"
+                             Radius="10"
+                             HasShockWave="false"
+                             TargetType="Friendly"
+                             DamageVariance="0.0"
+                             ScriptNameToTrigger="none">
+        <ImbuedStatusEffect>okkams_mindrazor_buff</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
+    <!-- Lore of Shadow / Enfeebling Foe. AOE attack-speed debuff on enemies. -->
+    <TriggeredEffectTemplate StringID="enfeebling_foe"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             ImbuedStatusEffectDuration="12"
+                             DamageAmount="0"
+                             Radius="8"
+                             HasShockWave="false"
+                             TargetType="Enemy"
+                             DamageVariance="0.0"
+                             ScriptNameToTrigger="none">
+        <ImbuedStatusEffect>enfeebling_foe_debuff</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
+    <!-- Lore of Shadow / Pit of Shades. Persistent vortex (Purple Sun shape):
+         EveryTick drops a magical-damage pulse on enemies inside the 2.5m radius.
+         40 damage per half-second tick for 8 seconds = 16 ticks max. -->
+    <TriggeredEffectTemplate StringID="pit_of_shades_impact"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Magical"
+                             DamageAmount="40"
+                             Radius="2.5"
+                             HasShockWave="false"
+                             TargetType="Enemy"
+                             DamageVariance="0.1"
+                             ScriptNameToTrigger="none" />
+    <!-- Lore of Metal / Searing Doom. Same CollisionObject-fan shape as Shadow
+         Knives, fewer knives but heavier damage per hit. -->
+    <TriggeredEffectTemplate StringID="searing_doom_impact"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="blood_explosion"
+                             SoundEffectLength="1.5"
+                             DamageType="Magical"
+                             DamageAmount="70"
+                             Radius="0.6"
+                             HasShockWave="false"
+                             TargetType="Enemy"
+                             DamageVariance="0.2"
+                             ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="shadow_knives_impact"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="blood_explosion"

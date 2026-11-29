@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TaleWorlds.Core;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
@@ -140,7 +141,16 @@ namespace TOR_Core.AbilitySystem.Scripts
             _damagedAgentIndices.Add(hit.Index);
             int max = Ability.Template.PenetrationCount <= 0 ? 1 : Ability.Template.PenetrationCount;
 
-            string hitLine = $"Shadow Knives hit (sweep): {hit.Name?.ToString() ?? "enemy"} ({_damagedAgentIndices.Count}/{max})";
+            if (TryBreakShield(hit))
+            {
+                string shieldLine = $"CollisionObject shield-break (sweep): {hit.Name?.ToString() ?? "enemy"}";
+                TORCommon.Say(shieldLine);
+                TORCommon.Log(shieldLine, NLog.LogLevel.Info);
+                Consume("shield absorbed the bolt");
+                return;
+            }
+
+            string hitLine = $"CollisionObject hit (sweep): {hit.Name?.ToString() ?? "enemy"} ({_damagedAgentIndices.Count}/{max})";
             TORCommon.Say(hitLine);
             TORCommon.Log(hitLine, NLog.LogLevel.Info);
 
@@ -152,6 +162,42 @@ namespace TOR_Core.AbilitySystem.Scripts
             {
                 Consume($"penetration limit reached via sweep ({_damagedAgentIndices.Count}/{max})");
             }
+        }
+
+        /// <summary>
+        /// Shield-break branch for CollisionObject spells that opt in via
+        /// <see cref="AbilityTemplate.BreaksShieldsOnHit"/>. If the victim has a
+        /// wielded shield with HP remaining, zero its HP via ChangeWeaponHitPoints
+        /// and return true so the caller can consume the bolt (shield absorbed it).
+        /// Returns false otherwise, letting the normal body-damage path run.
+        /// </summary>
+        private bool TryBreakShield(Agent victim)
+        {
+            if (!Ability.Template.BreaksShieldsOnHit || victim == null) return false;
+
+            var offHandIdx = victim.GetOffhandWieldedItemIndex();
+            if (offHandIdx != EquipmentIndex.None)
+            {
+                var offHand = victim.WieldedOffhandWeapon;
+                if (!offHand.IsEmpty && offHand.CurrentUsageItem != null && offHand.CurrentUsageItem.IsShield && offHand.HitPoints > 0)
+                {
+                    victim.ChangeWeaponHitPoints(offHandIdx, 0);
+                    return true;
+                }
+            }
+
+            var mainIdx = victim.GetPrimaryWieldedItemIndex();
+            if (mainIdx != EquipmentIndex.None)
+            {
+                var mainHand = victim.WieldedWeapon;
+                if (!mainHand.IsEmpty && mainHand.CurrentUsageItem != null && mainHand.CurrentUsageItem.IsShield && mainHand.HitPoints > 0)
+                {
+                    victim.ChangeWeaponHitPoints(mainIdx, 0);
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         protected override bool HandlePhysicsContact(ref PhysicsContact contact, WeakGameEntity entity0, WeakGameEntity entity1)
@@ -204,8 +250,16 @@ namespace TOR_Core.AbilitySystem.Scripts
             _damagedAgentIndices.Add(nearbyAgent.Index);
             int max = Ability.Template.PenetrationCount <= 0 ? 1 : Ability.Template.PenetrationCount;
 
-            // In-game hit confirmation so the player sees which targets got tagged.
-            string hitLine = $"Shadow Knives hit: {nearbyAgent.Name?.ToString() ?? "enemy"} ({_damagedAgentIndices.Count}/{max})";
+            if (TryBreakShield(nearbyAgent))
+            {
+                string shieldLine = $"CollisionObject shield-break: {nearbyAgent.Name?.ToString() ?? "enemy"}";
+                TORCommon.Say(shieldLine);
+                TORCommon.Log(shieldLine, NLog.LogLevel.Info);
+                Consume("shield absorbed the bolt");
+                return true;
+            }
+
+            string hitLine = $"CollisionObject hit: {nearbyAgent.Name?.ToString() ?? "enemy"} ({_damagedAgentIndices.Count}/{max})";
             TORCommon.Say(hitLine);
             TORCommon.Log(hitLine, NLog.LogLevel.Info);
 

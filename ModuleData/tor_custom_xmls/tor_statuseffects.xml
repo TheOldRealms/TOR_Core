@@ -3217,4 +3217,39 @@
 		alpha_multiplier="0.25"
 		removed_on="Any"
 		type="TemporaryAttributeOnly" />
+	<!-- Lore of Shadow / Melkoth's Mystifying Miasma. Magical DOT + physical
+	     resistance reduction on affected enemies. Mirrors flock_of_doom. -->
+	<StatusEffectTemplate
+		id="melkoths_miasma_dot"
+		particle_id="flock_of_doom"
+		particle_intensity="High"
+		do_not_attach_to_agent_skeleton="true"
+		base_effect_value="6"
+		type="DamageOverTime"
+		damage_type="Magical" />
+	<StatusEffectTemplate
+		id="melkoths_miasma_phy_red"
+		particle_id="none"
+		apply_particle_to_root_bone_only="true"
+		base_effect_value="-0.15"
+		type="Resistance"
+		damage_type="Physical" />
+	<!-- Lore of Shadow / Okkam's Mindrazor. Flat +25% physical-damage buff on
+	     affected friendlies for all attack types. -->
+	<StatusEffectTemplate
+		id="okkams_mindrazor_buff"
+		particle_id="none"
+		apply_particle_to_root_bone_only="true"
+		base_effect_value="0.25"
+		type="DamageAmplification"
+		damage_type="Physical"
+		applies_for_attack_type="All" />
+	<!-- Lore of Shadow / Enfeebling Foe. Attack-speed debuff on affected enemies. -->
+	<StatusEffectTemplate
+		id="enfeebling_foe_debuff"
+		particle_id="none"
+		apply_particle_to_root_bone_only="true"
+		base_effect_value="-0.25"
+		type="AttackSpeedManipulation"
+		damage_type="Physical" />
 </StatusEffects>
