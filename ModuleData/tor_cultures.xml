@@ -4409,56 +4409,56 @@
 			<name name="{=beastmen_female_name_245}Rhavra" />
 		</female_names>
 		<clan_names>
-			<name name="{=!}Harrowmaw Tribe" />
-			<name name="{=!}Skullfest Warherd" />
-			<name name="{=!}Warherd of the One-Eye" />
-			<name name="{=!}Harbinger of Disaster" />
-			<name name="{=!}Warherd of the Shadowgave" />
-			<name name="{=!}Slaughterhorn Tribe" />
-			<name name="{=!}Jagged-Horn Tribe" />
-			<name name="{=!}Redhorn Tribe" />
-			<name name="{=!}Ripper-Horn Tribe" />
-			<name name="{=!}Shadowgor Warherd" />
-			<name name="{=!}Skrinderkin Warherd" />
-			<name name="{=!}Blooded-Axe Tribe" />
-			<name name="{=!}Manblight Tribe" />
-			<name name="{=!}Stone-Horn Tribe" />		
-			<name name="{=!}Gorehorn Tribe" />
-			<name name="{=!}The Gnarled Herd" />
-			<name name="{=!}Blood-Howl Warherd" />
-			<name name="{=!}The Carrion Crown" />
-			<name name="{=!}Blackmaw Tribe" />
-			<name name="{=!}The Rotting Moon" />
-			<name name="{=!}Skulltaker Warherd" />
-			<name name="{=!}The Ragged Antlers" />
-			<name name="{=!}The Flesh-Eater Herd" />
-			<name name="{=!}The Bonegnaw Tribe" />
-			<name name="{=!}The Red Ruin Warherd" />
-			<name name="{=!}The Blight-Horn Tribe" />
-			<name name="{=!}The Foetid Maw" />
-			<name name="{=!}The Crowfather's Herd" />
-			<name name="{=!}The Broken Tusk Tribe" />
-			<name name="{=!}The Blackened Hoof" />
-			<name name="{=!}The Gorefang Warherd" />
-			<name name="{=!}The Moonclaw Tribe" />
-			<name name="{=!}The Carrion-Horn Herd" />
-			<name name="{=!}The Shatterhoof Tribe" />
-			<name name="{=!}The Blood-Mane Herd" />
-			<name name="{=!}The Riven Skull Tribe" />
-			<name name="{=!}The Darkhorn Warherd" />
-			<name name="{=!}The Manrender Herd" />
-			<name name="{=!}The Rot-Horn Tribe" />
-			<name name="{=!}The Slaughter-Moon Herd" />
-			<name name="{=!}The Jagged Maw" />
-			<name name="{=!}The Skullsplitter Tribe" />
-			<name name="{=!}The Blackblood Warherd" />
-			<name name="{=!}The Carrion-Hoof" />
-			<name name="{=!}The Gore-Crowned Herd" />
-			<name name="{=!}The Blisterhide Tribe" />
-			<name name="{=!}The Red-Tooth Warherd" />
-			<name name="{=!}The Fell Antler Tribe" />
-			<name name="{=!}The Devourer Herd" />
-			<name name="{=!}The Ashen Horns" />
+			<name name="{=str_tor_beastmen_clan_name_1}Harrowmaw Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_2}Skullfest Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_3}Warherd of the One-Eye" />
+			<name name="{=str_tor_beastmen_clan_name_4}Harbinger of Disaster" />
+			<name name="{=str_tor_beastmen_clan_name_5}Warherd of the Shadowgave" />
+			<name name="{=str_tor_beastmen_clan_name_6}Slaughterhorn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_7}Jagged-Horn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_8}Redhorn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_9}Ripper-Horn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_10}Shadowgor Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_11}Skrinderkin Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_12}Blooded-Axe Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_13}Manblight Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_14}Stone-Horn Tribe" />		
+			<name name="{=str_tor_beastmen_clan_name_15}Gorehorn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_16}The Gnarled Herd" />
+			<name name="{=str_tor_beastmen_clan_name_17}Blood-Howl Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_18}The Carrion Crown" />
+			<name name="{=str_tor_beastmen_clan_name_19}Blackmaw Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_20}The Rotting Moon" />
+			<name name="{=str_tor_beastmen_clan_name_21}Skulltaker Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_22}The Ragged Antlers" />
+			<name name="{=str_tor_beastmen_clan_name_23}The Flesh-Eater Herd" />
+			<name name="{=str_tor_beastmen_clan_name_24}The Bonegnaw Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_25}The Red Ruin Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_26}The Blight-Horn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_27}The Foetid Maw" />
+			<name name="{=str_tor_beastmen_clan_name_28}The Crowfather's Herd" />
+			<name name="{=str_tor_beastmen_clan_name_29}The Broken Tusk Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_30}The Blackened Hoof" />
+			<name name="{=str_tor_beastmen_clan_name_31}The Gorefang Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_32}The Moonclaw Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_33}The Carrion-Horn Herd" />
+			<name name="{=str_tor_beastmen_clan_name_34}The Shatterhoof Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_35}The Blood-Mane Herd" />
+			<name name="{=str_tor_beastmen_clan_name_36}The Riven Skull Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_37}The Darkhorn Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_38}The Manrender Herd" />
+			<name name="{=str_tor_beastmen_clan_name_39}The Rot-Horn Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_40}The Slaughter-Moon Herd" />
+			<name name="{=str_tor_beastmen_clan_name_41}The Jagged Maw" />
+			<name name="{=str_tor_beastmen_clan_name_42}The Skullsplitter Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_43}The Blackblood Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_44}The Carrion-Hoof" />
+			<name name="{=str_tor_beastmen_clan_name_45}The Gore-Crowned Herd" />
+			<name name="{=str_tor_beastmen_clan_name_46}The Blisterhide Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_47}The Red-Tooth Warherd" />
+			<name name="{=str_tor_beastmen_clan_name_48}The Fell Antler Tribe" />
+			<name name="{=str_tor_beastmen_clan_name_49}The Devourer Herd" />
+			<name name="{=str_tor_beastmen_clan_name_50}The Ashen Horns" />
 		</clan_names>
 		<cultural_feats>
 			<feat id="vlandian_renown_mercenary_income" />
@@ -5865,18 +5865,18 @@
 		</female_names>
 		<clan_names>
 			<name name="{=wood_elf_clan_name_1}Haroith" />
-			<name name="{=!}Caidath" />
-			<name name="{=!}Selathoi" />
-			<name name="{=!}Laith-Kourn" />
-			<name name="{=!}Arahain" />
-			<name name="{=!}Auryaur" />
-			<name name="{=!}Nymraif" />
-			<name name="{=!}Yenayla" />
-			<name name="{=!}Sehenlu" />
-			<name name="{=!}Sethayla" />
-			<name name="{=!}Talu" />
-			<name name="{=!}Wythel" />
-			<name name="{=!}Lakoys" />
+			<name name="{=wood_elf_clan_name_2}Caidath" />
+			<name name="{=wood_elf_clan_name_3}Selathoi" />
+			<name name="{=wood_elf_clan_name_4}Laith-Kourn" />
+			<name name="{=wood_elf_clan_name_5}Arahain" />
+			<name name="{=wood_elf_clan_name_6}Auryaur" />
+			<name name="{=wood_elf_clan_name_7}Nymraif" />
+			<name name="{=wood_elf_clan_name_8}Yenayla" />
+			<name name="{=wood_elf_clan_name_9}Sehenlu" />
+			<name name="{=wood_elf_clan_name_10}Sethayla" />
+			<name name="{=wood_elf_clan_name_11}Talu" />
+			<name name="{=wood_elf_clan_name_12}Wythel" />
+			<name name="{=wood_elf_clan_name_13}Lakoys" />
 		</clan_names>
 		<cultural_feats>
 			<feat id="battanian_forest_speed" />
