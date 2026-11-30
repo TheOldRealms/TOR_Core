@@ -128,6 +128,8 @@ namespace TOR_Core.AbilitySystem
         [XmlAttribute]
         public ShieldInteraction ShieldInteraction { get; set; } = ShieldInteraction.PassThrough;
         [XmlAttribute]
+        public float ShieldDamageMultiplier { get; set; } = 1f;
+        [XmlAttribute]
         public SplitPattern SplitPattern { get; set; } = SplitPattern.Single;
         [XmlElement]
         public SeekerParameters SeekerParameters { get; set; } = null;
@@ -266,6 +268,7 @@ namespace TOR_Core.AbilitySystem
                 PenetrationCount = PenetrationCount,
                 MaxTerrainBounces = MaxTerrainBounces,
                 ShieldInteraction = ShieldInteraction,
+                ShieldDamageMultiplier = ShieldDamageMultiplier,
                 SplitPattern = SplitPattern
             };
         }

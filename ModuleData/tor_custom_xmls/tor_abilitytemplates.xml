@@ -3478,6 +3478,7 @@
                      PenetrationCount="2"
                      MaxTerrainBounces="1"
                      ShieldInteraction="Break"
+                     ShieldDamageMultiplier="3.0"
                      BelongsToLoreID="LoreOfMetal"
                      TooltipDescription="{=searing_doom_description_str}[TODO] Caster flings five molten bolts of searing metal in the aimed direction. Shielded targets have their shields obliterated and the bolt is spent; unshielded targets are melted through, with the bolt continuing to the next enemy behind.">
         <TriggeredEffect>searing_doom_impact</TriggeredEffect>

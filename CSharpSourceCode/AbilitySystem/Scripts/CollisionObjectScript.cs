@@ -1,8 +1,12 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
+using TOR_Core.Extensions;
 using TOR_Core.Utilities;
 using MathF = TaleWorlds.Library.MathF;
 
@@ -141,9 +145,9 @@ namespace TOR_Core.AbilitySystem.Scripts
             _damagedAgentIndices.Add(hit.Index);
             int max = Ability.Template.PenetrationCount <= 0 ? 1 : Ability.Template.PenetrationCount;
 
-            if (TryBreakShield(hit))
+            if (TryBreakShield(hit, out var sweepShieldResult))
             {
-                string shieldLine = $"CollisionObject shield-break (sweep): {hit.Name?.ToString() ?? "enemy"}";
+                string shieldLine = $"CollisionObject shield-hit (sweep): {hit.Name?.ToString() ?? "enemy"} hp {sweepShieldResult.PreviousHp}->{sweepShieldResult.NewHp} destroyed={sweepShieldResult.Destroyed}";
                 TORCommon.Say(shieldLine);
                 TORCommon.Log(shieldLine, NLog.LogLevel.Info);
                 Consume("shield absorbed the bolt");
@@ -166,38 +170,79 @@ namespace TOR_Core.AbilitySystem.Scripts
 
         /// <summary>
         /// Shield-break branch for CollisionObject spells that opt in via
-        /// <see cref="AbilityTemplate.BreaksShieldsOnHit"/>. If the victim has a
-        /// wielded shield with HP remaining, zero its HP via ChangeWeaponHitPoints
-        /// and return true so the caller can consume the bolt (shield absorbed it).
-        /// Returns false otherwise, letting the normal body-damage path run.
+        /// <see cref="AbilityTemplate.ShieldInteraction"/> = Break. If the victim
+        /// has a wielded shield with HP remaining, decrement its HP by the
+        /// ability's effective damage (same number the body-damage path would
+        /// use, including the caster's skill-effectiveness multiplier). The
+        /// shield drops when HP hits 0. Returns true so the caller can consume
+        /// the bolt. Returns false if no shield is held, letting the normal
+        /// body-damage path run.
         /// </summary>
-        private bool TryBreakShield(Agent victim)
+        private bool TryBreakShield(Agent victim, out ShieldDamageResult result)
         {
+            result = default;
             if (Ability.Template.ShieldInteraction != ShieldInteraction.Break || victim == null) return false;
 
+            EquipmentIndex shieldSlot = ResolveShieldSlot(victim);
+            if (shieldSlot == EquipmentIndex.None) return false;
+
+            int damage = ComputeShieldDamage();
+            if (damage <= 0) return false;
+
+            result = ShieldDamageHelper.ApplyShieldDamage(victim, shieldSlot, damage);
+            return true;
+        }
+
+        /// <summary>
+        /// Off-hand first, then main-hand. Returns None if the victim isn't
+        /// currently wielding a shield with HP > 0.
+        /// </summary>
+        private static EquipmentIndex ResolveShieldSlot(Agent victim)
+        {
             var offHandIdx = victim.GetOffhandWieldedItemIndex();
             if (offHandIdx != EquipmentIndex.None)
             {
                 var offHand = victim.WieldedOffhandWeapon;
                 if (!offHand.IsEmpty && offHand.CurrentUsageItem != null && offHand.CurrentUsageItem.IsShield && offHand.HitPoints > 0)
-                {
-                    victim.ChangeWeaponHitPoints(offHandIdx, 0);
-                    return true;
-                }
+                    return offHandIdx;
             }
-
             var mainIdx = victim.GetPrimaryWieldedItemIndex();
             if (mainIdx != EquipmentIndex.None)
             {
                 var mainHand = victim.WieldedWeapon;
                 if (!mainHand.IsEmpty && mainHand.CurrentUsageItem != null && mainHand.CurrentUsageItem.IsShield && mainHand.HitPoints > 0)
+                    return mainIdx;
+            }
+            return EquipmentIndex.None;
+        }
+
+        /// <summary>
+        /// Effective damage this ability would deal, used against the shield.
+        /// Mirrors the multiplier TriggeredEffect.Trigger applies to agent
+        /// damage: base DamageAmount from the first associated TriggeredEffect,
+        /// scaled by Campaign.GetAbilityModel().GetSkillEffectivenessForAbility-
+        /// Damage. Finally scaled by AbilityTemplate.ShieldDamageMultiplier so
+        /// each spell can tune "how good is this at breaking shields" without
+        /// changing its body-damage number. Outside a Campaign (custom battle)
+        /// the skill multiplier is 1.
+        /// </summary>
+        private int ComputeShieldDamage()
+        {
+            var triggeredEffect = Ability?.Template?.AssociatedTriggeredEffectTemplates?.FirstOrDefault();
+            int baseDamage = triggeredEffect?.DamageAmount ?? 0;
+            if (baseDamage <= 0) return 0;
+
+            float skillMultiplier = 1f;
+            if (Game.Current?.GameType is Campaign && Ability?.Template != null && CasterAgent?.Character is CharacterObject character)
+            {
+                var model = Campaign.Current.Models.GetAbilityModel();
+                if (model != null)
                 {
-                    victim.ChangeWeaponHitPoints(mainIdx, 0);
-                    return true;
+                    skillMultiplier = model.GetSkillEffectivenessForAbilityDamage(character, Ability.Template);
                 }
             }
-
-            return false;
+            float shieldMultiplier = Ability?.Template?.ShieldDamageMultiplier ?? 1f;
+            return (int)(baseDamage * skillMultiplier * shieldMultiplier);
         }
 
         protected override bool HandlePhysicsContact(ref PhysicsContact contact, WeakGameEntity entity0, WeakGameEntity entity1)
@@ -250,9 +295,9 @@ namespace TOR_Core.AbilitySystem.Scripts
             _damagedAgentIndices.Add(nearbyAgent.Index);
             int max = Ability.Template.PenetrationCount <= 0 ? 1 : Ability.Template.PenetrationCount;
 
-            if (TryBreakShield(nearbyAgent))
+            if (TryBreakShield(nearbyAgent, out var contactShieldResult))
             {
-                string shieldLine = $"CollisionObject shield-break: {nearbyAgent.Name?.ToString() ?? "enemy"}";
+                string shieldLine = $"CollisionObject shield-hit: {nearbyAgent.Name?.ToString() ?? "enemy"} hp {contactShieldResult.PreviousHp}->{contactShieldResult.NewHp} destroyed={contactShieldResult.Destroyed}";
                 TORCommon.Say(shieldLine);
                 TORCommon.Log(shieldLine, NLog.LogLevel.Info);
                 Consume("shield absorbed the bolt");
