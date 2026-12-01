@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfCharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_empire_villager">
     <Abilities />
@@ -11473,7 +11473,7 @@
       <AmplifierTuple AmplifiedDamageType="Physical" DamageAmplifier="0.40" />
     </DamageAmplifiers>
   </CharacterExtendedInfo>
-  <CharacterExtendedInfo id="tor_gs_savage_orc_copy">
+  <CharacterExtendedInfo id="tor_gs_savage_orc">
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
@@ -11534,4 +11534,22 @@
       <string>EncyclopediaHelmet</string>
     </Attributes>
   </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_vc_zombie_fresh">
+    <Attributes>
+      <string>Expendable</string>
+      <string>Undead</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_vc_zombie_old">
+    <Attributes>
+      <string>Expendable</string>
+      <string>Undead</string>
+    </Attributes>
+  <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions><Resistances><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances></CharacterExtendedInfo>
 </ArrayOfCharacterExtendedInfo>
