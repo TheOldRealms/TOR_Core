@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfCharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_empire_villager">
     <Abilities />
@@ -130,6 +130,7 @@
     <Abilities />
     <Attributes>
       <string>MonsterSlayer</string>
+      <string>MasterScout</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -1024,6 +1025,7 @@
     <Abilities />
     <Attributes>
       <string>Piercing</string>
+      <string>MasterScout</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -1037,6 +1039,7 @@
     <Attributes>
       <string>Piercing</string>
       <string>Deadeye</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -1050,6 +1053,7 @@
     <Attributes>
       <string>Piercing</string>
       <string>Deadeye</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -1102,7 +1106,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_wildwood_ranger">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MasterAmbusher</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -1111,7 +1117,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_wildwood_warden">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MasterAmbusher</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -1167,6 +1175,7 @@
   <CharacterExtendedInfo id="tor_we_treeman">
     <Abilities />
     <Attributes>
+      <string>Crushing</string>
       <string>Unbreakable</string>
       <string>Unstoppable</string>
       <string>TreeSpirit</string>
@@ -1186,6 +1195,7 @@
   <CharacterExtendedInfo id="tor_we_ancient_treeman">
     <Abilities />
     <Attributes>
+      <string>Crushing</string>
       <string>Unbreakable</string>
       <string>Unstoppable</string>
       <string>TreeSpirit</string>
@@ -1427,7 +1437,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_ranger">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MasterScout</string>
+    </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="0.35" />
@@ -1441,7 +1453,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_ol_deadeye">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MasterScout</string>
+    </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="0.35" />
@@ -1971,6 +1985,7 @@
     <Attributes>
       <string>Expendable</string>
       <string>Piercing</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers>
@@ -2215,6 +2230,7 @@
     <Abilities />
     <Attributes>
       <string>Deadeye</string>
+      <string>MasterScout</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -2227,6 +2243,7 @@
     <Abilities />
     <Attributes>
       <string>Piercing</string>
+      <string>MasterScout</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -2796,7 +2813,10 @@
       <string>Undead</string>
       <string>Ethereal</string>
     </Attributes>
-    <Resistances><ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" /><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
     <DamageAmplifiers>
       <AmplifierTuple AmplifiedDamageType="Frost" DamageAmplifier="0.45" />
     </DamageAmplifiers>
@@ -2812,7 +2832,10 @@
       <string>Undead</string>
       <string>Ethereal</string>
     </Attributes>
-    <Resistances><ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" /><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
     <DamageAmplifiers>
       <AmplifierTuple AmplifiedDamageType="Frost" DamageAmplifier="0.45" />
     </DamageAmplifiers>
@@ -2828,7 +2851,10 @@
       <string>Undead</string>
       <string>Ethereal</string>
     </Attributes>
-    <Resistances><ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" /><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
     <DamageAmplifiers>
       <AmplifierTuple AmplifiedDamageType="Frost" DamageAmplifier="0.45" />
     </DamageAmplifiers>
@@ -2844,7 +2870,10 @@
       <string>Undead</string>
       <string>Ethereal</string>
     </Attributes>
-    <Resistances><ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" /><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
     <DamageAmplifiers>
       <AmplifierTuple AmplifiedDamageType="Frost" DamageAmplifier="0.45" />
     </DamageAmplifiers>
@@ -2860,7 +2889,10 @@
       <string>Undead</string>
       <string>Ethereal</string>
     </Attributes>
-    <Resistances><ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" /><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
     <DamageAmplifiers>
       <AmplifierTuple AmplifiedDamageType="Frost" DamageAmplifier="0.45" />
     </DamageAmplifiers>
@@ -3021,6 +3053,7 @@
     <Attributes>
       <string>Unbreakable</string>
       <string>TheHunger</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
@@ -3037,6 +3070,7 @@
     <Attributes>
       <string>Unbreakable</string>
       <string>TheHunger</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
@@ -3054,6 +3088,7 @@
       <string>Unbreakable</string>
       <string>TheHunger</string>
       <string>Piercing</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
@@ -4330,6 +4365,7 @@
     <Attributes>
       <string>Piercing</string>
       <string>Deadeye</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers>
@@ -4485,6 +4521,7 @@
     <Attributes>
       <string>Piercing</string>
       <string>Unbreakable</string>
+      <string>MasterScout</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
@@ -5837,8 +5874,16 @@
     <Attributes />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_emp_lord_hochland_third_4">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>UlricsGift</string>
+      <string>HeartOfTheWolf</string>
+      <string>IceStorm</string>
+      <string>SnowKingDecree</string>
+    </Abilities>
+    <Attributes>
+      <string>AbilityUser</string>
+      <string>PriestUlric</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_emp_lord_hochland_third_5">
     <Abilities>
@@ -7491,8 +7536,18 @@
     <Attributes />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_lord_athel_loren_ninth_2">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>Fireball</string>
+      <string>Regrowth</string>
+      <string>Apotheosis</string>
+      <string>SoulQuench</string>
+      <string>CurseOfArrowAttraction</string>
+      <string>ShieldOfSaphery</string>
+    </Abilities>
+    <Attributes>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_lord_athel_loren_tenth_1">
     <Abilities />
@@ -7546,8 +7601,18 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_eo_lord_laurelorn_factionleader">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>Fireball</string>
+      <string>Regrowth</string>
+      <string>Apotheosis</string>
+      <string>SoulQuench</string>
+      <string>CurseOfArrowAttraction</string>
+      <string>ShieldOfSaphery</string>
+    </Abilities>
+    <Attributes>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_eo_lord_laurelorn_first_2">
     <Abilities />
@@ -7660,10 +7725,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_kadrin_first_5">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
       <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_kadrin_first_6">
@@ -7708,9 +7779,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_kadrin_second_2">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_kadrin_second_3">
@@ -7785,9 +7863,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_angazhar_first_6">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_angazhar_first_7">
@@ -7871,9 +7956,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_azgaraz_first_10">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_eksfilaz_factionleader">
@@ -7885,9 +7977,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_eksfilaz_first_2">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_eksfilaz_first_3">
@@ -7947,9 +8046,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_gantuk_first_2">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_gantuk_first_3">
@@ -7995,9 +8101,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_gantuk_first_10">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_hirn_factionleader">
@@ -8027,9 +8140,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_hirn_first_5">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_hirn_first_6">
@@ -8077,9 +8197,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_izor_first_3">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_izor_first_4">
@@ -8145,9 +8272,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_kaferkammaz_first_4">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_kaferkammaz_first_5">
@@ -8201,9 +8335,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_norn_first_3">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_norn_first_4">
@@ -8367,9 +8508,16 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_ziflin_first_9">
-    <Abilities />
+    <Abilities>
+      <string>OathAndSteel</string>
+      <string>HearthAndHome</string>
+      <string>RuneOfSpellbreaking</string>
+      <string>WrathAndRuin</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>Runesmith</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_lord_karak_ziflin_first_10">
@@ -8563,9 +8711,18 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_black_sunz_second_5">
-    <Abilities />
+    <Abilities>
+      <string>GazeUvMork</string>
+      <string>ArdAsNails</string>
+      <string>BrainBursta</string>
+      <string>DaHandUvGork</string>
+      <string>EreWeGo</string>
+      <string>FootUvGork</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_crooked_eye_factionleader">
@@ -8679,9 +8836,18 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_crooked_eye_second_6">
-    <Abilities />
+    <Abilities>
+      <string>GazeUvMork</string>
+      <string>ArdAsNails</string>
+      <string>BrainBursta</string>
+      <string>DaHandUvGork</string>
+      <string>EreWeGo</string>
+      <string>FootUvGork</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_crooked_eye_second_7">
@@ -9033,9 +9199,18 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_massif_choppas_second_4">
-    <Abilities />
+    <Abilities>
+      <string>GazeUvMork</string>
+      <string>ArdAsNails</string>
+      <string>BrainBursta</string>
+      <string>DaHandUvGork</string>
+      <string>EreWeGo</string>
+      <string>FootUvGork</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_massif_choppas_second_5">
@@ -9129,9 +9304,18 @@
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_neck_snappers_first_10">
-    <Abilities />
+    <Abilities>
+      <string>GazeUvMork</string>
+      <string>ArdAsNails</string>
+      <string>BrainBursta</string>
+      <string>DaHandUvGork</string>
+      <string>EreWeGo</string>
+      <string>FootUvGork</string>
+    </Abilities>
     <Attributes>
       <string>Tough</string>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_greenskin_lord_neck_snappers_second_1">
@@ -10419,7 +10603,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_troll_lord_0">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Crushing</string>
+    </Attributes>
     <AdditionalHealth>450</AdditionalHealth>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_bergerac_lord">
@@ -10671,6 +10857,7 @@
     <Abilities />
     <Attributes>
       <string>SkillTrainer</string>
+      <string>Spellcraft</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_enchanter_empire_0">
@@ -10895,15 +11082,10 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="new_entry_1">
     <DamageProportions>
-      <DamageProportionTuple DamageType="Magical" Percent="0.90" />
-      <DamageProportionTuple DamageType="Physical" Percent="0.10" />
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
-    <Resistances>
-      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.70" />
-    </Resistances>
-    <DamageAmplifiers>
-      <AmplifierTuple AmplifiedDamageType="Magical" DamageAmplifier="0.30" />
-    </DamageAmplifiers>
+    <Resistances />
+    <DamageAmplifiers />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_greenknight_leader">
     <Attributes>
@@ -10935,8 +11117,21 @@
     </DamageProportions>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_m_lord_mousillon_first_11">
+    <Abilities>
+      <string>NagashGaze</string>
+      <string>SummonSkeleton</string>
+      <string>Shadowblood</string>
+      <string>Morkharn</string>
+      <string>CurseOfYears</string>
+      <string>VanHelsDanseMacabre</string>
+      <string>ScreamingSkull</string>
+      <string>WindOfDeath</string>
+      <string>GraveCall</string>
+    </Abilities>
     <Attributes>
       <string>Necromancer</string>
+      <string>AbilityUser</string>
+      <string>SpellCaster</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_m_lord_mousillon_first_10">
@@ -11001,12 +11196,35 @@
     </DamageAmplifiers>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_cygor">
+    <Abilities />
     <Attributes>
-      <string>Crushing</string>	
+      <string>Crushing</string>
+      <string>Unbreakable</string>
       <string>Unstoppable</string>
-      <string>Swift</string>
       <string>Piercing</string>
+      <string>MonsterAttack</string>
       <string>Monstrous</string>
+      <string>HasAnimationTriggeredEffects</string>
+      <string>CannotClimbLadders</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.80" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_cygor_lord">
+    <Abilities />
+    <Attributes>
+      <string>Crushing</string>
+      <string>Unbreakable</string>
+      <string>Unstoppable</string>
+      <string>Piercing</string>
+      <string>MonsterAttack</string>
+      <string>Monstrous</string>
+      <string>HasAnimationTriggeredEffects</string>
+      <string>CannotClimbLadders</string>
     </Attributes>
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
@@ -11035,24 +11253,88 @@
     </Resistances>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_fey_1">
+    <Abilities>
+      <string>Regrowth</string>
+      <string>Thunderbolt</string>
+      <string>TanglingThorn</string>
+      <string>AuraOfTheLady</string>
+      <string>ShieldOfCombat</string>
+      <string>LadysFavour</string>
+      <string>AerialShield</string>
+    </Abilities>
     <Attributes>
       <string>SpellCaster</string>
+      <string>AbilityUser</string>
+      <string>PriestLady</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_fey_leader">
+    <Abilities>
+      <string>DwellersBelow</string>
+      <string>TheGreenEye</string>
+      <string>Barkskin</string>
+      <string>SummerHeat</string>
+      <string>Regrowth</string>
+      <string>DrainLife</string>
+      <string>StormOfRenewal</string>
+      <string>ShieldOfThorns</string>
+      <string>LightningBolt</string>
+      <string>WindBlast</string>
+      <string>ChainLightning</string>
+      <string>HarmonicConvergence</string>
+      <string>Blizzard</string>
+      <string>CometOfCasandora</string>
+      <string>Thunderbolt</string>
+      <string>CurseOfMidnightWind</string>
+      <string>AmberSpear</string>
+      <string>TanglingThorn</string>
+      <string>PannsImpenetrablePelt</string>
+      <string>HailStorm</string>
+      <string>FlockOfDoom</string>
+      <string>TheBeastUnleashed</string>
+      <string>CurseOfAnraheir</string>
+      <string>AuraOfTheLady</string>
+      <string>ShieldOfCombat</string>
+      <string>LadysFavour</string>
+      <string>AerialShield</string>
+    </Abilities>
     <Attributes>
       <string>SpellCaster</string>
       <string>LegendaryLord</string>
+      <string>AbilityUser</string>
+      <string>PriestLady</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_fey_2">
+    <Abilities>
+      <string>Regrowth</string>
+      <string>Thunderbolt</string>
+      <string>TanglingThorn</string>
+      <string>AuraOfTheLady</string>
+      <string>ShieldOfCombat</string>
+      <string>LadysFavour</string>
+      <string>AerialShield</string>
+    </Abilities>
     <Attributes>
       <string>SpellCaster</string>
+      <string>AbilityUser</string>
+      <string>PriestLady</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_fey_3">
+    <Abilities>
+      <string>Regrowth</string>
+      <string>Thunderbolt</string>
+      <string>TanglingThorn</string>
+      <string>AuraOfTheLady</string>
+      <string>ShieldOfCombat</string>
+      <string>LadysFavour</string>
+      <string>AerialShield</string>
+    </Abilities>
     <Attributes>
       <string>SpellCaster</string>
+      <string>AbilityUser</string>
+      <string>PriestLady</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_empire_duke_champion">
@@ -11191,7 +11473,7 @@
       <AmplifierTuple AmplifiedDamageType="Physical" DamageAmplifier="0.40" />
     </DamageAmplifiers>
   </CharacterExtendedInfo>
-  <CharacterExtendedInfo id="tor_gs_savage_orc_copy">
+  <CharacterExtendedInfo id="tor_gs_savage_orc">
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
@@ -11202,4 +11484,72 @@
       <AmplifierTuple AmplifiedDamageType="Physical" DamageAmplifier="0.40" />
     </DamageAmplifiers>
   </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_nefarious_of_chaos">
+    <Attributes>
+      <string>Expendable</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_skulltakers_first_2">
+    <Attributes>
+      <string>EncyclopediaHelmet</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_skulltakers_first_3">
+    <Attributes>
+      <string>EncyclopediaHelmet</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_skulltakers_first_4">
+    <Attributes>
+      <string>EncyclopediaHelmet</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_skulltakers_first_6">
+    <Attributes>
+      <string>EncyclopediaHelmet</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_brasskeep_first_7">
+    <Attributes>
+      <string>BrassKeep</string>
+      <string>LegendaryLord</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_brasskeep_first_8">
+    <Attributes>
+      <string>BrassKeep</string>
+      <string>LegendaryLord</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_skulltakers_first_7">
+    <Attributes>
+      <string>EncyclopediaHelmet</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_chaos_lord_skulltakers_first_8">
+    <Attributes>
+      <string>EncyclopediaHelmet</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_vc_zombie_fresh">
+    <Attributes>
+      <string>Expendable</string>
+      <string>Undead</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_vc_zombie_old">
+    <Attributes>
+      <string>Expendable</string>
+      <string>Undead</string>
+    </Attributes>
+  <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions><Resistances><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances></CharacterExtendedInfo>
 </ArrayOfCharacterExtendedInfo>

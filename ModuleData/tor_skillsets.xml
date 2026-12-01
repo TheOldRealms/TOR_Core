@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <SkillSets>
 	<SkillSet id="tor_skills_wanderer_engineer">
 		<skill id="Athletics"
@@ -2033,6 +2033,50 @@
 		       value="0" />
 		<skill id="Faith"
 		       value="250" />
+		<skill id="Spellcraft"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_khorne_lord">
+		<skill id="Athletics"
+		       value="310" />
+		<skill id="Riding"
+		       value="150" />
+		<skill id="OneHanded"
+		       value="275" />
+		<skill id="TwoHanded"
+		       value="340" />
+		<skill id="Polearm"
+		       value="100" />
+		<skill id="Bow"
+		       value="0" />
+		<skill id="Crossbow"
+		       value="0" />
+		<skill id="Throwing"
+		       value="250" />
+		<skill id="Crafting"
+		       value="0" />
+		<skill id="Engineering"
+		       value="255" />
+		<skill id="Medicine"
+		       value="130" />
+		<skill id="Steward"
+		       value="240" />
+		<skill id="Tactics"
+		       value="260" />
+		<skill id="Scouting"
+		       value="180" />
+		<skill id="Charm"
+		       value="0" />
+		<skill id="Leadership"
+		       value="220" />
+		<skill id="Roguery"
+		       value="200" />
+		<skill id="Trade"
+		       value="0" />
+		<skill id="Gunpowder"
+		       value="0" />
+		<skill id="Faith"
+		       value="200" />
 		<skill id="Spellcraft"
 		       value="0" />
 	</SkillSet>
@@ -9813,7 +9857,7 @@
 	</SkillSet>
 	<SkillSet id="tor_unitskills_cygor">
 		<skill id="Athletics"
-		       value="0" />
+		       value="290" />
 		<skill id="Riding"
 		       value="15" />
 		<skill id="OneHanded"
@@ -12150,5 +12194,49 @@
 		       value="20" />
 		<skill id="Throwing"
 		       value="125" />
+	</SkillSet>
+	<SkillSet id="tor_skills_wanderer_slayer">
+		<skill id="Athletics"
+		       value="150" />
+		<skill id="Riding"
+		       value="0" />
+		<skill id="OneHanded"
+		       value="75" />
+		<skill id="TwoHanded"
+		       value="175" />
+		<skill id="Polearm"
+		       value="0" />
+		<skill id="Bow"
+		       value="0" />
+		<skill id="Crossbow"
+		       value="0" />
+		<skill id="Throwing"
+		       value="50" />
+		<skill id="Crafting"
+		       value="0" />
+		<skill id="Engineering"
+		       value="0" />
+		<skill id="Medicine"
+		       value="0" />
+		<skill id="Steward"
+		       value="0" />
+		<skill id="Tactics"
+		       value="25" />
+		<skill id="Scouting"
+		       value="50" />
+		<skill id="Charm"
+		       value="0" />
+		<skill id="Leadership"
+		       value="0" />
+		<skill id="Roguery"
+		       value="0" />
+		<skill id="Trade"
+		       value="0" />
+		<skill id="Gunpowder"
+		       value="0" />
+		<skill id="Faith"
+		       value="0" />
+		<skill id="Spellcraft"
+		       value="0" />
 	</SkillSet>
 </SkillSets>
