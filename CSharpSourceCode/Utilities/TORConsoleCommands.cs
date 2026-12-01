@@ -23,6 +23,11 @@ using TaleWorlds.ScreenSystem;
 using TOR_Core.AbilitySystem;
 using TOR_Core.BattleMechanics.Reinforcements;
 using TOR_Core.BattleMechanics.TriggeredEffect;
+using TaleWorlds.CampaignSystem.Encounters;
+using TaleWorlds.CampaignSystem.GameMenus;
+using TaleWorlds.CampaignSystem.MapEvents;
+using TOR_Core.CampaignMechanics.Ambush;
+using TOR_Core.Missions.AmbushMission;
 using TOR_Core.CampaignMechanics.Crafting;
 using TOR_Core.CampaignMechanics.CustomResources;
 using TOR_Core.CampaignMechanics.Religion;
@@ -935,6 +940,139 @@ namespace TOR_Core.Utilities
             return result;
         }
 
+        [CommandLineFunctionality.CommandLineArgumentFunction("list_mission_npcs", "tor")]
+        public static string ListMissionNpcs(List<string> arguments)
+        {
+            if (CampaignCheats.CheckHelp(arguments))
+            {
+                return "\nLists all NPC agents (name, ids, position, distance) in the current non-combat mission, plus POI residents for the current settlement.\n";
+            }
+
+            if (arguments != null && arguments.Count > 0)
+            {
+                return "\nThis command takes no arguments. Run 'tor.list_mission_npcs help' to see what it does.\n";
+            }
+
+            var mission = Mission.Current;
+            if (mission == null) return "\nFunction only available when a mission is open.\n";
+
+            if (!mission.IsFriendlyMission ||
+                mission.Mode == MissionMode.Battle ||
+                mission.Mode == MissionMode.Deployment ||
+                mission.Mode == MissionMode.Duel ||
+                mission.Mode == MissionMode.Tournament)
+            {
+                return "\nFunction only available in non-combat missions.\n";
+            }
+
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine();
+            sb.AppendLine("Mission NPCs");
+            sb.AppendLine($"Scene: {mission.SceneName}");
+
+            var settlement = Settlement.CurrentSettlement;
+            var currentLocation = CampaignMission.Current?.Location;
+            if (settlement != null)
+            {
+                sb.AppendLine($"Settlement: {settlement.Name} ({settlement.StringId}) | Location: {currentLocation?.StringId ?? "<none>"}");
+            }
+
+            var mainAgent = mission.MainAgent;
+            if (mainAgent != null && mainAgent.IsActive())
+            {
+                var p = mainAgent.Position;
+                sb.AppendLine($"Player pos: ({p.x:F2}, {p.y:F2}, {p.z:F2})");
+            }
+
+            if (mission.Scene != null)
+            {
+                var waterLevel = mission.Scene.GetWaterLevel();
+                var spawnPoints = mission.Scene.FindEntitiesWithTag("npc_common").ToList();
+                sb.AppendLine($"Scene waterZ={waterLevel:F2} | npc_common spawn points: {spawnPoints.Count}");
+                foreach (var sp in spawnPoints)
+                {
+                    var spPos = sp.GlobalPosition;
+                    var spDist = mainAgent != null ? $"{mainAgent.Position.Distance(spPos):F1}m" : "n/a";
+                    sb.AppendLine($"  spawn '{sp.Name}' pos=({spPos.x:F2}, {spPos.y:F2}, {spPos.z:F2}) dist={spDist}");
+                }
+            }
+
+            var npcs = mission.Agents
+                .Where(a => a != null && a.IsHuman && !a.IsMainAgent)
+                .OrderBy(a => mainAgent != null ? mainAgent.Position.Distance(a.Position) : 0f)
+                .ToList();
+
+            sb.AppendLine($"NPC agents spawned: {npcs.Count}");
+            foreach (var agent in npcs)
+            {
+                var pos = agent.Position;
+                var distStr = "n/a";
+                var deltaStr = "";
+                if (mainAgent != null)
+                {
+                    var d = pos - mainAgent.Position;
+                    distStr = $"{d.Length:F1}m";
+                    deltaStr = $" delta=({d.x:+0.0;-0.0}, {d.y:+0.0;-0.0}, {d.z:+0.0;-0.0})";
+                }
+                var charObj = agent.Character as CharacterObject;
+                var hero = charObj?.HeroObject;
+                var idInfo = hero != null
+                    ? $"hero={hero.StringId}, tpl={hero.Template?.StringId ?? "<none>"}"
+                    : $"char={agent.Character?.StringId ?? "<none>"}";
+                var heroLoc = (hero != null && settlement?.LocationComplex != null)
+                    ? $" loc={settlement.LocationComplex.GetLocationOfCharacter(hero)?.StringId ?? "<none>"}"
+                    : "";
+                var navFace = agent.GetCurrentNavigationFaceId();
+                sb.AppendLine($"- {agent.Name} [{idInfo}] state={agent.State}{heroLoc} navFace={navFace} pos=({pos.x:F2}, {pos.y:F2}, {pos.z:F2}) dist={distStr}{deltaStr}");
+            }
+
+            if (currentLocation != null)
+            {
+                var locChars = currentLocation.GetCharacterList().ToList();
+                sb.AppendLine($"Location '{currentLocation.StringId}' LocationCharacters: {locChars.Count}");
+                foreach (var lc in locChars)
+                {
+                    var h = lc.Character?.HeroObject;
+                    var tag = h != null
+                        ? $"hero={h.StringId}, tpl={h.Template?.StringId ?? "<none>"}"
+                        : $"char={lc.Character?.StringId ?? "<none>"}";
+                    sb.AppendLine($"- {lc.Character?.Name} [{tag}] spawnTag={lc.SpecialTargetTag ?? "<none>"}");
+                }
+            }
+
+            if (settlement != null && Campaign.Current != null)
+            {
+                var mgr = Campaign.Current.GetCampaignBehavior<SettlementPOIManagerCampaignBehavior>();
+                if (mgr != null)
+                {
+                    var applicablePois = SettlementPOIManagerCampaignBehavior.All
+                        .Where(p => p.AppliesTo(settlement))
+                        .ToList();
+                    if (applicablePois.Count > 0)
+                    {
+                        sb.AppendLine("Settlement POI residents:");
+                        foreach (var poi in applicablePois)
+                        {
+                            var residents = mgr.GetResidents(settlement, poi.LocationId).ToList();
+                            if (residents.Count == 0)
+                            {
+                                sb.AppendLine($"- [{poi.LocationId}] <no registered residents>");
+                                continue;
+                            }
+                            foreach (var r in residents)
+                            {
+                                var locOfHero = settlement.LocationComplex?.GetLocationOfCharacter(r)?.StringId ?? "<none>";
+                                var inWithoutParty = settlement.HeroesWithoutParty.Contains(r);
+                                sb.AppendLine($"- [{poi.LocationId}] {r.Name} (id={r.StringId}, tpl={r.Template?.StringId ?? "<none>"}) state={r.HeroState} inLoc={locOfHero} inHeroesWithoutParty={inWithoutParty} curSettlement={r.CurrentSettlement?.StringId ?? "<none>"} party={r.PartyBelongedTo?.StringId ?? "<none>"}");
+                            }
+                        }
+                    }
+                }
+            }
+
+            return sb.ToString();
+        }
+
         [CommandLineFunctionality.CommandLineArgumentFunction("teleport_to_coordinates", "tor")]
         public static string TeleportToCoordinates(List<string> arguments)
         {
@@ -1459,5 +1597,171 @@ namespace TOR_Core.Utilities
                 (current, spell) =>
                     $"{current}{spell}\n"
             );
+
+        /// <summary>
+        /// Debug: force the nearest hostile party to ambush the player.
+        /// Smoke-tests the Phase F mission (OpenAmbushedMission) before the
+        /// Slice 2 AI decision tick exists. Scope is deliberately narrow:
+        /// uses the current main party position, picks the closest at-war
+        /// MobileParty within <c>DebugAmbusherSearchRadius</c>, forces a
+        /// PlayerEncounter with the player as defender, opens the mission.
+        /// Removed once the AI tick drives this naturally.
+        /// </summary>
+        private const float DebugAmbusherSearchRadius = 30f;
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("trigger_ambush", "tor")]
+        public static string TriggerAmbush(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
+                return CampaignCheats.ErrorType;
+            if (Campaign.Current == null) return "no active campaign";
+            var main = MobileParty.MainParty;
+            if (main == null || !main.IsActive) return "main party not active";
+            if (main.CurrentSettlement != null) return "leave the settlement first";
+            if (MapEvent.PlayerMapEvent != null) return "player is already in an encounter";
+
+            var mainFaction = main.MapFaction;
+            var mainPos = main.Position;
+            MobileParty closest = null;
+            float closestDistSq = DebugAmbusherSearchRadius * DebugAmbusherSearchRadius;
+            foreach (var p in MobileParty.All)
+            {
+                if (p == null || !p.IsActive || p == main) continue;
+                if (p.MapFaction == null || mainFaction == null) continue;
+                if (!FactionManager.IsAtWarAgainstFaction(mainFaction, p.MapFaction)) continue;
+                if (!p.IsLordParty && !p.IsBandit) continue;
+                if (p.MemberRoster == null || p.MemberRoster.TotalHealthyCount < 5) continue;
+                float distSq = p.Position.DistanceSquared(mainPos);
+                if (distSq > closestDistSq) continue;
+                closestDistSq = distSq;
+                closest = p;
+            }
+            if (closest == null)
+                return $"no eligible hostile lord/bandit party with 5+ healthy troops within {DebugAmbusherSearchRadius} units";
+
+            // Mirror AmbushCampaignBehavior.OnStrike's success branch:
+            // teleport onto target, open the ambush mission directly. Skips
+            // the chance roll (this is a cheat) and the stealth-prep chain.
+            main.Position = closest.Position;
+
+            // Set _lastAmbushTarget so post-mission paths (OnPlayerBattleEnd,
+            // escape menu, XP math) have the party reference they expect.
+            var behavior = Campaign.Current.GetCampaignBehavior<AmbushCampaignBehavior>();
+            var field = typeof(AmbushCampaignBehavior).GetField("_lastAmbushTarget",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            field?.SetValue(behavior, closest);
+
+            PlayerEncounter.RestartPlayerEncounter(closest.Party, PartyBase.MainParty, false);
+            if (PlayerEncounter.Battle == null)
+            {
+                PlayerEncounter.StartBattle();
+                PlayerEncounter.Update();
+            }
+            AmbushRetreatZone.ResetRegistry();
+            TorMissionManager.OpenAmbushMission(AmbushCampaignBehavior.PickAmbushScene());
+
+            return "ambushing " + (closest.LeaderHero?.Name?.ToString() ?? closest.Name?.ToString() ?? "?") + " (forced 100%)";
+        }
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("trigger_ambushed", "tor")]
+        public static string TriggerAmbushed(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
+                return CampaignCheats.ErrorType;
+            if (Campaign.Current == null) return "no active campaign";
+            var main = MobileParty.MainParty;
+            if (main == null || !main.IsActive) return "main party not active";
+            if (main.CurrentSettlement != null) return "leave the settlement first";
+            if (MapEvent.PlayerMapEvent != null) return "player is already in an encounter";
+
+            var mainFaction = main.MapFaction;
+            var mainPos = main.Position;
+            MobileParty closest = null;
+            float closestDistSq = DebugAmbusherSearchRadius * DebugAmbusherSearchRadius;
+            foreach (var p in MobileParty.All)
+            {
+                if (p == null || !p.IsActive || p == main) continue;
+                if (p.MapFaction == null || mainFaction == null) continue;
+                if (!FactionManager.IsAtWarAgainstFaction(mainFaction, p.MapFaction)) continue;
+                // Only lord / bandit parties ambush — caravans and villagers
+                // are non-combatants. Matches the "AI ambusher eligibility"
+                // design in ai-ambushes-player-design.md § 7.
+                if (!p.IsLordParty && !p.IsBandit) continue;
+                // Filter out parties with no healthy troops. A roster of
+                // wounded troops reports IsActive=true but PartyGroupTroopSupplier
+                // only spawns healthy agents, so the ambusher team would be
+                // empty — the "4 wounded ungors" case.
+                if (p.MemberRoster == null || p.MemberRoster.TotalHealthyCount < 5) continue;
+                float distSq = p.Position.DistanceSquared(mainPos);
+                if (distSq > closestDistSq) continue;
+                closestDistSq = distSq;
+                closest = p;
+            }
+            if (closest == null)
+                return $"no eligible hostile lord/bandit party with 5+ healthy troops within {DebugAmbusherSearchRadius} units";
+
+            // Teleport the AI ambusher onto the player — Phase F fiction is
+            // "they were lying in wait and sprang on you", so the engagement
+            // happens at the player's position, not at the ambusher's. (Phase D
+            // teleports the opposite direction for the same reason: the player
+            // chose to walk up and strike.)
+            closest.Position = main.Position;
+
+            // Natural fiction wiring: ambusher goes on Attacker side,
+            // victim on Defender side. RestartPlayerEncounter arg order is
+            // (defender, attacker), so player→Defender, AI→Attacker.
+            PlayerEncounter.RestartPlayerEncounter(PartyBase.MainParty, closest.Party, false);
+            if (PlayerEncounter.Battle == null)
+            {
+                PlayerEncounter.StartBattle();
+                PlayerEncounter.Update();
+            }
+            // Open the intro menu instead of jumping straight to the mission.
+            // The "Prepare to fight!" option fires OnAmbushedIntroPrepare which
+            // opens the mission; a tick in between lets the MapEvent finalize
+            // its attacker/defender sides.
+            GameMenu.ActivateGameMenu(AmbushCampaignBehavior.AmbushedIntroMenuId);
+            return "ambushed by " + (closest.LeaderHero?.Name?.ToString() ?? closest.Name?.ToString() ?? "?");
+        }
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("ambush_force_scene", "tor")]
+        public static string ForceAmbushScene(List<string> strings)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
+                return CampaignCheats.ErrorType;
+
+            string usage =
+                "tor.ambush_force_scene <scene>\n"
+                + "Forces every subsequent ambush pick to load <scene> until cleared.\n"
+                + "Candidates: " + string.Join(", ", AmbushCampaignBehavior.AmbushScenes) + "\n"
+                + "Clear with tor.ambush_clear_scene.";
+
+            if (CampaignCheats.CheckParameters(strings, 0) || CampaignCheats.CheckHelp(strings))
+                return usage;
+
+            string scene = strings[0];
+            if (!AmbushCampaignBehavior.AmbushScenes.Contains(scene))
+                return "Unknown ambush scene '" + scene + "'. Valid: "
+                    + string.Join(", ", AmbushCampaignBehavior.AmbushScenes);
+
+            AmbushCampaignBehavior.ForcedNextSceneForCheats = scene;
+            return "Ambush picker forced to: " + scene;
+        }
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("ambush_clear_scene", "tor")]
+        public static string ClearAmbushScene(List<string> strings)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
+                return CampaignCheats.ErrorType;
+
+            if (CampaignCheats.CheckHelp(strings))
+                return "tor.ambush_clear_scene\nResets ambush picker to random selection.";
+
+            string previous = AmbushCampaignBehavior.ForcedNextSceneForCheats;
+            AmbushCampaignBehavior.ForcedNextSceneForCheats = null;
+            return previous == null
+                ? "Ambush picker was already random."
+                : "Ambush picker reset to random (was forced to: " + previous + ").";
+        }
     }
 }

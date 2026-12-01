@@ -28,17 +28,18 @@
     </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="apply_healing_statuseffect"
                              BurstParticleEffectPrefab="none"
-                             SoundEffectId="none"
-                             SoundEffectLength="0"
+                             DoNotAlignParticleEffectPrefabOnImpact="true"
+                             SoundEffectId="hysh_healinglight_cast"
+                             SoundEffectLength="9"
                              DamageType="Invalid"
-                             DamageAmount="0"
+                             DamageAmount="-16"
                              Radius="4"
                              HasShockWave="false"
                              TargetType="Friendly"
                              ImbuedStatusEffectDuration="9"
-                             DamageVariance="0.1"
+                             DamageVariance="0"
                              ScriptNameToTrigger="none">
-        <ImbuedStatusEffect>minor_healing_regeneration</ImbuedStatusEffect>
+        <ImbuedStatusEffect>hysh_healing_light</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="apply_minor_healing_statuseffect"
                              BurstParticleEffectPrefab="none"
@@ -263,8 +264,8 @@
                              SoundEffectId="fireball_explosion"
                              SoundEffectLength="2.5"
                              DamageType="Magical"
-                             DamageAmount="325"
-                             Radius="17"
+                             DamageAmount="250"
+                             Radius="12"
                              HasShockWave="true"
                              TargetType="All"
                              DamageVariance="0.2"
@@ -297,24 +298,41 @@
     </TriggeredEffectTemplate>
     <!-- Lore of Light -->
     <TriggeredEffectTemplate StringID="shemgaze_explosion"
-                             BurstParticleEffectPrefab="white_particle_explosion"
-                             SoundEffectId="dart_explosion"
+                             BurstParticleEffectPrefab="tor_light_shemgaze_hit"
+                             SoundEffectId="none"
                              SoundEffectLength="2.5"
                              DamageType="Holy"
                              DamageAmount="55"
                              Radius="2"
                              HasShockWave="false"
+                             DoNotAlignParticleEffectPrefabOnImpact="true"
                              TargetType="All"
                              DamageVariance="0.2"
                              ScriptNameToTrigger="none" />
+    <TriggeredEffectTemplate StringID="pha_protection_ward"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="hysh_phasprotection_cast"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             DamageAmount="0"
+                             Radius="30"
+                             HasShockWave="false"
+                             TargetType="Friendly"
+                             ImbuedStatusEffectDuration="50"
+                             DamageVariance="0"
+                             ScriptNameToTrigger="none">
+        <ImbuedStatusEffect>pha_protection_ranged_resistance</ImbuedStatusEffect>
+        <ImbuedStatusEffect>pha_protection_melee_resistance</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="shard_explosion"
-                             BurstParticleEffectPrefab="shards_explosion"
-                             SoundEffectId="shards_explosion"
+                             BurstParticleEffectPrefab="tor_lightshard_burst"
+                             SoundEffectId="none"
                              SoundEffectLength="2.5"
                              DamageType="Holy"
                              DamageAmount="120"
                              Radius="3"
                              HasShockWave="false"
+                             DoNotAlignParticleEffectPrefabOnImpact="true"
                              TargetType="All"
                              DamageVariance="0.2"
                              ScriptNameToTrigger="none" />
@@ -323,10 +341,10 @@
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Holy"
-                             DamageAmount="40"
-                             Radius="2"
+                             DamageAmount="35"
+                             Radius="8"
                              HasShockWave="false"
-                             TargetType="All"
+                             TargetType="Enemy"
                              DamageVariance="0.1"
                              ScriptNameToTrigger="none" />
 	<TriggeredEffectTemplate StringID="radiant_gaze_tick"
@@ -334,15 +352,15 @@
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Holy"
-                             DamageAmount="35"
-                             Radius="5"
+                             DamageAmount="60"
+                             Radius="6"
                              HasShockWave="false"
-                             TargetType="All"
+                             TargetType="Enemy"
                              DamageVariance="0.2"
                              ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="net_of_amyntok_hex"
                              BurstParticleEffectPrefab="none"
-                             SoundEffectId="none"
+                             SoundEffectId="hysh_netofamyntok_cast"
                              SoundEffectLength="0"
                              DamageType="Invalid"
                              DamageAmount="0"
@@ -1637,7 +1655,7 @@
                              Radius="5"
                              HasShockWave="false"
                              TargetType="Self"
-                             ImbuedStatusEffectDuration="10"
+                             ImbuedStatusEffectDuration="5"
                              DamageVariance="0"
                              ScriptNameToTrigger="none">
 		        <ImbuedStatusEffect>thungni_attribute</ImbuedStatusEffect>
@@ -1649,13 +1667,14 @@
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Magical"
-                             DamageAmount="20"
+                             DamageAmount="30"
                              Radius="8"
                              HasShockWave="false"
                              TargetType="Enemy"
                              DamageVariance="0.0"
                              ImbuedStatusEffectDuration="5"
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.WrathAndRuinScript">
+        <ImbuedStatusEffect>wrath_and_ruin_sunder</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
 	
 	<TriggeredEffectTemplate StringID="oath_and_steel"
@@ -1670,7 +1689,7 @@
                              DamageVariance="0.0"
                              ImbuedStatusEffectDuration="20"
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.OathAndSteelScript">
-        <ImbuedStatusEffect>oath_and_steel</ImbuedStatusEffect>
+        <ImbuedStatusEffect>oath_and_steel_buff_res</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
 	
 	<TriggeredEffectTemplate StringID="rune_of_spellbreaking"
@@ -1678,10 +1697,10 @@
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Invalid"
-                             DamageAmount="5"
+                             DamageAmount="0"
                              Radius="12"
                              HasShockWave="false"
-                             TargetType="Enemy"
+                             TargetType="All"
                              DamageVariance="0.0"
                              ImbuedStatusEffectDuration="5"
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SpellbreakerRuneScript">
@@ -1839,6 +1858,7 @@
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ApplyFlamingItemTraitScript">
         <ImbuedStatusEffect>unit_rune_grimnir</ImbuedStatusEffect>
 		<ImbuedStatusEffect>unit_rune_grimnir_2</ImbuedStatusEffect>
+		<ImbuedStatusEffect>unit_rune_grimnir_3</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
 	
 	    <!-- Item Traits -->
