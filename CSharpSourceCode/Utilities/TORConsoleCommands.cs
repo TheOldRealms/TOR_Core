@@ -940,6 +940,139 @@ namespace TOR_Core.Utilities
             return result;
         }
 
+        [CommandLineFunctionality.CommandLineArgumentFunction("list_mission_npcs", "tor")]
+        public static string ListMissionNpcs(List<string> arguments)
+        {
+            if (CampaignCheats.CheckHelp(arguments))
+            {
+                return "\nLists all NPC agents (name, ids, position, distance) in the current non-combat mission, plus POI residents for the current settlement.\n";
+            }
+
+            if (arguments != null && arguments.Count > 0)
+            {
+                return "\nThis command takes no arguments. Run 'tor.list_mission_npcs help' to see what it does.\n";
+            }
+
+            var mission = Mission.Current;
+            if (mission == null) return "\nFunction only available when a mission is open.\n";
+
+            if (!mission.IsFriendlyMission ||
+                mission.Mode == MissionMode.Battle ||
+                mission.Mode == MissionMode.Deployment ||
+                mission.Mode == MissionMode.Duel ||
+                mission.Mode == MissionMode.Tournament)
+            {
+                return "\nFunction only available in non-combat missions.\n";
+            }
+
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine();
+            sb.AppendLine("Mission NPCs");
+            sb.AppendLine($"Scene: {mission.SceneName}");
+
+            var settlement = Settlement.CurrentSettlement;
+            var currentLocation = CampaignMission.Current?.Location;
+            if (settlement != null)
+            {
+                sb.AppendLine($"Settlement: {settlement.Name} ({settlement.StringId}) | Location: {currentLocation?.StringId ?? "<none>"}");
+            }
+
+            var mainAgent = mission.MainAgent;
+            if (mainAgent != null && mainAgent.IsActive())
+            {
+                var p = mainAgent.Position;
+                sb.AppendLine($"Player pos: ({p.x:F2}, {p.y:F2}, {p.z:F2})");
+            }
+
+            if (mission.Scene != null)
+            {
+                var waterLevel = mission.Scene.GetWaterLevel();
+                var spawnPoints = mission.Scene.FindEntitiesWithTag("npc_common").ToList();
+                sb.AppendLine($"Scene waterZ={waterLevel:F2} | npc_common spawn points: {spawnPoints.Count}");
+                foreach (var sp in spawnPoints)
+                {
+                    var spPos = sp.GlobalPosition;
+                    var spDist = mainAgent != null ? $"{mainAgent.Position.Distance(spPos):F1}m" : "n/a";
+                    sb.AppendLine($"  spawn '{sp.Name}' pos=({spPos.x:F2}, {spPos.y:F2}, {spPos.z:F2}) dist={spDist}");
+                }
+            }
+
+            var npcs = mission.Agents
+                .Where(a => a != null && a.IsHuman && !a.IsMainAgent)
+                .OrderBy(a => mainAgent != null ? mainAgent.Position.Distance(a.Position) : 0f)
+                .ToList();
+
+            sb.AppendLine($"NPC agents spawned: {npcs.Count}");
+            foreach (var agent in npcs)
+            {
+                var pos = agent.Position;
+                var distStr = "n/a";
+                var deltaStr = "";
+                if (mainAgent != null)
+                {
+                    var d = pos - mainAgent.Position;
+                    distStr = $"{d.Length:F1}m";
+                    deltaStr = $" delta=({d.x:+0.0;-0.0}, {d.y:+0.0;-0.0}, {d.z:+0.0;-0.0})";
+                }
+                var charObj = agent.Character as CharacterObject;
+                var hero = charObj?.HeroObject;
+                var idInfo = hero != null
+                    ? $"hero={hero.StringId}, tpl={hero.Template?.StringId ?? "<none>"}"
+                    : $"char={agent.Character?.StringId ?? "<none>"}";
+                var heroLoc = (hero != null && settlement?.LocationComplex != null)
+                    ? $" loc={settlement.LocationComplex.GetLocationOfCharacter(hero)?.StringId ?? "<none>"}"
+                    : "";
+                var navFace = agent.GetCurrentNavigationFaceId();
+                sb.AppendLine($"- {agent.Name} [{idInfo}] state={agent.State}{heroLoc} navFace={navFace} pos=({pos.x:F2}, {pos.y:F2}, {pos.z:F2}) dist={distStr}{deltaStr}");
+            }
+
+            if (currentLocation != null)
+            {
+                var locChars = currentLocation.GetCharacterList().ToList();
+                sb.AppendLine($"Location '{currentLocation.StringId}' LocationCharacters: {locChars.Count}");
+                foreach (var lc in locChars)
+                {
+                    var h = lc.Character?.HeroObject;
+                    var tag = h != null
+                        ? $"hero={h.StringId}, tpl={h.Template?.StringId ?? "<none>"}"
+                        : $"char={lc.Character?.StringId ?? "<none>"}";
+                    sb.AppendLine($"- {lc.Character?.Name} [{tag}] spawnTag={lc.SpecialTargetTag ?? "<none>"}");
+                }
+            }
+
+            if (settlement != null && Campaign.Current != null)
+            {
+                var mgr = Campaign.Current.GetCampaignBehavior<SettlementPOIManagerCampaignBehavior>();
+                if (mgr != null)
+                {
+                    var applicablePois = SettlementPOIManagerCampaignBehavior.All
+                        .Where(p => p.AppliesTo(settlement))
+                        .ToList();
+                    if (applicablePois.Count > 0)
+                    {
+                        sb.AppendLine("Settlement POI residents:");
+                        foreach (var poi in applicablePois)
+                        {
+                            var residents = mgr.GetResidents(settlement, poi.LocationId).ToList();
+                            if (residents.Count == 0)
+                            {
+                                sb.AppendLine($"- [{poi.LocationId}] <no registered residents>");
+                                continue;
+                            }
+                            foreach (var r in residents)
+                            {
+                                var locOfHero = settlement.LocationComplex?.GetLocationOfCharacter(r)?.StringId ?? "<none>";
+                                var inWithoutParty = settlement.HeroesWithoutParty.Contains(r);
+                                sb.AppendLine($"- [{poi.LocationId}] {r.Name} (id={r.StringId}, tpl={r.Template?.StringId ?? "<none>"}) state={r.HeroState} inLoc={locOfHero} inHeroesWithoutParty={inWithoutParty} curSettlement={r.CurrentSettlement?.StringId ?? "<none>"} party={r.PartyBelongedTo?.StringId ?? "<none>"}");
+                            }
+                        }
+                    }
+                }
+            }
+
+            return sb.ToString();
+        }
+
         [CommandLineFunctionality.CommandLineArgumentFunction("teleport_to_coordinates", "tor")]
         public static string TeleportToCoordinates(List<string> arguments)
         {
