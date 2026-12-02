@@ -127,49 +127,63 @@ public static class AiThinkLodPatches
     }
 
     /// <summary>
-    /// Camera-distance cull on the per-settlement nameplate update. Called from
+    /// Zoom-aware shortcut on the per-settlement nameplate update. Called from
     /// <c>SettlementNameplatesVM.Update</c> inside a <c>TWParallel.For</c> over all
-    /// ~1,100 settlement nameplates every frame. Vanilla does no visibility
-    /// pre-filter at the aggregator level, so settlements on the far side of the
-    /// continent run full update treatment every frame even though they will
-    /// never be on screen. This probe caught it at ~10 ms mean per aggregator
-    /// call = ~62% of a 60 FPS frame budget on every frame of campaign-map play.
+    /// ~1,100 settlement nameplates every frame. The expensive bit is
+    /// <c>MBWindowManager.WorldToScreenInsideUsableArea</c> inside
+    /// <c>CalculatePosition</c>. Vanilla's own <c>IsVisible</c> gate decides the
+    /// nameplate is hidden at high camera altitude for non-fortifications
+    /// (z &gt; 200) and non-towns (z &gt; 400), but only AFTER running the
+    /// WorldToScreen projection. Mirror that decision up-front and force-write
+    /// the two bind fields vanilla would have written, so the sequential
+    /// <c>RefreshBindValues()</c> pass still sees consistent state.
     /// </summary>
     /// <remarks>
-    /// Gate: skip the update when the settlement's world-plane distance to the
-    /// camera exceeds the cull radius. The method parameter <c>cameraPosition</c>
-    /// is the live camera Vec3; we compare to the settlement's gate position.
+    /// Previous implementation used a flat 300f world-distance cull that fully
+    /// short-circuited the method. That left <c>_bindIsVisibleOnMap</c> and
+    /// <c>_bindPosition</c> frozen at their last-computed values for culled
+    /// settlements. Zoom-out moved more settlements out of range, their updates
+    /// were skipped, and on zoom-in the stale screen coordinates rendered as a
+    /// half-ring of ghost nameplates where they had been pinned pre-zoom.
     ///
-    /// 300f threshold chosen to generously cover default zoom (~150 units visible
-    /// radius) plus pan + zoom-out extremes, while still cutting ~70% of
-    /// settlements on any given frame when the player is in a populated region.
+    /// New gate mirrors vanilla's own tiered importance filter
+    /// (SettlementNameplateVM.IsVisible):
+    ///   - cameraPosition.z &gt; 400f &amp;&amp; !Settlement.IsTown:          force-hide
+    ///   - cameraPosition.z &gt; 200f &amp;&amp; !Settlement.IsFortification:  force-hide
+    ///   - otherwise:                                                          let vanilla run
     ///
-    /// Safety notes:
-    /// - Skipped settlements retain their last-computed bind values. Their UI
-    ///   simply stops updating until they re-enter the cull radius. Since they
-    ///   are not on screen, the stale values are invisible.
-    /// - Siege/raid state transitions fire via separate event handlers
-    ///   (OnSiegeEventStartedOnSettlement, OnMapEventStartedOnSettlement) that
-    ///   update the nameplate directly, so icon state propagates immediately
-    ///   even for culled settlements. When the player later approaches, the next
-    ///   in-range Update picks up the already-correct state.
-    /// - Sequential pass (RefreshBindValues) still runs for all nameplates but
-    ///   only reads the already-computed _bind fields — cheap field assignments.
+    /// Player-tracked settlements (IsTracked) are always visible by vanilla's
+    /// rules, so they short-circuit to "let vanilla run" too.
+    ///
+    /// Force-hide writes <c>_bindIsVisibleOnMap = false</c> and
+    /// <c>_bindPosition = (-1000, -1000)</c> via field-ref accessors. Those are
+    /// exactly the values <c>RefreshPosition</c> would assign in vanilla after
+    /// <c>IsVisible</c> returned false. The sequential pass then copies them to
+    /// the public DataSourceProperties and the UI hides the widget correctly.
     /// </remarks>
     [HarmonyPatch(typeof(SettlementNameplateVM), "UpdateNameplateMT")]
     public static class SettlementNameplateUpdateMTLodPatch
     {
-        private const float CullRadiusSq = 300f * 300f;
+        private static readonly AccessTools.FieldRef<SettlementNameplateVM, bool> _bindIsVisibleOnMap =
+            AccessTools.FieldRefAccess<SettlementNameplateVM, bool>("_bindIsVisibleOnMap");
+        private static readonly AccessTools.FieldRef<SettlementNameplateVM, Vec2> _bindPosition =
+            AccessTools.FieldRefAccess<SettlementNameplateVM, Vec2>("_bindPosition");
 
         [HarmonyPrefix]
         public static bool Prefix(SettlementNameplateVM __instance, Vec3 cameraPosition)
         {
-            if (__instance?.Settlement == null) return true;
+            var settlement = __instance?.Settlement;
+            if (settlement == null) return true;
+            if (__instance.IsTracked) return true;
 
-            var sp = __instance.Settlement.GatePosition;
-            float dx = cameraPosition.x - sp.X;
-            float dy = cameraPosition.y - sp.Y;
-            return (dx * dx + dy * dy) < CullRadiusSq;
+            bool forceHide = cameraPosition.z > 400f
+                ? !settlement.IsTown
+                : cameraPosition.z > 200f && !settlement.IsFortification;
+            if (!forceHide) return true;
+
+            _bindIsVisibleOnMap(__instance) = false;
+            _bindPosition(__instance) = new Vec2(-1000f, -1000f);
+            return false;
         }
     }
 
