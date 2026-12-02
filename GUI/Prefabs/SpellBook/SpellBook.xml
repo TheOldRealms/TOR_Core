@@ -50,12 +50,12 @@
                 </ListPanel>
                 <ListPanel DataSource="{StatItems}" WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="150" StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center" VerticalAlignment="Top" MarginTop="50">
                   <ItemTemplate>
-                    <ListPanel WidthSizePolicy="Fixed" SuggestedWidth="700" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalRightToLeft" HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <Widget WidthSizePolicy="Fixed" SuggestedWidth="700" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Top">
                       <Children>
                         <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Top" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="18" Text="@Label" />
                         <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Right" VerticalAlignment="Top" Brush="Quest.CenterPanel.Title.Text" Brush.FontSize="18" Text="@Value" />
                       </Children>
-                    </ListPanel>
+                    </Widget>
                   </ItemTemplate>
                 </ListPanel>
               </Children>
@@ -118,12 +118,12 @@
                                       <Children>
                                         <ListPanel DataSource="{AbilityStatItems}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Center" VerticalAlignment="Center">
                                           <ItemTemplate>
-                                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalRightToLeft" HorizontalAlignment="Center" VerticalAlignment="Top">
+                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Top">
                                               <Children>
                                                 <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Top" Brush="TorSpellBookBrush" Brush.FontSize="14" Text="@Label" />
                                                 <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Right" VerticalAlignment="Top" Brush="TorSpellBookBrush" Brush.FontSize="14" Text="@Value" />
                                               </Children>
-                                            </ListPanel>
+                                            </Widget>
                                           </ItemTemplate>
                                         </ListPanel>
                                         <HintWidget DataSource="{AbilityHint}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" />
