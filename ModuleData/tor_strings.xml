@@ -651,7 +651,7 @@
 
   <!-- Greenskins -->
   <string id="tor_greenskin_shaman_player" text="{=str_tor_greenskin_shaman_player}Greenskin shaman" />
-  <string id="tor_greenskin_shaman_companion" text="{=str_tor_greenskin_shaman_companion}Greenskin shaman companionn" />
+  <string id="tor_greenskin_shaman_companion" text="{=str_tor_greenskin_shaman_companion}Greenskin shaman companion" />
 
   <!-- Stats -->
   <string id="tor_stats_additional_health_text" text="{=str_tor_stats_additional_health_text}Additional Health" />
