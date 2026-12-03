@@ -7430,6 +7430,30 @@
       <Equipment slot="Body" id="Item.tor_vc_body_loincloth_ghoul_001" />
     </EquipmentSet>
   </EquipmentRoster>
+  <EquipmentRoster id="tor_vc_zombie_template" culture="Culture.khuzait">
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.tor_vc_weapon_sword_skeleton_003" />
+      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_008" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Body" id="Item.vlandia_bandit_b" />
+      <Equipment slot="Item0" id="Item.tor_vc_weapon_sword_skeleton_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Body" id="Item.sackcloth_tunic" />
+      <Equipment slot="Leg" id="Item.strapped_shoes" />
+      <Equipment slot="Item0" id="Item.tor_vc_weapon_mace_skeleton_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Body" id="Item.bandit_envelope_dress_v2" />
+      <Equipment slot="Leg" id="Item.strapped_shoes" />
+      <Equipment slot="Item0" id="Item.tor_vc_weapon_mace_skeleton_002" />
+    </EquipmentSet>
+    <EquipmentSet equipmentType="Civilian">
+      <Equipment slot="Item0" id="Item.tor_vc_weapon_sword_skeleton_003" />
+      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_008" />
+    </EquipmentSet>
+  </EquipmentRoster>
   <EquipmentRoster id="tor_vc_tournament_template_one_participant_v1" culture="Culture.khuzait">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_vc_weapon_sword_skeleton_002" />
