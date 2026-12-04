@@ -1,38 +1,42 @@
 # Crafting — Module Reference
 
-Per-class lookup for `CampaignMechanics/Crafting/`.
+Per-class lookup for `CampaignMechanics/Crafting/`. "same" = the class's own file name.
 
 | Class | File | What it does |
 |---|---|---|
-| `CraftingModule` | `CraftingModule.cs` | `[TORModule] : ITORModule` — registers behaviors and models. |
-| `EnchanterTownBehavior` | `EnchanterTownBehavior.cs` | Town service: culture → enchanter NPC template/dialogs, opens `EnchantingScreen`. |
-| `PriestBehavior` | `PriestBehavior.cs` | Town service: culture/cult → priest NPC, opens the blessing shop. `ReligionObject.All` is the one surviving outbound edge. |
-| `TORArtisanDistrictCampaignBehavior` (+ `TorItemDuplicationData`, `TorItemBeingCraftedData`) | `TORArtisanDistrictCampaignBehavior.cs` | Artisan district: duplication/queued-crafting state, replaces the vanilla smithy menu. |
-| `EnchantmentBlueprintBehavior` / `EnchantmentBlueprints` | `EnchantmentBlueprintBehavior.cs`, `EnchantmentBlueprints.cs` | The campaign-wide blueprint store and its query/learn API. |
-| `EnchantmentIngredientLootCampaignBehavior` | same | Ingredient drops in post-battle loot; clears leftover settlement stock. |
-| `LootCampaignBehavior` | same | Adds/prunes magical item-trait loot in the lootable pool. |
-| `TORSmithingModel`, `TOREnchantmentIngredientsModel`, `TOREnchantmentCraftingModel` | `Models/` | Vanilla-smithing overrides; ingredient economy and drop factors; enchantment limits and cost. |
-| `EnchantmentHelper` | `EnchantmentHelper.cs` | Blueprint requirements/eligibility queries, plus `CreateEnchantedItem` / `CreateItemCopy`. |
-| `EnchantmentShopHelper` | `EnchantmentShopHelper.cs` | The "learn a blueprint" purchase inquiry on top of `EnchantmentHelper`. |
+| `CraftingModule` | same | `[TORModule]` — registers behaviors and models. |
+| `EnchanterHelper` | same | Enchanter templates, the shared dialog branch each POI registers, manual and freebie grants. |
+| `EnchanterDonation` | same | Donation rule, item picker and custom-resource payout. |
+| `EnchanterProgressBehavior` | same | Saves the two enchanter progress flags. |
+| `PriestBehavior` | same | Culture/cult → priest NPC, opens the blessing shop. |
+| `TORArtisanDistrictCampaignBehavior` (+ `TorItemDuplicationData`, `TorItemBeingCraftedData`) | same | Duplication and queued-crafting state; replaces the vanilla smithy menu. |
+| `EnchantmentBlueprintBehavior` / `EnchantmentBlueprints` | both | Campaign-wide blueprint store and its query/learn API. |
+| `EnchantmentIngredientLootCampaignBehavior` | same | Ingredient drops in post-battle loot. |
+| `LootCampaignBehavior` | same | Adds/prunes magical item-trait loot. |
+| `TORSmithingModel`, `TOREnchantmentIngredientsModel`, `TOREnchantmentCraftingModel` | `Models/` | Smithing overrides; ingredient economy; enchantment limits and cost. |
+| `EnchantmentHelper` | same | Blueprint requirement queries, `CreateEnchantedItem` / `CreateItemCopy`. |
+| `EnchantmentShopHelper` | same | "Learn a blueprint" purchase inquiry. |
 | `CraftingModelsExtensions` | same | Module-local `GameModels` accessors, so `Framework` never names these models. |
-| `EnchantingVM` + `EnchantableItemVM`, `EnchantableTraitVM`, `EnchantingIngredientVM` (+ `EnchantingIngredientWidget`), `EnchantingItemTableauVM` | `*VM.cs` | The enchanting screen's view-models. |
-| `CraftingVMExtension` / `RefinementVMExtension` | same | "Refine All" on the vanilla refinement screen: button plus repeat-count logic. |
-| `EnchantingScreen` / `EnchantingState` | same | Gauntlet screen + paired `GameState`; entered via `EnchantingScreen.Open()`. |
+| `EnchantingVM` + item/trait/ingredient VMs, `EnchantingIngredientWidget`, `EnchantingItemTableauVM` | `*VM.cs` | Enchanting screen view-models. |
+| `CraftingVMExtension` / `RefinementVMExtension` | same | "Refine All" on the vanilla refinement screen. |
+| `EnchantingScreen` / `EnchantingState` | same | Gauntlet screen + `GameState`; enter via `EnchantingScreen.Open()`. |
 | `EnchantmentBlueprintScript` | same | Inventory-use script on blueprint items. |
-| `CraftingPatches` | same | Filters vanilla crafting categories and smithing orders to TOR templates. |
+| `CraftingPatches` | same | Filters vanilla crafting categories and orders to TOR templates. |
 
 ## Public surface — do not rename without updating every consumer
 
-Frozen by Epic 2; anything absent is free to restructure.
+Anything absent is free to restructure.
 
 | Name | Consumed by |
 |---|---|
-| `EnchantmentBlueprints.Learn` / `.IsKnown` / `.GetKnown` | `CraftingCareerHookRegistrations` (via the hook), `RunelordCareerButtonBehavior`, `Quests/Careers/{RunelordQuest,RunesmithQuest,OrcShamanQuest2}`, `InkStory`, `TORConsoleCommands` |
+| `EnchantmentBlueprints.Learn` / `.IsKnown` / `.GetKnown` | `CraftingCareerHookRegistrations`, `RunelordCareerButtonBehavior`, Runelord/Runesmith/OrcShaman quests, `InkStory`, `TORConsoleCommands` |
 | `EnchantmentBlueprintBehavior` | `TORConsoleCommands` |
-| `EnchantmentHelper.GetBlueprintRequirements` / `.GetUnmetRequirement` / `.CreateEnchantedItem` | `RunelordCareerButtonBehavior`, `OathGoldBehavior`, `TORCustomSettlementCampaignBehavior`, `TORConsoleCommands` |
-| `EnchantmentHelper.BlueprintRequirement` | `RunelordCareerButtonBehavior` names it explicitly — it is what frozen `GetBlueprintRequirements` returns |
+| `EnchantmentHelper.GetBlueprintRequirements` / `.GetUnmetRequirement` / `.CreateEnchantedItem` / `.BlueprintRequirement` | `RunelordCareerButtonBehavior`, `OathGoldBehavior`, `TORCustomSettlementCampaignBehavior`, `TORConsoleCommands` |
 | `EnchantmentIngredientLootCampaignBehavior` | `TORCustomSettlementCampaignBehavior` |
-| `EnchanterTownBehavior` (type name) | `HeroExtensions`; also frozen by save-data keying |
+| `EnchanterHelper.RegisterEnchanterBranch` | `OathGoldBehavior`, `EonirFavorEnvoyTownBehavior`, five `SettlementPOIs` |
+| `EnchanterHelper.IsEnchanter` | `HeroExtensions` |
+| `EnchanterHelper.SpokeToEnchanter` / `.LearnedEnchantment` | `EnchanterProgressBehavior` |
+| `EnchanterProgressBehavior` (type name) | Save data — keyed by type name |
 | `TORArtisanDistrictCampaignBehavior.Instance` | `ItemPatches` |
 | `RefinementVMExtension` | `ViewModelPatches` |
 | `TorItemDuplicationData` | `SaveableTypeDefiners` (save id 16) |
