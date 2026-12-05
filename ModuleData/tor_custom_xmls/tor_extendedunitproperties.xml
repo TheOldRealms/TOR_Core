@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ArrayOfCharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_empire_villager">
     <Abilities />
@@ -10809,12 +10809,48 @@
     <Attributes />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_druchii_lord_0">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>FlockOfDoom</string>
+      <string>TheBeastUnleashed</string>
+      <string>AmberSpear</string>
+      <string>TanglingThorn</string>
+      <string>PannsImpenetrablePelt</string>
+      <string>Fireball</string>
+      <string>CinderBlast</string>
+      <string>BoltOfAqshy</string>
+      <string>Sear</string>
+      <string>CascadingFireCloak</string>
+      <string>FlamingSwords</string>
+      <string>BurningHead</string>
+      <string>FlameStorm</string>
+    </Abilities>
+    <Attributes>
+      <string>SpellCaster</string>
+      <string>AbilityUser</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_druchii_lord_1">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>TasteOfDeath</string>
+      <string>AshesAndDust</string>
+      <string>PurpleSun</string>
+      <string>FateOfBjuna</string>
+      <string>Amaranth</string>
+      <string>SpiritLeech</string>
+      <string>CaressOfLaniph</string>
+      <string>Chillwind</string>
+      <string>DoomBolt</string>
+      <string>DeathSpasm</string>
+      <string>SoulRain</string>
+      <string>PowerOfDarkness</string>
+      <string>ScreamingSkull</string>
+      <string>BlackHorror</string>
+      <string>SoulStealer</string>
+    </Abilities>
+    <Attributes>
+      <string>SpellCaster</string>
+      <string>AbilityUser</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_druchii_lord_2">
     <Abilities />
@@ -11084,7 +11120,9 @@
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
-    <Resistances />
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
     <DamageAmplifiers />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_greenknight_leader">
@@ -11551,5 +11589,66 @@
       <string>Expendable</string>
       <string>Undead</string>
     </Attributes>
-  <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions><Resistances><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances></CharacterExtendedInfo>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_hos">
+    <Attributes>
+      <string>Poisonous2</string>
+      <string>Bulwark</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_sos">
+    <Attributes>
+      <string>Poisonous</string>
+      <string>Bulwark</string>
+    </Attributes>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_hag">
+    <Attributes>
+      <string>Poisonous2</string>
+      <string>Frenzy</string>
+      <string>Swift</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_witch_elf">
+    <Attributes>
+      <string>Poisonous</string>
+      <string>Frenzy</string>
+      <string>Swift</string>
+    </Attributes>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_acolyte">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
 </ArrayOfCharacterExtendedInfo>

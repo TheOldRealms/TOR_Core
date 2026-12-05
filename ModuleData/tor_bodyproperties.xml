@@ -454,6 +454,33 @@
       <tattoo_tag name="female_elven" />
     </tattoo_tags>
   </BodyProperty>
+    <BodyProperty id="druchii_female">
+    <BodyPropertiesMin version="4"
+                       age="22"
+                       weight="0.3764"
+                       build="0.0999"
+                       key="003CB40B93B40013ABBA9DB7725B58756B975B92874BC98AAA7579A5483683380031660403889A790000000000000000000000000000000000000000687410C0" />
+    <BodyPropertiesMax version="4"
+                       age="22"
+                       weight="0.2886"
+                       build="0.6949"
+                       key="0029CC0A1D140001B62759679D86BB77AED6578B88648B3888948C959C6A7473005606040577C6E500000000000000000000000000000000000000004E9C0080" />
+  </BodyProperty>
+      <BodyProperty id="witchelf">
+    <BodyPropertiesMin version="4"
+                       age="22"
+                       weight="0"
+                       build="0.1619"
+                       key="00269C0FE2000008AA68BC9B19339967B849B39C5566737A99769745BDD6CADA0082060408B388850000000000000000000000000000000000000000210C00C0" />
+    <BodyPropertiesMax version="4"
+                       age="22"
+                       weight="0"
+                       build="0.1744"
+                       key="0029A00FE2E40007BC4CE7A66355C56A5928A7B67B869A5588437D91EB8577C800630604068874AD000000000000000000000000000000000000000058C43040" />
+    <tattoo_tags>
+      <tattoo_tag name="capon" />
+    </tattoo_tags>
+  </BodyProperty>
   <BodyProperty id="spellsinger">
     <BodyPropertiesMin version="4"
                        age="22"

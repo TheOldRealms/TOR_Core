@@ -1862,11 +1862,16 @@
 	</MBPartyTemplate>
 	<MBPartyTemplate id="druchii_slaver_party" >
 		<stacks>
-		  <PartyTemplateStack min_value="4" max_value="24" troop="NPCCharacter.tor_de_conscript" />
-		  <PartyTemplateStack min_value="8" max_value="18" troop="NPCCharacter.tor_de_bleaksword" />
+		  <PartyTemplateStack min_value="4" max_value="16" troop="NPCCharacter.tor_de_conscript" />
+		  <PartyTemplateStack min_value="4" max_value="16" troop="NPCCharacter.tor_de_bleaksword" />
 		  <PartyTemplateStack min_value="8" max_value="18" troop="NPCCharacter.tor_de_dreadspear" />
 		  <PartyTemplateStack min_value="8" max_value="8" troop="NPCCharacter.tor_de_darkshard" />
-		  <PartyTemplateStack min_value="4" max_value="8" troop="NPCCharacter.tor_de_darkrider" />
+		  <PartyTemplateStack min_value="4" max_value="7" troop="NPCCharacter.tor_de_darkrider" />
+		  <PartyTemplateStack min_value="4" max_value="10" troop="NPCCharacter.tor_de_acolyte" />
+		   <PartyTemplateStack min_value="2" max_value="8" troop="NPCCharacter.tor_de_witch_elf" />
+		   <PartyTemplateStack min_value="2" max_value="7" troop="NPCCharacter.tor_de_hag" />
+		   <PartyTemplateStack min_value="2" max_value="8" troop="NPCCharacter.tor_de_sos" />
+		   <PartyTemplateStack min_value="2" max_value="7" troop="NPCCharacter.tor_de_hos" />
 		</stacks>
 	</MBPartyTemplate>
 	<MBPartyTemplate id="ungor_boss_party" >
