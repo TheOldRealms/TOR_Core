@@ -31,7 +31,7 @@ namespace TOR_Core.CampaignMechanics.Crafting
         public static bool LearnedEnchantment;
 
         // ------- All enchanter template ids (POI + legacy OathGold / EonirFavor)
-        private static readonly HashSet<string> AllEnchanterTemplates = new()
+        public static readonly HashSet<string> AllEnchanterTemplates = new()
         {
             "tor_enchanter_empire_0",
             "tor_spelltrainer_vc_0",
@@ -50,30 +50,30 @@ namespace TOR_Core.CampaignMechanics.Crafting
         public static bool IsEnchanter(Hero hero) =>
             hero?.Template?.StringId != null && AllEnchanterTemplates.Contains(hero.Template.StringId);
 
-        private static bool EnchanterCareer() =>
+        public static bool EnchanterCareer() =>
             CareersEligibleForFreebee.Contains(Hero.MainHero.GetCareer().StringId);
 
-        private static bool FullfillsFreeBeeCondition() => !LearnedEnchantment && EnchanterCareer();
+        public static bool FullfillsFreeBeeCondition() => !LearnedEnchantment && EnchanterCareer();
 
-        private static void OpenEnchantmentShop(List<string> suffixes, string culture) =>
+        public static void OpenEnchantmentShop(List<string> suffixes, string culture) =>
             EnchantmentShopHelper.OpenEnchantmentRecipeShop(suffixes, culture, false);
 
-        private static bool HasAnyViableEnchanterCharacter(List<string> suffixes) =>
+        public static bool HasAnyViableEnchanterCharacter(List<string> suffixes) =>
             EnchantmentHelper.HasAnyLearnableEnchantmentRecipe(suffixes);
 
-        private static void AddBeginnerBlueprintsForEnchantment()
+        public static void AddBeginnerBlueprintsForEnchantment()
         {
             foreach (var grantor in CraftingCareerHooks.BeginnerBlueprintGrantors)
                 grantor(Hero.MainHero);
         }
 
-        private static void SpokeFirstTime()
+        public static void SpokeFirstTime()
         {
             SpokeToEnchanter = true;
             AddManual();
         }
 
-        private static void AddManual()
+        public static void AddManual()
         {
             var itemId = GetManual();
             if (itemId == "") return;
@@ -81,14 +81,14 @@ namespace TOR_Core.CampaignMechanics.Crafting
             Hero.MainHero.PartyBelongedTo.ItemRoster.AddToCounts(item, 1);
         }
 
-        private static bool HasManual()
+        public static bool HasManual()
         {
             var itemId = GetManual();
             if (itemId == "") return false;
             return Hero.MainHero.PartyBelongedTo.ItemRoster.Any(x => x.EquipmentElement.Item.StringId == itemId);
         }
 
-        private static string GetManual()
+        public static string GetManual()
         {
             switch (Hero.MainHero.Culture.StringId)
             {
