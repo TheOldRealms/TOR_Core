@@ -99,7 +99,18 @@ public static class AiThinkLodPatches
     /// wall-clock latency between "sim is due" and "sim actually runs" shifts.
     ///
     /// Safety: skips gating for player-involved map events so the player's own
-    /// battles behave exactly like vanilla.
+    /// battles behave exactly like vanilla. Also skips gating for raid events —
+    /// <see cref="RaidEventComponent.Update"/> is the only
+    /// <c>MapEventComponent.Update</c> override in vanilla, and it reads
+    /// <c>CampaignTime.DeltaTime.ToHours</c> as a per-call accumulator
+    /// multiplier in <c>DefaultRaidModel.CalculateHitDamage</c>. Skipping Update
+    /// calls makes the accumulator miss the skipped frames' time contribution
+    /// (the delta is per-frame-only, not cumulative), which permanently slows
+    /// raid damage by the skip ratio rather than just delaying it.
+    ///
+    /// If this LOD is ever extended to <c>SiegeEventManager.Tick</c> or
+    /// <c>SiegeEvent.Tick</c>, siege engine construction and bombard damage
+    /// have the same accumulator shape and would hit the same bug class.
     /// </remarks>
     [HarmonyPatch(typeof(MapEvent), "Update")]
     public static class MapEventUpdateLodPatch
@@ -115,6 +126,10 @@ public static class AiThinkLodPatches
             // short-circuits for the non-raid player event, but IsRaid cases still
             // reach here — keep them full speed.
             if (MobileParty.MainParty != null && __instance == MobileParty.MainParty.MapEvent) return true;
+            // Never gate raids: RaidEventComponent.Update accumulates per-call
+            // damage scaled by CampaignTime.DeltaTime, which is reset each frame.
+            // Skipping calls permanently slows the raid rather than catching up.
+            if (__instance.IsRaid) return true;
 
             var tier = AiThinkLod.GetTier(__instance);
             if (tier == AiThinkLod.Tier.Near) return true;
