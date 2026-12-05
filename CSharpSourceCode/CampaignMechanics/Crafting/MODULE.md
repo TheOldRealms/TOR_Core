@@ -1,47 +1,48 @@
 # Crafting — Module Reference
 
-Per-class lookup for `CampaignMechanics/Crafting/`. "same" = the class's own file name.
+"same" = the class's own file.
 
 | Class | File | What it does |
 |---|---|---|
 | `CraftingModule` | same | `[TORModule]` — registers behaviors and models. |
-| `EnchanterHelper` | same | Enchanter templates, the shared dialog branch each POI registers, manual and freebie grants. |
-| `EnchanterDonation` | same | Donation rule, item picker and custom-resource payout. |
-| `EnchanterProgressBehavior` | same | Saves the two enchanter progress flags. |
-| `PriestBehavior` | same | Culture/cult → priest NPC, opens the blessing shop. |
-| `TORArtisanDistrictCampaignBehavior` (+ `TorItemDuplicationData`, `TorItemBeingCraftedData`) | same | Duplication and queued-crafting state; replaces the vanilla smithy menu. |
-| `EnchantmentBlueprintBehavior` / `EnchantmentBlueprints` | both | Campaign-wide blueprint store and its query/learn API. |
-| `EnchantmentIngredientLootCampaignBehavior` | same | Ingredient drops in post-battle loot. |
-| `LootCampaignBehavior` | same | Adds/prunes magical item-trait loot. |
-| `TORSmithingModel`, `TOREnchantmentIngredientsModel`, `TOREnchantmentCraftingModel` | `Models/` | Smithing overrides; ingredient economy; enchantment limits and cost. |
-| `EnchantmentHelper` | same | Blueprint requirement queries, `CreateEnchantedItem` / `CreateItemCopy`. |
-| `EnchantmentShopHelper` | same | "Learn a blueprint" purchase inquiry. |
-| `CraftingModelsExtensions` | same | Module-local `GameModels` accessors, so `Framework` never names these models. |
-| `EnchantingVM` + item/trait/ingredient VMs, `EnchantingIngredientWidget`, `EnchantingItemTableauVM` | `*VM.cs` | Enchanting screen view-models. |
-| `CraftingVMExtension` / `RefinementVMExtension` | same | "Refine All" on the vanilla refinement screen. |
-| `EnchantingScreen` / `EnchantingState` | same | Gauntlet screen + `GameState`; enter via `EnchantingScreen.Open()`. |
+| `EnchanterHelper` | same | Enchanter templates, shared dialog branch, grants. |
+| `EnchanterDonation` | same | Donation rule, item picker, custom-resource payout. |
+| `EnchanterProgressBehavior` | same | Saves enchanter progress flags. |
+| `PriestBehavior` | same | Priest NPC; opens the blessing shop. |
+| `TORArtisanDistrictCampaignBehavior` | same | Duplication and queued crafting; replaces the smithy menu. |
+| `EnchantmentBlueprintBehavior` / `EnchantmentBlueprints` | both | Campaign-wide blueprint store and API. |
+| `BlueprintArguments` / `BlueprintError` | both | Reads a blueprint node's arguments, or returns its errors. |
 | `EnchantmentBlueprintScript` | same | Inventory-use script on blueprint items. |
-| `CraftingPatches` | same | Filters vanilla crafting categories and orders to TOR templates. |
+| `EnchantmentHelper` | same | Blueprint requirement queries, `CreateEnchantedItem`. |
+| `EnchantmentShopHelper` | same | "Learn a blueprint" purchase inquiry. |
+| `EnchantmentIngredientLootCampaignBehavior` / `LootCampaignBehavior` | both | Ingredient drops; magical item-trait loot. |
+| `TORSmithingModel`, `TOREnchantment*Model` | `Models/` | Smithing, ingredient-economy and enchanting-cost models. |
+| `CraftingModelsExtensions` | same | Module-local `GameModels` accessors. |
+| `EnchantingVM` + item/trait/ingredient VMs, widget, tableau | `*VM.cs` | Enchanting screen view-models. |
+| `CraftingVMExtension` / `RefinementVMExtension` | same | "Refine All" on the refinement screen. |
+| `EnchantingScreen` / `EnchantingState` | same | Gauntlet screen + `GameState`; `EnchantingScreen.Open()`. |
+| `CraftingPatches` | same | Filters vanilla crafting categories, orders. |
 
-## Public surface — do not rename without updating every consumer
+## Patterns
 
-Anything absent is free to restructure.
+- **Blueprint argument reader.** The argument order lives only in `BlueprintArguments.Read`,
+  which returns `Framework/Result<T, TError>`. All callers use it.
+- **Not a pattern:** a town-service NPC base class. One class left (`PriestBehavior`).
+
+## Public surface
 
 | Name | Consumed by |
 |---|---|
-| `EnchantmentBlueprints.Learn` / `.IsKnown` / `.GetKnown` | `CraftingCareerHookRegistrations`, `RunelordCareerButtonBehavior`, Runelord/Runesmith/OrcShaman quests, `InkStory`, `TORConsoleCommands` |
+| `EnchantmentBlueprints.Learn` / `.IsKnown` / `.GetKnown` | Careers hooks, Runelord button, career quests, `InkStory`, `TORConsoleCommands` |
 | `EnchantmentBlueprintBehavior` | `TORConsoleCommands` |
-| `EnchantmentHelper.GetBlueprintRequirements` / `.GetUnmetRequirement` / `.CreateEnchantedItem` / `.BlueprintRequirement` | `RunelordCareerButtonBehavior`, `OathGoldBehavior`, `TORCustomSettlementCampaignBehavior`, `TORConsoleCommands` |
+| `EnchantmentHelper.GetBlueprintRequirements` / `.GetUnmetRequirement` / `.CreateEnchantedItem` / `.BlueprintRequirement` | Runelord button, `OathGoldBehavior`, `TORCustomSettlementCampaignBehavior`, `TORConsoleCommands` |
+| `BlueprintArguments` / `BlueprintError` | Submods reading blueprint items |
 | `EnchantmentIngredientLootCampaignBehavior` | `TORCustomSettlementCampaignBehavior` |
-| `EnchanterHelper.RegisterEnchanterBranch` | `OathGoldBehavior`, `EonirFavorEnvoyTownBehavior`, five `SettlementPOIs` |
-| `EnchanterHelper.IsEnchanter` | `HeroExtensions` |
+| `EnchanterHelper.RegisterEnchanterBranch` / `.IsEnchanter` | `OathGoldBehavior`, `EonirFavorEnvoyTownBehavior`, five POIs; `HeroExtensions` |
 | `EnchanterHelper.SpokeToEnchanter` / `.LearnedEnchantment` | `EnchanterProgressBehavior` |
-| `EnchanterProgressBehavior` (type name) | Save data — keyed by type name |
+| `EnchanterProgressBehavior`, `EnchantmentBlueprintScript` | Save data |
 | `TORArtisanDistrictCampaignBehavior.Instance` | `ItemPatches` |
 | `RefinementVMExtension` | `ViewModelPatches` |
 | `TorItemDuplicationData` | `SaveableTypeDefiners` (save id 16) |
 
-## See also
-
-`Framework/TorEnchantingIngredients`, `Items/ItemTrait`, `Framework/CraftingCareerHooks`.
 Strings: `tor_strings.xml` — *priest blessings*, *Enchantment Shop*, *Enchanting UI Messages*.

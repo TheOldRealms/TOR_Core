@@ -85,35 +85,26 @@ public static class EnchantmentHelper
         requiredSkillValue = 0;
         restriction = null;
 
-        var trait = item.GetTraits().FirstOrDefault();
-        if (trait?.OnInventoryUseScript == null)
+        var read = BlueprintArguments.Read(item);
+        if (!read.IsSuccess)
         {
             return false;
         }
 
-        var arguments = trait.OnInventoryUseScript.InventoryScriptArguments;
-        if (arguments == null || arguments.Count < 3)
-        {
-            return false;
-        }
-
-        blueprintId = arguments[0];
+        var arguments = read.Value;
+        blueprintId = arguments.BlueprintId;
 
         var skills = Game.Current.DefaultSkills.GetDefaultSkills();
         skills.AddRange(TORSkills.Instance.GetTorSkills());
 
-        requiredSkill = skills.FirstOrDefault(x => x.StringId == arguments[1]);
+        requiredSkill = skills.FirstOrDefault(x => x.StringId == arguments.SkillId);
         if (requiredSkill == null)
         {
             return false;
         }
 
-        if (!int.TryParse(arguments[2], out requiredSkillValue))
-        {
-            return false;
-        }
-
-        restriction = arguments.Count > 3 ? arguments[3] : null;
+        requiredSkillValue = arguments.SkillValue;
+        restriction = arguments.Restriction;
         return true;
     }
 
