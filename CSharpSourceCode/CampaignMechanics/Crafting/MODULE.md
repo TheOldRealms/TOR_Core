@@ -26,7 +26,8 @@
 ## Patterns
 
 - **Blueprint argument reader.** The argument order lives only in `BlueprintArguments.Read`,
-  which returns `Framework/Result<T, TError>`. All callers use it.
+  which returns `Framework/Result<T, TError>`. All callers use it. Bad nodes are logged at
+  session launch and skipped; `tor.check_blueprint_xml` lists them.
 - **Not a pattern:** a town-service NPC base class. One class left (`PriestBehavior`).
 
 ## Public surface
