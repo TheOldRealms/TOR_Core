@@ -7504,10 +7504,7 @@
     <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="new_entry_1">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="0.50" />
-      <DamageProportionTuple DamageType="Magical" Percent="0.50" />
-    </DamageProportions>
+    <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions>
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_kotr_sword_001">
     <DamageProportions>
@@ -7901,4 +7898,4 @@
 <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_fay_enchantress_sword"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
 <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_sword_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
 <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_003"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_004"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties></ArrayOfExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_003"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_004"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001_copy"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties></ArrayOfExtendedItemObjectProperties>

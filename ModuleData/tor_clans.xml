@@ -1385,6 +1385,7 @@
             <template id="NPCCharacter.tor_druchii_lord_0" />
             <template id="NPCCharacter.tor_druchii_lord_1" />
             <template id="NPCCharacter.tor_druchii_lord_2" />
+			<template id="NPCCharacter.tor_druchii_lord_3" />
         </minor_faction_character_templates>
     </Faction>
     <Faction id="wildhunt_clan_1"
