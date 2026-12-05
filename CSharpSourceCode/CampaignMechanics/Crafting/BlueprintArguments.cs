@@ -13,7 +13,7 @@ namespace TOR_Core.CampaignMechanics.Crafting;
 /// </summary>
 public readonly record struct BlueprintArguments(string BlueprintId, string SkillId, int SkillValue, string Restriction)
 {
-    public const string File = "tor_itemtraits.xml";
+    public const string File = ItemTraitManager.FileName;
 
     public const string ExpectedCount = "3 or 4: blueprint id, skill id, skill value, lore or attribute (optional)";
 
