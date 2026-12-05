@@ -323,6 +323,8 @@
     <Compile Include="CampaignMechanics\CharacterCreation\TORSpecializationStageVM.cs" />
     <Compile Include="CampaignMechanics\Companions\TORAICompanionCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\Companions\TORCompanionsCampaignBehavior.cs" />
+    <Compile Include="CampaignMechanics\Crafting\BlueprintArguments.cs" />
+    <Compile Include="CampaignMechanics\Crafting\BlueprintError.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingModelsExtensions.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingModule.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingPatches.cs" />
@@ -581,6 +583,7 @@
     <Compile Include="Extensions\ViewModelExtensions.cs" />
     <Compile Include="Framework\CraftingCareerHooks.cs" />
     <Compile Include="Framework\ITORModule.cs" />
+    <Compile Include="Framework\Result.cs" />
     <Compile Include="Framework\TorEnchantingIngredients.cs" />
     <Compile Include="Framework\TORModuleAttribute.cs" />
     <Compile Include="Framework\TORSettlementMenuHelpers.cs" />
