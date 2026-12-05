@@ -202,6 +202,22 @@ public static class AiThinkLodPatches
         }
     }
 
+    /// <summary>
+    /// Tier-based cadence gate on <c>AiPartyThinkBehavior.PartyHourlyAiTick</c>.
+    /// Mid/Far tier parties fall through only once per period; the full method
+    /// is skipped the other times.
+    /// </summary>
+    /// <remarks>
+    /// Vanilla <c>PartyHourlyAiTick</c> ends with an unconditional
+    /// <c>mobileParty.Ai.HourCounter++</c>. Other TOR code (notably
+    /// <c>TORCustomSettlementCampaignBehavior.OnAiTick</c>, same
+    /// <c>TickPartialHourlyAiEvent</c> subscriber) reads that counter as its
+    /// own LOD clock: <c>HourCounter % 6</c>. Fully short-circuiting the
+    /// vanilla call would freeze the counter for skipped parties and silently
+    /// break those downstream gates. So when we skip we increment HourCounter
+    /// ourselves before returning false, matching what vanilla would have
+    /// done at the end of the method.
+    /// </remarks>
     [HarmonyPatch(typeof(AiPartyThinkBehavior), "PartyHourlyAiTick")]
     public static class AiPartyThinkPartyHourlyAiTickLodPatch
     {
@@ -223,7 +239,13 @@ public static class AiThinkLodPatches
             int hour = (int)CampaignTime.Now.ToHours;
             int offset = mobileParty.StringId.GetHashCode() & 0x7FFFFFFF;
             int period = tier == AiThinkLod.Tier.Mid ? MidPeriodHours : FarPeriodHours;
-            return ((hour + offset) % period) == 0;
+            if (((hour + offset) % period) == 0) return true;
+
+            // Skipping vanilla this hour. Advance HourCounter so other listeners on
+            // the same TickPartialHourlyAiEvent (TORCustomSettlement OnAiTick's
+            // HourCounter % 6 gate) don't freeze for Mid/Far parties.
+            if (mobileParty.Ai != null) mobileParty.Ai.HourCounter++;
+            return false;
         }
     }
 }
