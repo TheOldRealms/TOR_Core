@@ -16,22 +16,22 @@ namespace TOR_Core.CampaignMechanics.Crafting
     /// and the custom-resource payout. The dialog branch in <see cref="EnchanterHelper"/>
     /// calls <see cref="ConditionForDonation"/> and <see cref="OpenDonation"/>.
     /// </summary>
-    internal static class EnchanterDonation
+    public static class EnchanterDonation
     {
         /// <summary>
         /// The one rule for what the enchanter accepts. Player-crafted items are excluded so
         /// ingredients can't be turned into custom resource by crafting and donating.
         /// </summary>
-        private static bool IsDonatable(ItemObject item) =>
+        public static bool IsDonatable(ItemObject item) =>
             !item.IsCraftedByPlayer && item.HasAnyTrait() && (item.IsWeapon() || item.IsArmor() || item.IsShield());
 
-        internal static bool ConditionForDonation() =>
+        public static bool ConditionForDonation() =>
             Hero.MainHero.PartyBelongedTo.Party.ItemRoster.Any(x => IsDonatable(x.EquipmentElement.Item));
 
         /// <summary>
         /// Only reachable after <see cref="ConditionForDonation"/>, so the list is never empty.
         /// </summary>
-        internal static void OpenDonation()
+        public static void OpenDonation()
         {
             var selectableItems = Hero.MainHero.PartyBelongedTo.Party.ItemRoster
                 .Where(x => IsDonatable(x.EquipmentElement.Item))
@@ -50,7 +50,7 @@ namespace TOR_Core.CampaignMechanics.Crafting
             MBInformationManager.ShowMultiSelectionInquiry(inquirydata, true);
         }
 
-        private static void Donate(List<InquiryElement> inquiryElements)
+        public static void Donate(List<InquiryElement> inquiryElements)
         {
             var model = Campaign.Current.Models.GetEnchantmentIngredientModel();
             var customResources = 0;

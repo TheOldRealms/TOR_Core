@@ -1,13 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
-using TOR_Core.AbilitySystem.Spells;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.Extensions;
 using TOR_Core.Framework;
 using TOR_Core.Items;
-using TOR_Core.Utilities;
 
 namespace TOR_Core.CampaignMechanics.Crafting;
 
@@ -19,11 +16,9 @@ namespace TOR_Core.CampaignMechanics.Crafting;
 /// </summary>
 public readonly record struct BlueprintArguments(string BlueprintId, SkillObject Skill, int SkillValue, string Restriction)
 {
-    public const string File = "tor_itemtraits.xml";
+    public const string File = ItemTraitManager.FileName;
 
     public const string ExpectedCount = "3 or 4: blueprint id, skill id, skill value, lore or attribute (optional)";
-
-    private static HashSet<string> _attributeConstants;
 
     /// <summary>Reads the blueprint arguments of the item's first trait.</summary>
     public static Result<BlueprintArguments, BlueprintError> Read(ItemObject item)
@@ -58,11 +53,6 @@ public readonly record struct BlueprintArguments(string BlueprintId, SkillObject
         Check(isNumber && skillValue >= 0 && skillValue <= 300, 3, "skill value", "a whole number from 0 to 300");
 
         var restriction = count > 3 ? arguments[3] : null;
-        if (restriction != null)
-        {
-            Check(LoreObject.GetLore(restriction) != null || IsKnownAttribute(restriction), 4, "lore or attribute",
-                "a lore id (for example LoreOfBeasts) or an attribute (for example RuneMagic)");
-        }
 
         return errors.Count > 0
             ? Result<BlueprintArguments, BlueprintError>.Fail(errors)
@@ -74,17 +64,5 @@ public readonly record struct BlueprintArguments(string BlueprintId, SkillObject
         var skills = Game.Current.DefaultSkills.GetDefaultSkills();
         skills.AddRange(TORSkills.Instance.GetTorSkills());
         return skills.FirstOrDefault(x => x.StringId == skillId);
-    }
-
-    /// <summary>An attribute is known if code names it or any character in the unit XML has it.</summary>
-    private static bool IsKnownAttribute(string attribute)
-    {
-        _attributeConstants ??= new HashSet<string>(typeof(TORConstants.CharacterAttributes)
-            .GetFields(BindingFlags.Public | BindingFlags.Static)
-            .Where(field => field.IsLiteral && field.FieldType == typeof(string))
-            .Select(field => (string)field.GetRawConstantValue()));
-
-        return _attributeConstants.Contains(attribute)
-            || CharacterObject.All.Any(character => character.GetAttributes().Contains(attribute));
     }
 }
