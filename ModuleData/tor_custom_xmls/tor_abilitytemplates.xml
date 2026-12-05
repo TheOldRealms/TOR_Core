@@ -3550,6 +3550,7 @@
                      SpellTier="2"
                      BelongsToLoreID="LoreOfShadow"
                      TooltipDescription="{=penumbral_pendulum_description_str}[TODO] Summons a vast pendulum of shadow at the chosen ground position. It swings back and forth, cleaving any foe caught in its arc.">
+        <TriggeredEffect>penumbral_pendulum_impact</TriggeredEffect>
     </AbilityTemplate>
     <AbilityTemplate StringID="AmberSpear"
                      Name="{=amber_spear_label_str}Amber Spear"

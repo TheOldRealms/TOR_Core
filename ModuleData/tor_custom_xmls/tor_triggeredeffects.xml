@@ -881,6 +881,17 @@
                              TargetType="Enemy"
                              DamageVariance="0.2"
                              ScriptNameToTrigger="none" />
+    <TriggeredEffectTemplate StringID="penumbral_pendulum_impact"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="blood_explosion"
+                             SoundEffectLength="1.5"
+                             DamageType="Magical"
+                             DamageAmount="120"
+                             Radius="0.5"
+                             HasShockWave="false"
+                             TargetType="Enemy"
+                             DamageVariance="0.15"
+                             ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="breath_of_darkness"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
