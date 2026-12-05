@@ -28,30 +28,115 @@ public static class MainPartyContextCache
     /// </summary>
     private const float ScanRadius = 150f;
 
-    public static Settlement NearestSettlement { get; private set; }
-    public static Settlement NearestTown { get; private set; }
-    public static Settlement NearestCursedSite { get; private set; }
+    private static Settlement _nearestSettlement;
+    private static Settlement _nearestTown;
+    private static Settlement _nearestCursedSite;
+    private static bool _primed;
+
+    /// <summary>
+    /// Nearest settlement to the main party within <see cref="ScanRadius"/>.
+    /// On first read before <see cref="Refresh"/> has ever been called, primes
+    /// the cache lazily so UI consumers that run before
+    /// <c>CustomEventsCampaignBehavior.OnSessionStart</c> still get a correct
+    /// value instead of null.
+    /// </summary>
+    public static Settlement NearestSettlement
+    {
+        get { EnsurePrimed(); return _nearestSettlement; }
+    }
+
+    /// <summary>
+    /// Nearest town to the main party within <see cref="ScanRadius"/>. See
+    /// <see cref="NearestSettlement"/> for the lazy-prime semantics.
+    /// </summary>
+    public static Settlement NearestTown
+    {
+        get { EnsurePrimed(); return _nearestTown; }
+    }
+
+    /// <summary>
+    /// Nearest cursed site to the main party within <see cref="ScanRadius"/>.
+    /// See <see cref="NearestSettlement"/> for the lazy-prime semantics.
+    /// </summary>
+    public static Settlement NearestCursedSite
+    {
+        get { EnsurePrimed(); return _nearestCursedSite; }
+    }
 
     public static string NearestTownCultureId => NearestTown?.Culture?.StringId;
+
+    /// <summary>
+    /// First-read fallback. If no explicit <see cref="Refresh"/> has run yet
+    /// (e.g. a UI reads the cache before <c>CustomEventsCampaignBehavior</c>
+    /// has had a chance to prime it on session launch), do one scan. After
+    /// that the hourly tick keeps the values current and this is a no-op.
+    /// </summary>
+    private static void EnsurePrimed()
+    {
+        if (_primed) return;
+        Refresh();
+    }
 
     /// <summary>
     /// Recomputes all cached references against the current <see cref="MobileParty.MainParty"/>
     /// position. Called at session launch and at the top of each hourly tick.
     /// </summary>
+    /// <remarks>
+    /// Single spatial query + single-pass evaluation. Previously this did three
+    /// independent <see cref="TORCommon.FindNearestSettlement"/> calls, which
+    /// meant 3× <c>StartFindingLocatablesAroundPosition</c> grid queries plus
+    /// 3× path-aware <c>MapDistanceModel.GetDistance</c> sweeps even though
+    /// all three queries covered the same 150f window. Now we walk the window
+    /// once, compute squared Euclidean distance per candidate, and update
+    /// three winners in-flight. Switching to squared Euclidean also brings
+    /// <c>Refresh()</c> into alignment with the consumer-side
+    /// <see cref="WithinRadius"/> check (which also uses squared Euclidean)
+    /// so the "nearest" we cache is measured the same way callers filter it.
+    /// </remarks>
     public static void Refresh()
     {
+        _primed = true;
         var main = MobileParty.MainParty;
         if (main == null)
         {
-            NearestSettlement = null;
-            NearestTown = null;
-            NearestCursedSite = null;
+            _nearestSettlement = null;
+            _nearestTown = null;
+            _nearestCursedSite = null;
             return;
         }
-        NearestSettlement = TORCommon.FindNearestSettlement(main, ScanRadius);
-        NearestTown = TORCommon.FindNearestSettlement(main, ScanRadius, x => x.IsTown);
-        NearestCursedSite = TORCommon.FindNearestSettlement(main, ScanRadius,
-            x => x.SettlementComponent is CursedSiteComponent);
+
+        Settlement nearest = null;
+        Settlement nearestTown = null;
+        Settlement nearestCursed = null;
+        float nearestSq = float.MaxValue;
+        float nearestTownSq = float.MaxValue;
+        float nearestCursedSq = float.MaxValue;
+
+        var mainPos = main.Position;
+        var search = Settlement.StartFindingLocatablesAroundPosition(mainPos.ToVec2(), ScanRadius);
+        for (var s = Settlement.FindNextLocatable(ref search); s != null; s = Settlement.FindNextLocatable(ref search))
+        {
+            float dSq = mainPos.DistanceSquared(s.GatePosition);
+            if (dSq < nearestSq)
+            {
+                nearestSq = dSq;
+                nearest = s;
+            }
+            if (s.IsTown && dSq < nearestTownSq)
+            {
+                nearestTownSq = dSq;
+                nearestTown = s;
+            }
+            if (s.SettlementComponent is CursedSiteComponent && dSq < nearestCursedSq)
+            {
+                nearestCursedSq = dSq;
+                nearestCursed = s;
+            }
+        }
+
+        _nearestSettlement = nearest;
+        _nearestTown = nearestTown;
+        _nearestCursedSite = nearestCursed;
     }
 
     /// <summary>
