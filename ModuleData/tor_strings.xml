@@ -857,6 +857,7 @@
   <string id="tor_enchantmentshop_future_requirement" text="{=str_tor_enchantmentshop_future_requirement}You can learn this now, but cannot enchant with it yet. {REQUIREMENT}" />
 
   <!-- Enchanting UI Messages -->
+  <string id="tor_enchantment_blueprint_xml_errors" text="{=str_tor_enchantment_blueprint_xml_errors}{COUNT} enchantment blueprints in tor_itemtraits.xml have errors. They are not in the shops. See the TOR log." />
   <string id="tor_enchanting_title_text" text="{=str_tor_enchanting_title_text}Enchanting" />
   <string id="tor_enchanting_no_blueprints_text" text="{=str_tor_enchanting_no_blueprints_text}You don't know any enchantment blueprints." />
   <string id="tor_enchanting_no_traits_selected_text" text="{=str_tor_enchanting_no_traits_selected_text}No traits are selected." />

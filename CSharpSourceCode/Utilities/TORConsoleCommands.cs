@@ -342,6 +342,18 @@ namespace TOR_Core.Utilities
             return result;
         }
 
+        /// <summary>Prints every error in the enchantment blueprint nodes of tor_itemtraits.xml.</summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("check_blueprint_xml", "tor")]
+        public static string CheckBlueprintXml(List<string> arguments)
+        {
+            if (Campaign.Current == null) return "Function only available when playing in campaign mode.";
+
+            var errors = EnchantmentBlueprintBehavior.CheckBlueprintXml();
+            if (errors.Count == 0) return "0 errors";
+
+            return $"{errors.Count} errors:\n" + string.Join("\n", errors.Select(error => error.ToMessage()));
+        }
+
         [CommandLineFunctionality.CommandLineArgumentFunction("list_spells", "tor")]
         public static string ListSpells(List<string> argumentNames) =>
             AggregateOutput("Available spells are:", torSpellNames);

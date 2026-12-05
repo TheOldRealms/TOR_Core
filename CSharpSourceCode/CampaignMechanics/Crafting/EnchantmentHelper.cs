@@ -93,16 +93,7 @@ public static class EnchantmentHelper
 
         var arguments = read.Value;
         blueprintId = arguments.BlueprintId;
-
-        var skills = Game.Current.DefaultSkills.GetDefaultSkills();
-        skills.AddRange(TORSkills.Instance.GetTorSkills());
-
-        requiredSkill = skills.FirstOrDefault(x => x.StringId == arguments.SkillId);
-        if (requiredSkill == null)
-        {
-            return false;
-        }
-
+        requiredSkill = arguments.Skill;
         requiredSkillValue = arguments.SkillValue;
         restriction = arguments.Restriction;
         return true;
