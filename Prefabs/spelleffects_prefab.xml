@@ -375,55 +375,73 @@
 			<game_entity name="shard_01" old_prefab_name="" mobility="1">
 				<transform position="-0.119, -0.479, 0.120" rotation_euler="-1.6664, 0.0493, 0.2620" scale="0.056, 0.056, 0.308"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_02" old_prefab_name="" mobility="1">
 				<transform position="0.048, -0.407, 0.129" rotation_euler="-1.5983, -0.0404, 0.0023" scale="0.048, 0.048, 0.237"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_03" old_prefab_name="" mobility="1">
 				<transform position="-0.060, -0.262, 0.138" rotation_euler="-1.5109, -0.0071, 0.1980" scale="0.068, 0.068, 0.293"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_04" old_prefab_name="" mobility="1">
 				<transform position="0.135, -0.171, 0.049" rotation_euler="-1.4858, 0.0470, 0.0401" scale="0.083, 0.083, 0.379"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_05" old_prefab_name="" mobility="1">
 				<transform position="-0.035, 0.037, 0.142" rotation_euler="-1.5719, 0.1445, 0.2249" scale="0.071, 0.071, 0.345"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_06" old_prefab_name="" mobility="1">
 				<transform position="0.161, 0.143, 0.183" rotation_euler="-1.5126, -0.1180, 0.2044" scale="0.082, 0.082, 0.356"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_07" old_prefab_name="" mobility="1">
 				<transform position="-0.091, 0.287, 0.055" rotation_euler="-1.5208, -0.0706, -0.1743" scale="0.058, 0.058, 0.233"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_08" old_prefab_name="" mobility="1">
 				<transform position="-0.073, 0.390, -0.112" rotation_euler="-1.4314, -0.1191, -0.0178" scale="0.061, 0.061, 0.309"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 			<game_entity name="shard_09" old_prefab_name="" mobility="1">
 				<transform position="0.138, 0.453, -0.119" rotation_euler="-1.6432, 0.1205, -0.0537" scale="0.053, 0.053, 0.262"/>
 				<components>
-					<meta_mesh_component name="tor_hysh_shard_mesh"><mesh name="tor_hysh_shard_mesh" factor="4286611584"/></meta_mesh_component>
+					<meta_mesh_component name="tor_hysh_shard_mesh">
+						<mesh name="tor_hysh_shard_mesh" factor="4286611584"/>
+					</meta_mesh_component>
 				</components>
 			</game_entity>
 		</children>
@@ -1458,6 +1476,18 @@
 		<components>
 			<meta_mesh_component name="orc_foot_of_gork"/>
 		</components>
+	</game_entity>
+	<game_entity name="penumbral_pendulum" old_prefab_name="">
+		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
+		<children>
+			<game_entity name="pendulum_body" old_prefab_name="" mobility="1">
+				<transform position="0.000, 0.000, -6.946"/>
+				<physics shape="bo_pendulum_of_doom" override_material="default"/>
+				<components>
+					<meta_mesh_component name="pendulum_of_doom"/>
+				</components>
+			</game_entity>
+		</children>
 	</game_entity>
 </prefabs>
 

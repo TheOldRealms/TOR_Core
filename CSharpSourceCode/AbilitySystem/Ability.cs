@@ -559,6 +559,7 @@ namespace TOR_Core.AbilitySystem
                     }
                 case AbilityEffectType.Bombardment:
                 case AbilityEffectType.Vortex:
+                case AbilityEffectType.Pendulum:
                     {
                         float height = 0.0f;
                         var pos = Agent.Main.LookFrame.Advance(15).origin;
@@ -628,6 +629,7 @@ namespace TOR_Core.AbilitySystem
                         break;
                     }
                 case AbilityEffectType.Vortex:
+                case AbilityEffectType.Pendulum:
                     {
                         frame = Crosshair.Frame;
                         frame.rotation = casterAgent.Frame.rotation;
@@ -689,6 +691,7 @@ namespace TOR_Core.AbilitySystem
                     }
                 case AbilityEffectType.Wind:
                 case AbilityEffectType.Vortex:
+                case AbilityEffectType.Pendulum:
                     {
                         frame = new MatrixFrame(Mat3.Identity, target.GetPositionPrioritizeCalculated())
                         {
@@ -833,6 +836,9 @@ namespace TOR_Core.AbilitySystem
                     break;
                 case AbilityEffectType.IllusionarySummon:
                     AddExactBehaviour<IllusionaryEnemyScript>(ref entity, casterAgent);
+                    break;
+                case AbilityEffectType.Pendulum:
+                    AddExactBehaviour<PenumbralPendulumScript>(ref entity, casterAgent);
                     break;
             }
 

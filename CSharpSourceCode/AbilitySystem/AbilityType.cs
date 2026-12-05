@@ -28,7 +28,8 @@ namespace TOR_Core.AbilitySystem
         CareerAbilityEffect,
         TacticalReposition,
         CollisionObject,
-        IllusionarySummon
+        IllusionarySummon,
+        Pendulum
     }
 
     public enum AbilityTargetType
