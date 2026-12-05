@@ -3547,6 +3547,7 @@
                      CrosshairType="TargetedAOE"
                      MinDistance="3"
                      MaxDistance="50"
+                     TargetCapturingRadius="5"
                      SpellTier="2"
                      BelongsToLoreID="LoreOfShadow"
                      TooltipDescription="{=penumbral_pendulum_description_str}[TODO] Summons a vast pendulum of shadow at the chosen ground position. It swings back and forth, cleaving any foe caught in its arc.">

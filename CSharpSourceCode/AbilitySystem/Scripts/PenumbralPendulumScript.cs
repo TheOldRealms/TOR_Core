@@ -47,6 +47,11 @@ namespace TOR_Core.AbilitySystem.Scripts
         // mesh footprint. Increase if agents pass through without being hit.
         private const float BladeSweepRayThickness = 0.8f;
 
+        // Horizontal travel speed. The pivot slides along the caster's forward axis
+        // (captured at cast time) for the full swing duration, so the whole three-
+        // blade assembly sweeps across the battlefield instead of staying anchored.
+        private const float TravelSpeedMetersPerSecond = 4f;
+
         private sealed class SwingBody
         {
             public GameEntity Entity;
@@ -62,6 +67,8 @@ namespace TOR_Core.AbilitySystem.Scripts
         private readonly List<SwingBody> _bodies = new();
         private float _elapsed;
         private bool _swingComplete;
+        private Vec3 _forwardDirection;
+        private bool _hasForwardDirection;
 
         protected override bool ShouldMove() => false;
 
@@ -72,6 +79,18 @@ namespace TOR_Core.AbilitySystem.Scripts
             var pivotFrame = entity.GetGlobalFrame();
             pivotFrame.origin.z += PivotHeightAboveSpawn;
             entity.SetGlobalFrame(pivotFrame);
+
+            // Capture the horizontal forward axis for travel. The pivot rotation
+            // was set by the Vortex spawn-frame path to match caster facing, so
+            // its local forward (.f) is the caster's forward at cast time.
+            Vec3 forward = pivotFrame.rotation.f;
+            forward.z = 0f;
+            if (forward.LengthSquared > 0.0001f)
+            {
+                forward.Normalize();
+                _forwardDirection = forward;
+                _hasForwardDirection = true;
+            }
 
             RegisterAllBodies(entity);
         }
@@ -88,6 +107,8 @@ namespace TOR_Core.AbilitySystem.Scripts
                 _swingComplete = true;
             }
 
+            AdvancePivot(dt);
+
             float amplitudeRad = SwingAmplitudeDegrees * MathF.DegToRad;
             float basePhase = 2f * MathF.PI * _elapsed / SwingPeriodSeconds;
 
@@ -95,6 +116,29 @@ namespace TOR_Core.AbilitySystem.Scripts
             {
                 UpdateBody(body, amplitudeRad, basePhase);
             }
+        }
+
+        /// <summary>
+        /// Slides the pivot along the captured forward axis by TravelSpeed * dt,
+        /// then re-grounds it by sampling the scene's ground height at the new XY
+        /// and setting Z = ground + PivotHeightAboveSpawn. Blades hang from the
+        /// pivot's local frame, so they automatically follow the translation and
+        /// stay at a constant elevation over uneven terrain.
+        /// </summary>
+        private void AdvancePivot(float dt)
+        {
+            if (!_hasForwardDirection) return;
+
+            var pivot = GameEntity.GetGlobalFrame();
+            pivot.origin += _forwardDirection * (TravelSpeedMetersPerSecond * dt);
+
+            float groundHeight;
+            using (new TWSharedMutexReadLock(Scene.PhysicsAndRayCastLock))
+            {
+                groundHeight = Mission.Current.Scene.GetGroundHeightAtPosition(pivot.origin);
+            }
+            pivot.origin.z = groundHeight + PivotHeightAboveSpawn;
+            GameEntity.SetGlobalFrame(pivot);
         }
 
         /// <summary>
