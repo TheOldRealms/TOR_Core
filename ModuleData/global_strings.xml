@@ -38,5 +38,9 @@
 	        text="{=str_tor_options_type_ai_lod_mid}AI LOD Mid Radius"/>
 	<string id="str_options_description.90004"
 	        text="{=str_tor_options_description_ai_lod_mid}Campaign map AI cutoff: beyond this distance from the player, AI parties and settlements run on a coarser schedule. Lower = more aggressive LOD, more FPS, worse distant-AI responsiveness. Default 300. If set below the Near radius, this tier is ignored and entities jump straight from Near to Far."/>
+	<string id="str_options_type.90005"
+	        text="{=str_tor_options_type_ai_lod_enabled}Enable AI LOD"/>
+	<string id="str_options_description.90005"
+	        text="{=str_tor_options_description_ai_lod_enabled}Master switch for TOR's distance-based AI throttling. When off, every party and settlement thinks at full vanilla cadence regardless of distance from the player, giving the most faithful AI behaviour at the cost of campaign-map FPS. Default on. Off is mainly for reference / testing / players who prefer the vanilla experience."/>
 
 </strings>

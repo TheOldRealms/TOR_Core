@@ -55,6 +55,57 @@ namespace TOR_Core.HarmonyPatches;
 /// </remarks>
 public static class AiThinkLodPatches
 {
+    /// <summary>
+    /// Why skipping the whole method (scan + decay bundled) is correct here,
+    /// and why decoupling them would be worse. Kept as documentation because
+    /// the instinct to "let decay run every hour and only throttle the scan"
+    /// looks right on the surface but breaks the equilibrium behind these
+    /// intensity values.
+    /// </summary>
+    /// <remarks>
+    /// Vanilla's body pairs a spatial scan (via <c>UpdateNearbyValues</c>,
+    /// which <c>+=</c>'s each nearby party's contribution <c>S</c> into
+    /// <c>NearbyLandThreatIntensity</c> / <c>NearbyLandAllyIntensity</c>)
+    /// with a multiplicative decay (<c>*= 0.85</c> for threat, <c>*= 0.8</c>
+    /// for ally). The two together form a first-order low-pass estimator of
+    /// "how contested is this place?". At equilibrium, each tick is
+    /// <c>X_next = X · (1 − d) + S</c>, which solves to:
+    /// <code>
+    ///   X* = S / d
+    /// </code>
+    /// For vanilla's 0.85 decay (d = 0.15), that's <c>X* ≈ 6.67 S</c>, where
+    /// <c>S</c> is the average per-scan contribution. <c>S</c> depends only on
+    /// what parties are nearby, not on how often we scan — each scan is a
+    /// snapshot. So the steady-state value is a function of decay rate and
+    /// scan contribution, independent of scan frequency.
+    ///
+    /// Our tier gate slows the whole method body. Each gated tick still runs
+    /// one scan and one decay together, so the recurrence stays
+    /// <c>X_next = X · 0.85 + S</c>, and <c>X* = S / 0.15 ≈ 6.67 S</c> — same
+    /// equilibrium as vanilla. What changes is transient response: the time
+    /// to reach equilibrium when a new party appears is proportional to tick
+    /// period, so Mid settlements take ~2× longer than vanilla to register a
+    /// new threat, Far settlements ~4× longer. For settlements the player
+    /// can't observe, that lag is exactly the LOD trade-off we want.
+    ///
+    /// Decoupling (run decay every vanilla 3h cycle, gate only the scan) is
+    /// what the review instinct suggested. The math falls over though — if
+    /// decay fires k times per scan, the recurrence over one full cycle is
+    /// <c>X_next = X · 0.85^k + S</c>, giving <c>X* = S / (1 − 0.85^k)</c>:
+    /// <list type="bullet">
+    ///   <item>Mid (k=2, scan every 6h, decay every 3h): <c>X* ≈ 3.5 S</c>, about half of vanilla.</item>
+    ///   <item>Far (k=4, scan every 12h, decay every 3h): <c>X* ≈ 2.1 S</c>, about a third.</item>
+    /// </list>
+    /// That's a permanent under-estimate of threat/ally intensity for Mid/Far
+    /// settlements, feeding the defensive AI model wrong steady-state inputs.
+    /// A biased estimator is worse than a slower one.
+    ///
+    /// The right fix if transient response lag ever matters would be a
+    /// transpiler that re-tunes the decay constant to match the gated scan
+    /// cadence (e.g. use 0.85^(gate_hours / 3h) per gated tick), preserving
+    /// both equilibrium and transient speed. Not worth it until gameplay
+    /// testing shows the lag is visible.
+    /// </remarks>
     [HarmonyPatch(typeof(PoliticalStagnationAndBorderIncidentCampaignBehavior), "HourlyTickSettlement")]
     public static class PoliticalStagnationHourlyTickSettlementLodPatch
     {
@@ -64,6 +115,7 @@ public static class AiThinkLodPatches
         [HarmonyPrefix]
         public static bool Prefix(Settlement settlement)
         {
+            if (!TORPerformancePreferences.AiLodEnabled) return true;
             if (settlement == null) return true;
             var tier = AiThinkLod.GetTier(settlement);
             if (tier == AiThinkLod.Tier.Near) return true;
@@ -121,6 +173,7 @@ public static class AiThinkLodPatches
         [HarmonyPrefix]
         public static bool Prefix(MapEvent __instance)
         {
+            if (!TORPerformancePreferences.AiLodEnabled) return true;
             if (__instance == null) return true;
             // Never gate the player's own battle. MapEventManager.Tick already
             // short-circuits for the non-raid player event, but IsRaid cases still
@@ -227,6 +280,7 @@ public static class AiThinkLodPatches
         [HarmonyPrefix]
         public static bool Prefix(MobileParty mobileParty)
         {
+            if (!TORPerformancePreferences.AiLodEnabled) return true;
             if (mobileParty == null || mobileParty == MobileParty.MainParty) return true;
             // Respect vanilla's explicit rethink request. Battles, encounters,
             // settlement entry, and war-related events set this flag so the AI

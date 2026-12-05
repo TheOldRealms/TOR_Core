@@ -28,6 +28,7 @@ public static class TORPerformancePreferences
     private static bool _shadowsDisabled;
     private static float _aiLodNearRadius = DefaultAiLodNearRadius;
     private static float _aiLodMidRadius = DefaultAiLodMidRadius;
+    private static bool _aiLodEnabled = true;
     private static bool _loaded;
     private static Scene _lastScene;
     private static float _reapplyTimer;
@@ -36,6 +37,7 @@ public static class TORPerformancePreferences
     public static bool ShadowsDisabled => _shadowsDisabled;
     public static float AiLodNearRadius => _aiLodNearRadius;
     public static float AiLodMidRadius => _aiLodMidRadius;
+    public static bool AiLodEnabled => _aiLodEnabled;
 
     /// <summary>
     /// Writes the dynamic shadow cascade radius multiplier (0..1) and persists it.
@@ -85,6 +87,19 @@ public static class TORPerformancePreferences
     }
 
     /// <summary>
+    /// Toggles the AI-LOD master switch. When disabled, all four
+    /// <see cref="AiThinkLod"/>-gated Harmony prefixes short-circuit to vanilla,
+    /// so every party and settlement thinks at full vanilla cadence regardless
+    /// of distance from the player. Default on.
+    /// </summary>
+    public static void SetAiLodEnabled(bool value)
+    {
+        if (_aiLodEnabled == value) return;
+        _aiLodEnabled = value;
+        Save();
+    }
+
+    /// <summary>
     /// Reads persisted preferences from disk. Safe to call multiple times.
     /// </summary>
     public static void EnsureLoaded()
@@ -104,6 +119,7 @@ public static class TORPerformancePreferences
                     _shadowsDisabled = prefs.ShadowsDisabled;
                     _aiLodNearRadius = ClampPositive(prefs.AiLodNearRadius);
                     _aiLodMidRadius = ClampPositive(prefs.AiLodMidRadius);
+                    _aiLodEnabled = prefs.AiLodEnabled;
                 }
             }
         }
@@ -168,7 +184,8 @@ public static class TORPerformancePreferences
                 ShadowRadiusMultiplier = _shadowRadiusMultiplier,
                 ShadowsDisabled = _shadowsDisabled,
                 AiLodNearRadius = _aiLodNearRadius,
-                AiLodMidRadius = _aiLodMidRadius
+                AiLodMidRadius = _aiLodMidRadius,
+                AiLodEnabled = _aiLodEnabled
             });
         }
         catch (Exception e)
@@ -206,5 +223,7 @@ public static class TORPerformancePreferences
         public float AiLodNearRadius { get; set; } = DefaultAiLodNearRadius;
         [XmlAttribute]
         public float AiLodMidRadius { get; set; } = DefaultAiLodMidRadius;
+        [XmlAttribute]
+        public bool AiLodEnabled { get; set; } = true;
     }
 }

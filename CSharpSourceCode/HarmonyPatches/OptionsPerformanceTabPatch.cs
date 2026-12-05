@@ -34,6 +34,7 @@ namespace TOR_Core.HarmonyPatches
         public const int ShadowsDisabledTypeId = 90002;
         public const int AiLodNearTypeId = 90003;
         public const int AiLodMidTypeId = 90004;
+        public const int AiLodEnabledTypeId = 90005;
 
         private const float AiLodNearMin = 50f;
         private const float AiLodNearMax = 500f;
@@ -66,6 +67,11 @@ namespace TOR_Core.HarmonyPatches
                         TORPerformancePreferences.SetShadowsDisabled(v);
                         TORPerformancePreferences.ApplyShadowsFlagImmediate();
                     }),
+                new TORShadowOptionData(
+                    AiLodEnabledTypeId,
+                    true,
+                    () => TORPerformancePreferences.AiLodEnabled,
+                    TORPerformancePreferences.SetAiLodEnabled),
                 new TORNumericOptionData(
                     AiLodNearTypeId,
                     TORPerformancePreferences.DefaultAiLodNearRadius,
