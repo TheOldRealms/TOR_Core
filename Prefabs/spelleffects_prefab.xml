@@ -1480,25 +1480,25 @@
 	<game_entity name="penumbral_pendulum" old_prefab_name="">
 		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
 		<children>
-			<game_entity name="pendulum_body" old_prefab_name="" mobility="1">
-				<transform position="0.000, 0.000, -6.946"/>
-				<physics shape="bo_pendulum_of_doom" override_material="default"/>
+			<game_entity name="pendulum_body" old_prefab_name="">
+				<transform position="0.000, -0.012, -6.879"/>
+				<physics shape="bo_pendulum"/>
 				<components>
-					<meta_mesh_component name="pendulum_of_doom"/>
+					<meta_mesh_component name="pendulum"/>
 				</components>
 			</game_entity>
-			<game_entity name="pendulum_body" old_prefab_name="" mobility="1">
-				<transform position="3.000, 0.000, -6.946"/>
-				<physics shape="bo_pendulum_of_doom" override_material="default"/>
+			<game_entity name="pendulum_body" old_prefab_name="">
+				<transform position="3.000, -0.012, -6.879"/>
+				<physics shape="bo_pendulum"/>
 				<components>
-					<meta_mesh_component name="pendulum_of_doom"/>
+					<meta_mesh_component name="pendulum"/>
 				</components>
 			</game_entity>
-			<game_entity name="pendulum_body" old_prefab_name="" mobility="1">
-				<transform position="-3.000, 0.000, -6.946"/>
-				<physics shape="bo_pendulum_of_doom" override_material="default"/>
+			<game_entity name="pendulum_body" old_prefab_name="">
+				<transform position="-3.000, -0.012, -6.879"/>
+				<physics shape="bo_pendulum"/>
 				<components>
-					<meta_mesh_component name="pendulum_of_doom"/>
+					<meta_mesh_component name="pendulum"/>
 				</components>
 			</game_entity>
 		</children>
