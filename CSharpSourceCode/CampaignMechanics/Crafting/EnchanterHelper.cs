@@ -9,7 +9,6 @@ using TaleWorlds.Core.ImageIdentifiers;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
-using TaleWorlds.TwoDimension;
 using TOR_Core.Extensions;
 using TOR_Core.Framework;
 using TOR_Core.Utilities;
@@ -21,7 +20,7 @@ namespace TOR_Core.CampaignMechanics.Crafting
     /// Shared enchanter-dialog infrastructure. Owns the full list of enchanter
     /// templates, the shared player-progression flags (persisted by
     /// <see cref="EnchanterProgressBehavior"/>), the stateless utility consequences
-    /// (shop open, donation flow, manual grant, blueprint grant), and the
+    /// (shop open, manual grant, blueprint grant), and the
     /// parameterized <see cref="RegisterEnchanterBranch"/> that each caller — POI
     /// or legacy behavior — invokes with its culture / hub / quit / suffixes.
     /// </summary>
@@ -99,122 +98,6 @@ namespace TOR_Core.CampaignMechanics.Crafting
                     TORCommon.Log("ENCHANTMENT: could not find manual item for" + Hero.MainHero.Culture.StringId, LogLevel.Warn);
                     return "tor_book_learn_enchanting";
             }
-        }
-
-        public static bool ConditionForDonation()
-        {
-            var roster = Hero.MainHero.PartyBelongedTo.Party.ItemRoster;
-            foreach (var elem in roster)
-            {
-                var item = elem.EquipmentElement.Item;
-                if (item.IsCraftedByPlayer) continue;
-                if (item.HasAnyTrait())
-                    if (item.IsArmor() || item.IsWeapon() || item.IsShield())
-                        return true;
-            }
-            return false;
-        }
-
-        public static void DonationMode(bool customResourceExchange)
-        {
-            var roster = Hero.MainHero.PartyBelongedTo.Party.ItemRoster.ToMBList();
-            if (customResourceExchange) roster = roster.FindAll(x => !x.EquipmentElement.Item.IsCraftedByPlayer).ToMBList();
-
-            var selectableItems = new List<InquiryElement>();
-            foreach (var elem in roster)
-            {
-                var equipmentElement = elem.EquipmentElement;
-                var item = equipmentElement.Item;
-                if (item.HasAnyTrait() && (item.IsWeapon() || item.IsArmor() || item.IsShield()))
-                    selectableItems.Add(new InquiryElement(equipmentElement, item.Name.ToString(), new ItemImageIdentifier(item)));
-            }
-
-            GameTexts.SetVariable("CUSTOMRESOURCE_ICON", Hero.MainHero.GetCultureSpecificCustomResource().GetCustomResourceIconAsText());
-
-            // Nothing calls DonationMode(false) today; the disintegrate strings exist so the branch is
-            // localized while it survives. Deleting the branch and its strings is Codesmells work.
-            var title = customResourceExchange
-                ? TORTextHelper.GetTextObject("tor_enchant_prompt_donate_items", "title", "Donate items")
-                : TORTextHelper.GetTextObject("tor_enchant_prompt_disintegrate", "title", "Disenchant items");
-            var text = customResourceExchange
-                ? TORTextHelper.GetTextObject("tor_enchant_prompt_donate_items", "text", "Select the items you want to donate. You will obtain {CUSTOMRESOURCE_ICON} from this action. ")
-                : TORTextHelper.GetTextObject("tor_enchant_prompt_disintegrate", "text", "Select the items you want to disenchant. Their ingredients will be returned to you.");
-
-            var inquirydata = new MultiSelectionInquiryData(title.ToString(), text.ToString(), selectableItems, true, 1, 15,
-                TORTextHelper.GetText("tor_inquiry_accept_text", "Accept"),
-                TORTextHelper.GetText("tor_inquiry_cancel_text", "Cancel"),
-                items => Disenchant(items, customResourceExchange), null);
-            MBInformationManager.ShowMultiSelectionInquiry(inquirydata, true);
-        }
-
-        private static void Disenchant(List<InquiryElement> inquiryElements, bool customResourceExchange)
-        {
-            var model = Campaign.Current.Models.GetEnchantmentIngredientModel();
-            var resources = new int[Enum.GetValues(typeof(TorTradeGoodType)).Length];
-            var customResources = 0;
-
-            foreach (var element in inquiryElements)
-            {
-                var customResourceElem = 0;
-                var customResourceFactor = 1 / 3f;
-                var equipmentElement = (EquipmentElement)element.Identifier;
-                var item = equipmentElement.Item;
-
-                if (!item.IsCraftedByPlayer)
-                {
-                    var adjusted = item.Value / 200;
-                    customResourceElem += MBMath.ClampIndex(adjusted, 50, 500);
-                }
-
-                var traits = item.GetTraits();
-                if (!traits.Any()) return;
-
-                Hero.MainHero.PartyBelongedTo.ItemRoster.AddToCounts(equipmentElement, -1);
-
-                foreach (var trait in item.GetTraits())
-                    foreach (TorTradeGoodType type in Enum.GetValues(typeof(TorTradeGoodType)))
-                    {
-                        if (trait.IngredientItem != type) continue;
-                        if (trait.IngredientAmount > 0)
-                        {
-                            var factor = model.GetPercentOfIngredientForRecycleItems(type, item);
-                            resources[(int)type] += (int)Mathf.Max(1, trait.IngredientAmount * factor);
-                            customResourceElem += model.GetCustomResourceValueForIngredient(type) * trait.IngredientAmount;
-                            customResourceFactor += customResourceFactor;
-                        }
-                    }
-
-                customResourceElem = (int)(customResourceElem * customResourceFactor);
-                customResources += customResourceElem;
-            }
-
-            if (customResourceExchange)
-            {
-                var resultValue = customResources;
-                var gainedText = TORTextHelper.GetTextObject("tor_gained_resource_notification_text", "Gained {AMOUNT}{RESOURCE_ICON}");
-                gainedText.SetTextVariable("AMOUNT", resultValue);
-                gainedText.SetTextVariable("RESOURCE_ICON", Hero.MainHero.GetCultureSpecificCustomResource().GetCustomResourceIconAsText());
-                MBInformationManager.AddQuickInformation(gainedText, 2000, Hero.MainHero.CharacterObject);
-                Hero.MainHero.AddCultureSpecificCustomResource(resultValue);
-                return;
-            }
-
-            var gainedItems = new List<TextObject>();
-            foreach (TorTradeGoodType type in Enum.GetValues(typeof(TorTradeGoodType)))
-            {
-                var ingredient = TorEnchantingIngredients.GetItemObjectForIngredient(type);
-                if (ingredient == null) continue;
-                Hero.MainHero.PartyBelongedTo.ItemRoster.Add(new ItemRosterElement(ingredient, resources[(int)type]));
-                if (resources[(int)type] > 0)
-                {
-                    gainedItems.Add(TORTextHelper.GetTextObject("tor_gained_item_amount_text", "{AMOUNT} {ITEM_NAME}")
-                        .SetTextVariable("AMOUNT", resources[(int)type])
-                        .SetTextVariable("ITEM_NAME", ingredient.Name));
-                }
-            }
-            var gainedItemsText = TORTextHelper.GetTextObject("tor_gained_items_notification_text", "Gained {ITEMS}");
-            gainedItemsText.SetTextVariable("ITEMS", GameTexts.GameTextHelper.MergeTextObjectsWithComma(gainedItems, false));
-            MBInformationManager.AddQuickInformation(gainedItemsText, 2000, Hero.MainHero.CharacterObject);
         }
 
         /// <summary>
@@ -305,14 +188,14 @@ namespace TOR_Core.CampaignMechanics.Crafting
             // donation
             obj.AddDialogLine("enchanter_donate_items_1" + culture, "enchanter_donate_items_1" + culture,
                 "enchanter_gift_items_hub" + culture, TORTextHelper.GetText("tor_enchanter_donate_items_1", culture, "I am interested in magical items from your travels. What do you have?", true),
-                ConditionForDonation, null, 200);
+                EnchanterDonation.ConditionForDonation, null, 200);
 
             obj.AddDialogLine("enchanter_donate_items_1_negative" + culture, "enchanter_donate_items_1" + culture,
                 "enchanter_hub_reintro" + culture, TORTextHelper.GetText("tor_enchanter_donate_items_1_negative", culture, "You have nothing of interest to me at this time.", true), null, null, 200);
 
             obj.AddPlayerLine("enchanter_donate_items_hub_p" + culture, "enchanter_gift_items_hub" + culture,
                 "enchanter_donate_items_2" + culture, TORTextHelper.GetText("tor_enchanter_donate_items_hub_p", culture, "Let me provide you these items…", true), null,
-                () => DonationMode(true), 200);
+                EnchanterDonation.OpenDonation, 200);
 
             obj.AddPlayerLine("enchanter_gift_items_hub_return_p" + culture, "enchanter_gift_items_hub" + culture,
                 "enchanter_hub_reintro" + culture, TORTextHelper.GetText("tor_enchanter_gift_items_hub_return_p", culture, "I need to think about this.", true), null, null, 200);

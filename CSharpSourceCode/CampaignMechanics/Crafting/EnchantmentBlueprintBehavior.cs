@@ -1,5 +1,10 @@
+using NLog;
 using System.Collections.Generic;
+using System.Linq;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.Library;
+using TOR_Core.Extensions;
+using TOR_Core.Utilities;
 
 namespace TOR_Core.CampaignMechanics.Crafting
 {
@@ -35,11 +40,30 @@ namespace TOR_Core.CampaignMechanics.Crafting
         internal bool Contains(string blueprintId) => _index.Contains(blueprintId);
 
         /// <summary>
-        /// Nothing to register: the store is written directly by
+        /// Only the XML check: the store is written directly by
         /// <see cref="EnchantmentBlueprints.Learn"/> rather than by listening for the
         /// learned event, which it raises itself afterwards.
         /// </summary>
-        public override void RegisterEvents() { }
+        public override void RegisterEvents() =>
+            CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ => ReportBlueprintXmlErrors());
+
+        /// <summary>Every error in every blueprint node. Skills and lores exist only once a session runs.</summary>
+        public static List<BlueprintError> CheckBlueprintXml() =>
+            EnchantmentHelper.GetAllBlueprintItems().SelectMany(item => BlueprintArguments.Read(item).Errors).ToList();
+
+        /// <summary>Logs each error and shows one red summary line. Bad items stay out of every shop.</summary>
+        private static void ReportBlueprintXmlErrors()
+        {
+            var errors = CheckBlueprintXml();
+            if (errors.Count == 0) return;
+
+            foreach (var error in errors) TORCommon.Log(error.ToMessage(), LogLevel.Error);
+
+            var text = TORTextHelper.GetTextObject("tor_enchantment_blueprint_xml_errors",
+                    "{COUNT} enchantment blueprints in tor_itemtraits.xml have errors. They are not in the shops. See the TOR log.")
+                .SetTextVariable("COUNT", errors.Select(error => error.ItemId).Distinct().Count());
+            InformationManager.DisplayMessage(new InformationMessage(text.ToString(), Colors.Red));
+        }
 
         /// <summary>
         /// Adds <paramref name="blueprintId"/> to the store. Returns false if it was already

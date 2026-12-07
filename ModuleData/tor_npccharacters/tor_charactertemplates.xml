@@ -1897,9 +1897,9 @@
       <EquipmentSet id="tor_chaos_undivided_knight_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_druchii_lord_0" default_group="cavalry" name="{=str_tor_druchii_lord_0}{DOESNTMATTER}" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_warrior_lord" is_template="true" is_hero="false" is_female="true">
+  <NPCCharacter id="tor_druchii_lord_0" default_group="cavalry" name="{=str_tor_druchii_lord_0}{DOESNTMATTER} Sorcerer of Naggaroth" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_caster_lord" is_template="true" is_hero="false" is_female="true">
     <face>
-      <face_key_template value="BodyProperty.female_wood_elf" />
+      <face_key_template value="BodyProperty.druchii_female" />
     </face>
     <Traits>
       <Trait id="Mercy" value="-2" />
@@ -1909,13 +1909,13 @@
       <Trait id="Calculating" value="-1" />
     </Traits>
     <Equipments>
-      <EquipmentSet id="tor_generic_druchii_lord_template" />
+      <EquipmentSet id="tor_generic_druchii_sorcerer_template" />
       <EquipmentSet id="tor_generic_druchii_lord_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_druchii_lord_1" default_group="cavalry" name="{=str_tor_druchii_lord_1}{DOESNTMATTER}" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_warrior_lord" is_template="true" is_hero="false" is_female="true">
+  <NPCCharacter id="tor_druchii_lord_1" default_group="cavalry" name="{=str_tor_druchii_lord_1}{DOESNTMATTER} Sorcerer of Naggaroth" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_caster_lord" is_template="true" is_hero="false" is_female="true">
     <face>
-      <face_key_template value="BodyProperty.female_wood_elf" />
+      <face_key_template value="BodyProperty.druchii_female" />
     </face>
     <Traits>
       <Trait id="Mercy" value="-2" />
@@ -1925,13 +1925,13 @@
       <Trait id="Calculating" value="-1" />
     </Traits>
     <Equipments>
-      <EquipmentSet id="tor_generic_druchii_lord_template" />
+      <EquipmentSet id="tor_generic_druchii_sorcerer_template" />
       <EquipmentSet id="tor_generic_druchii_lord_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_druchii_lord_2" default_group="cavalry" name="{=str_tor_druchii_lord_2}{DOESNTMATTER}" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_warrior_lord" is_template="true" is_hero="false" is_female="true">
+  <NPCCharacter id="tor_druchii_lord_2" default_group="cavalry" name="{=str_tor_druchii_lord_2}{DOESNTMATTER} the Death Hag" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_berserker_lord" is_template="true" is_hero="false" is_female="true">
     <face>
-      <face_key_template value="BodyProperty.female_wood_elf" />
+      <face_key_template value="BodyProperty.witchelf" />
     </face>
     <Traits>
       <Trait id="Mercy" value="-2" />
@@ -1941,7 +1941,23 @@
       <Trait id="Calculating" value="-1" />
     </Traits>
     <Equipments>
-      <EquipmentSet id="tor_generic_druchii_lord_template" />
+      <EquipmentSet id="tor_generic_druchii_deathhag_template" />
+      <EquipmentSet id="tor_generic_druchii_lord_template" equipmentType="Civilian" />
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="tor_druchii_lord_3" default_group="cavalry" name="{=str_tor_druchii_lord_2_copy}{DOESNTMATTER} the Death Hag" occupation="Lord" culture="Culture.druchii" voice="curt" age="30" race="elf" skill_template="SkillSet.tor_skills_berserker_lord" is_template="true" is_hero="false" is_female="true">
+    <face>
+      <face_key_template value="BodyProperty.witchelf" />
+    </face>
+    <Traits>
+      <Trait id="Mercy" value="-2" />
+      <Trait id="Valor" value="2" />
+      <Trait id="Honor" value="-2" />
+      <Trait id="Genorosity" value="0" />
+      <Trait id="Calculating" value="-1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_druchii_deathhag_template" />
       <EquipmentSet id="tor_generic_druchii_lord_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>

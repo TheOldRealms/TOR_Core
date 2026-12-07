@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_neutral_head_helm_001" RaceLock="human">
     <ItemTraits />
@@ -7504,10 +7504,7 @@
     <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="new_entry_1">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="0.50" />
-      <DamageProportionTuple DamageType="Magical" Percent="0.50" />
-    </DamageProportions>
+    <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions>
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_kotr_sword_001">
     <DamageProportions>
@@ -7831,18 +7828,18 @@
   <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_002" RaceLock="tk_skeleton" />
   <ExtendedItemObjectProperties ItemStringId="tor_tk_bracer_armor_001" RaceLock="tk_skeleton" />
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_leg_boots_lost_sons" RaceLock="human" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_001" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_002" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_003" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_004" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_005" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_006" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_007" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_008" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_009" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_010" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_011" RaceLock="goblin" />
-  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_012" RaceLock="goblin" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_001" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_004" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_005" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_006" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_007" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_008" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_009" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_010" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_011" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_de_leg_boots_witchelf_012" RaceLock="human" />
   <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_leg_boots_001" RaceLock="goblin" />
   <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_leg_boots_002" RaceLock="goblin" />
   <ExtendedItemObjectProperties ItemStringId="tor_greenskin_forestgoblin_leg_boots_003" RaceLock="goblin" />
@@ -7876,4 +7873,29 @@
   <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_003" RaceLock="tk_skeleton" />
   <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_002" RaceLock="tk_skeleton" />
   <ExtendedItemObjectProperties ItemStringId="tor_tk_leg_armor_001" RaceLock="tk_skeleton" />
-</ArrayOfExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_005">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_006">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_003">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_004">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_007"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_008"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_fay_enchantress_sword"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_sword_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
+<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_003"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_004"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001_copy"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties></ArrayOfExtendedItemObjectProperties>

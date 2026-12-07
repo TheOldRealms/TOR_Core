@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ArrayOfCharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_empire_villager">
     <Abilities />
@@ -431,6 +431,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>Frenzy</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -443,6 +444,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>Frenzy</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -456,6 +458,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>Frenzy</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers>
@@ -472,6 +475,7 @@
     <Attributes>
       <string>Unbreakable</string>
       <string>Frenzy</string>
+      <string>Piercing</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers>
@@ -582,7 +586,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_manatarms_halberd">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MonsterSlayer</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -600,7 +606,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_yeoman_warden">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MonsterSlayer</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -800,7 +808,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_m_manatarms_halberd">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MonsterSlayer</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -966,7 +976,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_eternal_guard">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MonsterSlayer</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -975,7 +987,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_eternal_warden">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MonsterSlayer</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -1066,9 +1080,10 @@
     <Abilities />
     <Attributes>
       <string>Frenzy</string>
+      <string>Bulwark</string>
     </Attributes>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
@@ -1079,9 +1094,10 @@
     <Abilities />
     <Attributes>
       <string>Frenzy</string>
+      <string>Bulwark</string>
     </Attributes>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
@@ -1094,9 +1110,11 @@
     <Attributes>
       <string>Frenzy</string>
       <string>Unstoppable</string>
+      <string>Bulwark</string>
+      <string>Piercing</string>
     </Attributes>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
@@ -1108,6 +1126,8 @@
     <Abilities />
     <Attributes>
       <string>MasterAmbusher</string>
+      <string>MonsterSlayer</string>
+      <string>Piercing</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -1119,6 +1139,8 @@
     <Abilities />
     <Attributes>
       <string>MasterAmbusher</string>
+      <string>MonsterSlayer</string>
+      <string>Piercing</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -1129,9 +1151,11 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_we_wild_rider">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Frenzy</string>
+    </Attributes>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
@@ -1142,6 +1166,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>Frenzy</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.35" />
@@ -1161,7 +1186,7 @@
     </Attributes>
     <AdditionalHealth>100</AdditionalHealth>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="-0.50" />
     </Resistances>
     <DamageAmplifiers>
@@ -1180,15 +1205,17 @@
       <string>Unstoppable</string>
       <string>TreeSpirit</string>
       <string>Monstrous</string>
+      <string>Bulwark2</string>
     </Attributes>
     <AdditionalHealth>1000</AdditionalHealth>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="-0.50" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+      <DamageProportionTuple DamageType="Physical" Percent="0.50" />
+      <DamageProportionTuple DamageType="Magical" Percent="0.50" />
     </DamageProportions>
     <ResourceCost ResourceType="ForestHarmony" UpkeepCost="50" UpgradeCost="0" />
   </CharacterExtendedInfo>
@@ -1200,15 +1227,17 @@
       <string>Unstoppable</string>
       <string>TreeSpirit</string>
       <string>Monstrous</string>
+      <string>Bulwark3</string>
     </Attributes>
     <AdditionalHealth>1000</AdditionalHealth>
     <Resistances>
-      <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="-0.50" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+      <DamageProportionTuple DamageType="Physical" Percent="0.50" />
+      <DamageProportionTuple DamageType="Magical" Percent="0.50" />
     </DamageProportions>
     <ResourceCost ResourceType="ForestHarmony" UpkeepCost="75" UpgradeCost="200" />
   </CharacterExtendedInfo>
@@ -1334,7 +1363,6 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_longbeard">
     <Abilities />
-    <Attributes />
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="0.35" />
@@ -1439,6 +1467,7 @@
     <Abilities />
     <Attributes>
       <string>MasterScout</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
@@ -1455,6 +1484,7 @@
     <Abilities />
     <Attributes>
       <string>MasterScout</string>
+      <string>MasterAmbusher</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
@@ -1540,7 +1570,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_hammerer">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Piercing</string>
+    </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="0.35" />
@@ -1554,7 +1586,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_dw_gatekeeper">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Piercing</string>
+    </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
       <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="0.35" />
@@ -1610,7 +1644,7 @@
       <string>Unbreakable</string>
       <string>Unstoppable</string>
       <string>Frenzy</string>
-      <string>MonsterSlayer</string>
+      <string>MonsterSlayer2</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
@@ -2210,7 +2244,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_eo_veteran_kithband_warrior_spear">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>MonsterSlayer</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -2297,6 +2333,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>Slice</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
@@ -2311,6 +2348,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>MonsterSlayer2</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
@@ -2443,6 +2481,7 @@
     <Abilities />
     <Attributes>
       <string>Unbreakable</string>
+      <string>Bulwark2</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="All" ReductionPercent="0.25" />
@@ -2728,6 +2767,7 @@
     <Abilities />
     <Attributes>
       <string>Undead</string>
+      <string>MonsterSlayer</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
@@ -2743,6 +2783,7 @@
     <Attributes>
       <string>Undead</string>
       <string>KillingBlow</string>
+      <string>MonsterSlayer</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
@@ -2760,6 +2801,7 @@
     <Attributes>
       <string>Undead</string>
       <string>KillingBlow</string>
+      <string>MonsterSlayer</string>
     </Attributes>
     <Resistances>
       <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
@@ -3285,7 +3327,7 @@
     <Abilities />
     <Attributes />
     <Resistances>
-      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.40" />
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
     </Resistances>
     <DamageAmplifiers />
     <DamageProportions>
@@ -3408,7 +3450,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_beast_bandit_ungor_halfhorn_chief">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Expendable</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -4424,7 +4468,9 @@
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_ror_kharmourts_blades">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Slice</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers>
       <AmplifierTuple AmplifiedDamageType="Physical" DamageAmplifier="0.10" />
@@ -4466,7 +4512,7 @@
     <Abilities />
     <Attributes>
       <string>Piercing</string>
-      <string>MonsterSlayer</string>
+      <string>MonsterSlayer2</string>
     </Attributes>
     <Resistances />
     <DamageAmplifiers />
@@ -10809,12 +10855,48 @@
     <Attributes />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_druchii_lord_0">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>FlockOfDoom</string>
+      <string>TheBeastUnleashed</string>
+      <string>AmberSpear</string>
+      <string>TanglingThorn</string>
+      <string>PannsImpenetrablePelt</string>
+      <string>Fireball</string>
+      <string>CinderBlast</string>
+      <string>BoltOfAqshy</string>
+      <string>Sear</string>
+      <string>CascadingFireCloak</string>
+      <string>FlamingSwords</string>
+      <string>BurningHead</string>
+      <string>FlameStorm</string>
+    </Abilities>
+    <Attributes>
+      <string>SpellCaster</string>
+      <string>AbilityUser</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_druchii_lord_1">
-    <Abilities />
-    <Attributes />
+    <Abilities>
+      <string>TasteOfDeath</string>
+      <string>AshesAndDust</string>
+      <string>PurpleSun</string>
+      <string>FateOfBjuna</string>
+      <string>Amaranth</string>
+      <string>SpiritLeech</string>
+      <string>CaressOfLaniph</string>
+      <string>Chillwind</string>
+      <string>DoomBolt</string>
+      <string>DeathSpasm</string>
+      <string>SoulRain</string>
+      <string>PowerOfDarkness</string>
+      <string>ScreamingSkull</string>
+      <string>BlackHorror</string>
+      <string>SoulStealer</string>
+    </Abilities>
+    <Attributes>
+      <string>SpellCaster</string>
+      <string>AbilityUser</string>
+    </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_druchii_lord_2">
     <Abilities />
@@ -11084,7 +11166,9 @@
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
-    <Resistances />
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
     <DamageAmplifiers />
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_greenknight_leader">
@@ -11145,6 +11229,8 @@
     </DamageProportions>
     <Attributes>
       <string>Swift</string>
+      <string>Piercing</string>
+      <string>Frenzy</string>
     </Attributes>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_beastman_pestigor">
@@ -11162,8 +11248,12 @@
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
     <Attributes>
-      <string>Swift</string>
+      <string>Swift2</string>
+      <string>Slice</string>
     </Attributes>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.30" />
+    </Resistances>
   </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_beastman_tzaangor">
     <DamageProportions>
@@ -11201,7 +11291,6 @@
       <string>Crushing</string>
       <string>Unbreakable</string>
       <string>Unstoppable</string>
-      <string>Piercing</string>
       <string>MonsterAttack</string>
       <string>Monstrous</string>
       <string>HasAnimationTriggeredEffects</string>
@@ -11244,6 +11333,8 @@
   <CharacterExtendedInfo id="tor_vc_ghoul">
     <Attributes>
       <string>Undead</string>
+      <string>Poisonous</string>
+      <string>Expendable</string>
     </Attributes>
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
@@ -11344,6 +11435,7 @@
     <Attributes>
       <string>Piercing</string>
       <string>Unbreakable</string>
+      <string>Slice</string>
     </Attributes>
     <ResourceCost ResourceType="Prestige" UpkeepCost="0" UpgradeCost="6" />
   </CharacterExtendedInfo>
@@ -11462,6 +11554,7 @@
   <CharacterExtendedInfo id="tor_gs_savage_orc">
     <Attributes>
       <string>Frenzy</string>
+      <string>Brute</string>
     </Attributes>
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
@@ -11551,5 +11644,72 @@
       <string>Expendable</string>
       <string>Undead</string>
     </Attributes>
-  <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions><Resistances><ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" /></Resistances></CharacterExtendedInfo>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Holy" ReductionPercent="-1.00" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_hos">
+    <Attributes>
+      <string>Poisonous2</string>
+      <string>Bulwark</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_sos">
+    <Attributes>
+      <string>Poisonous</string>
+      <string>Bulwark</string>
+    </Attributes>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_hag">
+    <Attributes>
+      <string>Poisonous2</string>
+      <string>Frenzy</string>
+      <string>Swift</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_witch_elf">
+    <Attributes>
+      <string>Poisonous</string>
+      <string>Frenzy</string>
+      <string>Swift</string>
+    </Attributes>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
+    </Resistances>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_de_acolyte">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_gs_savage_orc_boar">
+    <Attributes>
+      <string>Brute</string>
+      <string>Frenzy</string>
+    </Attributes>
+  </CharacterExtendedInfo>
 </ArrayOfCharacterExtendedInfo>
