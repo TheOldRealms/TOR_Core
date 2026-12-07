@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Emit;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.AdvancedStartOptions;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.GameState;
 using TaleWorlds.Localization;
@@ -25,17 +26,17 @@ namespace TOR_Core.HarmonyPatches
     [HarmonyPatch]
     public class MainMenuOptionsPatches
     {
-        private static bool _torCampaignStartPending;
+        // private static bool _torCampaignStartPending;
 
         [HarmonyPostfix]
         [HarmonyPatch(typeof(Module), "GetInitialStateOptions")]
         public static void ReplaceVanillaNewGameOptions(ref IEnumerable<InitialStateOption> __result)
         {
             var options = __result.ToList();
-            var sandBoxNewGameOption = options.First(x => x.Id == "SandBoxNewGame");
+            // var sandBoxNewGameOption = options.First(x => x.Id == "SandBoxNewGame");
             options.RemoveAll(x => x.Id == "StoryModeNewGame" || x.Id == "SandBoxNewGame");
             // Low OrderIndex to appear at top (UI changed from BottomToTop to TopToBottom in 1.4)
-            var enterOldWorldOption = new InitialStateOption("TORNewgame", new TextObject("{=str_tor_menu_enter_game}Enter the Old World"), 1, () => OnClick(sandBoxNewGameOption), IsDisabledAndReason);
+            var enterOldWorldOption = new InitialStateOption("TORNewgame", new TextObject("{=str_tor_menu_enter_game}Enter the Old World"), 1, OnClick, IsDisabledAndReason);
             var buildShaderCacheOption = new InitialStateOption("TORForceLoad", new TextObject("{=str_tor_menu_shader_cache}Build Shader Cache"), 2, OnForceClick, IsDisabledAndReason);
             options.Add(enterOldWorldOption);
             options.Add(buildShaderCacheOption);
@@ -48,6 +49,13 @@ namespace TOR_Core.HarmonyPatches
             TORShaderCacheWarning.Show();
         }
 
+        private static void OnClick()
+        {
+            MBGameManager.StartNewGame(new TorCampaignGameManager(() => new Campaign(CampaignGameMode.Campaign, new AdvancedStartOptionsData())));
+        }
+
+        // temp disable advanced start options
+        /*
         private static void OnClick(InitialStateOption sandBoxNewGameOption)
         {
             _torCampaignStartPending = true;
@@ -103,6 +111,8 @@ namespace TOR_Core.HarmonyPatches
         {
             _torCampaignStartPending = false;
         }
+
+        */
 
         private static (bool, TextObject) IsDisabledAndReason()
         {
