@@ -493,6 +493,7 @@
   <string id="tor_main_menu_recommended_settings_description" text="{=str_tor_main_menu_recommended_settings_description}Applying these settings may cause Bannerlord to rebuild shaders. Performance can be lower or uneven until shaders finish rebuilding, or until you rebuild shaders manually. Apply recommended settings now?" />
   <string id="tor_main_menu_recommended_settings_apply_button" text="{=str_tor_main_menu_recommended_settings_apply_button}Apply" />
   <string id="tor_main_menu_recommended_settings_cancel_button" text="{=str_tor_main_menu_recommended_settings_cancel_button}Cancel" />
+  <string id="tor_performance_group" text="{=str_tor_performance_group}The Old Realms" />
 
   <!-- Ink Stories -->
   <string id="tor_ink_end" text="{=str_tor_ink_end}End" />
