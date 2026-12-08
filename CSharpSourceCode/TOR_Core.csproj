@@ -269,6 +269,8 @@
     <Compile Include="BattleMechanics\TriggeredEffect\TriggeredEffectManager.cs" />
     <Compile Include="BattleMechanics\TriggeredEffect\TriggeredEffectTemplate.cs" />
     <Compile Include="BattleMechanics\Voice\TORVoiceManager.cs" />
+
+    <Compile Include="CampaignMechanics\AiThinkLod.cs" />
     <Compile Include="CampaignMechanics\Companions\TORAICompanionCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\Assimilation\AssimilationCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\Assimilation\RaceFixCampaignBehavior.cs" />
@@ -341,6 +343,8 @@
     <Compile Include="CampaignMechanics\CustomResources\WaaaghMeter\WaaaghBehavior.cs" />
     <Compile Include="CampaignMechanics\CustomResources\WaaaghMeter\WaaaghHelper.cs" />
     <Compile Include="CampaignMechanics\CustomResources\WaaaghMeter\WaaaghMeterMapView.cs" />
+
+    <Compile Include="CampaignMechanics\MainPartyContextCache.cs" />
     <Compile Include="CampaignMechanics\MapNotifications\TORMapNotificationView.cs" />
     <Compile Include="CampaignMechanics\CustomResources\WaaaghMeter\WaaaghMeterVM.cs" />
     <Compile Include="CampaignMechanics\TORCampaignMusicHandler.cs" />
@@ -355,9 +359,17 @@
     <Compile Include="CampaignMechanics\TORCustomSettlement\Component\HerdStoneComponent.cs" />
     <Compile Include="CampaignMechanics\TORCustomSettlement\Component\TrollCaveComponent.cs" />
     <Compile Include="CampaignMechanics\TORCustomSettlement\Component\WorldRootsComponent.cs" />
+
+    <Compile Include="CampaignMechanics\TORNumericOptionData.cs" />
+
+    <Compile Include="CampaignMechanics\TORPerformancePreferences.cs" />
+
+    <Compile Include="CampaignMechanics\TORShadowOptionData.cs" />
     <Compile Include="CampaignMechanics\Villages\TORTownManagementVillageItemVM.cs" />
     <Compile Include="CampaignMechanics\Villages\TORVillageTypes.cs" />
     <Compile Include="Extensions\CultureExtensions.cs" />
+
+    <Compile Include="Extensions\UI\OptionGroupVMExtension.cs" />
     <Compile Include="Extensions\UI\PartyVMExtension.cs" />
     <Compile Include="CampaignMechanics\CustomResources\TeefHelper.cs" />
     <Compile Include="CampaignMechanics\MasterEngineer\MasterEngineerTownBehavior.cs" />
@@ -518,6 +530,8 @@
     <Compile Include="GameManagers\TORGameKeyContext.cs" />
     <Compile Include="GameManagers\TORKeyInputManager.cs" />
     <Compile Include="GameManagers\TORShaderGameManager.cs" />
+
+    <Compile Include="HarmonyPatches\AiThinkLodPatches.cs" />
     <Compile Include="HarmonyPatches\AnimationSystemDataPatches.cs" />
     <Compile Include="HarmonyPatches\ArtilleryPatches.cs" />
     <Compile Include="HarmonyPatches\InputContextPatches.cs" />
@@ -526,6 +540,8 @@
     <Compile Include="HarmonyPatches\ArenaPracticePatch.cs" />
     <Compile Include="HarmonyPatches\MapEventJoinRestrictionsPatch.cs" />
     <Compile Include="HarmonyPatches\MissionCombatMechanicsHelpers.cs" />
+
+    <Compile Include="HarmonyPatches\OptionsPerformanceTabPatch.cs" />
     <Compile Include="HarmonyPatches\RetreatPatches.cs" />
     <Compile Include="HarmonyPatches\BaseGameDebugPatches.cs" />
     <Compile Include="HarmonyPatches\CharacterCreationPatches.cs" />
