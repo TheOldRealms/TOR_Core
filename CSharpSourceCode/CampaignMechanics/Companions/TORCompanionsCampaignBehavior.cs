@@ -83,6 +83,7 @@ namespace TOR_Core.CampaignMechanics.Companions
 
         private void WeeklyTick()
         {
+
             //Sly : The useless creation and deletion cycle bothered me so I've opted for some shuffling with a low turnover, but it's on a kingdom-basis which will increase the effective turnover earlier in the campaign when the number of kingdoms is maximal.
             
 
@@ -101,6 +102,7 @@ namespace TOR_Core.CampaignMechanics.Companions
                     if (wanderer == null)
                     {
                         SpawnWanderer(townList[i].Settlement, out wanderer);//weekly refill of wanderers if the town doesn't have one
+                        if (wanderer == null) continue;//some cultures have no wanderer template; there is no hero to rotate
                     }
 
                     //wanderers are shuffled forward 1 town, and the last town generates a new wanderer to replace the old one.
