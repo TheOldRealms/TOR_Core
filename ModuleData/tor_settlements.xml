@@ -605,7 +605,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_AV4" name="{=Settlements.Settlement.name.castle_AV4}Pfungzig" owner="Faction.averland_clan_1" posX="1520.65" posY="888.975" culture="Culture.empire" gate_posX="1521.654" gate_posY="889.658" text="{=Settlements.Settlement.text.village_castle_AV4}On the eastern border of Averland stands Pfungzig, a fortress and seat of power belonging to von Heine. Pfungzig commands a view of many miles around it, allowing one to watch over a large stretch of the Blue Reach, the southern Wailing Woods and Southern Stirland. While no bridge stands here to cross the nearby river, the fortress maintains a ferry for those with crowns who wish to cross.">
+  <Settlement id="castle_AV4" name="{=Settlements.Settlement.name.castle_AV4}Pfungzig" owner="Faction.averland_clan_1" posX="1520.65" posY="888.975" culture="Culture.empire" gate_posX="1521.654" gate_posY="889.6581" text="{=Settlements.Settlement.text.village_castle_AV4}On the eastern border of Averland stands Pfungzig, a fortress and seat of power belonging to von Heine. Pfungzig commands a view of many miles around it, allowing one to watch over a large stretch of the Blue Reach, the southern Wailing Woods and Southern Stirland. While no bridge stands here to cross the nearby river, the fortress maintains a ferry for those with crowns who wish to cross.">
     <Components>
       <Town id="castle_comp_AV4" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="650">
         <Buildings>
@@ -629,7 +629,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_AV4_1" name="{=Settlements.Settlement.name.castle_village_AV4_1}Zell" posX="1507.211" posY="886.141" culture="Culture.empire" text="{=Settlements.Settlement.text.castle_village_AV4_1}The small village of Zell was founded on one of the feeding tributaries of the Blue Reach. While the water here is too shallow for larger trading vessels, which are common to other rivers, the villagers use small boats and rafts to transport their crops to Fallenblatt, where it can be sold to the Halflings or transported further down river.">
+  <Settlement id="castle_village_AV4_1" name="{=Settlements.Settlement.name.castle_village_AV4_1}Zell" posX="1507.211" posY="886.1411" culture="Culture.empire" text="{=Settlements.Settlement.text.castle_village_AV4_1}The small village of Zell was founded on one of the feeding tributaries of the Blue Reach. While the water here is too shallow for larger trading vessels, which are common to other rivers, the villagers use small boats and rafts to transport their crops to Fallenblatt, where it can be sold to the Halflings or transported further down river.">
     <Components>
       <Village id="castle_village_comp_AV4_1" village_type="VillageType.wheat_farm" hearth="300" bound="Settlement.castle_AV4" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -794,7 +794,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_ST2" name="{=Settlements.Settlement.name.castle_ST2}Franzen" owner="Faction.stirland_clan_3" posX="1430.99" posY="940.184" culture="Culture.empire" gate_posX="1429.681" gate_posY="940.0459" text="{=Settlements.Settlement.text.castle_ST2}Franzen is a somewhat unremarkable town, sitting in the shadow of large settlements nearby. It has a healthy fishing trade from the Lammer and the Aver, and also boasts a well-used ferry across the Lammer which allows travellers to continue the road West to Russbach.">
+  <Settlement id="castle_ST2" name="{=Settlements.Settlement.name.castle_ST2}Franzen" owner="Faction.stirland_clan_3" posX="1430.99" posY="940.184" culture="Culture.empire" gate_posX="1429.681" gate_posY="940.046" text="{=Settlements.Settlement.text.castle_ST2}Franzen is a somewhat unremarkable town, sitting in the shadow of large settlements nearby. It has a healthy fishing trade from the Lammer and the Aver, and also boasts a well-used ferry across the Lammer which allows travellers to continue the road West to Russbach.">
     <Components>
       <Town id="castle_comp_ST2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="530">
         <Buildings>
@@ -1310,7 +1310,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Sylvania 2 towns 19 villages 7 castles-->
-  <Settlement id="town_SY1" name="{=Settlements.Settlement.name.town_SY1}Castle Drakenhof" owner="Faction.sylvania_clan_1" posX="1635.225" posY="960.79" culture="Culture.khuzait" gate_posX="1633.974" gate_posY="960.974" text="{=Settlements.Settlement.text.town_SY1}The former Imperial capital of Sylvania has endured much upheaval through the ages. Formerly the home of the Imperial Elector Count Otto von Drak. After the establishment of the Von Carstein bloodline it became the seat of vampiric power in the Old World. Stained with the blood of all Von Carstein patriarchs who fought to become the castle’s next ruler. It is where Manfred Von Carstein resides. It is a dark lair to the terrible and occult. Adventurers often raid the castle seeking to plunder it’s secrets. Most meet a gruesome end within it’s cursed halls.">
+  <Settlement id="town_SY1" name="{=Settlements.Settlement.name.town_SY1}Castle Drakenhof" owner="Faction.sylvania_clan_1" posX="1635.225" posY="960.79" culture="Culture.khuzait" gate_posX="1633.974" gate_posY="960.9741" text="{=Settlements.Settlement.text.town_SY1}The former Imperial capital of Sylvania has endured much upheaval through the ages. Formerly the home of the Imperial Elector Count Otto von Drak. After the establishment of the Von Carstein bloodline it became the seat of vampiric power in the Old World. Stained with the blood of all Von Carstein patriarchs who fought to become the castle’s next ruler. It is where Manfred Von Carstein resides. It is a dark lair to the terrible and occult. Adventurers often raid the castle seeking to plunder it’s secrets. Most meet a gruesome end within it’s cursed halls.">
     <Components>
       <Town id="town_comp_SY1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="vampire_city_background" gate_rotation="0.908" prosperity="2400">
         <Buildings>
@@ -1574,7 +1574,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_SY3" name="{=Settlements.Settlement.name.castle_SY3}Fort Bracher" owner="Faction.sylvania_clan_3" posX="1585.804" posY="916.724" culture="Culture.khuzait" gate_posX="1586.358" gate_posY="915.8002" text="{=Settlements.Settlement.text.castle_SY3}Known for being a favourite haunt of Vampires looking to drag their victims off for a good torture session, the screams heard from Fort Bracher can be heard for miles around. Bracher is often fought over by Vampire counts. All of them looking for a new lair from which to torment Men of the Empire.">
+  <Settlement id="castle_SY3" name="{=Settlements.Settlement.name.castle_SY3}Fort Bracher" owner="Faction.sylvania_clan_3" posX="1585.804" posY="916.724" culture="Culture.khuzait" gate_posX="1586.357" gate_posY="915.8002" text="{=Settlements.Settlement.text.castle_SY3}Known for being a favourite haunt of Vampires looking to drag their victims off for a good torture session, the screams heard from Fort Bracher can be heard for miles around. Bracher is often fought over by Vampire counts. All of them looking for a new lair from which to torment Men of the Empire.">
     <Components>
       <Town id="castle_comp_SY3" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="vampire_city_background" gate_rotation="0.908" prosperity="580">
         <Buildings>
@@ -2598,7 +2598,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_WI5_3" name="{=Settlements.Settlement.name.castle_village_WI5_3}Bedernau" posX="1376.76" posY="792.635" culture="Culture.empire" text="{=Settlements.Settlement.text.castle_village_WI5_3}Bedernau is a Sollander village just north across the Soll from Wusterburg. The people here produce just enough food to feed themselves, taking what little they have to spare to market at Wusterburg.">
+  <Settlement id="castle_village_WI5_3" name="{=Settlements.Settlement.name.castle_village_WI5_3}Bedernau" posX="1376.76" posY="792.6349" culture="Culture.empire" text="{=Settlements.Settlement.text.castle_village_WI5_3}Bedernau is a Sollander village just north across the Soll from Wusterburg. The people here produce just enough food to feed themselves, taking what little they have to spare to market at Wusterburg.">
     <Components>
       <Village id="castle_village_comp_WI5_3" village_type="VillageType.wheat_farm" hearth="200" bound="Settlement.castle_WI5" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -3414,7 +3414,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_RL5" name="{=Settlements.Settlement.name.town_RL5}Ubersreik" owner="Faction.reikland_clan_2" posX="1262.346" posY="997.623" culture="Culture.empire" gate_posX="1267.935" gate_posY="996.7212" text="{=Settlements.Settlement.text.town_RL5}Ubersreik is one of the most important trade centers in Reikland. It sits astride and important bridge on the road from from Bögenhafen to Dunkelburg. Trade flows along the road as well as downriver to Auerswald, Grünburg, Kemperbad, and Altdorf. In addition, because it is located near Grey Lady Pass, Ubersreik is the ideal location for merchants travelling over the Grey Mountains to move their wares from the river to overland transportation, and vice versa.">
+  <Settlement id="town_RL5" name="{=Settlements.Settlement.name.town_RL5}Ubersreik" owner="Faction.reikland_clan_2" posX="1262.346" posY="997.623" culture="Culture.empire" gate_posX="1267.935" gate_posY="996.7211" text="{=Settlements.Settlement.text.town_RL5}Ubersreik is one of the most important trade centers in Reikland. It sits astride and important bridge on the road from from Bögenhafen to Dunkelburg. Trade flows along the road as well as downriver to Auerswald, Grünburg, Kemperbad, and Altdorf. In addition, because it is located near Grey Lady Pass, Ubersreik is the ideal location for merchants travelling over the Grey Mountains to move their wares from the river to overland transportation, and vice versa.">
     <Components>
       <Town id="town_comp_RL5" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_city_background" gate_rotation="0.908" prosperity="4100">
         <Buildings>
@@ -3552,7 +3552,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_RL1" name="{=Settlements.Settlement.name.castle_RL1}Stimmigen" owner="Faction.reikland_clan_2" posX="1291.747" posY="980.944" culture="Culture.empire" gate_posX="1290.555" gate_posY="980.405" text="{=Settlements.Settlement.text.castle_RL1}In the Suden Vorbergland of Reikland sits the market town of Stimmigen. Stimmigen sits on the river Ober, where the Stimmigen and Grey Lady canals meet. The town is especially famous for Ernwald, a variety of apples known for its sweet, yet tart taste, that the people of Stimmigen put into pies, pastries, crumbles and cider, as well as the infamous local dish ‘rat-apple stew.’ Stimmigen has a large population of Halflings, who specialise in the Ernwald cultivation as well as its derivative goods.">
+  <Settlement id="castle_RL1" name="{=Settlements.Settlement.name.castle_RL1}Stimmigen" owner="Faction.reikland_clan_2" posX="1291.747" posY="980.944" culture="Culture.empire" gate_posX="1290.555" gate_posY="980.4049" text="{=Settlements.Settlement.text.castle_RL1}In the Suden Vorbergland of Reikland sits the market town of Stimmigen. Stimmigen sits on the river Ober, where the Stimmigen and Grey Lady canals meet. The town is especially famous for Ernwald, a variety of apples known for its sweet, yet tart taste, that the people of Stimmigen put into pies, pastries, crumbles and cider, as well as the infamous local dish ‘rat-apple stew.’ Stimmigen has a large population of Halflings, who specialise in the Ernwald cultivation as well as its derivative goods.">
     <Components>
       <Town id="castle_comp_RL1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="640">
         <Buildings>
@@ -5096,7 +5096,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_HL3" name="{=Settlements.Settlement.name.castle_HL3}Fort Denkh" owner="Faction.hochland_clan_3" posX="1387.836" posY="1177.96" culture="Culture.empire" gate_posX="1387.637" gate_posY="1177.205" text="{=Settlements.Settlement.text.castle_HL3}Resting against the river Drakwasser and bordering Middenland, this fort oversees a myriad of surrounding villages in the hopes of safeguarding them, as there are many threats lurking within the forests and hills of Hochland.">
+  <Settlement id="castle_HL3" name="{=Settlements.Settlement.name.castle_HL3}Fort Denkh" owner="Faction.hochland_clan_3" posX="1387.836" posY="1177.96" culture="Culture.empire" gate_posX="1387.637" gate_posY="1177.204" text="{=Settlements.Settlement.text.castle_HL3}Resting against the river Drakwasser and bordering Middenland, this fort oversees a myriad of surrounding villages in the hopes of safeguarding them, as there are many threats lurking within the forests and hills of Hochland.">
     <Components>
       <Town id="castle_comp_HL3" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="740">
         <Buildings>
@@ -5712,7 +5712,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_OL3" name="{=Settlements.Settlement.name.town_OL3}Ferlangen" owner="Faction.ostland_clan_2" posX="1469.623" posY="1266.152" culture="Culture.empire" gate_posX="1470.647" gate_posY="1270.832" text="{=Settlements.Settlement.text.town_OL3}Ferlangen is an important market town in central Ostland, and a staging post on the route between Wolfenburg in the south and the northern coastal port of Salkalten. Its hereditary rulers are the Beckburg family. It is known nationwide as the home of its famous regiment of handgunners, the Fireloques of Ferlangen.">
+  <Settlement id="town_OL3" name="{=Settlements.Settlement.name.town_OL3}Ferlangen" owner="Faction.ostland_clan_2" posX="1469.623" posY="1266.152" culture="Culture.empire" gate_posX="1470.646" gate_posY="1270.832" text="{=Settlements.Settlement.text.town_OL3}Ferlangen is an important market town in central Ostland, and a staging post on the route between Wolfenburg in the south and the northern coastal port of Salkalten. Its hereditary rulers are the Beckburg family. It is known nationwide as the home of its famous regiment of handgunners, the Fireloques of Ferlangen.">
     <Components>
       <Town id="town_comp_OL3" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_city_background" gate_rotation="0.908" prosperity="2100">
         <Buildings>
@@ -5800,7 +5800,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_OL4" name="{=Settlements.Settlement.name.town_OL4}Salkalten" owner="Faction.ostland_clan_1" posX="1467.025" posY="1339.18" culture="Culture.empire" gate_posX="1467.704" gate_posY="1338.353" text="{=Settlements.Settlement.text.town_OL4}Salkalten is one of two towns founded in a failed attempt to draw trade away from Marienburg (the other being Neues Emskrank in Nordland). Grand Prince Ivan von Königswald poured money into expanding Salkalten’s harbour and beautifying the buildings in 2455 IC. When the promised influx of trade failed to appear, Salkalten returned to its previous indolence and the town’s people, with typical Ostlander thriftiness, tore up much of the decorative façade and statues to repurpose. Salkalten maintains logging camps in the Forest of Shadows, and most of its industry today is in lumber and fishing, though it remains Ostland's key seaport. It is noteworthy as the home of the Sons of Manann knightly order.">
+  <Settlement id="town_OL4" name="{=Settlements.Settlement.name.town_OL4}Salkalten" owner="Faction.ostland_clan_1" posX="1467.025" posY="1339.18" culture="Culture.empire" gate_posX="1467.704" gate_posY="1338.352" text="{=Settlements.Settlement.text.town_OL4}Salkalten is one of two towns founded in a failed attempt to draw trade away from Marienburg (the other being Neues Emskrank in Nordland). Grand Prince Ivan von Königswald poured money into expanding Salkalten’s harbour and beautifying the buildings in 2455 IC. When the promised influx of trade failed to appear, Salkalten returned to its previous indolence and the town’s people, with typical Ostlander thriftiness, tore up much of the decorative façade and statues to repurpose. Salkalten maintains logging camps in the Forest of Shadows, and most of its industry today is in lumber and fishing, though it remains Ostland's key seaport. It is noteworthy as the home of the Sons of Manann knightly order.">
     <Components>
       <Town id="town_comp_OL4" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_city_background" gate_rotation="0.908" prosperity="2050">
         <Buildings>
@@ -6088,7 +6088,7 @@
     </Locations>
   </Settlement>
   <!-- Laurelorn -->
-  <Settlement id="town_LL1" name="{=Settlements.Settlement.name.town_LL1}Tor Lithanel" owner="Faction.laurelorn_clan_1" posX="1256.181" posY="1308.093" culture="Culture.eonir" gate_posX="1247.593" gate_posY="1305.775" text="{=Settlements.Settlement.text.town_LL1}Tor Lithanel is the capital city of the Wood Elf realm of the Eonir, located in the Ward of the Sun, at the centre of the Laurelorn Forest. The capital of the Laurelorn Forest is a rare surviving example of archaic High Elven architecture. Within the city walls, exotic fruit and nut trees are cultivated with the aid of magic. The huge gems adorning nearly every building contain souls of deceased Elves, held permanently in stasis to preserve them from consumption by Chaos. From a distance, these soul-gems catch the light and cause the city to glisten. Humans who have approached close enough to witness Tor Lithanel's splendour have nicknamed it the City of Glass">
+  <Settlement id="town_LL1" name="{=Settlements.Settlement.name.town_LL1}Tor Lithanel" owner="Faction.laurelorn_clan_1" posX="1256.181" posY="1308.093" culture="Culture.eonir" gate_posX="1247.594" gate_posY="1305.775" text="{=Settlements.Settlement.text.town_LL1}Tor Lithanel is the capital city of the Wood Elf realm of the Eonir, located in the Ward of the Sun, at the centre of the Laurelorn Forest. The capital of the Laurelorn Forest is a rare surviving example of archaic High Elven architecture. Within the city walls, exotic fruit and nut trees are cultivated with the aid of magic. The huge gems adorning nearly every building contain souls of deceased Elves, held permanently in stasis to preserve them from consumption by Chaos. From a distance, these soul-gems catch the light and cause the city to glisten. Humans who have approached close enough to witness Tor Lithanel's splendour have nicknamed it the City of Glass">
     <Components>
       <Town id="town_comp_LL1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="eonir_town_background" gate_rotation="0.908" prosperity="7500">
         <Buildings>
@@ -6476,7 +6476,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_WA1" name="{=Settlements.Settlement.name.castle_WA3}Fort Solace" owner="Faction.wasteland_clan_1" posX="1143.799" posY="1272.055" culture="Culture.empire" gate_posX="1148.326" gate_posY="1272.27" text="{=Settlements.Settlement.text.castle_WA3}Fort Solace is a fortified lighthouse across the Manannspoort Sea from Reaver’s point. It is owned and operated by the Wasteland Import-Export exchange in Marienburg, who maintain a governor and private garrison here. Fort Solace is a relatively new settlement, constructed in response to Almshoven’s abandonment and the destruction of its lighthouse. Most ships will stop here if arriving too late in the evening to make it into Marienburg, few will stop here with the intention of bypassing Marienburg all together on their way to Norsca or Kislev.">
+  <Settlement id="castle_WA1" name="{=Settlements.Settlement.name.castle_WA3}Fort Solace" owner="Faction.wasteland_clan_1" posX="1143.799" posY="1272.055" culture="Culture.empire" gate_posX="1148.327" gate_posY="1272.27" text="{=Settlements.Settlement.text.castle_WA3}Fort Solace is a fortified lighthouse across the Manannspoort Sea from Reaver’s point. It is owned and operated by the Wasteland Import-Export exchange in Marienburg, who maintain a governor and private garrison here. Fort Solace is a relatively new settlement, constructed in response to Almshoven’s abandonment and the destruction of its lighthouse. Most ships will stop here if arriving too late in the evening to make it into Marienburg, few will stop here with the intention of bypassing Marienburg all together on their way to Norsca or Kislev.">
     <Components>
       <Town id="castle_comp_WA1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="820">
         <Buildings>
@@ -6790,7 +6790,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_CO3_3" name="{=Settlements.Settlement.name.village_CO3_3}Beauchamps" posX="914.161" posY="1252.716" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_CO3_3}Beauchamps is a village south of Caen and north east of L'anguille. They mostly produce iron ores. They share the mine with the villagers of Caen who they see as lesser miners.">
+  <Settlement id="village_CO3_3" name="{=Settlements.Settlement.name.village_CO3_3}Beauchamps" posX="914.1609" posY="1252.716" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_CO3_3}Beauchamps is a village south of Caen and north east of L'anguille. They mostly produce iron ores. They share the mine with the villagers of Caen who they see as lesser miners.">
     <Components>
       <Village id="village_comp_CO3_3" village_type="VillageType.iron_mine" hearth="250" bound="Settlement.town_CO3" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -6864,7 +6864,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_CO2_1" name="{=Settlements.Settlement.name.castle_village_MO2_1}Bruleaux" posX="945.508" posY="1219.628" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_CO2_1}Bruleaux is a bridge village west from castle Couronne. There city is build uppon the bridge working as a defendable position for castle Couronne when attacked from the west.">
+  <Settlement id="castle_village_CO2_1" name="{=Settlements.Settlement.name.castle_village_MO2_1}Bruleaux" posX="945.5081" posY="1219.628" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_CO2_1}Bruleaux is a bridge village west from castle Couronne. There city is build uppon the bridge working as a defendable position for castle Couronne when attacked from the west.">
     <Components>
       <Village id="castle_village_comp_CO2_1" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_CO2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -7102,7 +7102,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Lyonesse -->
-  <Settlement id="town_LY1" name="{=Settlements.Settlement.name.town_LY1}Castle Lyonesse" owner="Faction.lyonesse_clan_1" posX="713.57" posY="1187.337" culture="Culture.vlandia" gate_posX="725.338" gate_posY="1192.518" text="{=Settlements.Settlement.text.town_LY1}The ducal seat of Lyonesse is situated on an island off the northwest coast. The castle's ancient walls, bathed by the sea at high tide, allow small boats to sail right into the outer courtyard. The inner courtyard, elevated and perpetually dry, leads to the Great Keep perched at the island's peak, offering a commanding view of the bay. Duke Adalhard’s grand feasts can be heard across the island, adding to the castle's lively atmosphere. As the tide recedes, the island's silhouette resembles a motte. A causeway from the main gate vanishes into the sea, embodying the legend that Lyonesse was once the heart of a grand city sunk by Manann's wrath, sparing only the virtuous Duke's citadel. Ruins are said to lie beneath the waves, guarded by strange creatures. The castle's formidable walls have withstood assaults from the undead of cursed Mousillon and the Dark Elves, resisting catapults, battering rams, and even the Empire navy's cannons.">
+  <Settlement id="town_LY1" name="{=Settlements.Settlement.name.town_LY1}Castle Lyonesse" owner="Faction.lyonesse_clan_1" posX="713.5699" posY="1187.337" culture="Culture.vlandia" gate_posX="725.3379" gate_posY="1192.518" text="{=Settlements.Settlement.text.town_LY1}The ducal seat of Lyonesse is situated on an island off the northwest coast. The castle's ancient walls, bathed by the sea at high tide, allow small boats to sail right into the outer courtyard. The inner courtyard, elevated and perpetually dry, leads to the Great Keep perched at the island's peak, offering a commanding view of the bay. Duke Adalhard’s grand feasts can be heard across the island, adding to the castle's lively atmosphere. As the tide recedes, the island's silhouette resembles a motte. A causeway from the main gate vanishes into the sea, embodying the legend that Lyonesse was once the heart of a grand city sunk by Manann's wrath, sparing only the virtuous Duke's citadel. Ruins are said to lie beneath the waves, guarded by strange creatures. The castle's formidable walls have withstood assaults from the undead of cursed Mousillon and the Dark Elves, resisting catapults, battering rams, and even the Empire navy's cannons.">
     <Components>
       <Town id="town_comp_LY1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="3700">
         <Buildings>
@@ -7226,7 +7226,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_LY3" name="{=Settlements.Settlement.name.town_LY3}Soreil" owner="Faction.lyonesse_clan_1" posX="782.595" posY="1263.055" culture="Culture.vlandia" gate_posX="783.9396" gate_posY="1260.813" text="{=Settlements.Settlement.text.town_LY3}Soreil is a bustling city in Lyonesse's far northwest, known for its grand architecture and defensive position. Despite suffering from constant pirates, Soreil is a hub for both artisans and Lyonen marines, with a lively central square that hosts markets, festivals, and performances throughout the year.">
+  <Settlement id="town_LY3" name="{=Settlements.Settlement.name.town_LY3}Soreil" owner="Faction.lyonesse_clan_1" posX="782.595" posY="1263.055" culture="Culture.vlandia" gate_posX="783.9396" gate_posY="1260.814" text="{=Settlements.Settlement.text.town_LY3}Soreil is a bustling city in Lyonesse's far northwest, known for its grand architecture and defensive position. Despite suffering from constant pirates, Soreil is a hub for both artisans and Lyonen marines, with a lively central square that hosts markets, festivals, and performances throughout the year.">
     <Components>
       <Town id="town_comp_LY3" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="3100">
         <Buildings>
@@ -7449,7 +7449,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_GX2" name="{=Settlements.Settlement.name.town_GX2}Hautmont" owner="Faction.gisoreux_clan_1" posX="1047.242" posY="1131.908" culture="Culture.vlandia" gate_posX="1044.244" gate_posY="1136.573" text="{=Settlements.Settlement.text.town_GX2}High on the side of the mountain in the Pale Sisters near the headwaters of the River Ois, is the small town of Hautmont. There is no permanent residence here for its lord, Duke Hagen, and so any fortifications and buildings here have been wrought by the peasantry over many centuries of inhabitation. The town is the only stop on the trail to the Vale of Florida, and it is from here that many nobles have attempted to sponsor further settlement of the Pale sisters. All of these attempts have failed miserably, either due to the harsh winters or greenskin incursions; and so it has been some time since further settlement has been tried.">
+  <Settlement id="town_GX2" name="{=Settlements.Settlement.name.town_GX2}Hautmont" owner="Faction.gisoreux_clan_1" posX="1047.242" posY="1131.908" culture="Culture.vlandia" gate_posX="1044.245" gate_posY="1136.573" text="{=Settlements.Settlement.text.town_GX2}High on the side of the mountain in the Pale Sisters near the headwaters of the River Ois, is the small town of Hautmont. There is no permanent residence here for its lord, Duke Hagen, and so any fortifications and buildings here have been wrought by the peasantry over many centuries of inhabitation. The town is the only stop on the trail to the Vale of Florida, and it is from here that many nobles have attempted to sponsor further settlement of the Pale sisters. All of these attempts have failed miserably, either due to the harsh winters or greenskin incursions; and so it has been some time since further settlement has been tried.">
     <Components>
       <Town id="town_comp_GX2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="2800">
         <Buildings>
@@ -7599,7 +7599,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_GX3" name="{=Settlements.Settlement.name.castle_GX3}Castle Ardé" owner="Faction.gisoreux_clan_1" posX="1017.099" posY="1079.451" culture="Culture.vlandia" gate_posX="1015.156" gate_posY="1078.045" text="{=Settlements.Settlement.text.castle_GX3}On the river Grismerie south of Castle Gisoreux is the ancient Castle Ardé. Established here long ago to guard the approaches along the river both to and from Mousillon. Today, the castle has been worked into the Cordon Sanitaire as the principal fort in this region. ">
+  <Settlement id="castle_GX3" name="{=Settlements.Settlement.name.castle_GX3}Castle Ardé" owner="Faction.gisoreux_clan_1" posX="1017.099" posY="1079.451" culture="Culture.vlandia" gate_posX="1015.156" gate_posY="1078.046" text="{=Settlements.Settlement.text.castle_GX3}On the river Grismerie south of Castle Gisoreux is the ancient Castle Ardé. Established here long ago to guard the approaches along the river both to and from Mousillon. Today, the castle has been worked into the Cordon Sanitaire as the principal fort in this region. ">
     <Components>
       <Town id="castle_comp_GX3" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="800">
         <Buildings>
@@ -7699,7 +7699,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_AS2" name="{=Settlements.Settlement.name.town_AS2}Larret" owner="Faction.artois_clan_1" posX="893.247" posY="1129.321" culture="Culture.vlandia" gate_posX="888.7289" gate_posY="1133.811" text="{=Settlements.Settlement.text.town_AS2}Larret has only recently achieved its status as a city, thanks to recent construction of paved roads, connecting Larret to major trade routes. Larret is a decent place to live, where everyone is treated almost equally. The roads are clean, the buildings are well maintained and crime is low. Larret has its secrets of course, if the town grows too hard, the poor are rounded up and told to leave, those exiled who are found still lingering too close to Larret are promptly executed, something the inhabitants of Larret try their best to ignore.">
+  <Settlement id="town_AS2" name="{=Settlements.Settlement.name.town_AS2}Larret" owner="Faction.artois_clan_1" posX="893.247" posY="1129.321" culture="Culture.vlandia" gate_posX="888.7289" gate_posY="1133.812" text="{=Settlements.Settlement.text.town_AS2}Larret has only recently achieved its status as a city, thanks to recent construction of paved roads, connecting Larret to major trade routes. Larret is a decent place to live, where everyone is treated almost equally. The roads are clean, the buildings are well maintained and crime is low. Larret has its secrets of course, if the town grows too hard, the poor are rounded up and told to leave, those exiled who are found still lingering too close to Larret are promptly executed, something the inhabitants of Larret try their best to ignore.">
     <Components>
       <Town id="town_comp_AS2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="2800">
         <Buildings>
@@ -7836,7 +7836,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_AS3" name="{=Settlements.Settlement.name.castle_AS3}Castle Béthune" owner="Faction.artois_clan_1" posX="992.208" posY="1122.747" culture="Culture.vlandia" gate_posX="992.6238" gate_posY="1123.831" text="{=Settlements.Settlement.text.castle_AS3}Castle Bélthue watches over the eastern part of the forest of arden, the beastmen here are mainly brays, but the garrison is no less undermanned. Sometimes a greenskin incursion makes it through the pale sisters, crushing any beastmen resistance and ploughing through to the west into the lands of man, these are swiftly stopped, experienced woodsmen take potshots at the warbands before retreating back into the woods. When the greenskins reach an open field they are met with lance and blade, and are put to the sword quickly and efficiently.">
+  <Settlement id="castle_AS3" name="{=Settlements.Settlement.name.castle_AS3}Castle Béthune" owner="Faction.artois_clan_1" posX="992.208" posY="1122.747" culture="Culture.vlandia" gate_posX="992.6238" gate_posY="1123.832" text="{=Settlements.Settlement.text.castle_AS3}Castle Bélthue watches over the eastern part of the forest of arden, the beastmen here are mainly brays, but the garrison is no less undermanned. Sometimes a greenskin incursion makes it through the pale sisters, crushing any beastmen resistance and ploughing through to the west into the lands of man, these are swiftly stopped, experienced woodsmen take potshots at the warbands before retreating back into the woods. When the greenskins reach an open field they are met with lance and blade, and are put to the sword quickly and efficiently.">
     <Components>
       <Town id="castle_comp_AS3" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="680">
         <Buildings>
@@ -8428,7 +8428,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Bastonne -->
-  <Settlement id="town_BA1" name="{=Settlements.Settlement.name.town_BA1}Castle Bastonne" owner="Faction.bastonne_clan_1" posX="1027.567" posY="1027.402" culture="Culture.vlandia" gate_posX="1028.346" gate_posY="1025.591" text="{=Settlements.Settlement.text.town_BA1}Located in the heart of Bastonne, Castle Bastonne and the surrounding villages show many indications of their founder, the first king Gilles le Breton, or Gilles the Unifier. Castle Bastonne itself is almost always a pilgrimage for any Grail Knights, or any who wish to see the testimony of Gilles le Breton’s accomplishments.">
+  <Settlement id="town_BA1" name="{=Settlements.Settlement.name.town_BA1}Castle Bastonne" owner="Faction.bastonne_clan_1" posX="1027.567" posY="1027.402" culture="Culture.vlandia" gate_posX="1028.347" gate_posY="1025.591" text="{=Settlements.Settlement.text.town_BA1}Located in the heart of Bastonne, Castle Bastonne and the surrounding villages show many indications of their founder, the first king Gilles le Breton, or Gilles the Unifier. Castle Bastonne itself is almost always a pilgrimage for any Grail Knights, or any who wish to see the testimony of Gilles le Breton’s accomplishments.">
     <Components>
       <Town id="town_comp_BA1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="3800">
         <Buildings>
@@ -8678,7 +8678,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_BA3" name="{=Settlements.Settlement.name.castle_BA3}Castle Riom" owner="Faction.bastonne_clan_1" posX="943.572" posY="1027.487" culture="Culture.vlandia" gate_posX="945.3618" gate_posY="1026.322" text="{=Settlements.Settlement.text.castle_BA3}On the Grismerie river, right across from the cursed city of Mousillon, Castle Riom stand firm directly in sight of the undead that many dread to plague Bretonnia. Many of the militia stationed in Castle Riom have heard dreadful noises coming from just across the river.">
+  <Settlement id="castle_BA3" name="{=Settlements.Settlement.name.castle_BA3}Castle Riom" owner="Faction.bastonne_clan_1" posX="943.572" posY="1027.487" culture="Culture.vlandia" gate_posX="945.3619" gate_posY="1026.322" text="{=Settlements.Settlement.text.castle_BA3}On the Grismerie river, right across from the cursed city of Mousillon, Castle Riom stand firm directly in sight of the undead that many dread to plague Bretonnia. Many of the militia stationed in Castle Riom have heard dreadful noises coming from just across the river.">
     <Components>
       <Town id="castle_comp_BA3" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="650">
         <Buildings>
@@ -8702,7 +8702,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_BA3_1" name="{=Settlements.Settlement.name.castle_village_BA3_1}Laps" posX="964.8519" posY="1031.829" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BA3_1}The village of Laps is home to a hardened group of men and women who have had to fight the dangers of Mousillon for their homes for centuries. Many of Laps’ inhabitants voluntarily ask for employment under their protector Luca Loup so they can take the fight to the haggard entities that call Mousillon their home.">
+  <Settlement id="castle_village_BA3_1" name="{=Settlements.Settlement.name.castle_village_BA3_1}Laps" posX="964.852" posY="1031.829" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BA3_1}The village of Laps is home to a hardened group of men and women who have had to fight the dangers of Mousillon for their homes for centuries. Many of Laps’ inhabitants voluntarily ask for employment under their protector Luca Loup so they can take the fight to the haggard entities that call Mousillon their home.">
     <Components>
       <Village id="castle_village_comp_BA3_1" village_type="VillageType.swine_farm" hearth="200" bound="Settlement.castle_BA3" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -8729,7 +8729,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Bordeleaux -->
-  <Settlement id="town_BL1" name="{=Settlements.Settlement.name.town_BL1}Castle Bordeleaux" owner="Faction.bordeleaux_clan_1" posX="915.3049" posY="936.249" culture="Culture.vlandia" gate_posX="918.5488" gate_posY="941.7571" text="{=Settlements.Settlement.text.town_BL1}Built upon ancient stonework, the fortress-city of Bordeleaux is perhaps the most important harbour in Bretonnia, rivalled only by Lyon. Castle Bordeleaux sits on a cliff which rises above the harbour, looking over the entire sprawling city and nearby sea traffic. It is said that the engines on its walls, and their skilled engineers, are capable of sinking a moored rowboat without damaging the boats to either side. The city is home to two major holy sites in the realm, the First Chapel of Castle Bordeleaux, the most sacred Grail Chapel in the kingdom; and the Temple of Manann, of which some say rivals even the temple in Marienburg.">
+  <Settlement id="town_BL1" name="{=Settlements.Settlement.name.town_BL1}Castle Bordeleaux" owner="Faction.bordeleaux_clan_1" posX="915.305" posY="936.249" culture="Culture.vlandia" gate_posX="918.5488" gate_posY="941.7571" text="{=Settlements.Settlement.text.town_BL1}Built upon ancient stonework, the fortress-city of Bordeleaux is perhaps the most important harbour in Bretonnia, rivalled only by Lyon. Castle Bordeleaux sits on a cliff which rises above the harbour, looking over the entire sprawling city and nearby sea traffic. It is said that the engines on its walls, and their skilled engineers, are capable of sinking a moored rowboat without damaging the boats to either side. The city is home to two major holy sites in the realm, the First Chapel of Castle Bordeleaux, the most sacred Grail Chapel in the kingdom; and the Temple of Manann, of which some say rivals even the temple in Marienburg.">
     <Components>
       <Town id="town_comp_BL1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="4000">
         <Buildings>
@@ -8804,7 +8804,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_BL2" name="{=Settlements.Settlement.name.town_BL2}Turenne" owner="Faction.bordeleaux_clan_1" posX="866.9789" posY="954.75" culture="Culture.vlandia" gate_posX="871.7209" gate_posY="958.6868" text="{=Settlements.Settlement.text.town_BL2}The peasant town of Turenne, though lowly, is nothing to scoff at. The people here live under the protection of the duke and while most make their living in the fields around the town, there are those peasants that have taken up a craft or trade near the town square. Turenne is a town dependent on the excesses of Bordeleaux, merchants needing a simple place to stop can often find cheaper rooms and supplies here.">
+  <Settlement id="town_BL2" name="{=Settlements.Settlement.name.town_BL2}Turenne" owner="Faction.bordeleaux_clan_1" posX="866.979" posY="954.75" culture="Culture.vlandia" gate_posX="871.7209" gate_posY="958.6868" text="{=Settlements.Settlement.text.town_BL2}The peasant town of Turenne, though lowly, is nothing to scoff at. The people here live under the protection of the duke and while most make their living in the fields around the town, there are those peasants that have taken up a craft or trade near the town square. Turenne is a town dependent on the excesses of Bordeleaux, merchants needing a simple place to stop can often find cheaper rooms and supplies here.">
     <Components>
       <Town id="town_comp_BL2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="3050">
         <Buildings>
@@ -8866,7 +8866,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_BL2_3" name="{=Settlements.Settlement.name.village_BL2_3}Royan" posX="888.955" posY="950.964" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BL2_3}Royan lays in a low and wide gulley, sheltered from the winds that constantly blow across the coastal plains of Bordeleaux. The depression also provides some sanctuary from norscan raiders, who often are unable to see it from the ocean.">
+  <Settlement id="village_BL2_3" name="{=Settlements.Settlement.name.village_BL2_3}Royan" posX="888.955" posY="950.9641" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BL2_3}Royan lays in a low and wide gulley, sheltered from the winds that constantly blow across the coastal plains of Bordeleaux. The depression also provides some sanctuary from norscan raiders, who often are unable to see it from the ocean.">
     <Components>
       <Village id="village_comp_BL2_3" village_type="VillageType.salt_mine" hearth="250" bound="Settlement.town_BL2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -8979,7 +8979,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_BL3" name="{=Settlements.Settlement.name.castle_BL3}Castle Châtellerault" owner="Faction.bordeleaux_clan_1" posX="950.7009" posY="959.831" culture="Culture.vlandia" gate_posX="948.2441" gate_posY="960.8041" text="{=Settlements.Settlement.text.castle_BL3}On the edge of the Forest of Châlons sits Castle Châtellerault. Châlons is a dangerous and twisted place; dark trees stand over deep ravines, boulders and chasms. One shouldn't be mistaken, it has its beauties; sweet and cool streams, waterfalls and calm pools dot the undergrowth. It is even said that the true sacred lake of the lady lies somewhere within this forest. With this land, comes the typical predations, greenskins, beastmen and far worse make their homes, and so Châtellerault stands its watch against incursion.">
+  <Settlement id="castle_BL3" name="{=Settlements.Settlement.name.castle_BL3}Castle Châtellerault" owner="Faction.bordeleaux_clan_1" posX="950.701" posY="959.831" culture="Culture.vlandia" gate_posX="948.2442" gate_posY="960.8041" text="{=Settlements.Settlement.text.castle_BL3}On the edge of the Forest of Châlons sits Castle Châtellerault. Châlons is a dangerous and twisted place; dark trees stand over deep ravines, boulders and chasms. One shouldn't be mistaken, it has its beauties; sweet and cool streams, waterfalls and calm pools dot the undergrowth. It is even said that the true sacred lake of the lady lies somewhere within this forest. With this land, comes the typical predations, greenskins, beastmen and far worse make their homes, and so Châtellerault stands its watch against incursion.">
     <Components>
       <Town id="castle_comp_BL3" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="600">
         <Buildings>
@@ -9003,7 +9003,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_BL3_1" name="{=Settlements.Settlement.name.castle_village_BL3_1}Monpazier" posX="967.2739" posY="966.974" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BL3_1}Delving into the forest of Châlons for timber, the woodsmen of Monpazier are some of the bravest peasants in all Bordelen. Their daily task brings them almost constantly into contact with beastmen and other foul monstrosities.">
+  <Settlement id="castle_village_BL3_1" name="{=Settlements.Settlement.name.castle_village_BL3_1}Monpazier" posX="967.274" posY="966.974" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BL3_1}Delving into the forest of Châlons for timber, the woodsmen of Monpazier are some of the bravest peasants in all Bordelen. Their daily task brings them almost constantly into contact with beastmen and other foul monstrosities.">
     <Components>
       <Village id="castle_village_comp_BL3_1" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_BL3" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9016,7 +9016,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_BL3_2" name="{=Settlements.Settlement.name.castle_village_BL3_2}Limeuil" posX="990.7729" posY="975.572" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BL3_2}The peasants of Limeuil venture into the outlying crags of Massif Orcal, looking for sites for clay pits. While they bring back a good amount of clay, they also tell tales of the things they encounter at the foot of the mountains. The local lord has on more than one occasion deemed fit to send men-at-arms into the foothills. What they fought there remains unknown to most.">
+  <Settlement id="castle_village_BL3_2" name="{=Settlements.Settlement.name.castle_village_BL3_2}Limeuil" posX="990.773" posY="975.572" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BL3_2}The peasants of Limeuil venture into the outlying crags of Massif Orcal, looking for sites for clay pits. While they bring back a good amount of clay, they also tell tales of the things they encounter at the foot of the mountains. The local lord has on more than one occasion deemed fit to send men-at-arms into the foothills. What they fought there remains unknown to most.">
     <Components>
       <Village id="castle_village_comp_BL3_2" village_type="VillageType.clay_mine" hearth="200" bound="Settlement.castle_BL3" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9079,7 +9079,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_BE1_2" name="{=Settlements.Settlement.name.village_BE1_2}Tournefeuille" posX="932.859" posY="842.695" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BE1_2}The village of Tournefeuille, the last settlement on the River Brienne before Castle Brionne. The villagers here take care of great herds of cattle, providing much of the meat needed by the dukedom.">
+  <Settlement id="village_BE1_2" name="{=Settlements.Settlement.name.village_BE1_2}Tournefeuille" posX="932.8589" posY="842.695" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BE1_2}The village of Tournefeuille, the last settlement on the River Brienne before Castle Brionne. The villagers here take care of great herds of cattle, providing much of the meat needed by the dukedom.">
     <Components>
       <Village id="village_comp_BE1_2" village_type="VillageType.cattle_farm" hearth="250" bound="Settlement.town_BE1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9105,7 +9105,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_BE2" name="{=Settlements.Settlement.name.town_BE2}Chateau Frontière" owner="Faction.brionne_clan_1" posX="943.677" posY="824.454" culture="Culture.vlandia" gate_posX="945.9337" gate_posY="825.634" text="{=Settlements.Settlement.text.town_BE2}A site of many sieges from Norsca in ages past, ever since Alaron the Intrepid aided in the defence against Bjorn Irongrim and his army of mercenaries, the frequency of raids on Brionne have died down significantly. Due to its strategic location, Chateau Frontière holds many relics from the crusades.">
+  <Settlement id="town_BE2" name="{=Settlements.Settlement.name.town_BE2}Chateau Frontière" owner="Faction.brionne_clan_1" posX="943.677" posY="824.454" culture="Culture.vlandia" gate_posX="945.9337" gate_posY="825.6341" text="{=Settlements.Settlement.text.town_BE2}A site of many sieges from Norsca in ages past, ever since Alaron the Intrepid aided in the defence against Bjorn Irongrim and his army of mercenaries, the frequency of raids on Brionne have died down significantly. Due to its strategic location, Chateau Frontière holds many relics from the crusades.">
     <Components>
       <Town id="town_comp_BE2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="2800">
         <Buildings>
@@ -9154,7 +9154,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_BE2_2" name="{=Settlements.Settlement.name.village_BE2_2}Gaillac" posX="946.957" posY="840.896" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BE2_2}Gaillac doesn’t get many visitors, being so out of the way, yet caravans often leave to deliver crops to Chateau Frontière. Gaillac is one of the biggest food producers of Brionne.Gaillac, a remote location that often goes unnoticed, being so far away from the main roads. The village is a bustling hub for caravans that transport crops to Chateau Frontière. Gaillac holds a critical role in Brionne’s food production.">
+  <Settlement id="village_BE2_2" name="{=Settlements.Settlement.name.village_BE2_2}Gaillac" posX="946.957" posY="840.8961" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BE2_2}Gaillac doesn’t get many visitors, being so out of the way, yet caravans often leave to deliver crops to Chateau Frontière. Gaillac is one of the biggest food producers of Brionne.Gaillac, a remote location that often goes unnoticed, being so far away from the main roads. The village is a bustling hub for caravans that transport crops to Chateau Frontière. Gaillac holds a critical role in Brionne’s food production.">
     <Components>
       <Village id="village_comp_BE2_2" village_type="VillageType.wheat_farm" hearth="250" bound="Settlement.town_BE2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9167,7 +9167,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_BE2_3" name="{=Settlements.Settlement.name.village_BE2_3}Vauvert" posX="990.2789" posY="827.391" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BE2_3}Rows of grapevines run along the village of Vauvert. With fresh water nearby the grapes are very juicy and rich in taste; while it can’t compete with the wine of Bordeleaux it still quenches the thirst of the local nobility.">
+  <Settlement id="village_BE2_3" name="{=Settlements.Settlement.name.village_BE2_3}Vauvert" posX="990.2791" posY="827.3911" culture="Culture.vlandia" text="{=Settlements.Settlement.text.village_BE2_3}Rows of grapevines run along the village of Vauvert. With fresh water nearby the grapes are very juicy and rich in taste; while it can’t compete with the wine of Bordeleaux it still quenches the thirst of the local nobility.">
     <Components>
       <Village id="village_comp_BE2_3" village_type="VillageType.vineyard" hearth="250" bound="Settlement.town_BE2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9180,7 +9180,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_BE1" name="{=Settlements.Settlement.name.castle_BL3}Castle Gransette" owner="Faction.brionne_clan_1" posX="957.473" posY="861.784" culture="Culture.vlandia" gate_posX="956.7041" gate_posY="860.4589" text="{=Settlements.Settlement.text.castle_BL3}Castle Gransette, the site of a great tragedy in ages past, a tragedy worthy of any song. The lady Isolde took the knight Sir Gaseric as her lover, but unfortunately her husband was not keen on becoming a superfluous husband. He locked Lady Isolde in her tower and challenged Sir Gaseric to a duel. He agreed, on the condition that it was held in the court so Lady Isolde could watch. The duel never happened, as the two knights were about to clash their steel a horde of zombies befell them. It is said that the zombies were defeated by a group of adventurers, but they never returned, and neither did any group that was sent to investigate. The local duke, the only living relative of Lord Gransette, has taken up residence after a substantial cleansing of the castle, despite this, the castle staff reports that the castle is still haunted, hearing footsteps and moans around corners. It was even reported by the groundskeeper, that on one fateful night, he saw the apparitions of Sir Gaseric and Lord Gransette duelling each other, still fighting for their long lost love.">
+  <Settlement id="castle_BE1" name="{=Settlements.Settlement.name.castle_BL3}Castle Gransette" owner="Faction.brionne_clan_1" posX="957.473" posY="861.784" culture="Culture.vlandia" gate_posX="956.7042" gate_posY="860.4589" text="{=Settlements.Settlement.text.castle_BL3}Castle Gransette, the site of a great tragedy in ages past, a tragedy worthy of any song. The lady Isolde took the knight Sir Gaseric as her lover, but unfortunately her husband was not keen on becoming a superfluous husband. He locked Lady Isolde in her tower and challenged Sir Gaseric to a duel. He agreed, on the condition that it was held in the court so Lady Isolde could watch. The duel never happened, as the two knights were about to clash their steel a horde of zombies befell them. It is said that the zombies were defeated by a group of adventurers, but they never returned, and neither did any group that was sent to investigate. The local duke, the only living relative of Lord Gransette, has taken up residence after a substantial cleansing of the castle, despite this, the castle staff reports that the castle is still haunted, hearing footsteps and moans around corners. It was even reported by the groundskeeper, that on one fateful night, he saw the apparitions of Sir Gaseric and Lord Gransette duelling each other, still fighting for their long lost love.">
     <Components>
       <Town id="castle_comp_BE1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="690">
         <Buildings>
@@ -9304,7 +9304,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_BE3_1" name="{=Settlements.Settlement.name.castle_village_BE3_1}Billère" posX="908.5759" posY="896.087" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BE3_1}The village of Billère is surrounded by fields and pastures, with castle Portet looming in the distance, a constant reminder of the feudal system that governs the life of the locals. The villagers are hardworking and resilient, eking out a living from the land and the trades they have honed over generations.">
+  <Settlement id="castle_village_BE3_1" name="{=Settlements.Settlement.name.castle_village_BE3_1}Billère" posX="908.576" posY="896.087" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_BE3_1}The village of Billère is surrounded by fields and pastures, with castle Portet looming in the distance, a constant reminder of the feudal system that governs the life of the locals. The villagers are hardworking and resilient, eking out a living from the land and the trades they have honed over generations.">
     <Components>
       <Village id="castle_village_comp_BE3_1" village_type="VillageType.wheat_farm" hearth="200" bound="Settlement.castle_BE3" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9331,7 +9331,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Aquitaine -->
-  <Settlement id="town_AQ1" name="{=Settlements.Settlement.name.town_AQ1}Castle Aquitaine" owner="Faction.aquitaine_clan_1" posX="990.5289" posY="884.731" culture="Culture.vlandia" gate_posX="993.7783" gate_posY="889.0854" text="{=Settlements.Settlement.text.town_AQ1}Located in the southwestern region of the dukedom lies its distinguished capital city of Aquitaine. The cityscape is dominated by the majestic ducal castle, which stands as a testament to the grandeur of the region. The castle is renowned for its remarkable Lace Tower, a towering spire crafted with an intricate design of numerous windows, giving it the appearance of delicate stone lace.">
+  <Settlement id="town_AQ1" name="{=Settlements.Settlement.name.town_AQ1}Castle Aquitaine" owner="Faction.aquitaine_clan_1" posX="990.529" posY="884.731" culture="Culture.vlandia" gate_posX="993.7783" gate_posY="889.0854" text="{=Settlements.Settlement.text.town_AQ1}Located in the southwestern region of the dukedom lies its distinguished capital city of Aquitaine. The cityscape is dominated by the majestic ducal castle, which stands as a testament to the grandeur of the region. The castle is renowned for its remarkable Lace Tower, a towering spire crafted with an intricate design of numerous windows, giving it the appearance of delicate stone lace.">
     <Components>
       <Town id="town_comp_AQ1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="2750">
         <Buildings>
@@ -9531,7 +9531,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_AQ2" name="{=Settlements.Settlement.name.castle_AQ2}Castle Monflanquin" owner="Faction.aquitaine_clan_1" posX="1014.628" posY="873.556" culture="Culture.vlandia" gate_posX="1014.208" gate_posY="874.1943" text="{=Settlements.Settlement.text.castle_AQ2}Rising majestically amidst the rugged landscapes of Aquitaine is Castle Monflanquin. Perched atop a hill, this stronghold epitomises strength and strategic advantage. Its stonework, weathered by the passage of time, exudes an aura of ancient resilience.">
+  <Settlement id="castle_AQ2" name="{=Settlements.Settlement.name.castle_AQ2}Castle Monflanquin" owner="Faction.aquitaine_clan_1" posX="1014.628" posY="873.556" culture="Culture.vlandia" gate_posX="1014.209" gate_posY="874.1943" text="{=Settlements.Settlement.text.castle_AQ2}Rising majestically amidst the rugged landscapes of Aquitaine is Castle Monflanquin. Perched atop a hill, this stronghold epitomises strength and strategic advantage. Its stonework, weathered by the passage of time, exudes an aura of ancient resilience.">
     <Components>
       <Town id="castle_comp_AQ2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="540">
         <Buildings>
@@ -9555,7 +9555,7 @@
       <Location id="prison" scene_name="vlandia_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_AQ2_1" name="{=Settlements.Settlement.name.castle_village_AQ2_1}Biarritz" posX="996.135" posY="857.921" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_AQ2_1}Biarritz is a town south of Aquitaine Castle, near the border with Brionne.">
+  <Settlement id="castle_village_AQ2_1" name="{=Settlements.Settlement.name.castle_village_AQ2_1}Biarritz" posX="996.1349" posY="857.921" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_AQ2_1}Biarritz is a town south of Aquitaine Castle, near the border with Brionne.">
     <Components>
       <Village id="castle_village_comp_AQ2_1" village_type="VillageType.cattle_farm" hearth="200" bound="Settlement.castle_AQ2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -9707,7 +9707,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_CC2" name="{=Settlements.Settlement.name.town_CC2}Turin" owner="Faction.carcassonne_clan_1" posX="1077.753" posY="766.645" culture="Culture.vlandia" gate_posX="1078.517" gate_posY="768.9257" text="{=Settlements.Settlement.text.town_CC2}Located in the Vaults , the City of Turin is the capital of the Barony of Savoie. The region is influenced heavily by nearby Tilea, despite this the city and people are steadfastly loyal to Bretonnia. Holding the famed relic, the “Shroud of Gilles le Breton” the City of Turin is a Pilgrimage site to all who follow the Lady of the Lake, and all who seek visions of the Lady.">
+  <Settlement id="town_CC2" name="{=Settlements.Settlement.name.town_CC2}Turin" owner="Faction.carcassonne_clan_1" posX="1077.753" posY="766.645" culture="Culture.vlandia" gate_posX="1078.517" gate_posY="768.9256" text="{=Settlements.Settlement.text.town_CC2}Located in the Vaults , the City of Turin is the capital of the Barony of Savoie. The region is influenced heavily by nearby Tilea, despite this the city and people are steadfastly loyal to Bretonnia. Holding the famed relic, the “Shroud of Gilles le Breton” the City of Turin is a Pilgrimage site to all who follow the Lady of the Lake, and all who seek visions of the Lady.">
     <Components>
       <Town id="town_comp_CC2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="2650">
         <Buildings>
@@ -9833,7 +9833,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_CC1_3" name="{=Settlements.Settlement.name.castle_village_CC1_3}Montesquieu" posX="949.234" posY="791.555" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_CC1_3}In the green pastures of western Carcassonne lies the village of Montesquieu. The lush fields of green attract many breeds of Bretonnian Horse, which has made the village quite wealthy compared to most Bretonnian villages.">
+  <Settlement id="castle_village_CC1_3" name="{=Settlements.Settlement.name.castle_village_CC1_3}Montesquieu" posX="949.2339" posY="791.555" culture="Culture.vlandia" text="{=Settlements.Settlement.text.castle_village_CC1_3}In the green pastures of western Carcassonne lies the village of Montesquieu. The lush fields of green attract many breeds of Bretonnian Horse, which has made the village quite wealthy compared to most Bretonnian villages.">
     <Components>
       <Village id="castle_village_comp_CC1_3" village_type="VillageType.vlandian_horse_ranch" hearth="200" bound="Settlement.castle_CC1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -10123,7 +10123,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_QU1" name="{=Settlements.Settlement.name.castle_QU1}Castle Beaumarchais" owner="Faction.quenelles_clan_1" posX="1139.147" posY="898.096" culture="Culture.vlandia" gate_posX="1141.179" gate_posY="896.7446" text="{=Settlements.Settlement.text.castle_QU1}Castle Beaumarchais sits strategically between three important areas; Massif Orcal, the border with Parravon and the Loren forest. While Quenellian relations with the fey are… amicable, The Castle was built far enough from the border of the woods to prevent the wood elves interference with its walls such as at Castle Quenelles.">
+  <Settlement id="castle_QU1" name="{=Settlements.Settlement.name.castle_QU1}Castle Beaumarchais" owner="Faction.quenelles_clan_1" posX="1139.147" posY="898.0959" culture="Culture.vlandia" gate_posX="1141.179" gate_posY="896.7445" text="{=Settlements.Settlement.text.castle_QU1}Castle Beaumarchais sits strategically between three important areas; Massif Orcal, the border with Parravon and the Loren forest. While Quenellian relations with the fey are… amicable, The Castle was built far enough from the border of the woods to prevent the wood elves interference with its walls such as at Castle Quenelles.">
     <Components>
       <Town id="castle_comp_QU1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="bretonnia_city_background" gate_rotation="0.908" prosperity="800">
         <Buildings>
@@ -10349,7 +10349,7 @@
       <Area type="Waterfront" name="{=Rr1cy5Sk}Waterfront" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_MS1_1" name="{=Settlements.Settlement.name.village_MS1_1}Le Marais Mort" posX="900.2629" posY="1036.207" culture="Culture.mousillon" text="{=Settlements.Settlement.text.village_MS1_1}Located just north of Mousillon, Les Marais Mort is hidden just beyond a vast number of hills, called Les Collines de Charnel. The village is barebones and infested with peasants afflicted by various mutations, many believe the origin to be long lost diseases emanating from Le Collines de Charnel.">
+  <Settlement id="village_MS1_1" name="{=Settlements.Settlement.name.village_MS1_1}Le Marais Mort" posX="900.263" posY="1036.207" culture="Culture.mousillon" text="{=Settlements.Settlement.text.village_MS1_1}Located just north of Mousillon, Les Marais Mort is hidden just beyond a vast number of hills, called Les Collines de Charnel. The village is barebones and infested with peasants afflicted by various mutations, many believe the origin to be long lost diseases emanating from Le Collines de Charnel.">
     <Components>
       <Village id="village_comp_MS1_1" village_type="VillageType.clay_mine" hearth="250" bound="Settlement.town_MS1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -10375,7 +10375,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_MS1_3" name="{=Settlements.Settlement.name.village_MS1_3}La Grange" posX="901.3569" posY="1055.982" culture="Culture.mousillon" text="{=Settlements.Settlement.text.village_MS1_3}La Grange, nicknamed “The Barn”, houses many steeds who would dare to graze into the foetid swamps of Mousillon. Although a breeding ground for livestock, it is also popular for mutants and humans that need safe dwelling from the foul creatures of the night.">
+  <Settlement id="village_MS1_3" name="{=Settlements.Settlement.name.village_MS1_3}La Grange" posX="901.3571" posY="1055.982" culture="Culture.mousillon" text="{=Settlements.Settlement.text.village_MS1_3}La Grange, nicknamed “The Barn”, houses many steeds who would dare to graze into the foetid swamps of Mousillon. Although a breeding ground for livestock, it is also popular for mutants and humans that need safe dwelling from the foul creatures of the night.">
     <Components>
       <Village id="village_comp_MS1_3" village_type="VillageType.swine_farm" hearth="250" bound="Settlement.town_MS1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -10412,7 +10412,7 @@
       <Location id="prison" scene_name="vlandia_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_MS1_1" name="{=Settlements.Settlement.name.castle_village_MS1_1}Le Rosier Noir" posX="916.1219" posY="1067.388" culture="Culture.mousillon" text="{=Settlements.Settlement.text.castle_village_MS1_1}Not so much a village but more of a Tavern surrounded by makeshift homes, Le Rosier Noir is a small gathering hub for many unwanted vagrants and shifty wanderers. Indeed it is remarkable the small village houses mostly humans and not any mutants. The few houses surrounding the village are home to the manystaff at Le Rosier Noir.">
+  <Settlement id="castle_village_MS1_1" name="{=Settlements.Settlement.name.castle_village_MS1_1}Le Rosier Noir" posX="916.122" posY="1067.388" culture="Culture.mousillon" text="{=Settlements.Settlement.text.castle_village_MS1_1}Not so much a village but more of a Tavern surrounded by makeshift homes, Le Rosier Noir is a small gathering hub for many unwanted vagrants and shifty wanderers. Indeed it is remarkable the small village houses mostly humans and not any mutants. The few houses surrounding the village are home to the manystaff at Le Rosier Noir.">
     <Components>
       <Village id="castle_village_comp_MS1_1" village_type="VillageType.cattle_farm" hearth="200" bound="Settlement.castle_MS1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="bretonnia_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -10602,7 +10602,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_AL2" name="{=Settlements.Settlement.name.town_AL2}Crag Halls of Findol" owner="Faction.athel_loren_clan_12" posX="1262.822" posY="854.329" culture="Culture.battania" gate_posX="1265.753" gate_posY="850.9518" text="{=Settlements.Settlement.text.town_AL2}Wydrioth, the Pine Crags, is a High Realm of Athel Loren, ruled by the Glade Lord Findol and Lady Evelyne. It is an embattled region, ever beset by the Dwarfs and Greenskins of the Grey Mountains. the Pine Crags are in fact a sprawling fortress. Here, the Elves have shaped citadels and strongholds from skycrown oaks, and endless leagues of gnarled and tangled walls from rockbriar. A maze of walkways and root-braced tunnels bind the various outposts together into a single living defence-work capable of repelling a full-blown Attack.">
+  <Settlement id="town_AL2" name="{=Settlements.Settlement.name.town_AL2}Crag Halls of Findol" owner="Faction.athel_loren_clan_12" posX="1262.822" posY="854.329" culture="Culture.battania" gate_posX="1265.753" gate_posY="850.9517" text="{=Settlements.Settlement.text.town_AL2}Wydrioth, the Pine Crags, is a High Realm of Athel Loren, ruled by the Glade Lord Findol and Lady Evelyne. It is an embattled region, ever beset by the Dwarfs and Greenskins of the Grey Mountains. the Pine Crags are in fact a sprawling fortress. Here, the Elves have shaped citadels and strongholds from skycrown oaks, and endless leagues of gnarled and tangled walls from rockbriar. A maze of walkways and root-braced tunnels bind the various outposts together into a single living defence-work capable of repelling a full-blown Attack.">
     <Components>
       <Town id="town_comp_AL2" is_castle="false" background_crop_position="0.0" background_mesh="we_halls" wait_mesh="we_halls" gate_rotation="0.908" prosperity="3650">
         <Buildings>
@@ -10828,7 +10828,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_AL5" name="{=Settlements.Settlement.name.town_AL5}Feast Halls of the Wardance" owner="Faction.athel_loren_clan_8" posX="1208.055" posY="883.018" culture="Culture.battania" gate_posX="1208.68" gate_posY="883.2648" text="{=Settlements.Settlement.text.town_AL5}Fyr Darric, the Trickster's Wood, is a High Realm of Athel Loren, ruled by Lady Heggria of the Masque. Fyr Darric is the Elven god Loec the Trickster's holy ground within Athel Loren, the site of many shrines to his anarchic glory. Here too can be found the Feast Halls of the Wardance, the closest thing that the nomadic Wardancers of Athel Loren have to a home. As a result, the glades of Fyr Darric always resound to the sound of laughter.">
+  <Settlement id="town_AL5" name="{=Settlements.Settlement.name.town_AL5}Feast Halls of the Wardance" owner="Faction.athel_loren_clan_8" posX="1208.055" posY="883.018" culture="Culture.battania" gate_posX="1208.679" gate_posY="883.2648" text="{=Settlements.Settlement.text.town_AL5}Fyr Darric, the Trickster's Wood, is a High Realm of Athel Loren, ruled by Lady Heggria of the Masque. Fyr Darric is the Elven god Loec the Trickster's holy ground within Athel Loren, the site of many shrines to his anarchic glory. Here too can be found the Feast Halls of the Wardance, the closest thing that the nomadic Wardancers of Athel Loren have to a home. As a result, the glades of Fyr Darric always resound to the sound of laughter.">
     <Components>
       <Town id="town_comp_AL5" is_castle="false" background_crop_position="0.0" background_mesh="we_halls" wait_mesh="we_halls" gate_rotation="0.908" prosperity="3100">
         <Buildings>
@@ -10940,7 +10940,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_AL1" name="{=Settlements.Settlement.name.castle_AL1}Vaul’s Anvil" owner="Faction.athel_loren_clan_11" posX="1190.645" posY="816.5811" culture="Culture.battania" gate_posX="1191.301" gate_posY="816.7258" text="{=Settlements.Settlement.text.castle_AL1}Torgovann, also known as the Forge of Starlight is a realm in the Forest of Loren ruled by Lord Daith. Torgovann is the only area within Athel Loren where fire is a sacred symbol. Both a temple and a forge, Vaul's Anvil is used every night to forge weapons. The local Forest Spirits are drawn to the raging fire, but keep their distance, for they know it to be extremely dangerous.">
+  <Settlement id="castle_AL1" name="{=Settlements.Settlement.name.castle_AL1}Vaul’s Anvil" owner="Faction.athel_loren_clan_11" posX="1190.645" posY="816.581" culture="Culture.battania" gate_posX="1191.301" gate_posY="816.7258" text="{=Settlements.Settlement.text.castle_AL1}Torgovann, also known as the Forge of Starlight is a realm in the Forest of Loren ruled by Lord Daith. Torgovann is the only area within Athel Loren where fire is a sacred symbol. Both a temple and a forge, Vaul's Anvil is used every night to forge weapons. The local Forest Spirits are drawn to the raging fire, but keep their distance, for they know it to be extremely dangerous.">
     <Components>
       <Town id="castle_comp_AL1" is_castle="true" background_crop_position="0.0" background_mesh="we_halls" wait_mesh="we_halls" gate_rotation="0.908" prosperity="850">
         <Buildings>
@@ -10964,7 +10964,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_AL1_1" name="{=Settlements.Settlement.name.castle_village_AL1_1}Tal Dovar" posX="1210.524" posY="817.7141" culture="Culture.battania" text="{=Settlements.Settlement.text.castle_village_AL1_1}The hall of Dovar is one of the biggest supplier of crude iron for lord Daith. Day and night Vaul's Anvil forges weapon. The never ending forge needs a never ending supply, for centuries the hall of Dovar has has given a answer to this call.">
+  <Settlement id="castle_village_AL1_1" name="{=Settlements.Settlement.name.castle_village_AL1_1}Tal Dovar" posX="1210.524" posY="817.714" culture="Culture.battania" text="{=Settlements.Settlement.text.castle_village_AL1_1}The hall of Dovar is one of the biggest supplier of crude iron for lord Daith. Day and night Vaul's Anvil forges weapon. The never ending forge needs a never ending supply, for centuries the hall of Dovar has has given a answer to this call.">
     <Components>
       <Village id="castle_village_comp_AL1_1" village_type="VillageType.iron_mine" hearth="200" bound="Settlement.castle_AL1" background_crop_position="0.0" background_mesh="we_village" wait_mesh="we_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11064,7 +11064,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_AL4" name="{=Settlements.Settlement.name.castle_AL4}Tal Esth" owner="Faction.athel_loren_clan_5" posX="1278.498" posY="905.248" culture="Culture.battania" gate_posX="1277.859" gate_posY="905.4531" text="{=Settlements.Settlement.text.castle_AL4}Arranoc, also known as The Summerstrand is one of the twelve realms of Athel Loren. It is always summer in Arranoc, and in some parts night rarely falls. This causes the Forest Spirits in the Summerstrand to be especially strong. Arranoc is ruled by Amadri Ironbark, a former Wood Elf noble who later became a Tree Kin. Arranoc is under constant threat, because on its borders are the Vaults of Winter.">
+  <Settlement id="castle_AL4" name="{=Settlements.Settlement.name.castle_AL4}Tal Esth" owner="Faction.athel_loren_clan_5" posX="1278.498" posY="905.248" culture="Culture.battania" gate_posX="1277.859" gate_posY="905.453" text="{=Settlements.Settlement.text.castle_AL4}Arranoc, also known as The Summerstrand is one of the twelve realms of Athel Loren. It is always summer in Arranoc, and in some parts night rarely falls. This causes the Forest Spirits in the Summerstrand to be especially strong. Arranoc is ruled by Amadri Ironbark, a former Wood Elf noble who later became a Tree Kin. Arranoc is under constant threat, because on its borders are the Vaults of Winter.">
     <Components>
       <Town id="castle_comp_AL4" is_castle="true" background_crop_position="0.0" background_mesh="we_halls" wait_mesh="we_halls" gate_rotation="0.908" prosperity="880">
         <Buildings>
@@ -11175,7 +11175,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_AL6_1" name="{=Settlements.Settlement.name.castle_village_AL6_1}Tyr Edrell" posX="1274.927" posY="750.763" culture="Culture.battania" text="{=Settlements.Settlement.text.castle_village_AL4_1}Tyr Edrell serves as a lookout for escaped spirits and keeping a watch on Athel Lorens southern border. The Wildwood server as a prison and the Halls of Tyr Edrell will do everything to keep those spirits sealed.">
+  <Settlement id="castle_village_AL6_1" name="{=Settlements.Settlement.name.castle_village_AL6_1}Tyr Edrell" posX="1274.927" posY="750.7629" culture="Culture.battania" text="{=Settlements.Settlement.text.castle_village_AL4_1}Tyr Edrell serves as a lookout for escaped spirits and keeping a watch on Athel Lorens southern border. The Wildwood server as a prison and the Halls of Tyr Edrell will do everything to keep those spirits sealed.">
     <Components>
       <Village id="castle_village_comp_AL6_1" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_AL6" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="we_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11289,7 +11289,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_AZ1_2" name="{=Settlements.Settlement.name.castle_village_AZ1_2}Khaz Grungangaz" posX="1257.022" posY="980.1121" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_AZ1_2}Khaz Grungangaz serves as Karak Azgaraz’ chief iron mine. As such, it is the most populous of the outposts, serving as an encampment, mine, and a defensive position should any enemies try to disrupt their supply chains.">
+  <Settlement id="castle_village_AZ1_2" name="{=Settlements.Settlement.name.castle_village_AZ1_2}Khaz Grungangaz" posX="1257.022" posY="980.112" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_AZ1_2}Khaz Grungangaz serves as Karak Azgaraz’ chief iron mine. As such, it is the most populous of the outposts, serving as an encampment, mine, and a defensive position should any enemies try to disrupt their supply chains.">
     <Components>
       <Village id="castle_village_comp_AZ1_2" village_type="VillageType.iron_mine" hearth="200" bound="Settlement.castle_AZ1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11302,7 +11302,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_AZ2" name="{=Settlements.Settlement.name.castle_AZ2}Rikkaz Ungor" owner="Faction.karak_azgaraz_clan_1" posX="1273.403" posY="963.376" culture="Culture.sturgia" gate_posX="1274.119" gate_posY="962.2516" text="{=Settlements.Settlement.text.castle_AZ2}Deep in the depths of the halls of the castle can be heard the clanging and clashing of echoing metal from the fort's blacksmiths, maintaining their gear and the fortress itself. The sound warns many greenskins, goblins, and other vile creatures that they are not alone. Many dwarf travelers coming along the deep paths have given it the name Rikkaz Ungor, or 'The Cavern of Hammers' and the name has slowly gained traction within the garrison, taking in the name with pride.">
+  <Settlement id="castle_AZ2" name="{=Settlements.Settlement.name.castle_AZ2}Rikkaz Ungor" owner="Faction.karak_azgaraz_clan_1" posX="1273.403" posY="963.376" culture="Culture.sturgia" gate_posX="1274.119" gate_posY="962.2515" text="{=Settlements.Settlement.text.castle_AZ2}Deep in the depths of the halls of the castle can be heard the clanging and clashing of echoing metal from the fort's blacksmiths, maintaining their gear and the fortress itself. The sound warns many greenskins, goblins, and other vile creatures that they are not alone. Many dwarf travelers coming along the deep paths have given it the name Rikkaz Ungor, or 'The Cavern of Hammers' and the name has slowly gained traction within the garrison, taking in the name with pride.">
     <Components>
       <Town id="castle_comp_AZ2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="920">
         <Buildings>
@@ -11478,7 +11478,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_NO2" name="{=Settlements.Settlement.name.castle_NO2}Khazid Grimaz" owner="Faction.karak_norn_clan_1" posX="1306.394" posY="817.976" culture="Culture.sturgia" gate_posX="1307.137" gate_posY="816.8691" text="{=Settlements.Settlement.text.castle_NO2}A weapon forge fortification, most of Karak Norn weapons are made here.">
+  <Settlement id="castle_NO2" name="{=Settlements.Settlement.name.castle_NO2}Khazid Grimaz" owner="Faction.karak_norn_clan_1" posX="1306.394" posY="817.976" culture="Culture.sturgia" gate_posX="1307.137" gate_posY="816.869" text="{=Settlements.Settlement.text.castle_NO2}A weapon forge fortification, most of Karak Norn weapons are made here.">
     <Components>
       <Town id="castle_comp_NO2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="780">
         <Buildings>
@@ -11615,7 +11615,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_ZI1_2" name="{=Settlements.Settlement.name.castle_village_ZI1_2}Zifburg" posX="1309.914" posY="756.4091" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_ZI1_2}A human-Dwarf mixed settlement where most trade between Wissenland and Karak Ziflin happens. Iron from the mines is sold to the humans who trade grain and meat in return.">
+  <Settlement id="castle_village_ZI1_2" name="{=Settlements.Settlement.name.castle_village_ZI1_2}Zifburg" posX="1309.914" posY="756.409" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_ZI1_2}A human-Dwarf mixed settlement where most trade between Wissenland and Karak Ziflin happens. Iron from the mines is sold to the humans who trade grain and meat in return.">
     <Components>
       <Village id="castle_village_comp_ZI1_2" village_type="VillageType.iron_mine" hearth="200" bound="Settlement.castle_ZI1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11628,7 +11628,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_ZI2" name="{=Settlements.Settlement.name.castle_ZI2}Khazad Elgazund" owner="Faction.karak_ziflin_clan_1" posX="1298.897" posY="749.535" culture="Culture.sturgia" gate_posX="1299.828" gate_posY="748.5808" text="{=Settlements.Settlement.text.castle_ZI2}A fortress overseeing the Montdidier Pass, safeguarding the realm from threats of Athel Loren and the south.">
+  <Settlement id="castle_ZI2" name="{=Settlements.Settlement.name.castle_ZI2}Khazad Elgazund" owner="Faction.karak_ziflin_clan_1" posX="1298.897" posY="749.535" culture="Culture.sturgia" gate_posX="1299.828" gate_posY="748.5807" text="{=Settlements.Settlement.text.castle_ZI2}A fortress overseeing the Montdidier Pass, safeguarding the realm from threats of Athel Loren and the south.">
     <Components>
       <Town id="castle_comp_ZI2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="900">
         <Buildings>
@@ -11666,7 +11666,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Karak Izor-->
-  <Settlement id="town_KI1" name="{=Settlements.Settlement.name.town_KI1}Karak Izor" owner="Faction.karak_izor_clan_1" posX="1226.623" posY="693.8781" culture="Culture.sturgia" gate_posX="1224.522" gate_posY="693.785" text="{=Settlements.Settlement.text.town_KI1}Karak Izor or the Copper Mountain is a powerful Dwarf hold that lies beneath The Vaults. Situated deep beneath The Vaults mountain range, Karak Izor was the first and remains the largest hold outside the Worlds Edge Mountains, its population swelled by refugees from the fallen holds in the Dragonback Mountains. Many Dwarfs in the Vaults and even beyond, look to the king and queen of the Karak for guidance and protection. An extensive building programme has begun on a new Underway to link the various holds of the Vaults and provide safe trade between them.The settlement has seen little conflict as it is remote but still maintains extensive and powerful defences as well as artillery and gyrocopter squadrons. Some small human settlements such as Hochstadt farm sheltered valleys, watched over by the Dwarfs.">
+  <Settlement id="town_KI1" name="{=Settlements.Settlement.name.town_KI1}Karak Izor" owner="Faction.karak_izor_clan_1" posX="1226.623" posY="693.878" culture="Culture.sturgia" gate_posX="1224.522" gate_posY="693.7849" text="{=Settlements.Settlement.text.town_KI1}Karak Izor or the Copper Mountain is a powerful Dwarf hold that lies beneath The Vaults. Situated deep beneath The Vaults mountain range, Karak Izor was the first and remains the largest hold outside the Worlds Edge Mountains, its population swelled by refugees from the fallen holds in the Dragonback Mountains. Many Dwarfs in the Vaults and even beyond, look to the king and queen of the Karak for guidance and protection. An extensive building programme has begun on a new Underway to link the various holds of the Vaults and provide safe trade between them.The settlement has seen little conflict as it is remote but still maintains extensive and powerful defences as well as artillery and gyrocopter squadrons. Some small human settlements such as Hochstadt farm sheltered valleys, watched over by the Dwarfs.">
     <Components>
       <Town id="town_comp_KI1" is_castle="false" background_crop_position="0.0" background_mesh="karak" wait_mesh="karak" gate_rotation="0.908" prosperity="4500">
         <Buildings>
@@ -11728,7 +11728,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_KI1" name="{=Settlements.Settlement.name.castle_KI1}Khazid Algilkarag" owner="Faction.karak_izor_clan_1" posX="1224.113" posY="719.993" culture="Culture.sturgia" gate_posX="1224.694" gate_posY="721.193" text="{=Settlements.Settlement.text.castle_KI1}A fortified settlement offering great protection into the realm of Karak Izor.">
+  <Settlement id="castle_KI1" name="{=Settlements.Settlement.name.castle_KI1}Khazid Algilkarag" owner="Faction.karak_izor_clan_1" posX="1224.113" posY="719.993" culture="Culture.sturgia" gate_posX="1224.694" gate_posY="721.1929" text="{=Settlements.Settlement.text.castle_KI1}A fortified settlement offering great protection into the realm of Karak Izor.">
     <Components>
       <Town id="castle_comp_KI1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="990">
         <Buildings>
@@ -11816,7 +11816,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Karak Eksfilaz-->
-  <Settlement id="town_EZ1" name="{=Settlements.Settlement.name.town_EZ1}Karak Eksfilaz" owner="Faction.karak_eksfilaz_clan_1" posX="1152.932" posY="707.08" culture="Culture.sturgia" gate_posX="1154.938" gate_posY="706.4457" text="{=Settlements.Settlement.text.town_EZ1}Karak Ekzfilaz is a Dwarfen Karak built in the caves of the mountains of Irrana, on the border between the Bretonnian duchy of Carcassonne and the lands of Tilea. It is a rather small kingdom, in which barely five thousand Dwarfs make their home.">
+  <Settlement id="town_EZ1" name="{=Settlements.Settlement.name.town_EZ1}Karak Eksfilaz" owner="Faction.karak_eksfilaz_clan_1" posX="1152.932" posY="707.08" culture="Culture.sturgia" gate_posX="1154.938" gate_posY="706.4456" text="{=Settlements.Settlement.text.town_EZ1}Karak Ekzfilaz is a Dwarfen Karak built in the caves of the mountains of Irrana, on the border between the Bretonnian duchy of Carcassonne and the lands of Tilea. It is a rather small kingdom, in which barely five thousand Dwarfs make their home.">
     <Components>
       <Town id="town_comp_EZ1" is_castle="false" background_crop_position="0.0" background_mesh="karak" wait_mesh="karak" gate_rotation="0.908" prosperity="3400">
         <Buildings>
@@ -11902,7 +11902,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_EZ1_1" name="{=Settlements.Settlement.name.castle_village_EZ1_1}Grung Mizpal" posX="1186.377" posY="716.1331" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_EZ1_1}Grung Mizpal is a small Dwarfen village in the valley that runs north-south through the Irrana Mountains. A handful of Dwarfs are busy here collecting supplies for the Dwarfen fortresses higher up in the mountains.">
+  <Settlement id="castle_village_EZ1_1" name="{=Settlements.Settlement.name.castle_village_EZ1_1}Grung Mizpal" posX="1186.377" posY="716.133" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_EZ1_1}Grung Mizpal is a small Dwarfen village in the valley that runs north-south through the Irrana Mountains. A handful of Dwarfs are busy here collecting supplies for the Dwarfen fortresses higher up in the mountains.">
     <Components>
       <Village id="castle_village_comp_EZ1_1" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_EZ1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11952,7 +11952,7 @@
       <Area type="Waterfront" name="{=Rr1cy5Sk}Waterfront" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_KF1_1" name="{=Settlements.Settlement.name.village_KF1_1}Grung Wyruvalk" posX="1209.671" posY="696.6851" culture="Culture.sturgia" text="{=Settlements.Settlement.text.village_KF1_1}A silver mine that is rich in veins. All Dwarfs in the small kingdom of Karak Kaferkammaz work here, often getting crude iron as a by-product.">
+  <Settlement id="village_KF1_1" name="{=Settlements.Settlement.name.village_KF1_1}Grung Wyruvalk" posX="1209.671" posY="696.685" culture="Culture.sturgia" text="{=Settlements.Settlement.text.village_KF1_1}A silver mine that is rich in veins. All Dwarfs in the small kingdom of Karak Kaferkammaz work here, often getting crude iron as a by-product.">
     <Components>
       <Village id="village_comp_KF1_1" village_type="VillageType.silver_mine" hearth="250" bound="Settlement.town_KF1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11965,7 +11965,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_KF1_2" name="{=Settlements.Settlement.name.village_KF1_2}Mont Pace" posX="1198.087" posY="683.5601" culture="Culture.sturgia" text="{=Settlements.Settlement.text.village_KF1_2}A small human town located near the Montdidier Pass and dedicated to agriculture.">
+  <Settlement id="village_KF1_2" name="{=Settlements.Settlement.name.village_KF1_2}Mont Pace" posX="1198.087" posY="683.56" culture="Culture.sturgia" text="{=Settlements.Settlement.text.village_KF1_2}A small human town located near the Montdidier Pass and dedicated to agriculture.">
     <Components>
       <Village id="village_comp_KF1_2" village_type="VillageType.lumberjack" hearth="250" bound="Settlement.town_KF1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -11979,7 +11979,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Karak Hirn-->
-  <Settlement id="town_KH1" name="{=Settlements.Settlement.name.town_KH1}Karak Hirn" owner="Faction.karak_hirn_clan_1" posX="1401.346" posY="744.402" culture="Culture.sturgia" gate_posX="1400.473" gate_posY="746.3158" text="{=Settlements.Settlement.text.town_KH1}Karak Hirn, known as the ‘Hornhold’ in Khazalid, is the biggest and most important Dwarf hold in the Black Mountains between the northern Border Princes and the southern borders of the Empire. The hold is currently ruled by King Alrik Ranulfsson of Clan Drazhkarak and his wife, Queen Winnifer Falxenheir. Karak Hirn is called the ‘Hornhold,’ because of the huge mountain top cavern that when wind blows through, creates a natural effect that projects a terrifying blast of sound through the mountains. The Dwarfs have exploited this natural phenomenon by constructing additional sounding chambers, and massive doors that they can open and close to change the pitch and duration of the sound. The mountain's horn is used to signal to both smaller kingdoms and outlying cities, summon warriors and frighten away simple monstrous creatures such as Trolls. The 'Horn of Hirn' can be sounded even on windless days by lighting a huge fire in a particular chamber, which serves to draw air through the hold.">
+  <Settlement id="town_KH1" name="{=Settlements.Settlement.name.town_KH1}Karak Hirn" owner="Faction.karak_hirn_clan_1" posX="1401.346" posY="744.402" culture="Culture.sturgia" gate_posX="1400.473" gate_posY="746.3157" text="{=Settlements.Settlement.text.town_KH1}Karak Hirn, known as the ‘Hornhold’ in Khazalid, is the biggest and most important Dwarf hold in the Black Mountains between the northern Border Princes and the southern borders of the Empire. The hold is currently ruled by King Alrik Ranulfsson of Clan Drazhkarak and his wife, Queen Winnifer Falxenheir. Karak Hirn is called the ‘Hornhold,’ because of the huge mountain top cavern that when wind blows through, creates a natural effect that projects a terrifying blast of sound through the mountains. The Dwarfs have exploited this natural phenomenon by constructing additional sounding chambers, and massive doors that they can open and close to change the pitch and duration of the sound. The mountain's horn is used to signal to both smaller kingdoms and outlying cities, summon warriors and frighten away simple monstrous creatures such as Trolls. The 'Horn of Hirn' can be sounded even on windless days by lighting a huge fire in a particular chamber, which serves to draw air through the hold.">
     <Components>
       <Town id="town_comp_KH1" is_castle="false" background_crop_position="0.0" background_mesh="karak" wait_mesh="karak" gate_rotation="0.908" prosperity="5000">
         <Buildings>
@@ -12041,7 +12041,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_KH1" name="{=Settlements.Settlement.name.castle_KH1}Gung Rakadan" owner="Faction.karak_hirn_clan_1" posX="1384.216" posY="750.491" culture="Culture.sturgia" gate_posX="1383.713" gate_posY="751.7257" text="{=Settlements.Settlement.text.castle_KH1}A major mining fort, fortified to protect the treasures of this abundant region.">
+  <Settlement id="castle_KH1" name="{=Settlements.Settlement.name.castle_KH1}Gung Rakadan" owner="Faction.karak_hirn_clan_1" posX="1384.216" posY="750.491" culture="Culture.sturgia" gate_posX="1383.713" gate_posY="751.7256" text="{=Settlements.Settlement.text.castle_KH1}A major mining fort, fortified to protect the treasures of this abundant region.">
     <Components>
       <Town id="castle_comp_KH1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="1000">
         <Buildings>
@@ -12078,7 +12078,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_KH2" name="{=Settlements.Settlement.name.castle_KH2}Khazid Grentaz" owner="Faction.karak_hirn_clan_1" posX="1381.606" posY="721.48" culture="Culture.sturgia" gate_posX="1382.872" gate_posY="721.8983" text="{=Settlements.Settlement.text.castle_KH2}A big settlement with a love for music. The settlement hosts a lot of instrumental workshops. It is home to many Dwarfen folklore singers and musicians.">
+  <Settlement id="castle_KH2" name="{=Settlements.Settlement.name.castle_KH2}Khazid Grentaz" owner="Faction.karak_hirn_clan_1" posX="1381.606" posY="721.48" culture="Culture.sturgia" gate_posX="1382.872" gate_posY="721.8984" text="{=Settlements.Settlement.text.castle_KH2}A big settlement with a love for music. The settlement hosts a lot of instrumental workshops. It is home to many Dwarfen folklore singers and musicians.">
     <Components>
       <Town id="castle_comp_KH2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="950">
         <Buildings>
@@ -12215,7 +12215,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_KG2" name="{=Settlements.Settlement.name.castle_KG2}Kazad Kol" owner="Faction.karak_gantuk_clan_1" posX="1464.98" posY="796.4141" culture="Culture.sturgia" gate_posX="1463.964" gate_posY="797.2771" text="{=Settlements.Settlement.text.castle_KG3}Kazad Kol is a Dwarf fortress as dark in color as the mountain it stands on.">
+  <Settlement id="castle_KG2" name="{=Settlements.Settlement.name.castle_KG2}Kazad Kol" owner="Faction.karak_gantuk_clan_1" posX="1464.98" posY="796.414" culture="Culture.sturgia" gate_posX="1463.964" gate_posY="797.277" text="{=Settlements.Settlement.text.castle_KG3}Kazad Kol is a Dwarf fortress as dark in color as the mountain it stands on.">
     <Components>
       <Town id="castle_comp_KG2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="860">
         <Buildings>
@@ -12315,7 +12315,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_AN1_2" name="{=Settlements.Settlement.name.village_AN1_2}Upper Reik Dam" posX="1489.23" posY="806.5911" culture="Culture.sturgia" text="{=Settlements.Settlement.text.village_AN1_2}Recently, the county of Averland and the Dwarf kingdom of Karak Angazhar have agreed to build a series of dams along the Upper Reik to control the river's flooding and provide a reliable water supply. This has not been without controversy, as Wissenland tried to prevent this alliance, as it could affect its own water supplies. The engineers of Averland also protested, claiming the work should be theirs, and should be done by human hands. Despite the protests, construction of the first dam built by Dawi hands has already begun.">
+  <Settlement id="village_AN1_2" name="{=Settlements.Settlement.name.village_AN1_2}Upper Reik Dam" posX="1489.23" posY="806.591" culture="Culture.sturgia" text="{=Settlements.Settlement.text.village_AN1_2}Recently, the county of Averland and the Dwarf kingdom of Karak Angazhar have agreed to build a series of dams along the Upper Reik to control the river's flooding and provide a reliable water supply. This has not been without controversy, as Wissenland tried to prevent this alliance, as it could affect its own water supplies. The engineers of Averland also protested, claiming the work should be theirs, and should be done by human hands. Despite the protests, construction of the first dam built by Dawi hands has already begun.">
     <Components>
       <Village id="village_comp_AN1_2" village_type="VillageType.fisherman" hearth="250" bound="Settlement.town_AN1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -12365,7 +12365,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_AN1_2" name="{=Settlements.Settlement.name.castle_village_AN1_2}Black Fire Rest" posX="1508.004" posY="823.4871" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_AN1_2}Black Fire rest: A small Dwarfen outpost relatively hidden among the trees next to Black Fire Pass. The lumber from these trees is used by the Dawi to shore up tunnels as they dig, or produce handles for their picks, axes, hammers and torches. Caravans crossing the pass often rest here as well, as it affords them relative protection.">
+  <Settlement id="castle_village_AN1_2" name="{=Settlements.Settlement.name.castle_village_AN1_2}Black Fire Rest" posX="1508.004" posY="823.487" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_AN1_2}Black Fire rest: A small Dwarfen outpost relatively hidden among the trees next to Black Fire Pass. The lumber from these trees is used by the Dawi to shore up tunnels as they dig, or produce handles for their picks, axes, hammers and torches. Caravans crossing the pass often rest here as well, as it affords them relative protection.">
     <Components>
       <Village id="castle_village_comp_AN1_2" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_AN1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -12379,7 +12379,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Karak Zhufbar-->
-  <Settlement id="town_ZH1" name="{=Settlements.Settlement.name.town_ZH1}Karak Zhufbar" owner="Faction.karak_zhubar_clan_1" posX="1729.637" posY="898.441" culture="Culture.sturgia" gate_posX="1727.534" gate_posY="898.3922" text="{=Settlements.Settlement.text.town_ZH1}Twin hold to Karak Varn, Zhufbar is the fortress where the metals, Gromril in particular, mined out from beneath Karak Varn are smelted and forged into the weapons and armour which make the Dwarfs a force to be reckoned with. The most mechanized of strongholds, Zhufbar is built into a deep chasm worn over time from a torrential waterfall that cascades down through its centre. The sound of thousands of grinding water wheels, wheezing bellows and pounding drop hammers echoes off nearby peaks - a never-ceasing tumult of industry.">
+  <Settlement id="town_ZH1" name="{=Settlements.Settlement.name.town_ZH1}Karak Zhufbar" owner="Faction.karak_zhubar_clan_1" posX="1729.637" posY="898.441" culture="Culture.sturgia" gate_posX="1727.534" gate_posY="898.3921" text="{=Settlements.Settlement.text.town_ZH1}Twin hold to Karak Varn, Zhufbar is the fortress where the metals, Gromril in particular, mined out from beneath Karak Varn are smelted and forged into the weapons and armour which make the Dwarfs a force to be reckoned with. The most mechanized of strongholds, Zhufbar is built into a deep chasm worn over time from a torrential waterfall that cascades down through its centre. The sound of thousands of grinding water wheels, wheezing bellows and pounding drop hammers echoes off nearby peaks - a never-ceasing tumult of industry.">
     <Components>
       <Town id="town_comp_ZH1" is_castle="false" background_crop_position="0.0" background_mesh="karak" wait_mesh="karak" gate_rotation="0.908" prosperity="4950">
         <Buildings>
@@ -12441,7 +12441,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_ZH1" name="{=Settlements.Settlement.name.castle_ZH1}Oakenhammer" owner="Faction.karak_zhubar_clan_1" posX="1712.089" posY="920.369" culture="Culture.sturgia" gate_posX="1710.758" gate_posY="920.3027" text="{=Settlements.Settlement.text.castle_ZH1}Oakenhammer is a fortified Dwarf outpost guarding the road leading from Sylvania to the Dwarfen kingdom of Zhufbar.">
+  <Settlement id="castle_ZH1" name="{=Settlements.Settlement.name.castle_ZH1}Oakenhammer" owner="Faction.karak_zhubar_clan_1" posX="1712.089" posY="920.369" culture="Culture.sturgia" gate_posX="1710.758" gate_posY="920.3026" text="{=Settlements.Settlement.text.castle_ZH1}Oakenhammer is a fortified Dwarf outpost guarding the road leading from Sylvania to the Dwarfen kingdom of Zhufbar.">
     <Components>
       <Town id="castle_comp_ZH1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="empire_castle" gate_rotation="0.908" prosperity="1000">
         <Buildings>
@@ -12478,7 +12478,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_village_ZH1_2" name="{=Settlements.Settlement.name.castle_village_ZH1_2}Dok Mingol" posX="1685.848" posY="922.8101" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_ZH1_2}A small watchtower from which to observe Black Water Lake, its shore, and the paths that border it.">
+  <Settlement id="castle_village_ZH1_2" name="{=Settlements.Settlement.name.castle_village_ZH1_2}Dok Mingol" posX="1685.848" posY="922.81" culture="Culture.sturgia" text="{=Settlements.Settlement.text.castle_village_ZH1_2}A small watchtower from which to observe Black Water Lake, its shore, and the paths that border it.">
     <Components>
       <Village id="castle_village_comp_ZH1_2" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_ZH1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="empire_village_background" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -12841,7 +12841,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_MC2" name="{=Settlements.Settlement.name.town_MC2}Malmont" owner="Faction.massif_choppas_clan_1" posX="1100.255" posY="927.0601" culture="Culture.aserai" gate_posX="1098.002" gate_posY="928.9992" text="{=Settlements.Settlement.text.town_MC2}The highest peak of Massif Orcal serves as a bastion for the rest of the mountain’s populace. Highly defensible and fortified, this peak is deadly and sharp, giving a high ground advantage to the defenders.">
+  <Settlement id="town_MC2" name="{=Settlements.Settlement.name.town_MC2}Malmont" owner="Faction.massif_choppas_clan_1" posX="1100.255" posY="927.06" culture="Culture.aserai" gate_posX="1098.002" gate_posY="928.9991" text="{=Settlements.Settlement.text.town_MC2}The highest peak of Massif Orcal serves as a bastion for the rest of the mountain’s populace. Highly defensible and fortified, this peak is deadly and sharp, giving a high ground advantage to the defenders.">
     <Components>
       <Town id="town_comp_MC2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_city" gate_rotation="0.908" prosperity="2100">
         <Buildings>
@@ -13191,7 +13191,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_BX2" name="{=Settlements.Settlement.name.castle_BX2}Grey Keep" owner="Faction.bad_axes_clan_1" posX="1074.864" posY="1208.317" culture="Culture.aserai" gate_posX="1077.68" gate_posY="1209.268" text="{=Settlements.Settlement.text.castle_BX3} The keep was a project started by the local marshall to get a hold on the Greenskin plague. However, the Orc tribes besieged and captured the unfinished fortress. The castle now serves new Greenskin Bosses.">
+  <Settlement id="castle_BX2" name="{=Settlements.Settlement.name.castle_BX2}Grey Keep" owner="Faction.bad_axes_clan_1" posX="1074.864" posY="1208.317" culture="Culture.aserai" gate_posX="1077.68" gate_posY="1209.269" text="{=Settlements.Settlement.text.castle_BX3} The keep was a project started by the local marshall to get a hold on the Greenskin plague. However, the Orc tribes besieged and captured the unfinished fortress. The castle now serves new Greenskin Bosses.">
     <Components>
       <Town id="castle_comp_BX2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="900">
         <Buildings>
@@ -13353,7 +13353,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_BZ1" name="{=Settlements.Settlement.name.castle_BZ1}Camp Ov Sunz" owner="Faction.black_sunz_clan_1" posX="1001.332" posY="1167.145" culture="Culture.aserai" gate_posX="998.8575" gate_posY="1165.497" text="{=Settlements.Settlement.text.castle_BZ1}The first Greenskins that settled in this region founded Camp Ov Sunz. The story goes that these Orcs found the sun grossly beautiful, and some were even rendered blind due to all the staring. They deemed it punishment from Gork (or Mork), and rather thought the spontaneous blindness originated from insufficient staring, so the Boyz quickly redoubled their sungazing efforts. Unluckily for the Orcs, this ocular affliction rendered them utterly defenseless against a chain of Bretonnian attacks that soon proved to be their doom. The Black Sunz tribe does not share the passion of its predecessors, but the name was indeed preserved.">
+  <Settlement id="castle_BZ1" name="{=Settlements.Settlement.name.castle_BZ1}Camp Ov Sunz" owner="Faction.black_sunz_clan_1" posX="1001.332" posY="1167.145" culture="Culture.aserai" gate_posX="998.8574" gate_posY="1165.497" text="{=Settlements.Settlement.text.castle_BZ1}The first Greenskins that settled in this region founded Camp Ov Sunz. The story goes that these Orcs found the sun grossly beautiful, and some were even rendered blind due to all the staring. They deemed it punishment from Gork (or Mork), and rather thought the spontaneous blindness originated from insufficient staring, so the Boyz quickly redoubled their sungazing efforts. Unluckily for the Orcs, this ocular affliction rendered them utterly defenseless against a chain of Bretonnian attacks that soon proved to be their doom. The Black Sunz tribe does not share the passion of its predecessors, but the name was indeed preserved.">
     <Components>
       <Town id="castle_comp_BZ1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="650">
         <Buildings>
@@ -13377,7 +13377,7 @@
       <Location id="prison" scene_name="empire_dungeon_stealth" />
     </Locations>
   </Settlement>
-  <Settlement id="castle_village_BZ1_1" name="{=Settlements.Settlement.name.castle_village_BZ1_1}Kreeper Slopes" posX="992.471" posY="1154.2" culture="Culture.aserai" text="{=Settlements.Settlement.text.castle_village_BZ3_1}A rather desolate and lonely region. LocalGoblins have built a small camp on this hill to harvest timber for the war effort, and yet they are always uneasy as the region is home to giant spiders breeding and skulking in nearby caves.">
+  <Settlement id="castle_village_BZ1_1" name="{=Settlements.Settlement.name.castle_village_BZ1_1}Kreeper Slopes" posX="992.4709" posY="1154.2" culture="Culture.aserai" text="{=Settlements.Settlement.text.castle_village_BZ3_1}A rather desolate and lonely region. LocalGoblins have built a small camp on this hill to harvest timber for the war effort, and yet they are always uneasy as the region is home to giant spiders breeding and skulking in nearby caves.">
     <Components>
       <Village id="castle_village_comp_BZ1_1" village_type="VillageType.lumberjack" hearth="200" bound="Settlement.castle_BZ1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="greenskin_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -13640,7 +13640,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_SM2" name="{=Settlements.Settlement.name.castle_SM2}Misty Rock" owner="Faction.skull_smasherz_clan_1" posX="1210.645" posY="985.899" culture="Culture.aserai" gate_posX="1211.409" gate_posY="983.0261" text="{=Settlements.Settlement.text.castle_SM3}A old Brettonian castle pulverized by fallen boulders. Its foundations have made place for the Greenskins to build their own.">
+  <Settlement id="castle_SM2" name="{=Settlements.Settlement.name.castle_SM2}Misty Rock" owner="Faction.skull_smasherz_clan_1" posX="1210.645" posY="985.899" culture="Culture.aserai" gate_posX="1211.409" gate_posY="983.026" text="{=Settlements.Settlement.text.castle_SM3}A old Brettonian castle pulverized by fallen boulders. Its foundations have made place for the Greenskins to build their own.">
     <Components>
       <Town id="castle_comp_SM2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="620">
         <Buildings>
@@ -13802,7 +13802,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_DG2_2" name="{=Settlements.Settlement.name.village_DG2_2}Gitgirt" posX="1322.306" posY="888.2841" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_DG2_2}Like an ant colony Gitgirt is covered in small holes in the mountain side giving way to the hundreds of goblins residing in the mountains to attack from all sides. This enormous stronghold is tried to be taken out by the dwarves numerous times but by sieging the hold creating more holes in the process.">
+  <Settlement id="village_DG2_2" name="{=Settlements.Settlement.name.village_DG2_2}Gitgirt" posX="1322.306" posY="888.284" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_DG2_2}Like an ant colony Gitgirt is covered in small holes in the mountain side giving way to the hundreds of goblins residing in the mountains to attack from all sides. This enormous stronghold is tried to be taken out by the dwarves numerous times but by sieging the hold creating more holes in the process.">
     <Components>
       <Village id="village_comp_DG2_2" village_type="VillageType.greenskin_swine_farm" hearth="250" bound="Settlement.town_DG2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="greenskin_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -13815,7 +13815,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_DG1" name="{=Settlements.Settlement.name.castle_DG1}Menogoth Hill" owner="Faction.deff_grindaz_clan_1" posX="1297.958" posY="912.8051" culture="Culture.aserai" gate_posX="1294.135" gate_posY="912.5214" text="{=Settlements.Settlement.text.castle_DG1}The Menogoths were an ancient war-like tribe of Human barbarians populating the lands of what was once the province of Solland, and as such the Menogoths are the direct ancestors of that former province's people. Menogoths Hill houses a mass of ancient graves. First conquered by an unnamed vampire in the time of the vampire wars, The hill was later reclaimed by Solland only to be taken away by the orks of the grey mountains the year after.">
+  <Settlement id="castle_DG1" name="{=Settlements.Settlement.name.castle_DG1}Menogoth Hill" owner="Faction.deff_grindaz_clan_1" posX="1297.958" posY="912.805" culture="Culture.aserai" gate_posX="1294.135" gate_posY="912.5213" text="{=Settlements.Settlement.text.castle_DG1}The Menogoths were an ancient war-like tribe of Human barbarians populating the lands of what was once the province of Solland, and as such the Menogoths are the direct ancestors of that former province's people. Menogoths Hill houses a mass of ancient graves. First conquered by an unnamed vampire in the time of the vampire wars, The hill was later reclaimed by Solland only to be taken away by the orks of the grey mountains the year after.">
     <Components>
       <Town id="castle_comp_DG1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="560">
         <Buildings>
@@ -14016,7 +14016,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Crooked Eye-->
-  <Settlement id="town_CE1" name="{=Settlements.Settlement.name.town_CE1}Cragmere" owner="Faction.crooked_eye_clan_1" posX="1593.048" posY="850.088" culture="Culture.aserai" gate_posX="1595.274" gate_posY="852.059" text="{=Settlements.Settlement.text.town_CE1}Karak Varn was a Dwarf fortress whose name means 'Flooded Rock', though humans know it as Cragmere. Once, Karak Varn was the richest and most prosperous Dwarfen settlement in Karaz Ankor. The Dwarfs dug ever deeper, eager for the countless veins of Gromril. But earthquakes during the Time of Woes caused rifts that let Blackwater Lake leak into its tunnels, flooding its mines, halls, and treasuries. It was also a source of invasion by vile creatures such as Orcs and Goblins. The Dwarf clans endured for a time but eventually abandoned the fortress or perished at the hands of invading forces. The Greenskins stumbled upon the deserted fortress, and even though they are the current rulers of Cragmere, most will only remain on the upper levels – The lower chambers are considered cursed. The few less superstitious Orcs who venture deeper are never seen again.">
+  <Settlement id="town_CE1" name="{=Settlements.Settlement.name.town_CE1}Cragmere" owner="Faction.crooked_eye_clan_1" posX="1593.048" posY="850.088" culture="Culture.aserai" gate_posX="1595.274" gate_posY="852.0589" text="{=Settlements.Settlement.text.town_CE1}Karak Varn was a Dwarf fortress whose name means 'Flooded Rock', though humans know it as Cragmere. Once, Karak Varn was the richest and most prosperous Dwarfen settlement in Karaz Ankor. The Dwarfs dug ever deeper, eager for the countless veins of Gromril. But earthquakes during the Time of Woes caused rifts that let Blackwater Lake leak into its tunnels, flooding its mines, halls, and treasuries. It was also a source of invasion by vile creatures such as Orcs and Goblins. The Dwarf clans endured for a time but eventually abandoned the fortress or perished at the hands of invading forces. The Greenskins stumbled upon the deserted fortress, and even though they are the current rulers of Cragmere, most will only remain on the upper levels – The lower chambers are considered cursed. The few less superstitious Orcs who venture deeper are never seen again.">
     <Components>
       <Town id="town_comp_CE1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_city" gate_rotation="0.908" prosperity="2650">
         <Buildings>
@@ -14065,7 +14065,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_CE1_2" name="{=Settlements.Settlement.name.village_CE1_2}Drung Duk" posX="1612.958" posY="865.3391" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_CE1_2}A Destroyed passage entrance now in hands of the greenskins. Its surroundings are rich in clay and was used back in the day as a clay quarry.">
+  <Settlement id="village_CE1_2" name="{=Settlements.Settlement.name.village_CE1_2}Drung Duk" posX="1612.958" posY="865.339" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_CE1_2}A Destroyed passage entrance now in hands of the greenskins. Its surroundings are rich in clay and was used back in the day as a clay quarry.">
     <Components>
       <Village id="village_comp_CE1_2" village_type="VillageType.clay_mine" hearth="250" bound="Settlement.town_CE1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="greenskin_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -14078,7 +14078,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_CE1_3" name="{=Settlements.Settlement.name.village_CE1_3}Elgram Grung" posX="1598.86" posY="857.4821" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_CE1_3} An old mining site, Crude iron veins are still in the mines but not in great numbers anymore.">
+  <Settlement id="village_CE1_3" name="{=Settlements.Settlement.name.village_CE1_3}Elgram Grung" posX="1598.86" posY="857.482" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_CE1_3} An old mining site, Crude iron veins are still in the mines but not in great numbers anymore.">
     <Components>
       <Village id="village_comp_CE1_3" village_type="VillageType.iron_mine" hearth="250" bound="Settlement.town_CE1" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="greenskin_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -14166,7 +14166,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_CE1" name="{=Settlements.Settlement.name.castle_CE1}Kolaz Ungor" owner="Faction.crooked_eye_clan_1" posX="1617.907" posY="881.934" culture="Culture.aserai" gate_posX="1621.616" gate_posY="880.9653" text="{=Settlements.Settlement.text.castle_CE1}A deep cave said to contain an gromril axe in a hidden treasury that can only be found by dwarves. The old stronghold mine had fallen when Karak Varn fell. Dwarf High King Alrik Fell before the gates in a battle with Goblin Warlord Gorkil Eyegouger.">
+  <Settlement id="castle_CE1" name="{=Settlements.Settlement.name.castle_CE1}Kolaz Ungor" owner="Faction.crooked_eye_clan_1" posX="1617.907" posY="881.934" culture="Culture.aserai" gate_posX="1621.616" gate_posY="880.9652" text="{=Settlements.Settlement.text.castle_CE1}A deep cave said to contain an gromril axe in a hidden treasury that can only be found by dwarves. The old stronghold mine had fallen when Karak Varn fell. Dwarf High King Alrik Fell before the gates in a battle with Goblin Warlord Gorkil Eyegouger.">
     <Components>
       <Town id="castle_comp_CE1" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="700">
         <Buildings>
@@ -14203,7 +14203,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_CE2" name="{=Settlements.Settlement.name.castle_CE2}Temple of Skaranoak" owner="Faction.crooked_eye_clan_1" posX="1553.506" posY="836.79" culture="Culture.aserai" gate_posX="1555.324" gate_posY="840.1643" text="{=Settlements.Settlement.text.castle_CE2}When mortal, Sigmar was said to have formed an alliance with the Brigundian tribe by slaying Skaranorak, one of the first-born Dragon Ogres. The temple is maintained by the High Capitular Marobaudes' chapter of dedicated priests. Pilgrims line the Zhufbar Road to Schramleben every year, there to head up the Blue Reach to Sigmaringen, the site of the Skaranorak Temple. Sigmarites believe Siggurdheim, the lost capital of the ancient Brigundians, once stood there, and the temple marks the beginning of the pilgrimage proper. From Sigmaringen, the devout make their way overland into the mountains, following a well-beaten path leading towards the peaks, the last of which is said to be the very spot where Sigmar killed the Dragon Ogre. Inside, the temple guards an eight-foot-tall rock that local priests claim is one of the creature's claws, and thus is blessed by Sigmar's holy blood.">
+  <Settlement id="castle_CE2" name="{=Settlements.Settlement.name.castle_CE2}Temple of Skaranoak" owner="Faction.crooked_eye_clan_1" posX="1553.506" posY="836.79" culture="Culture.aserai" gate_posX="1555.324" gate_posY="840.1642" text="{=Settlements.Settlement.text.castle_CE2}When mortal, Sigmar was said to have formed an alliance with the Brigundian tribe by slaying Skaranorak, one of the first-born Dragon Ogres. The temple is maintained by the High Capitular Marobaudes' chapter of dedicated priests. Pilgrims line the Zhufbar Road to Schramleben every year, there to head up the Blue Reach to Sigmaringen, the site of the Skaranorak Temple. Sigmarites believe Siggurdheim, the lost capital of the ancient Brigundians, once stood there, and the temple marks the beginning of the pilgrimage proper. From Sigmaringen, the devout make their way overland into the mountains, following a well-beaten path leading towards the peaks, the last of which is said to be the very spot where Sigmar killed the Dragon Ogre. Inside, the temple guards an eight-foot-tall rock that local priests claim is one of the creature's claws, and thus is blessed by Sigmar's holy blood.">
     <Components>
       <Town id="castle_comp_CE2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="670">
         <Buildings>
@@ -14316,7 +14316,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="town_BS2" name="{=Settlements.Settlement.name.town_BS2}Fallen King Mountain" owner="Faction.bloody_spearz_clan_1" posX="1718.67" posY="938.389" culture="Culture.aserai" gate_posX="1715.96" gate_posY="939.611" text="{=Settlements.Settlement.text.town_BS2}Once one of the many dwarven fortresses that dominated the typical landscape of the World's Edge Mountains, however, since this part of the mountains was taken over by goblins, and with it the dwarven fortresses, much of the history associated with them has been lost forever.">
+  <Settlement id="town_BS2" name="{=Settlements.Settlement.name.town_BS2}Fallen King Mountain" owner="Faction.bloody_spearz_clan_1" posX="1718.67" posY="938.389" culture="Culture.aserai" gate_posX="1715.96" gate_posY="939.6109" text="{=Settlements.Settlement.text.town_BS2}Once one of the many dwarven fortresses that dominated the typical landscape of the World's Edge Mountains, however, since this part of the mountains was taken over by goblins, and with it the dwarven fortresses, much of the history associated with them has been lost forever.">
     <Components>
       <Town id="town_comp_BS2" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_city" gate_rotation="0.908" prosperity="1900">
         <Buildings>
@@ -14730,7 +14730,7 @@
     </CommonAreas>
   </Settlement>
   <!-- Iron Tribe-->
-  <Settlement id="town_IT1" name="{=Settlements.Settlement.name.town_IT1}Irrana Peakz" owner="Faction.iron_tribe_clan_1" posX="1100.247" posY="728.0551" culture="Culture.aserai" gate_posX="1103.001" gate_posY="726.9353" text="{=Settlements.Settlement.text.town_IT1}A Greenskin encampment built in a barren, mountainous area. There aren’t humans settled in the surrounding areas, so the orcs don't have to worry about being disturbed. But they prey on those foolish enough to cross this pass between Bretonnia and Tilea.">
+  <Settlement id="town_IT1" name="{=Settlements.Settlement.name.town_IT1}Irrana Peakz" owner="Faction.iron_tribe_clan_1" posX="1100.247" posY="728.055" culture="Culture.aserai" gate_posX="1103.001" gate_posY="726.9352" text="{=Settlements.Settlement.text.town_IT1}A Greenskin encampment built in a barren, mountainous area. There aren’t humans settled in the surrounding areas, so the orcs don't have to worry about being disturbed. But they prey on those foolish enough to cross this pass between Bretonnia and Tilea.">
     <Components>
       <Town id="town_comp_IT1" is_castle="false" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_city" gate_rotation="0.908" prosperity="2150">
         <Buildings>
@@ -14828,7 +14828,7 @@
       <Area type="Waterfront" name="{=Rr1cy5Sk}Waterfront" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_IT2_1" name="{=Settlements.Settlement.name.village_IT2_1}Smelly Pit" posX="1009.211" posY="761.5131" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_IT2_1}A deep cavern filled with smelly mushrooms and rotting sheep.">
+  <Settlement id="village_IT2_1" name="{=Settlements.Settlement.name.village_IT2_1}Smelly Pit" posX="1009.211" posY="761.513" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_IT2_1}A deep cavern filled with smelly mushrooms and rotting sheep.">
     <Components>
       <Village id="village_comp_IT2_1" village_type="VillageType.greenskin_wolf_farm" hearth="250" bound="Settlement.town_IT2" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="greenskin_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -14890,7 +14890,7 @@
       <Area type="Waterfront" name="{=Rr1cy5Sk}Waterfront" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="village_IT3_1" name="{=Settlements.Settlement.name.village_IT3_1}Boney Face" posX="870.84" posY="795.5391" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_IT3_1}A huge skull carved into a rock that the Orcs believe was blessed by Mork himself. Well, they believe he spat on it.">
+  <Settlement id="village_IT3_1" name="{=Settlements.Settlement.name.village_IT3_1}Boney Face" posX="870.84" posY="795.539" culture="Culture.aserai" text="{=Settlements.Settlement.text.village_IT3_1}A huge skull carved into a rock that the Orcs believe was blessed by Mork himself. Well, they believe he spat on it.">
     <Components>
       <Village id="village_comp_IT3_1" village_type="VillageType.fisherman" hearth="250" bound="Settlement.town_IT3" background_crop_position="0.0" background_mesh="gui_bg_village_vlanda" wait_mesh="greenskin_village" castle_background_mesh="gui_bg_castle_vlanda" />
     </Components>
@@ -14953,7 +14953,7 @@
       <Area type="Bog" name="{=iXA5SttU}Bog" />
     </CommonAreas>
   </Settlement>
-  <Settlement id="castle_IT2" name="{=Settlements.Settlement.name.castle_IT2}Wyvern Kliffz" owner="Faction.iron_tribe_clan_1" posX="962.236" posY="763.1901" culture="Culture.aserai" gate_posX="958.6805" gate_posY="764.6222" text="{=Settlements.Settlement.text.castle_IT2}An orc fortress built on the edge of a cliff, next to a series of natural caves. On windy days, it generates a reverberation whose sound is reminiscent of a wounded wyvern. Hence its name.">
+  <Settlement id="castle_IT2" name="{=Settlements.Settlement.name.castle_IT2}Wyvern Kliffz" owner="Faction.iron_tribe_clan_1" posX="962.236" posY="763.19" culture="Culture.aserai" gate_posX="958.6805" gate_posY="764.6221" text="{=Settlements.Settlement.text.castle_IT2}An orc fortress built on the edge of a cliff, next to a series of natural caves. On windy days, it generates a reverberation whose sound is reminiscent of a wounded wyvern. Hence its name.">
     <Components>
       <Town id="castle_comp_IT2" is_castle="true" background_crop_position="0.0" background_mesh="menu_empire_1" wait_mesh="greenskin_castle" gate_rotation="0.908" prosperity="600">
         <Buildings>
@@ -15062,7 +15062,7 @@
       <Location id="hideout_center" scene_name="bandit_forest_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_forest_2" name="{=Settlements.Settlement.name.hideout_forest_2}Cultist Hideout" type="Hideout" posX="1414.448" posY="965.122" culture="Culture.forest_bandits">
+  <Settlement id="hideout_forest_2" name="{=Settlements.Settlement.name.hideout_forest_2}Cultist Hideout" type="Hideout" posX="1414.448" posY="965.1219" culture="Culture.forest_bandits">
     <Components>
       <Hideout id="hideout_forest_2" map_icon="bandit_hideout_b" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_forest" gate_rotation="6.283" />
     </Components>
@@ -15166,7 +15166,7 @@
       <Location id="hideout_center" scene_name="forest_hideout_004_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_forest_15" name="{=Settlements.Settlement.name.hideout_forest_15}Cultist Hideout" type="Hideout" posX="1488.492" posY="943.031" culture="Culture.forest_bandits">
+  <Settlement id="hideout_forest_15" name="{=Settlements.Settlement.name.hideout_forest_15}Cultist Hideout" type="Hideout" posX="1488.492" posY="943.0309" culture="Culture.forest_bandits">
     <Components>
       <Hideout id="hideout_forest_15" map_icon="bandit_hideout_b" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_forest" gate_rotation="0.0" />
     </Components>
@@ -15174,7 +15174,7 @@
       <Location id="hideout_center" scene_name="forest_hideout_004_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_forest_16" name="{=Settlements.Settlement.name.hideout_forest_16}Cultist Hideout" type="Hideout" posX="1540.964" posY="895.859" culture="Culture.forest_bandits">
+  <Settlement id="hideout_forest_16" name="{=Settlements.Settlement.name.hideout_forest_16}Cultist Hideout" type="Hideout" posX="1540.964" posY="895.8589" culture="Culture.forest_bandits">
     <Components>
       <Hideout id="hideout_forest_16" map_icon="bandit_hideout_b" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_forest" gate_rotation="0.0" />
     </Components>
@@ -15294,7 +15294,7 @@
       <Location id="hideout_center" scene_name="forest_hideout_004_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_forest_32" name="{=Settlements.Settlement.name.hideout_forest_29}Cultist Hideout" type="Hideout" posX="904.515" posY="884.607" culture="Culture.forest_bandits">
+  <Settlement id="hideout_forest_32" name="{=Settlements.Settlement.name.hideout_forest_29}Cultist Hideout" type="Hideout" posX="904.515" posY="884.6071" culture="Culture.forest_bandits">
     <Components>
       <Hideout id="hideout_forest_32" map_icon="bandit_hideout_b" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_forest" gate_rotation="0.0" />
     </Components>
@@ -16129,7 +16129,7 @@
       <Location id="hideout_center" scene_name="mountain_hideout_004_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_greenskin_19" name="{=Settlements.Settlement.name.hideout_greenskin_19}Orc Raiders" type="Hideout" posX="1205.603" posY="685.1071" culture="Culture.greenskin_bandit">
+  <Settlement id="hideout_greenskin_19" name="{=Settlements.Settlement.name.hideout_greenskin_19}Orc Raiders" type="Hideout" posX="1205.603" posY="685.107" culture="Culture.greenskin_bandit">
     <Components>
       <Hideout id="hideout_greenskin_19" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16169,7 +16169,7 @@
       <Location id="hideout_center" scene_name="mountain_hideout_002_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_greenskin_24" name="{=Settlements.Settlement.name.hideout_greenskin_24}Orc Raiders" type="Hideout" posX="1030.475" posY="782.7661" culture="Culture.greenskin_bandit">
+  <Settlement id="hideout_greenskin_24" name="{=Settlements.Settlement.name.hideout_greenskin_24}Orc Raiders" type="Hideout" posX="1030.475" posY="782.766" culture="Culture.greenskin_bandit">
     <Components>
       <Hideout id="hideout_greenskin_24" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16177,7 +16177,7 @@
       <Location id="hideout_center" scene_name="mountain_hideout_004_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_greenskin_25" name="{=Settlements.Settlement.name.hideout_greenskin_25}Orc Raiders" type="Hideout" posX="894.902" posY="780.4641" culture="Culture.greenskin_bandit">
+  <Settlement id="hideout_greenskin_25" name="{=Settlements.Settlement.name.hideout_greenskin_25}Orc Raiders" type="Hideout" posX="894.902" posY="780.464" culture="Culture.greenskin_bandit">
     <Components>
       <Hideout id="hideout_greenskin_25" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16201,7 +16201,7 @@
       <Location id="hideout_center" scene_name="mountain_hideout_002_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_greenskin_28" name="{=Settlements.Settlement.name.hideout_greenskin_28}Orc Raiders" type="Hideout" posX="1136.586" posY="932.445" culture="Culture.greenskin_bandit">
+  <Settlement id="hideout_greenskin_28" name="{=Settlements.Settlement.name.hideout_greenskin_28}Orc Raiders" type="Hideout" posX="1136.586" posY="932.4449" culture="Culture.greenskin_bandit">
     <Components>
       <Hideout id="hideout_greenskin_28" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16217,7 +16217,7 @@
       <Location id="hideout_center" scene_name="mountain_hideout_002_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_greenskin_30" name="{=Settlements.Settlement.name.hideout_greenskin_30}Orc Raiders" type="Hideout" posX="1175.883" posY="999.1801" culture="Culture.greenskin_bandit">
+  <Settlement id="hideout_greenskin_30" name="{=Settlements.Settlement.name.hideout_greenskin_30}Orc Raiders" type="Hideout" posX="1175.883" posY="999.18" culture="Culture.greenskin_bandit">
     <Components>
       <Hideout id="hideout_greenskin_30" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16763,7 +16763,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_a_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_2" name="{=Settlements.Settlement.name.hideout_norscan_2}Norscan Raider Hideout" type="Hideout" posX="753.763" posY="1259.915" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_2" name="{=Settlements.Settlement.name.hideout_norscan_2}Norscan Raider Hideout" type="Hideout" posX="753.7629" posY="1259.915" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_2" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
