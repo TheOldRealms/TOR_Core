@@ -109,6 +109,7 @@ namespace TOR_Core
             UIConfig.DoNotUseGeneratedPrefabs = true;
 
             TORConfig.ReadConfig();
+            TOR_Core.CampaignMechanics.TORPerformancePreferences.EnsureLoaded();
             TORKeyInputManager.Initialize();
             StatusEffectManager.LoadStatusEffects();
             TriggeredEffectManager.LoadTemplates();
@@ -393,6 +394,8 @@ namespace TOR_Core
 
         protected override void OnApplicationTick(float dt)
         {
+            TOR_Core.CampaignMechanics.AiThinkLod.TickFrame();
+            TOR_Core.CampaignMechanics.TORPerformancePreferences.Tick(dt);
             TORAudioManager.Tick(dt);
             _tick += dt;
             if (_tick > 1)
