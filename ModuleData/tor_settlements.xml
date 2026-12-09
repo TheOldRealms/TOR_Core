@@ -16860,7 +16860,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_c_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_4" name="{=Settlements.Settlement.name.hideout_norscan_4}Norscan Raider Hideout" type="Hideout" posX="929.032" posY="1352.208" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_4" name="{=Settlements.Settlement.name.hideout_norscan_4}Norscan Raider Hideout" type="Hideout" posX="930.0295" posY="1354.871" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_4" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16868,7 +16868,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_d_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_5" name="{=Settlements.Settlement.name.hideout_norscan_5}Norscan Raider Hideout" type="Hideout" posX="988.418" posY="1291.576" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_5" name="{=Settlements.Settlement.name.hideout_norscan_5}Norscan Raider Hideout" type="Hideout" posX="991.068" posY="1289.855" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_5" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16900,7 +16900,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_d_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_9" name="{=Settlements.Settlement.name.hideout_norscan_9}Norscan Raider Hideout" type="Hideout" posX="1315.092" posY="1364.655" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_9" name="{=Settlements.Settlement.name.hideout_norscan_9}Norscan Raider Hideout" type="Hideout" posX="1314.706" posY="1364.061" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_9" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16908,7 +16908,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_a_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_10" name="{=Settlements.Settlement.name.hideout_norscan_10}Norscan Raider Hideout" type="Hideout" posX="1415.477" posY="1359.159" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_10" name="{=Settlements.Settlement.name.hideout_norscan_10}Norscan Raider Hideout" type="Hideout" posX="1416.948" posY="1358.264" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_10" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16948,7 +16948,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_b_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_15" name="{=Settlements.Settlement.name.hideout_norscan_15}Norscan Raider Hideout" type="Hideout" posX="907.221" posY="1258.565" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_15" name="{=Settlements.Settlement.name.hideout_norscan_15}Norscan Raider Hideout" type="Hideout" posX="906.4429" posY="1261.927" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_15" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
