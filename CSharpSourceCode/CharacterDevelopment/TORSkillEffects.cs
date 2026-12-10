@@ -51,7 +51,7 @@ namespace TOR_Core.CharacterDevelopment
             TORSkills.GunPowder, PartyRole.Personal, 0.0007f, EffectIncrementType.AddFactor, 0f, 0f);
 
             _gunAccuracy.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_gun_accuracy", "Gunpowder firearms accuracy: +{a0} %"),
-            TORSkills.GunPowder, PartyRole.Personal, 0.0005f, EffectIncrementType.AddFactor, 0f, 0f);
+            TORSkills.GunPowder, PartyRole.Personal, -0.0005f, EffectIncrementType.AddFactor);
 
             _spellEffectiveness.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_spell_effectiveness", "Spell effectiveness: +{a0} %"),
             TORSkills.Spellcraft, PartyRole.Personal, 0.0005f, EffectIncrementType.AddFactor, 0f, 0f);
