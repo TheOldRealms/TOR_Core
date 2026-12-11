@@ -157,6 +157,15 @@ namespace TOR_Core.Missions.AmbushMission
             // Cap the ambusher's initial spawn via the Tactics-scaled on-field cap; excess stays unspawned.
             int ambusherRequest = _model.ComputeAmbusherInMissionCap(_ambusherParty?.LeaderHero);
             if (ambusherRequest <= 0) ambusherRequest = int.MaxValue;
+            // PartyGroupTroopSupplier orders the player last in its priority list, so when
+            // the cap is below the party's roster size the iteration never reaches the player
+            // and no player agent spawns (mission-open crash). Raise the request to roster
+            // size whenever the player is on this side.
+            if (IsPlayerAmbusher)
+            {
+                int rosterCount = _ambusherParty?.NumberOfAllMembers ?? 0;
+                if (ambusherRequest < rosterCount) ambusherRequest = rosterCount;
+            }
             var origins = _ambusherSupplier.SupplyTroops(ambusherRequest).ToList();
             bool isPlayerSide = _ambusherSide == BattleSideEnum.Attacker
                                 && IsPlayerAmbusher;
@@ -686,6 +695,13 @@ namespace TOR_Core.Missions.AmbushMission
             // Partial drain; remainder arrives via reinforcement waves. Cap scales with victim leader's Tactics.
             int victimRequest = _model.ComputeVictimInMissionCap(_victimParty?.LeaderHero);
             if (victimRequest <= 0) victimRequest = int.MaxValue;
+            // Same guard as the ambusher path: when the player is the victim, the supplier's
+            // player-last priority list would drop the player if the cap is below roster size.
+            if (!IsPlayerAmbusher)
+            {
+                int rosterCount = _victimParty?.NumberOfAllMembers ?? 0;
+                if (victimRequest < rosterCount) victimRequest = rosterCount;
+            }
             var origins = _victimSupplier.SupplyTroops(victimRequest).ToList();
             // Victim is on the player side when player is the victim.
             bool isPlayerSide = !IsPlayerAmbusher;
