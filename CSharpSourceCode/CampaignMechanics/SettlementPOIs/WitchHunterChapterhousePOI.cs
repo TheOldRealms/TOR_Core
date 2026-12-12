@@ -109,12 +109,12 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         public override void RegisterDialogs(CampaignGameStarter obj)
         {
             // Greeting — fires whenever the player speaks to the chapterhouse's
-            // resident Inquisitor inside the chapterhouse location. No issue
-            // gate: when the Inquisitor has an offerable issue the hub still
-            // shows, and the player picks it up via a dedicated hub entry that
-            // routes directly to vanilla's issue_offer state (see below).
-            // Priority 300 keeps us above the 100-120 band of vanilla's start-
-            // state lines so our hub always wins when IsInquisitorPartner.
+            // resident Inquisitor inside the chapterhouse location. Priority 300
+            // keeps us above the 100-120 band of vanilla's start-state lines so
+            // our hub always wins when IsInquisitorPartner. The hub's Hunts line
+            // (below) routes to vanilla's issue_offer state when a Hunt is
+            // available, so the vanilla brief → explanation → accept chain still
+            // fires without the greet having to step aside.
             obj.AddDialogLine("tor_witchhunter_chapterhouse_greet", "start", "tor_witchhunter_chapterhouse_hub",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "hub_greet",
                     "What brings you to the Chapterhouse?"),
@@ -133,21 +133,16 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "That is all. Good hunting."),
                 null, null, 100, null);
 
-            // --- Dedicated anchor for whatever vanilla-shaped issue the
-            // Inquisitor is currently carrying (Hunt, our BountyIssue, any
-            // future issue type on this hero template). Routes straight into
+            // --- Hunts: one player-facing line with three state-driven routes.
+            // The condition set is mutually exclusive, so exactly one variant
+            // shows in the hub at a time. The "has hunt" variant jumps into
             // vanilla's issue_offer state so the brief → explanation → accept
-            // chain plays out without us re-implementing it. The greet is
-            // always-on now, so this is the only way to reach the vanilla
-            // offer flow from our hub.
-            obj.AddPlayerLine("tor_witchhunter_chapterhouse_issue_entry", "tor_witchhunter_chapterhouse_hub", "issue_offer",
-                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "issue_entry",
-                    "You said you had work for me. Let's hear it."),
-                InquisitorHasOfferableIssue, null, 220, null);
+            // chain plays out without us re-implementing it.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_hunts_offer", "tor_witchhunter_chapterhouse_hub", "issue_offer",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "player_hunts",
+                    "Inquisitor, I wish to aid the Empire! Do you have anything special that needs doing?"),
+                () => IsKnown() && InquisitorHasHunt(), null, 200, null);
 
-            // --- Hunts: no-issue and rank-locked stubs for when the Inquisitor
-            // has no offerable Hunt. The vanilla-offer path is served by the
-            // issue_entry line above.
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_hunts_none", "tor_witchhunter_chapterhouse_hub", "tor_witchhunter_chapterhouse_hunts_stub",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "player_hunts",
                     "Inquisitor, I wish to aid the Empire! Do you have anything special that needs doing?"),
@@ -361,19 +356,6 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             if (issue == null) return false;
             if (issue is BountyIssue) return false;
             return true;
-        }
-
-        /// <summary>
-        /// True when the Inquisitor is carrying an Issue that vanilla can offer
-        /// directly — i.e. the issue hasn't been accepted as a quest yet. Used
-        /// by the greet to step aside so vanilla's native start →
-        /// hero_main_options → issue-intro chain fires instead of routing the
-        /// player into our hub.
-        /// </summary>
-        private static bool InquisitorHasOfferableIssue()
-        {
-            var issue = CharacterObject.OneToOneConversationCharacter?.HeroObject?.Issue;
-            return issue != null && issue.IssueQuest == null;
         }
 
         private static bool InquisitorHasMinorBounty() => InquisitorBountyTier() == BountyTier.Minor;
