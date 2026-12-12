@@ -14,7 +14,6 @@
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -73,7 +72,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -113,7 +111,6 @@
 			<PartyTemplateStack min_value="5" max_value="10" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -139,7 +136,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -181,7 +177,6 @@
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -223,7 +218,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -266,7 +260,6 @@
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -308,7 +301,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -346,7 +338,6 @@
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -388,7 +379,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -430,7 +420,6 @@
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -486,7 +475,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -526,7 +514,6 @@
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -552,7 +539,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="6" max_value="11" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -608,7 +594,6 @@
 			<PartyTemplateStack min_value="5" max_value="10" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -634,7 +619,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="7" max_value="12" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="7" max_value="10" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -693,7 +677,6 @@
 			<PartyTemplateStack min_value="5" max_value="10" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -729,7 +712,6 @@
 			<PartyTemplateStack min_value="5" max_value="10" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -772,7 +754,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -816,7 +797,6 @@
 			<PartyTemplateStack min_value="5" max_value="10" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -856,7 +836,6 @@
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="8" max_value="12" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="8" max_value="13" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -899,7 +878,6 @@
 			<PartyTemplateStack min_value="5" max_value="10" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -926,7 +904,6 @@
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_empire_halberdier" />
 			<PartyTemplateStack min_value="2" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_empire_crossbowman" />
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_empire_handgunner" />
@@ -985,7 +962,6 @@
 			<PartyTemplateStack min_value="3" max_value="5" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_archer" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_crossbowman" />
@@ -1335,9 +1311,6 @@
 			<PartyTemplateStack min_value="3" max_value="10" troop="NPCCharacter.tor_m_manatarms_halberd" />
 			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_yeoman" />
 			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_mounted_yeoman" />
-			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_convict" />
-			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_ducal_decapitator" />
-			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_horse_thief" />
 			<PartyTemplateStack min_value="5" max_value="7" troop="NPCCharacter.tor_m_outcast_errant" />
 			<PartyTemplateStack min_value="5" max_value="7" troop="NPCCharacter.tor_m_knight_of_misfortune" />
 			<PartyTemplateStack min_value="3" max_value="6" troop="NPCCharacter.tor_m_doomed_questing_knight" />
@@ -1355,9 +1328,6 @@
 			<PartyTemplateStack min_value="2" max_value="10" troop="NPCCharacter.tor_m_manatarms_halberd" />
 			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_yeoman" />
 			<PartyTemplateStack min_value="2" max_value="7" troop="NPCCharacter.tor_m_mounted_yeoman" />
-			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_convict" />
-			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_ducal_decapitator" />
-			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_m_horse_thief" />
 			<PartyTemplateStack min_value="4" max_value="7" troop="NPCCharacter.tor_m_outcast_errant" />
 			<PartyTemplateStack min_value="10" max_value="14" troop="NPCCharacter.tor_m_knight_of_misfortune" />
 			<PartyTemplateStack min_value="6" max_value="10" troop="NPCCharacter.tor_m_doomed_questing_knight" />
@@ -1413,7 +1383,6 @@
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_dw_oldguard" />
 			<PartyTemplateStack min_value="1" max_value="9" troop="NPCCharacter.tor_dw_thunderer" />
 			<PartyTemplateStack min_value="0" max_value="3" troop="NPCCharacter.tor_dw_sharpshooter" />
-			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_dw_grudge_raker" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_dw_irondrake" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_dw_veteran_quarreller" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_dw_irondrake_trollhammer" />
@@ -1458,7 +1427,6 @@
 			<PartyTemplateStack min_value="2" max_value="5" troop="NPCCharacter.tor_dw_oldguard" />
 			<PartyTemplateStack min_value="5" max_value="18" troop="NPCCharacter.tor_dw_thunderer" />
 			<PartyTemplateStack min_value="1" max_value="5" troop="NPCCharacter.tor_dw_sharpshooter" />
-			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_dw_grudge_raker" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_dw_irondrake" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_dw_irondrake_trollhammer" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_dw_artillery_crew" />
@@ -1526,21 +1494,7 @@
 			<PartyTemplateStack min_value="4" max_value="8" troop="NPCCharacter.tor_chaos_undivided_knight" />
 		</stacks>
 	</MBPartyTemplate>
-		<MBPartyTemplate id="khorne_lordparty_template" >
-		<stacks>
-			<PartyTemplateStack min_value="15" max_value="14" troop="NPCCharacter.tor_chaos_norscan_tribesman" />
-			<PartyTemplateStack min_value="10" max_value="14" troop="NPCCharacter.tor_chaos_norscan_raider" />
-			<PartyTemplateStack min_value="10" max_value="13" troop="NPCCharacter.tor_chaos_norscan_whaler" />
-			<PartyTemplateStack min_value="7" max_value="9" troop="NPCCharacter.tor_chaos_norscan_horseman" />
-			<PartyTemplateStack min_value="6" max_value="15" troop="NPCCharacter.tor_chaos_norscan_reaver" />
-			<PartyTemplateStack min_value="10" max_value="15" troop="NPCCharacter.tor_chaos_aspiring_warrior" />
-			<PartyTemplateStack min_value="14" max_value="15" troop="NPCCharacter.tor_chaos_pit_fighter" />
-			<PartyTemplateStack min_value="10" max_value="23" troop="NPCCharacter.tor_chaos_undivided_warrior" />
-			<PartyTemplateStack min_value="34" max_value="54" troop="NPCCharacter.tor_chaos_khorne_warrior" />
-			<PartyTemplateStack min_value="4" max_value="8" troop="NPCCharacter.tor_chaos_undivided_knight" />
-		</stacks>
-	</MBPartyTemplate>
-	<MBPartyTemplate id="we_leaderparty_template" >
+  <MBPartyTemplate id="we_leaderparty_template" >
 		<stacks>
 			<PartyTemplateStack min_value="6" max_value="12" troop="NPCCharacter.tor_we_militia" />
 			<PartyTemplateStack min_value="8" max_value="15" troop="NPCCharacter.tor_we_glade_guard" />
@@ -1560,21 +1514,7 @@
 			<PartyTemplateStack min_value="2" max_value="2" troop="NPCCharacter.tor_we_wild_rider" />
 		</stacks>
 	</MBPartyTemplate>
-	<MBPartyTemplate id="we_orion_wild_hunt_party_template" >
-		<stacks>
-			<PartyTemplateStack min_value="5" max_value="5" troop="NPCCharacter.tor_we_ancient_treeman" />
-			<PartyTemplateStack min_value="12" max_value="12" troop="NPCCharacter.tor_we_treeman" />
-			<PartyTemplateStack min_value="480" max_value="480" troop="NPCCharacter.tor_we_great_stag_knight" />
-			<PartyTemplateStack min_value="120" max_value="120" troop="NPCCharacter.tor_we_wild_rider" />
-			<PartyTemplateStack min_value="60" max_value="60" troop="NPCCharacter.tor_we_glade_guard" />
-			<PartyTemplateStack min_value="40" max_value="40" troop="NPCCharacter.tor_we_dryad" />
-			<PartyTemplateStack min_value="20" max_value="20" troop="NPCCharacter.tor_we_deepwood_scout" />
-			<PartyTemplateStack min_value="20" max_value="20" troop="NPCCharacter.tor_we_waywatcher_sentinel" />
-			<PartyTemplateStack min_value="20" max_value="20" troop="NPCCharacter.tor_we_eternal_warden" />
-			<PartyTemplateStack min_value="20" max_value="20" troop="NPCCharacter.tor_we_wardancer" />
-		</stacks>
-	</MBPartyTemplate>
-	<MBPartyTemplate id="we_lordparty_template" >
+  <MBPartyTemplate id="we_lordparty_template" >
 		<stacks>
 			<PartyTemplateStack min_value="8" max_value="14" troop="NPCCharacter.tor_we_militia" />
 			<PartyTemplateStack min_value="9" max_value="15" troop="NPCCharacter.tor_we_glade_guard" />
@@ -1964,7 +1904,6 @@
 		  <PartyTemplateStack min_value="4" max_value="16" troop="NPCCharacter.tor_beast_gor" />
 		  <PartyTemplateStack min_value="0" max_value="12" troop="NPCCharacter.tor_beast_gor_foerender" />
 		  <PartyTemplateStack min_value="0" max_value="8" troop="NPCCharacter.tor_beast_gor_manripper" />
-		  <PartyTemplateStack min_value="0" max_value="8" troop="NPCCharacter.tor_beast_gor_gougehorn" />
 		  <PartyTemplateStack min_value="2" max_value="8" troop="NPCCharacter.tor_beast_ungor_chief" />
 		  <PartyTemplateStack min_value="2" max_value="8" troop="NPCCharacter.tor_beast_ungor_chief_raider" />
 		  <PartyTemplateStack min_value="0" max_value="5" troop="NPCCharacter.tor_beast_minotaur" />
@@ -2067,7 +2006,6 @@
 			<PartyTemplateStack min_value="3" max_value="7" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="1" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />
@@ -2111,7 +2049,6 @@
 			<PartyTemplateStack min_value="4" max_value="8" troop="NPCCharacter.tor_empire_spearman" />
 			<PartyTemplateStack min_value="1" max_value="4" troop="NPCCharacter.tor_empire_greatsword" />
 			<PartyTemplateStack min_value="1" max_value="4" troop="NPCCharacter.tor_empire_halberdier" />
-			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_duke_champion" />
 			<PartyTemplateStack min_value="1" max_value="3" troop="NPCCharacter.tor_empire_sergeant" />
 			<PartyTemplateStack min_value="2" max_value="4" troop="NPCCharacter.tor_empire_trainee_artillery_crew" />
 			<PartyTemplateStack min_value="1" max_value="2" troop="NPCCharacter.tor_empire_experienced_artillery_crew" />

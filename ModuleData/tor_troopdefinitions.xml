@@ -78,17 +78,7 @@
       <face_key_template value="BodyProperty.fighter_empireofman_elite" />
     </face>
     <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_empire_duke_champion" />
     </upgrade_targets>
-    <Equipments>
-      <EquipmentSet id="tor_empire_greatsword_template" />
-      <EquipmentSet id="tor_empire_greatsword_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_empire_duke_champion" name="{=str_tor_empire_duke_champion}Empire Dukes Champion" level="26" default_group="infantry" culture="Culture.empire" occupation="Soldier" skill_template="SkillSet.tor_skills_level26" localizationId="str_tor_empire_duke_champion">
-    <face>
-      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
-    </face>
     <Equipments>
       <EquipmentSet id="tor_empire_greatsword_template" />
       <EquipmentSet id="tor_empire_greatsword_template" equipmentType="Civilian" />
@@ -779,24 +769,6 @@
       <EquipmentSet id="tor_br_grail_knight_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_br_greenknight_mission" default_group="cavalry" level="46" name="{=str_tor_br_greenknight_leader}The Green Knight" occupation="Soldier" culture="Culture.vlandia" voice="earnest" skill_template="SkillSet.tor_skills_louenleoncoeur" race="bretonnian" localizationId="str_tor_br_greenknight_leader" is_hidden_encyclopedia="true">
-    <face>
-      <BodyProperties version="4" age="43" weight="0.5568" build="0.5163" key="0002780D8044034576A2A6415759B9EA73B77A9971DB846978735A5944668856854C76030C85738C888796AA3686398C000000000000000C00000000418C1002" />
-    </face>
-    <upgrade_targets />
-    <Equipments>
-      <EquipmentSet id="tor_greenknight_template" />
-      <EquipmentSet id="tor_greenknight_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_lost_son" name="{=str_tor_br_lost_son}Bretonnian Lost Son" level="46" default_group="cavalry" culture="Culture.vlandia" occupation="Soldier" is_basic_troop="true" skill_template="SkillSet.tor_unitskills_br_lost_son" race="bretonnian" localizationId="str_tor_br_lost_son">
-    <Equipments>
-      <EquipmentSet id="tor_br_lost_sons_template" />
-    </Equipments>
-    <face>
-      <face_key_template value="BodyProperty.bretonnianknight" />
-    </face>
-  </NPCCharacter>
   <NPCCharacter id="tor_br_caravan_guard" default_group="cavalry" level="21" name="{=str_tor_br_caravan_guard}Bretonnian Caravan Horseman" occupation="CaravanGuard" culture="Culture.vlandia" skill_template="SkillSet.tor_unitskills_br_caravan_guard" race="bretonnian" localizationId="str_tor_br_caravan_guard">
     <face>
       <face_key_template value="BodyProperty.fighter_vlandia" />
@@ -919,7 +891,6 @@
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.tor_m_manatarms_halberd" />
       <upgrade_target id="NPCCharacter.tor_m_yeoman" />
-      <upgrade_target id="NPCCharacter.tor_m_convict" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_m_manatarms_template" />
@@ -956,38 +927,6 @@
     <Equipments>
       <EquipmentSet id="tor_m_mounted_yeoman_template" />
       <EquipmentSet id="tor_m_mounted_yeoman_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_m_convict" occupation="Soldier" name="{=str_tor_m_convicted}Mousillon Convicted" level="21" default_group="infantry" culture="Culture.mousillon" skill_template="SkillSet.tor_unitskills_m_convict" localizationId="str_tor_m_convicted">
-    <face>
-      <face_key_template value="BodyProperty.fighter_mousillon_peasant" />
-    </face>
-    <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_m_horse_thief" />
-      <upgrade_target id="NPCCharacter.tor_m_ducal_decapitator" />
-    </upgrade_targets>
-    <Equipments>
-      <EquipmentSet id="tor_m_convict_template" />
-      <EquipmentSet id="tor_m_convict_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_m_ducal_decapitator" name="{=str_tor_m_ducal_decapitator}Mousillon Ducal Decapitator" level="26" default_group="infantry" culture="Culture.mousillon" occupation="Soldier" skill_template="SkillSet.tor_unitskills_m_ducal_decapitator" localizationId="str_tor_m_ducal_decapitator">
-    <face>
-      <face_key_template value="BodyProperty.fighter_mousillon_peasant" />
-    </face>
-    <upgrade_targets />
-    <Equipments>
-      <EquipmentSet id="tor_m_ducal_template" />
-      <EquipmentSet id="tor_m_ducal_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_m_horse_thief" name="{=str_tor_m_horse_thief}Mousillon Horse Thief" level="26" default_group="horsearcher" culture="Culture.mousillon" occupation="Soldier" skill_template="SkillSet.tor_unitskills_m_horse_thief" localizationId="str_tor_m_horse_thief">
-    <face>
-      <face_key_template value="BodyProperty.fighter_mousillon_peasant" />
-    </face>
-    <Equipments>
-      <EquipmentSet id="tor_m_horse_thief_template" />
-      <EquipmentSet id="tor_m_horse_thief_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_m_outcast_errant" default_group="cavalry" level="26" name="{=str_tor_m_outcast_errant}Mousillon Outcast Errant" occupation="Soldier" culture="Culture.mousillon" skill_template="SkillSet.tor_unitskills_m_outcast_errant" is_basic_troop="true" localizationId="str_tor_m_outcast_errant">
@@ -1128,27 +1067,10 @@
       </beard_tags>
     </face>
     <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_we_kings_bowman" />
       <upgrade_target id="NPCCharacter.tor_we_glade_rider" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_we_glade_guard_template" />
-      <EquipmentSet id="tor_we_glade_guard_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_we_kings_bowman" default_group="ranged" level="21" name="{=str_tor_we_kings_bowman}Asrai Kings Bowman" occupation="Soldier" culture="Culture.battania" skill_template="SkillSet.tor_unitskills_we_kings_bowman" race="elf" localizationId="str_tor_we_kings_bowman">
-    <face>
-      <face_key_template value="BodyProperty.male_wood_elf" />
-      <hair_tags>
-        <hair_tag name="ElfHair" />
-      </hair_tags>
-      <beard_tags>
-        <beard_tag name="Cleanshaven" />
-      </beard_tags>
-    </face>
-    <upgrade_targets />
-    <Equipments>
-      <EquipmentSet id="tor_we_kings_bowman_template" />
       <EquipmentSet id="tor_we_glade_guard_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
@@ -1218,25 +1140,6 @@
     <Equipments>
       <EquipmentSet id="tor_we_glade_knight_template" />
       <EquipmentSet id="tor_we_glade_knight_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_we_scout" default_group="ranged" level="11" name="{=str_tor_we_scout}Asrai Ranger" occupation="Soldier" culture="Culture.battania" is_basic_troop="true" race="elf" skill_template="SkillSet.tor_unitskills_we_scout" localizationId="str_tor_we_scout">
-    <face>
-      <face_key_template value="BodyProperty.male_wood_elf" />
-      <hair_tags>
-        <hair_tag name="ElfHair" />
-      </hair_tags>
-      <beard_tags>
-        <beard_tag name="Cleanshaven" />
-      </beard_tags>
-    </face>
-    <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_we_deepwood_scout" />
-      <upgrade_target id="NPCCharacter.tor_we_wildwood_ranger" />
-    </upgrade_targets>
-    <Equipments>
-      <EquipmentSet id="tor_we_scout_template" />
-      <EquipmentSet id="tor_we_scout_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_we_deepwood_scout" default_group="ranged" level="16" name="{=str_tor_we_deepwood_scout}Asrai Deepwood Scout" occupation="Soldier" culture="Culture.battania" skill_template="SkillSet.tor_unitskills_we_deepwood_scout" race="elf" localizationId="str_tor_we_deepwood_scout">
@@ -1725,7 +1628,6 @@
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.tor_dw_sharpshooter" />
-      <upgrade_target id="NPCCharacter.tor_dw_grudge_raker" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_dw_thunderer_template" />
@@ -1746,22 +1648,6 @@
     <Equipments>
       <EquipmentSet id="tor_dw_sharpshooter_template" />
       <EquipmentSet id="tor_dw_sharpshooter_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_dw_grudge_raker" default_group="ranged" level="26" name="{=str_tor_dw_grudge_raker}Dawi Grudge-raker" occupation="Soldier" culture="Culture.sturgia" skill_template="SkillSet.tor_unitskills_dw_grudge_raker" race="dwarf" localizationId="str_tor_dw_grudge_raker">
-    <face>
-      <face_key_template value="BodyProperty.dwarf_high_tier" />
-      <hair_tags>
-        <hair_tag name="DwarfHair" />
-      </hair_tags>
-      <beard_tags>
-        <beard_tag name="DwarfBeardmid" />
-      </beard_tags>
-    </face>
-    <upgrade_targets />
-    <Equipments>
-      <EquipmentSet id="tor_dw_grudge_raker_template" />
-      <EquipmentSet id="tor_dw_grudge_raker_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_dw_ranger" default_group="ranged" level="26" name="{=str_tor_dw_ranger}Dawi Ranger" occupation="Soldier" culture="Culture.sturgia" skill_template="SkillSet.tor_unitskills_dw_ranger" race="dwarf" localizationId="str_tor_dw_ranger">
@@ -2360,22 +2246,6 @@
     <Equipments>
       <EquipmentSet id="tor_gs_troll_template" />
       <EquipmentSet id="tor_gs_troll_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_gs_savage_orc" name="{=str_tor_gs_savage_orc}Savage Orc" level="16" default_group="infantry" culture="Culture.aserai" occupation="Soldier" is_basic_troop="true" skill_template="SkillSet.tor_skills_level16" race="orc" localizationId="str_tor_gs_savage_orc">
-    <face>
-      <face_key_template value="BodyProperty.orc_savage" />
-    </face>
-    <Equipments>
-      <EquipmentSet id="tor_gs_savage_orc_template" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_gs_savage_orc_boar" name="{=str_tor_gs_savage_orc_copy}Savage Boar Orc" level="21" default_group="cavalry" culture="Culture.aserai" occupation="Soldier" is_basic_troop="true" skill_template="SkillSet.tor_skills_level21" race="orc" localizationId="str_tor_gs_savage_orc_copy">
-    <face>
-      <face_key_template value="BodyProperty.orc_savage" />
-    </face>
-    <Equipments>
-      <EquipmentSet id="tor_gs_savage_orc_boar_boy_template" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_gs_thug" default_group="infantry" level="6" name="{=str_tor_gs_thug}Orc Thug" occupation="Gangster" culture="Culture.aserai" skill_template="SkillSet.tor_unitskills_gs_thug" is_basic_troop="true" race="orc" localizationId="str_tor_gs_thug">
@@ -3447,14 +3317,6 @@
       <EquipmentSet id="tor_vc_lahmian_countess_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_vc_ghoul" name="{=str_tor_vc_ghoul}Ghoul" level="16" default_group="infantry" culture="Culture.khuzait" occupation="Soldier" is_basic_troop="true" skill_template="SkillSet.tor_skills_level16" race="ghoul">
-    <Equipments>
-      <EquipmentSet id="tor_vc_ghoul_template" />
-    </Equipments>
-    <face>
-      <face_key_template value="BodyProperty.ghoul" />
-    </face>
-  </NPCCharacter>
   <NPCCharacter id="tor_vc_caravan_captain" default_group="cavalry" level="26" name="{=str_tor_vc_caravan_captain}Sylvanian Caravan Captain" occupation="CaravanGuard" culture="Culture.khuzait" skill_template="SkillSet.tor_unitskills_vc_caravan_captain" localizationId="str_tor_vc_caravan_captain">
     <face>
       <face_key_template value="BodyProperty.fighter_empireofman" />
@@ -3751,7 +3613,6 @@
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.tor_chaos_darksoul_of_chaos" />
-      <upgrade_target id="NPCCharacter.tor_chaos_nefarious_of_chaos" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_chaos_cult_acolyte_template" />
@@ -3768,14 +3629,6 @@
     <Equipments>
       <EquipmentSet id="tor_chaos_cult_darksoul_template" />
       <EquipmentSet id="tor_chaos_cult_darksoul_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_chaos_nefarious_of_chaos" name="{=str_tor_chaos_nefarious_of_chaos}Nefarious Militia of Chaos" level="11" skill_template="SkillSet.tor_unitskills_chaos_darksoul_of_chaos" default_group="ranged" culture="Culture.chaos_culture" occupation="Soldier" race="chaos_ud_cultist">
-    <face>
-      <face_key_template value="BodyProperty.undivided_cultist" />
-    </face>
-    <Equipments>
-      <EquipmentSet id="tor_chaos_cult_nefarious_template" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_chaos_acolyte_of_chaos" default_group="infantry" level="16" name="{=str_tor_chaos_acolyte_of_chaos}Acolyte of Chaos" occupation="Soldier" culture="Culture.chaos_culture" skill_template="SkillSet.tor_unitskills_chaos_acolyte_of_chaos" race="chaos_ud_cultist" localizationId="str_tor_chaos_acolyte_of_chaos">
@@ -3874,20 +3727,10 @@
       <face_key_template value="BodyProperty.gor" />
     </face>
     <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_beast_gor_gougehorn" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_beast_gor_manripper_template" />
       <EquipmentSet id="tor_beast_gor_manripper_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_beast_gor_gougehorn" name="{=str_tor_beast_gor_gougehorn}Bestigor Gouge-Horn" level="41" default_group="infantry" culture="Culture.steppe_bandits" occupation="Bandit" skill_template="SkillSet.tor_skills_level41" race="gor2" localizationId="str_tor_beast_gor_gougehorn">
-    <face>
-      <face_key_template value="BodyProperty.gor" />
-    </face>
-    <Equipments>
-      <EquipmentSet id="tor_beast_gor_gougehorn_template" />
-      <EquipmentSet id="tor_beast_gor_gougehorn_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_beast_minotaur" default_group="infantry" level="36" name="{=str_tor_beast_minotaur}Minotaur" occupation="Bandit" culture="Culture.steppe_bandits" skill_template="SkillSet.tor_skills_troll" is_basic_troop="true" race="minotaur" localizationId="str_tor_beast_minotaur">
@@ -5204,20 +5047,450 @@
       <EquipmentSet id="tor_ti_vittorio_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_test_subject" default_group="infantry" level="21" name="{=str_tor_test_subject}Test Subject" occupation="Soldier" culture="Culture.asur" skill_template="SkillSet.tor_skills_level21" race="elf" localizationId="str_tor_test_subject">
+  <NPCCharacter id="tor_br_noble" default_group="cavalry" level="11" name="{=str_tor_br_noble}Bretonnian Noble" occupation="Soldier" culture="Culture.vlandia" skill_template="SkillSet.tor_skills_level11" is_basic_troop="true" race="bretonnian">
     <face>
-      <face_key_template value="BodyProperty.male_wood_elf" />
-      <hair_tags>
-        <hair_tag name="ElfHair" />
-      </hair_tags>
-      <beard_tags>
-        <beard_tag name="Cleanshaven" />
-      </beard_tags>
+      <face_key_template value="BodyProperty.fighter_vlandia" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_br_knight_errant" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_br_noble_template" />
+      <EquipmentSet id="tor_br_noble_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_empire_armored_spearman" default_group="infantry" level="21" name="{=str_tor_empire_armored_spearman}Empire Armoured Spearman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_empire_halberdier" />
+      <upgrade_target id="NPCCharacter.tor_empire_pikeman" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_empire_armored_spearman_template" />
+      <EquipmentSet id="tor_empire_armored_spearman_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_empire_pikeman" default_group="infantry" level="26" name="{=str_tor_empire_pikeman}Empire Pikeman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
     </face>
     <upgrade_targets />
     <Equipments>
-      <EquipmentSet id="tor_he_seaelf_spearman_template" />
-      <EquipmentSet id="tor_he_seaelf_spearman_template" equipmentType="Civilian" />
+      <EquipmentSet id="tor_empire_pikeman_template" />
+      <EquipmentSet id="tor_empire_pikeman_template" civilian="true" />
     </Equipments>
   </NPCCharacter>
+
+  <NPCCharacter id="tor_empire_scout" default_group="ranged" level="11" name="{=str_tor_empire_scout}Empire Scout" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level11">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_empire_skirmisher" />
+      <upgrade_target id="NPCCharacter.tor_empire_archer" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_empire_scout_template" />
+      <EquipmentSet id="tor_empire_scout_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_empire_skirmisher" default_group="ranged" level="16" name="{=str_tor_empire_skirmisher}Empire Skirmisher" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_empire_crossbowman" />
+      <upgrade_target id="NPCCharacter.tor_empire_handgunner" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_empire_skirmisher_template" />
+      <EquipmentSet id="tor_empire_skirmisher_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_empire_veteran_swordsman" default_group="infantry" level="21" name="{=str_tor_empire_veteran_swordsman}Empire Veteran Swordsman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_empire_greatsword" />
+      <upgrade_target id="NPCCharacter.tor_empire_sergeant" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_empire_veteran_swordsman_template" />
+      <EquipmentSet id="tor_empire_veteran_swordsman_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_m_illfated_squire" default_group="infantry" level="11" name="{=str_tor_m_illfated_squire}Mousillon Ill-fated Squire" occupation="Soldier" culture="Culture.mousillon" skill_template="SkillSet.tor_skills_level11" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_vlandia" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_m_outcast_errant" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_m_ill_fated_foot_squire_template" />
+      <EquipmentSet id="tor_m_ill_fated_foot_squire_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_roaming_undead_skeleton" default_group="infantry" level="6" name="{=str_tor_roaming_undead_skeleton}Roaming Undead" occupation="Bandit" culture="Culture.khuzait" skill_template="SkillSet.tor_skills_level6" is_basic_troop="true" race="skeleton">
+    <face>
+      <face_key_template value="BodyProperty.skeleton" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_roaming_undead_warrior" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_vc_skeleton_template" />
+      <EquipmentSet id="tor_vc_skeleton_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_roaming_undead_warrior" default_group="infantry" level="11" name="{=str_tor_roaming_undead_warrior}Roaming Undead Warrior" occupation="Bandit" culture="Culture.khuzait" skill_template="SkillSet.tor_skills_level11" race="skeleton">
+    <face>
+      <face_key_template value="BodyProperty.skeleton" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_vc_skeleton_swordsman_template" />
+      <EquipmentSet id="tor_vc_skeleton_swordsman_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_altdorf_company_sergeant" default_group="infantry" level="31" name="{=str_tor_ror_altdorf_company_sergeant}Altdorf Company Sergeant" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level31">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_ror_altdorf_company_sergeant_template" />
+      <EquipmentSet id="tor_ror_altdorf_company_sergeant_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_altdorf_companyman" default_group="infantry" level="26" name="{=str_tor_ror_altdorf_companyman}Altdorf Companyman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_altdorf_company_sergeant" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_ror_altdorf_companyman_template" />
+      <EquipmentSet id="tor_ror_altdorf_companyman_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_blazing_sun_demigryph_innercircle" default_group="cavalry" level="46" name="{=str_tor_ror_blazing_sun_demigryph_innercircle}Inner Circle Demigryph of the Blazing Sun" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level46">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_blazing_sun_demigryph_innercircle_template" />
+      <EquipmentSet id="tor_blazing_sun_demigryph_innercircle_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_blazing_sun_demigryph_knight" default_group="cavalry" level="36" name="{=str_tor_ror_blazing_sun_demigryph_knight}Demigryph Knight of the Blazing Sun" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level36">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_blazing_sun_demigryph_innercircle" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_blazing_sun_demigryph_knight_template" />
+      <EquipmentSet id="tor_blazing_sun_demigryph_knight_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_blazing_sun_preceptor" default_group="cavalry" level="36" name="{=str_tor_ror_blazing_sun_preceptor}Preceptor of the Blazing Sun" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level36">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_blazing_sun_innercircle" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_blazing_sun_preceptor_template" />
+      <EquipmentSet id="tor_blazing_sun_preceptor_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_deathjack_longbowman" default_group="ranged" level="16" name="{=str_tor_ror_deathjack_longbowman}Deathjack Longbowman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_ror_stirlander" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_deathjack_marksman" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_deathjack_longbowman_template" />
+      <EquipmentSet id="tor_deathjack_longbowman_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_deathjack_marksman" default_group="ranged" level="21" name="{=str_tor_ror_deathjack_marksman}Deathjack Marksman" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21">
+    <face>
+      <face_key_template value="BodyProperty.fighter_ror_stirlander" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_deathjack_toxophilite" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_deathjack_marksman_template" />
+      <EquipmentSet id="tor_deathjack_marksman_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_deathjack_toxophilite" default_group="ranged" level="26" name="{=str_tor_ror_deathjack_toxophilite}Deathjack Toxophilite" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_ror_stirlander" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_deathjack_toxophilite_template" />
+      <EquipmentSet id="tor_deathjack_toxophilite_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_grundel_defender_defender" default_group="infantry" level="26" name="{=str_tor_ror_grundel_defender_defender}Brave Grundel's Defender" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_grundel_defender_defender_template" />
+      <EquipmentSet id="tor_grundel_defender_defender_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_grundel_defender_sergeant" default_group="infantry" level="26" name="{=str_tor_ror_grundel_defender_sergeant}Grundel's Defender Sergeant" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_grundel_defender_sergeant_template" />
+      <EquipmentSet id="tor_grundel_defender_sergeant_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_grundel_defender_stalwart" default_group="infantry" level="21" name="{=str_tor_ror_grundel_defender_stalwart}Stalwart Grundel's Defender" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_grundel_defender_defender" />
+      <upgrade_target id="NPCCharacter.tor_ror_grundel_defender_sergeant" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_grundel_defender_stalwart_template" />
+      <EquipmentSet id="tor_grundel_defender_stalwart_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_grundel_defender_troop" default_group="infantry" level="16" name="{=str_tor_ror_grundel_defender_troop}Grundel's Defender Troop" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_grundel_defender_stalwart" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_grundel_defender_troop_template" />
+      <EquipmentSet id="tor_grundel_defender_troop_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_gundermans_surefire" default_group="ranged" level="26" name="{=str_tor_ror_gundermans_surefire}Gunderman's Surefire" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_gundermans_surefire_template" />
+      <EquipmentSet id="tor_gundermans_surefire_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_hochland_drakwald_patrol" default_group="ranged" level="21" name="{=str_tor_ror_hochland_drakwald_patrol}Hochland Drakwald Patrol" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_gundermans_surefire" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_hochland_drakwald_patrol_template" />
+      <EquipmentSet id="tor_hochland_drakwald_patrol_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_hunter_of_taal" default_group="infantry" level="21" name="{=str_tor_ror_hunter_of_taal}Hunter of Taal" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21">
+    <face>
+      <face_key_template value="BodyProperty.hornedhunter" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_horned_hunter" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_hunteroftaal_template" />
+      <EquipmentSet id="tor_hunteroftaal_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_kragsburg_personal_guard" default_group="infantry" level="26" name="{=str_tor_ror_kragsburg_personal_guard}Von Kragsburg Personal Guard" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_kragsburg_personal_guard_template" />
+      <EquipmentSet id="tor_kragsburg_personal_guard_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_kragsburg_retainer" default_group="infantry" level="16" name="{=str_tor_ror_kragsburg_retainer}Von Kragsburg Retainer" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_kragsburg_sergeant" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_kragsburg_retainer_template" />
+      <EquipmentSet id="tor_kragsburg_retainer_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_longshank_initiate" default_group="ranged" level="11" name="{=str_tor_ror_longshank_initiate}Longshank Initiate" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level11" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.hornedhunter" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_longshank_strider" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_longshank_initiate_template" />
+      <EquipmentSet id="tor_longshank_initiate_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_longshank_strider" default_group="ranged" level="16" name="{=str_tor_ror_longshank_strider}Longshank Strider" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16">
+    <face>
+      <face_key_template value="BodyProperty.hornedhunter" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_longshank_warden" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_longshank_strider_template" />
+      <EquipmentSet id="tor_longshank_strider_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_longshank_warden" default_group="ranged" level="21" name="{=str_tor_ror_longshank_warden}Longshank Warden" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21">
+    <face>
+      <face_key_template value="BodyProperty.hornedhunter" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_longshank_ranger" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_longshank_warden_template" />
+      <EquipmentSet id="tor_longshank_warden_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_nordland_mariner" default_group="infantry" level="16" name="{=str_tor_ror_nordland_mariner}Nordland Marine" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_ror_nordlander" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_nordland_seahawk" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_nordland_mariner_template" />
+      <EquipmentSet id="tor_nordland_mariner_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_nordland_seahawk" default_group="infantry" level="26" name="{=str_tor_ror_nordland_seahawk}Nordland Seahawk" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level26">
+    <face>
+      <face_key_template value="BodyProperty.fighter_ror_nordlander" />
+    </face>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentSet id="tor_nordland_seahawk_template" />
+      <EquipmentSet id="tor_nordland_seahawk_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_son_of_altdorf" default_group="infantry" level="21" name="{=str_tor_ror_son_of_altdorf}Son of Altdorf" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level21" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empireofman_elite" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_altdorf_companyman" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_ror_son_of_altdorf_template" />
+      <EquipmentSet id="tor_ror_son_of_altdorf_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_ror_ward_of_taal" default_group="infantry" level="16" name="{=str_tor_ror_ward_of_taal}Ward of Taal" occupation="Soldier" culture="Culture.empire" skill_template="SkillSet.tor_skills_level16" is_basic_troop="true">
+    <face>
+      <face_key_template value="BodyProperty.hornedhunter" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.tor_ror_hunter_of_taal" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentSet id="tor_wardoftaal_template" />
+      <EquipmentSet id="tor_wardoftaal_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 </NPCCharacters>
