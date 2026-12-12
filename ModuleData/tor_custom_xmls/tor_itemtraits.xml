@@ -13,7 +13,7 @@
     <IngredientAmount>1</IngredientAmount>
     <ItemTraitDescription>{=str_tor_itemtraits_flaming_weapon}"This weapon is engulfed in flames. Adds extra 25% fire damage and applies burning on contact."</ItemTraitDescription>
     <AdditionalDamageTuple DamageType="Fire" Percent="0.25" />
-    <WeaponParticlePreset ParticlePrefab="psys_flaming_weapon" IsUniqueSingleCopy="false" />
+    <WeaponParticlePreset ParticlePrefab="tor_aqshy_weapon_fire7" IsUniqueSingleCopy="false" />
   </ItemTrait>
   <ItemTrait ItemTraitStringId="lesser_flaming_weapon" ItemTraitName="Lesser Flaming Weapon" IsCraftable="false" ImbuedStatusEffectId="fireball_dot" ImbuedEffectChance="0.25" IconName="traits_fire_icon">
     <ValidItemType>Weapon</ValidItemType>
@@ -102,7 +102,7 @@
     <IngredientAmount>1</IngredientAmount>
     <ItemTraitDescription>{=str_tor_itemtraits_holy_weapon_30}"Your weapon is enchanted. It deals 30% extra holy damage."</ItemTraitDescription>
     <AdditionalDamageTuple DamageType="Holy" Percent="0.30" />
-    <WeaponParticlePreset ParticlePrefab="psys_holy_weapon" IsUniqueSingleCopy="false" />
+    <WeaponParticlePreset ParticlePrefab="tor_wp_vanquish_fire" IsUniqueSingleCopy="false" />
   </ItemTrait>
   <ItemTrait ItemTraitStringId="magical_weapon_10" ItemTraitName="Enchanted Weapon" IsCraftable="false" IconName="traits_magic_icon">
     <ValidItemType>Weapon</ValidItemType>
@@ -118,7 +118,6 @@
     <IngredientAmount>1</IngredientAmount>
     <ItemTraitDescription>{=str_tor_itemtraits_magical_weapon_15}Your weapon is enchanted. 15% extra damage dealt as Magical.</ItemTraitDescription>
     <AdditionalDamageTuple DamageType="Magical" Percent="0.15" />
-    <WeaponParticlePreset ParticlePrefab="psys_magic_weapon" IsUniqueSingleCopy="false" />
   </ItemTrait>
   <ItemTrait ItemTraitStringId="lesser_fire_ruby" ItemTraitName="Lesser Fireruby" IsCraftable="false" IconName="traits_fire_icon">
     <ValidItemType>Weapon</ValidItemType>

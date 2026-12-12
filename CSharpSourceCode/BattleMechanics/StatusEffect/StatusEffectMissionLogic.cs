@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.CharacterDevelopment.CareerSystem;
@@ -14,6 +15,46 @@ namespace TOR_Core.BattleMechanics.StatusEffect
     public class StatusEffectMissionLogic : MissionLogic
     {
         private Queue<Agent> _unprocessedAgents = new Queue<Agent>();
+
+        private readonly SpellbreakingSweepVisuals _spellbreakingSweeps = new();
+        private readonly RuneStatusVisualCoordinator _runeVisuals = new();
+
+        /// <summary>Rune of Spellbreaking ground sweep and empowered lances. Cosmetic only; this logic creates and removes them.</summary>
+        internal void ScheduleSpellbreakingSweep(Vec3 position, float startTime, List<Agent> lanceTargets) =>
+            _spellbreakingSweeps.Schedule(Mission, position, startTime, lanceTargets);
+
+        internal bool StartSpellbreakingVisual(Agent agent, float startTime, bool showParticles, SpellbreakingRole role = SpellbreakingRole.Swept) =>
+            _runeVisuals.StartSpellbreakingVisual(agent, startTime, showParticles, role);
+
+        internal void QueueRuneAttachment(StatusEffectComponent owner, StatusEffectComponent.EffectData data) =>
+            _runeVisuals.QueueAttachment(owner, data);
+
+        internal void StartOathAndSteelVisualPulses(Agent agent, float startTime) =>
+            _runeVisuals.StartOathAndSteelVisualPulses(agent, startTime);
+
+        internal void StartHearthAndHomeVisual(Agent agent, float startTime) =>
+            _runeVisuals.StartHearthAndHomeVisual(agent, startTime);
+
+        internal void ClearAgentRuneVisuals(Agent agent, bool allowNativeCleanup) =>
+            _runeVisuals.ClearAgent(agent, allowNativeCleanup);
+
+        internal void OnEffectVisualsRemoved(Agent agent, StatusEffectComponent.EffectData data) =>
+            _runeVisuals.OnEffectVisualsRemoved(agent, data);
+
+        public override void OnClearScene()
+        {
+            // The scene removes its own entities; drop the references without native calls.
+            _spellbreakingSweeps.Clear(null);
+            _runeVisuals.ClearAll(allowNativeCleanup: false);
+            base.OnClearScene();
+        }
+
+        public override void OnRemoveBehavior()
+        {
+            _spellbreakingSweeps.Clear(null);
+            _runeVisuals.ClearAll(allowNativeCleanup: false);
+            base.OnRemoveBehavior();
+        }
 
         public override void OnAgentCreated(Agent agent)
         {
@@ -33,6 +74,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
         }
         public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
         {
+            _runeVisuals.ClearAgent(affectedAgent, allowNativeCleanup: true);
             if (!IsValidAttributeKill(affectedAgent, affectorAgent, agentState))
             {
                 return;
@@ -135,6 +177,9 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 var queueAgent = _unprocessedAgents.Dequeue();
                 CheckUnitForAddingPermanentEffects(queueAgent);
             }
+
+            _spellbreakingSweeps.Tick(Mission);
+            _runeVisuals.Tick(Mission);
         }
 
 

@@ -30,6 +30,9 @@ using TOR_Core.BattleMechanics.Reinforcements;
 using TOR_Core.BattleMechanics.StatusEffect;
 using TOR_Core.BattleMechanics.TriggeredEffect;
 using TOR_Core.BattleMechanics.Voice;
+using TOR_Core.BattleMechanics.VFX.Heavens;
+using TOR_Core.BattleMechanics.VFX.Runelord;
+using TOR_Core.BattleMechanics.VFX.Ulric;
 using TOR_Core.CampaignMechanics;
 using TOR_Core.CampaignMechanics.Ambush;
 using TOR_Core.CampaignMechanics.Assimilation;
@@ -367,6 +370,12 @@ namespace TOR_Core
             mission.AddMissionBehavior(new BattleShoutsMissionLogic());
             mission.AddMissionBehavior(new CinematicCameraMissionView());
             mission.AddMissionBehavior(new TORMonsterSiegeLogic());
+
+
+            mission.AddMissionBehavior(new HarmonicConstellations());
+            // Warrior Priest of Ulric prayer and career-ability visuals; cosmetic, the triggered effects keep the gameplay.
+            mission.AddMissionBehavior(new UlricPrayerVisuals());
+            mission.AddMissionBehavior(new RunelordStrikeMissionLogic());
 
             if (Game.Current.GameType is Campaign)
             {

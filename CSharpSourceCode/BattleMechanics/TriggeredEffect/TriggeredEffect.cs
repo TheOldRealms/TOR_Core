@@ -6,6 +6,7 @@ using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TOR_Core.AbilitySystem;
+using TOR_Core.Audio;
 using TOR_Core.BattleMechanics.TriggeredEffect.Scripts;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.Extensions;
@@ -161,13 +162,26 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
                 ? logic.BeginTriggeredEffectResolution()
                 : -1;
 
-            if (logic != null)
+            var hearthAndHomeSound = _template.SoundEffectId?.Trim() == AbilityManagerMissionLogic.HearthAndHomeSoundId;
+            if (!hearthAndHomeSound)
             {
-                logic.QueueTriggeredEffectSound(_template.StringID, _template.SoundEffectId, effectPosition, castId);
-            }
-            else
-            {
-                PlaySound(effectPosition);
+                if (logic != null)
+                {
+                    logic.QueueTriggeredEffectSound(
+                        _template.StringID,
+                        _template.SoundEffectId,
+                        effectPosition,
+                        castId,
+                        null,
+                        _template.SoundPlaybackDuration,
+                        _template.SoundMinDistance,
+                        _template.SoundMaxDistance,
+                        _template.SoundIs2D);
+                }
+                else
+                {
+                    PlaySound(effectPosition);
+                }
             }
             //Cause Damage
             if (_template.DamageAmount > 0)
@@ -222,6 +236,14 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
                     }
                 }
             }
+            if (hearthAndHomeSound)
+            {
+                // Snapshot after Arcane Link has added any extra status recipients.
+                if (logic != null)
+                    logic.QueueTriggeredEffectSound(_template.StringID, _template.SoundEffectId, effectPosition, castId, targets.ToArray());
+                else
+                    AbilityManagerMissionLogic.PlayHearthAndHomeSound(effectPosition, targets);
+            }
             if (logic != null)
             {
                 logic.QueueTriggeredEffectVisual(_template.StringID, _template.BurstParticleEffectPrefab, _template.SoundEffectLength, effectPosition, effectNormal, castId);
@@ -230,7 +252,7 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
             {
                 SpawnVisuals(effectPosition, effectNormal);
             }
-            TriggerScript(effectPosition, triggererAgent, targets, statusEffectDuration);
+            TriggerScript(effectPosition, triggererAgent, targets, statusEffectDuration, radius, castId);
             Dispose();
         }
         private static MBList<Agent> NormalizeTriggeredTargets(IEnumerable<Agent> rawTargets)
@@ -290,18 +312,8 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
             if (!string.IsNullOrWhiteSpace(burstPrefab) &&
                 !burstPrefab.Equals("none", StringComparison.OrdinalIgnoreCase))
             {
-                var effect = GameEntity.CreateEmpty(Mission.Current.Scene);
-                MatrixFrame frame = MatrixFrame.Identity;
-                ParticleSystem.CreateParticleSystemAttachedToEntity(burstPrefab, effect, ref frame);
-                var effectForward = normal;
-                if (Math.Abs(effectForward.x) + Math.Abs(effectForward.y) + Math.Abs(effectForward.z) < 0.0001f)
-                {
-                    effectForward = Vec3.Forward;
-                }
-
-                var globalFrame = new MatrixFrame(Mat3.CreateMat3WithForward(in effectForward), position);
-                effect.SetGlobalFrame(globalFrame);
-                effect.FadeOut(_template.SoundEffectLength, true);
+                AbilityManagerMissionLogic.SpawnTriggeredBurst(
+                    Mission.Current.Scene, burstPrefab, position, normal, _template.SoundEffectLength);
             }
         }
 
@@ -325,12 +337,47 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
                 return;
             }
 
-            var soundIndex = SoundEvent.GetEventIdFromString(soundEffectId);
+            if (soundEffectId == AbilityManagerMissionLogic.SpellbreakingSoundId)
+            {
+                AbilityManagerMissionLogic.PlayRuneSound(soundEffectId, position);
+                return;
+            }
+
+            var soundIndex = TORAudioManager.ResolveEventId(soundEffectId);
             if (soundIndex < 0)
             {
                 TORCommon.Log(
                     "missing triggered effect sound" +  " | effect=" + _template.StringID + " | sound=" + soundEffectId,
                     NLog.LogLevel.Warn);
+                return;
+            }
+
+            if (_template.SoundIs2D)
+            {
+                SoundEvent.PlaySound2D(soundIndex);
+                _sound = null;
+                return;
+            }
+
+            if (_template.SoundMinDistance > 0f || _template.SoundMaxDistance > 0f || _template.SoundPlaybackDuration > 0f)
+            {
+                var sound = SoundEvent.CreateEvent(soundIndex, Mission.Current.Scene);
+                if (sound != null && sound.IsValid)
+                {
+                    AbilityManagerMissionLogic.ApplySoundDistance(sound, _template.SoundMinDistance, _template.SoundMaxDistance);
+                    if (sound.PlayInPosition(position))
+                    {
+                        var audioOwner = Mission.Current.GetMissionBehavior<AbilityManagerMissionLogic>();
+                        float trackSec = _template.SoundPlaybackDuration > 0f ? _template.SoundPlaybackDuration : 10f;
+                        if (audioOwner != null) audioOwner.TrackSpellSound(sound, null, trackSec);
+                        else sound.Release();
+                    }
+                    else
+                    {
+                        sound.Release();
+                    }
+                }
+                _sound = null;
                 return;
             }
 
@@ -344,7 +391,7 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
 
             _sound = null;
         }
-        private void TriggerScript(Vec3 position, Agent triggerer, IEnumerable<Agent> triggeredAgents, float duration)
+        private void TriggerScript(Vec3 position, Agent triggerer, IEnumerable<Agent> triggeredAgents, float duration, float radius, int castId)
         {
             var scriptNameToTrigger = _template?.ScriptNameToTrigger?.Trim();
             if (!string.IsNullOrEmpty(scriptNameToTrigger) && scriptNameToTrigger != "none")
@@ -375,9 +422,17 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
                         var script = obj as SummonScript;
                         script.OnInit(_template.TroopIdToSummon, _template.NumberToSummon);
                     }
-                    if (obj is ITriggeredScript)
+                    if (obj is SpellbreakerRuneScript spellbreakerScript)
                     {
-                        var script = obj as ITriggeredScript;
+                        var nearby = Mission.Current.GetNearbyAgents(position.AsVec2, radius, new MBList<Agent>());
+                        spellbreakerScript.OnInit(NormalizeTriggeredTargets(nearby));
+                    }
+                    if (obj is ICastIdTriggeredScript castIdScript)
+                    {
+                        castIdScript.OnTrigger(position, triggerer, triggeredAgents, duration, castId);
+                    }
+                    else if (obj is ITriggeredScript script)
+                    {
                         script.OnTrigger(position, triggerer, triggeredAgents, duration);
                     }
                 }

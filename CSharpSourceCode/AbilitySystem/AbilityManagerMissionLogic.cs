@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Stopwatch = System.Diagnostics.Stopwatch;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -12,7 +13,9 @@ using TaleWorlds.MountAndBlade;
 using TaleWorlds.MountAndBlade.View;
 using TaleWorlds.ScreenSystem;
 using TOR_Core.AbilitySystem.Crosshairs;
+using TOR_Core.AbilitySystem.Scripts;
 using TOR_Core.AbilitySystem.SpellCasting;
+using TOR_Core.Audio;
 using TOR_Core.Battle.CrosshairMissionBehavior;
 using TOR_Core.BattleMechanics.AI.CastingAI.Components;
 using TOR_Core.BattleMechanics.Crosshairs;
@@ -34,6 +37,7 @@ namespace TOR_Core.AbilitySystem
     public class AbilityManagerMissionLogic : MissionLogic
     {
         private bool _shouldSheathWeapon;
+        private readonly List<(SoundEvent Sound, AbilityScript Source, float EndTime, long Deadline)> _timedSpellSounds = [];
         private bool _shouldWieldWeapon;
         private bool _shouldPlayIdleCastStanceAnim;
         private bool _hasInitializedForMainAgent;
@@ -131,12 +135,112 @@ namespace TOR_Core.AbilitySystem
         public override void OnMissionTick(float dt)
         {
             base.OnMissionTick(dt);
+            UpdateTimedSpellSounds();
 
             //Sly : couldn't find a better event to put this in that would have it be checked just once.
             if (!_inputCategoryAdded && MissionInputContext !=  null)
             {
                 (MissionInputContext as InputContext).RegisterHotKeyCategory(HotKeyManager.GetCategory(nameof(TORGameKeyContext)));
                 _inputCategoryAdded = true;
+            }
+        }
+
+        internal static void ApplySoundDistance(SoundEvent sound, float minDistance, float maxDistance)
+        {
+            if (sound == null || !sound.IsValid || (minDistance <= 0f && maxDistance <= 0f)) return;
+            var dist = sound.GetEventMinMaxDistance();
+            if (minDistance > 0f) dist.x = minDistance;
+            if (maxDistance > 0f) dist.y = maxDistance;
+            if (dist.y > 0f && dist.x > dist.y) dist.x = dist.y;
+            sound.SetEventMinMaxDistance(dist);
+        }
+
+        private float CurrentAudioClock => Mission?.CurrentTime ?? Game.Current.ApplicationTime;
+
+        internal float TrackSpellSound(SoundEvent sound, AbilityScript source, float duration)
+        {
+            float endTime = CurrentAudioClock + duration;
+            _timedSpellSounds.Add((sound, source, endTime, 0));
+            return endTime;
+        }
+
+        // Ambient rune events loop. Their recorded cutoffs follow real time, even in slow motion.
+        internal const string SpellbreakingSoundId = "runelord_rune_of_spellbreaking";
+
+        private static float RuneSoundSeconds(string eventName) => eventName switch
+        {
+            "runelord_oath_and_steel" => 4.80f,
+            HearthAndHomeSoundId => 8.60f,
+            SpellbreakingSoundId => 6.80f,
+            "runelord_wisdom_of_thungni" => 5.65f,
+            "wrath_and_ruin_explosion" => 3.94f,
+            "runelord_strike_impact" => 7.90f,
+            "lightning_strike" => 8.05f,
+            _ => 0f
+        };
+
+        internal static void PlayRuneSound(string eventName, Vec3 position)
+        {
+            var mission = Mission.Current;
+            var owner = mission?.GetMissionBehavior<AbilityManagerMissionLogic>();
+            if (owner == null || mission.Scene == null || mission.IsMissionEnding || mission.MissionEnded) return;
+            if (owner.StartTimedSound(mission.Scene, position, eventName, RuneSoundSeconds(eventName), 0f, 0f, true) < 0f)
+                TORCommon.Log("Cannot play rune sound " + eventName, NLog.LogLevel.Warn);
+        }
+
+        internal float PlayTimedSpellSound(Scene scene, Vec3 position, string eventName, float duration, float minDistance = 0f, float maxDistance = 0f)
+            => StartTimedSound(scene, position, eventName, duration, minDistance, maxDistance, false);
+
+        private float StartTimedSound(Scene scene, Vec3 position, string eventName, float duration, float minDistance, float maxDistance, bool realTime)
+        {
+            if (scene == null || string.IsNullOrWhiteSpace(eventName) || !(duration > 0f)) return -1f;
+            int id = TORAudioManager.ResolveEventId(eventName.Trim());
+            if (id < 0) return -1f;
+            var sound = SoundEvent.CreateEvent(id, scene);
+            if (sound == null || !sound.IsValid) return -1f;
+            ApplySoundDistance(sound, minDistance, maxDistance);
+            if (sound.PlayInPosition(position))
+            {
+                if (!realTime) return TrackSpellSound(sound, null, duration);
+                long deadline = Stopwatch.GetTimestamp() + (long)Math.Ceiling(duration * (double)Stopwatch.Frequency);
+                _timedSpellSounds.Add((sound, null, 0f, deadline));
+                return 0f;
+            }
+            sound.Release();
+            return -1f;
+        }
+
+        public override void OnClearScene()
+        {
+            UpdateTimedSpellSounds(stopAll: true);
+            base.OnClearScene();
+        }
+
+        public override void OnRemoveBehavior()
+        {
+            UpdateTimedSpellSounds(stopAll: true);
+            base.OnRemoveBehavior();
+        }
+
+        private void UpdateTimedSpellSounds(bool stopAll = false)
+        {
+            float now = CurrentAudioClock;
+            for (int i = _timedSpellSounds.Count - 1; i >= 0; i--)
+            {
+                var (sound, source, endTime, deadline) = _timedSpellSounds[i];
+                if (sound.IsValid)
+                {
+                    if (!stopAll && (deadline == 0 ? now < endTime : Stopwatch.GetTimestamp() < deadline))
+                    {
+                        // After removal the same sound keeps its last world position.
+                        if (source != null && source.Ability != null && !source.IsFading && source.GameEntity.IsValid)
+                            sound.SetPosition(source.CurrentGlobalPosition);
+                        continue;
+                    }
+                    if (sound.IsPlaying()) sound.Stop();
+                    if (sound.IsValid) sound.Release();
+                }
+                _timedSpellSounds.RemoveAt(i);
             }
         }
 
@@ -251,6 +355,9 @@ namespace TOR_Core.AbilitySystem
                 return false;
 
             var anim = template.AnimationActionName ?? string.Empty;
+            // The rune cast charges the wielded hammer and discharges at its tip.
+            if (anim == "act_tor_cast_master_runelord") return true;
+
             return template.SpellTier <= 1
                 && !anim.Contains("missile")
                 && !anim.Contains("kamehameha")
@@ -806,6 +913,7 @@ namespace TOR_Core.AbilitySystem
         protected override void OnEndMission()
         {
             base.OnEndMission();
+            UpdateTimedSpellSounds(stopAll: true);
             ClampExceedingWinds();
 
             BindWeaponKeys();
@@ -1198,6 +1306,12 @@ namespace TOR_Core.AbilitySystem
         /// Creates a new spell cast session and returns its CastID.
         /// Called when an ability starts (in AbilityScript.Initialize).
         /// </summary>
+        internal bool HasQueuedTriggeredStatusEffects(int castId)
+        {
+            return castId >= 0 &&
+                   _queuedTriggeredStatusEffectCountByCastId.TryGetValue(castId, out var count) &&
+                   count > 0;
+        }
         public int CreateSpellSession(Agent caster, AbilityTemplate abilityTemplate)
         {
             var castId = _nextCastId++;
@@ -1264,6 +1378,17 @@ namespace TOR_Core.AbilitySystem
 
         public void QueueTriggeredEffectSound(string effectId, string soundEffectId, Vec3 position, int castId)
         {
+            QueueTriggeredEffectSound(effectId, soundEffectId, position, castId, null, 0f, 0f, 0f, false);
+        }
+
+        internal void QueueTriggeredEffectSound(string effectId, string soundEffectId, Vec3 position, int castId, Agent[] hearthVisualTargets)
+        {
+            QueueTriggeredEffectSound(effectId, soundEffectId, position, castId, hearthVisualTargets, 0f, 0f, 0f, false);
+        }
+
+        internal void QueueTriggeredEffectSound(string effectId, string soundEffectId, Vec3 position, int castId,
+            Agent[] hearthVisualTargets, float soundPlaybackDuration, float soundMinDistance, float soundMaxDistance, bool soundIs2D)
+        {
             soundEffectId = soundEffectId?.Trim();
             if (string.IsNullOrWhiteSpace(soundEffectId) ||
                 soundEffectId.Equals("none", StringComparison.OrdinalIgnoreCase))
@@ -1271,7 +1396,9 @@ namespace TOR_Core.AbilitySystem
                 return;
             }
 
-            _queuedTriggeredCosmetics.Enqueue(TriggeredEffectQueueItem.ForSound(effectId, soundEffectId, position, castId));
+            _queuedTriggeredCosmetics.Enqueue(TriggeredEffectQueueItem.ForSound(
+                effectId, soundEffectId, position, castId, hearthVisualTargets,
+                soundPlaybackDuration, soundMinDistance, soundMaxDistance, soundIs2D));
         }
 
         public void QueueTriggeredEffectVisual(string effectId, string burstPrefab, float fadeOutTime, Vec3 position, Vec3 normal, int castId)
@@ -1711,7 +1838,21 @@ namespace TOR_Core.AbilitySystem
 
         private void ApplyResolvedTriggeredSound(TriggeredEffectQueueItem work)
         {
-            var soundIndex = SoundEvent.GetEventIdFromString(work.SoundEffectId);
+            if (work.SoundEffectId == HearthAndHomeSoundId)
+            {
+                PlayHearthAndHomeSound(work.Position, work.HearthVisualTargets);
+                _spellBlowsAppliedThisTick++;
+                return;
+            }
+
+            if (work.SoundEffectId == SpellbreakingSoundId)
+            {
+                PlayRuneSound(work.SoundEffectId, work.Position);
+                _spellBlowsAppliedThisTick++;
+                return;
+            }
+
+            var soundIndex = TORAudioManager.ResolveEventId(work.SoundEffectId);
             if (soundIndex < 0)
             {
                 TORCommon.Log(
@@ -1721,25 +1862,97 @@ namespace TOR_Core.AbilitySystem
                 return;
             }
 
-            Mission.Current.MakeSound(soundIndex, work.Position, soundCanBePredicted: false, isReliable: false, relatedAgent1: -1, relatedAgent2: -1);
+            if (work.SoundIs2D)
+            {
+                SoundEvent.PlaySound2D(soundIndex);
+            }
+            else if (work.SoundPlaybackDuration > 0f || work.SoundMinDistance > 0f || work.SoundMaxDistance > 0f)
+            {
+                var sound = SoundEvent.CreateEvent(soundIndex, Mission.Current.Scene);
+                if (sound != null && sound.IsValid)
+                {
+                    ApplySoundDistance(sound, work.SoundMinDistance, work.SoundMaxDistance);
+                    if (sound.PlayInPosition(work.Position))
+                    {
+                        float trackSeconds = work.SoundPlaybackDuration > 0f ? work.SoundPlaybackDuration : 10f;
+                        TrackSpellSound(sound, null, trackSeconds);
+                    }
+                    else
+                    {
+                        sound.Release();
+                    }
+                }
+            }
+            else
+            {
+                Mission.Current.MakeSound(soundIndex, work.Position, soundCanBePredicted: false, isReliable: false, relatedAgent1: -1, relatedAgent2: -1);
+            }
             _spellBlowsAppliedThisTick++;
         }
 
-        private void ApplyResolvedTriggeredVisual(TriggeredEffectQueueItem work)
+        internal const string HearthAndHomeSoundId = "runelord_hearth_and_home";
+
+        internal static void PlayHearthAndHomeSound(Vec3 position, IEnumerable<Agent> visualTargets)
         {
-            var effect = GameEntity.CreateEmpty(Mission.Current.Scene);
-            MatrixFrame frame = MatrixFrame.Identity;
-            ParticleSystem.CreateParticleSystemAttachedToEntity(work.BurstParticleEffectPrefab, effect, ref frame);
-            var effectForward = work.Normal;
+            var mission = Mission.Current;
+            if (mission?.Scene == null) return;
+
+            PlayRuneSound(HearthAndHomeSoundId, position);
+            var startTime = mission.CurrentTime;
+
+            // Start the envelope when the queued audio is consumed, not earlier when the cast is resolved.
+            if (visualTargets == null) return;
+            foreach (var target in visualTargets)
+            {
+                if (IsLiveMissionAgent(target, requireHuman: true))
+                    target.GetComponent<StatusEffectComponent>()?.StartHearthAndHomeVisual(startTime);
+            }
+        }
+
+        private static readonly HashSet<string> _missingTriggeredBurstPrefabs = new(StringComparer.OrdinalIgnoreCase);
+
+        internal static GameEntity CreateTriggeredBurstCarrier(Scene scene, string burst)
+        {
+            if (scene == null || string.IsNullOrWhiteSpace(burst)) return null;
+            burst = burst.Trim();
+            const string prefabPrefix = "prefab:";
+            if (!burst.StartsWith(prefabPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                var particleCarrier = GameEntity.CreateEmpty(scene);
+                MatrixFrame frame = MatrixFrame.Identity;
+                ParticleSystem.CreateParticleSystemAttachedToEntity(burst, particleCarrier, ref frame);
+                return particleCarrier;
+            }
+
+            var prefabName = burst.Substring(prefabPrefix.Length).Trim();
+            if (prefabName.Length == 0 || !GameEntity.PrefabExists(prefabName))
+            {
+                if (_missingTriggeredBurstPrefabs.Add(prefabName))
+                    TORCommon.Log("Triggered effect burst prefab not found: " + burst, NLog.LogLevel.Warn);
+                return null;
+            }
+
+            return GameEntity.Instantiate(scene, prefabName, false, false);
+        }
+
+        internal static void SpawnTriggeredBurst(Scene scene, string burst, Vec3 position, Vec3 normal, float fadeTime)
+        {
+            var effect = CreateTriggeredBurstCarrier(scene, burst);
+            if (effect == null) return;
+            var effectForward = normal;
             if (Math.Abs(effectForward.x) + Math.Abs(effectForward.y) + Math.Abs(effectForward.z) < 0.0001f)
             {
                 effectForward = Vec3.Forward;
             }
 
-            var globalFrame = new MatrixFrame(Mat3.CreateMat3WithForward(in effectForward), work.Position);
+            var globalFrame = new MatrixFrame(Mat3.CreateMat3WithForward(in effectForward), position);
             effect.SetGlobalFrame(globalFrame);
-            effect.FadeOut(work.FadeOutTime, true);
+            effect.FadeOut(fadeTime, true);
+        }
 
+        private void ApplyResolvedTriggeredVisual(TriggeredEffectQueueItem work)
+        {
+            SpawnTriggeredBurst(Mission.Current.Scene, work.BurstParticleEffectPrefab, work.Position, work.Normal, work.FadeOutTime);
             _spellBlowsAppliedThisTick++;
         }
 
@@ -2069,7 +2282,8 @@ namespace TOR_Core.AbilitySystem
         {
             private TriggeredEffectQueueItem(TriggeredEffectQueueItemKind kind, string effectId, string soundEffectId, string burstParticleEffectPrefab,
                 Vec3 position, Vec3 normal, float fadeOutTime, Agent target, string statusEffectId, StatusEffectTemplate statusEffectTemplate, Agent applierAgent, float statusEffectDuration,
-                bool appendStatusEffect, bool isMutatedStatusEffect, bool stackStatusEffect, int castId, int resolutionId)
+                bool appendStatusEffect, bool isMutatedStatusEffect, bool stackStatusEffect, int castId, int resolutionId, Agent[] hearthVisualTargets = null,
+                float soundPlaybackDuration = 0f, float soundMinDistance = 0f, float soundMaxDistance = 0f, bool soundIs2D = false)
             {
                 Kind = kind;
                 EffectId = effectId;
@@ -2088,6 +2302,11 @@ namespace TOR_Core.AbilitySystem
                 StackStatusEffect = stackStatusEffect;
                 CastId = castId;
                 ResolutionId = resolutionId;
+                HearthVisualTargets = hearthVisualTargets;
+                SoundPlaybackDuration = soundPlaybackDuration;
+                SoundMinDistance = soundMinDistance;
+                SoundMaxDistance = soundMaxDistance;
+                SoundIs2D = soundIs2D;
             }
 
             public TriggeredEffectQueueItemKind Kind { get; }
@@ -2108,10 +2327,18 @@ namespace TOR_Core.AbilitySystem
             public int CastId { get; }
             public int ResolutionId { get; }
 
-            public static TriggeredEffectQueueItem ForSound(string effectId, string soundEffectId, Vec3 position, int castId)
+            public Agent[] HearthVisualTargets { get; }
+            public float SoundPlaybackDuration { get; }
+            public float SoundMinDistance { get; }
+            public float SoundMaxDistance { get; }
+            public bool SoundIs2D { get; }
+
+            public static TriggeredEffectQueueItem ForSound(string effectId, string soundEffectId, Vec3 position, int castId,
+                Agent[] hearthVisualTargets, float soundPlaybackDuration = 0f, float soundMinDistance = 0f, float soundMaxDistance = 0f, bool soundIs2D = false)
             {
                 return new TriggeredEffectQueueItem(TriggeredEffectQueueItemKind.Sound, effectId, soundEffectId, null,
-                    position, Vec3.Zero, 0f, null, null, null, null, 0f, false, false, false, castId, -1);
+                    position, Vec3.Zero, 0f, null, null, null, null, 0f, false, false, false, castId, -1, hearthVisualTargets,
+                    soundPlaybackDuration, soundMinDistance, soundMaxDistance, soundIs2D);
             }
 
             public static TriggeredEffectQueueItem ForVisual(string effectId, string burstParticleEffectPrefab, float fadeOutTime, Vec3 position, Vec3 normal, int castId)

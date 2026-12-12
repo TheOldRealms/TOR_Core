@@ -105,9 +105,10 @@
                              ScriptNameToTrigger="none" />
     <!-- Lore of Fire -->
     <TriggeredEffectTemplate StringID="fireball_explosion"
-                             BurstParticleEffectPrefab="psys_fireball_explosion_1"
+                             BurstParticleEffectPrefab="prefab:fireball_explosion_fx"
                              SoundEffectId="fireball_explosion"
-                             SoundEffectLength="2.5"
+                             SoundEffectLength="6"
+                             DoNotAlignParticleEffectPrefabOnImpact="true"
                              DamageType="Fire"
                              DamageAmount="60"
                              Radius="4"
@@ -119,16 +120,16 @@
         <ImbuedStatusEffect>fireball_dot</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="cinderblast_explosion"
-                             BurstParticleEffectPrefab="cinder_explosion"
+                             BurstParticleEffectPrefab="prefab:cinder_explosion_fx"
                              SoundEffectId="none"
-                             SoundEffectLength="2.5"
+                             SoundEffectLength="3"
                              DamageType="Physical"
                              DamageAmount="55"
                              Radius="3"
                              HasShockWave="false"
                              TargetType="All"
                              DamageVariance="0.1"
-                             ScriptNameToTrigger="none" />
+                             ScriptNameToTrigger="none"  DoNotAlignParticleEffectPrefabOnImpact="true" />
     <TriggeredEffectTemplate StringID="boltofaqshy_explosion"
                              BurstParticleEffectPrefab="fire_particle_explosion"
                              SoundEffectId="dart_explosion"
@@ -153,7 +154,7 @@
                              ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="apply_holy_sword_trait"
                              BurstParticleEffectPrefab="none"
-                             SoundEffectId="none"
+                             SoundEffectId="vanquish_sigmar"
                              SoundEffectLength="0"
                              DamageType="Invalid"
                              DamageAmount="0"
@@ -178,7 +179,7 @@
     </TriggeredEffectTemplate>
     <!-- Lore of Heavens -->
     <TriggeredEffectTemplate StringID="lightningbolt_explosion"
-                             BurstParticleEffectPrefab="blue_particle_explosion"
+                             BurstParticleEffectPrefab="tor_hv_spark_burst"
                              SoundEffectId="dart_explosion"
                              SoundEffectLength="2.5"
                              DamageType="Lightning"
@@ -235,6 +236,20 @@
                              ScriptNameToTrigger="none">
         <ImbuedStatusEffect>physical_resistance_50</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
+    <TriggeredEffectTemplate StringID="tor_harmonic_convergence"
+                             BurstParticleEffectPrefab="none"
+                             SoundEffectId="none"
+                             SoundEffectLength="0"
+                             DamageType="Invalid"
+                             DamageAmount="0"
+                             Radius="30"
+                             HasShockWave="false"
+                             TargetType="Friendly"
+                             ImbuedStatusEffectDuration="50"
+                             DamageVariance="0.0"
+                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.HarmonicApplication">
+        <ImbuedStatusEffect>physical_resistance_50</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="blizzard_tick"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
@@ -247,7 +262,7 @@
                              ScriptNameToTrigger="none"
                              HasShockWave="false" />
     <TriggeredEffectTemplate StringID="comet_explosion"
-                             BurstParticleEffectPrefab="comet_explosion"
+                             BurstParticleEffectPrefab="tor_hv_comet_impact"
                              DoNotAlignParticleEffectPrefabOnImpact="true"
                              SoundEffectId="fireball_explosion"
                              SoundEffectLength="2.5"
@@ -1505,9 +1520,10 @@
                              DamageVariance="0"
                              ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ApplyFlamingItemTraitScript" />
     <TriggeredEffectTemplate StringID="armour_of_the_righteous"
-                             BurstParticleEffectPrefab="none"
-                             SoundEffectId="none"
-                             SoundEffectLength="0"
+                             BurstParticleEffectPrefab="prefab:tor_wp_armour_cast"
+                             DoNotAlignParticleEffectPrefabOnImpact="true"
+                             SoundEffectId="armorofrighteousness_sigmar"
+                             SoundEffectLength="2.5"
                              DamageType="Physical"
                              DamageAmount="0"
                              Radius="15"
@@ -1529,7 +1545,7 @@
                              TargetType="Self"
                              ImbuedStatusEffectDuration="25"
                              DamageVariance="0.0"
-                             ScriptNameToTrigger="none">
+                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.UlricGiftApplication">
         <ImbuedStatusEffect>ulrics_gift_mvs</ImbuedStatusEffect>
         <ImbuedStatusEffect>ulrics_gift_ats</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
@@ -1544,7 +1560,7 @@
                              TargetType="Friendly"
                              DamageVariance="0.0"
                              ImbuedStatusEffectDuration="20"
-                             ScriptNameToTrigger="none">
+                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.UlricHeartOfTheWolfApplication">
         <ImbuedStatusEffect>heart_of_the_wolf_dmg</ImbuedStatusEffect>
         <ImbuedStatusEffect>heart_of_the_wolf_unb</ImbuedStatusEffect>
         <ImbuedStatusEffect>heart_of_the_wolf_uns</ImbuedStatusEffect>
@@ -1560,13 +1576,13 @@
                              TargetType="Enemy"
                              DamageVariance="0.0"
                              ImbuedStatusEffectDuration="10"
-                             ScriptNameToTrigger="none">
+                             ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.UlricHailstormApplication">
         <ImbuedStatusEffect>ice_storm_mvs</ImbuedStatusEffect>
         <ImbuedStatusEffect>ice_storm_ats</ImbuedStatusEffect>
         <ImbuedStatusEffect>ice_storm_dot</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="snow_king_decree"
-                             BurstParticleEffectPrefab="snow_king_decree_explosion"
+                             BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Frost"
@@ -1694,7 +1710,7 @@
 	
 	<TriggeredEffectTemplate StringID="rune_of_spellbreaking"
                              BurstParticleEffectPrefab="none"
-                             SoundEffectId="none"
+                             SoundEffectId="runelord_rune_of_spellbreaking"
                              SoundEffectLength="0"
                              DamageType="Invalid"
                              DamageAmount="0"
@@ -1709,7 +1725,7 @@
 	
 	<TriggeredEffectTemplate StringID="hearth_and_home"
                              BurstParticleEffectPrefab="none"
-                             SoundEffectId="none"
+                             SoundEffectId="runelord_hearth_and_home"
                              SoundEffectLength="0"
                              DamageType="Invalid"
                              DamageAmount="0"
@@ -2780,7 +2796,7 @@
                              DamageVariance="0.0"
                              ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="ulric_smash"
-                             BurstParticleEffectPrefab="treeman_smash"
+                             BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Physical"
@@ -2793,7 +2809,7 @@
                              DamageVariance="0.2"
                              ScriptNameToTrigger="none" />
     <TriggeredEffectTemplate StringID="ulric_smash_knockdown"
-                             BurstParticleEffectPrefab="treeman_smash"
+                             BurstParticleEffectPrefab="none"
                              SoundEffectId="none"
                              SoundEffectLength="0"
                              DamageType="Physical"
@@ -2891,7 +2907,8 @@
         <ImbuedStatusEffect>vanhelsdansemacabre_mvs</ImbuedStatusEffect>
     </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="apply_righteous_fury_pulse"
-                             BurstParticleEffectPrefab="righteous_fury_dmg_pulse"
+                             BurstParticleEffectPrefab="prefab:tor_wp_fury_pulse"
+                             DoNotAlignParticleEffectPrefabOnImpact="true"
                              SoundEffectId="none"
                              SoundEffectLength="1.98"
                              DamageType="Holy"
@@ -2899,9 +2916,11 @@
                              Radius="3"
                              HasShockWave="false"
                              TargetType="Enemy"
-                             ImbuedStatusEffectDuration="1.98"
+                             ImbuedStatusEffectDuration="0.6"
                              DamageVariance="0.0"
-                             ScriptNameToTrigger="none" />
+                             ScriptNameToTrigger="none">
+        <ImbuedStatusEffect>righteous_fury_pulsevisual</ImbuedStatusEffect>
+    </TriggeredEffectTemplate>
     <TriggeredEffectTemplate StringID="apply_fury_sword_trait"
                              BurstParticleEffectPrefab="none"
                              SoundEffectId="none"

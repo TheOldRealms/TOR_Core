@@ -278,7 +278,7 @@
   	</StatusEffectTemplate>
 	<StatusEffectTemplate
 		id="physical_resistance_20"
-		particle_id="psys_energy_sphere"
+		particle_id="tor_wp_phys_ward"
 		particle_intensity="High"
 		apply_particle_to_root_bone_only="true"
     	base_effect_value="0.2"
@@ -323,7 +323,7 @@
   	</StatusEffectTemplate>
 	<StatusEffectTemplate
 		id="righteous_fury_effect"
-		particle_id="righteous_fury"
+		particle_id="none"
 		particle_intensity="High"
 		do_not_attach_to_agent_skeleton="true"
     	base_effect_value="0.2"
@@ -530,7 +530,7 @@
 	
 	<StatusEffectTemplate
 		id="curse_of_midnight_wind_ats"
-		particle_id="midnight_wind_debuff"
+		particle_id="tor_hv_midnight_drag"
 		particle_intensity="High"
 		do_not_attach_to_agent_skeleton="true"
 		base_effect_value="-0.4"
@@ -652,8 +652,8 @@
 	
 	<StatusEffectTemplate
 		id="white_wolf_dot"
-		particle_id="breath_of_darkness"
-		particle_intensity="High"
+		particle_id="tor_ulric_white_wolf_burn"
+		particle_intensity="Medium"
 		base_effect_value="4"
 		type="DamageOverTime"
 		damage_type="Physical">
@@ -671,7 +671,7 @@
 	
 	<StatusEffectTemplate
 		id="ulrics_gift_ats"
-		particle_id="ulrics_gift"
+		particle_id="none"
 		particle_intensity="Low"
 		do_not_attach_to_agent_skeleton="false"
     	base_effect_value="0.3"
@@ -680,7 +680,7 @@
   	</StatusEffectTemplate>
 	<StatusEffectTemplate
 		id="ulrics_gift_mvs"
-		particle_id=""
+		particle_id="none"
 		particle_intensity="Low"
 		do_not_attach_to_agent_skeleton="false"
     	base_effect_value="0.3"
@@ -690,7 +690,7 @@
 	
 	<StatusEffectTemplate
 		id="heart_of_the_wolf_dmg"
-		particle_id="healing_hand"
+		particle_id="none"
 		particle_intensity="Low"
 		do_not_attach_to_agent_skeleton="false"
     	base_effect_value="0.2"
@@ -720,7 +720,7 @@
 	
 	<StatusEffectTemplate
 		id="ice_storm_mvs"
-		particle_id="freeze"
+		particle_id="none"
 		particle_intensity="High"
     	base_effect_value="-0.5"
 		type="MovementManipulation"
@@ -823,16 +823,16 @@
 	
 	<StatusEffectTemplate
 		id="righteous_fury_regeneration"
-		particle_id="healing_hand"
+		particle_id="tor_wp_heal_glow"
 		particle_intensity="High"
 		base_effect_value="1"
 		do_not_attach_to_agent_skeleton="true"
 		type="HealthOverTime"/>
 	<StatusEffectTemplate 
 		id="righteous_fury_pulsevisual" 
-		particle_id="righteousfury_pulse"
-		particle_intensity="High"
-		do_not_attach_to_agent_skeleton="true"/>
+		particle_id="tor_wp_fury_hit"
+		particle_intensity="Low"
+		do_not_attach_to_agent_skeleton="false"/>
 		
 	<StatusEffectTemplate
 		id="accusation_debuff"
@@ -943,7 +943,7 @@
 
 	<StatusEffectTemplate 
 		id="fire_cloak_phy_res" 
-		particle_id="firecloak"
+		particle_id=""
 		do_not_attach_to_agent_skeleton="true"
 		particle_intensity="High"
 		base_effect_value="0.2"
@@ -951,8 +951,8 @@
 		type="Resistance"/>
 	<StatusEffectTemplate 
 		id="fire_cloak_fire_res" 
-		particle_id="firecloak"
-		do_not_attach_to_agent_skeleton="true"
+		particle_id="tor_aqshy_cloak_smoke"
+		do_not_attach_to_agent_skeleton="false"
 		particle_intensity="High"
 		base_effect_value="0.7"
 		damage_type="Fire"
@@ -961,7 +961,7 @@
 	</StatusEffectTemplate>
 	<StatusEffectTemplate 
 		id="fire_cloak_thorns" 
-		particle_id="firecloak"
+		particle_id="tor_aqshy_cloak_embers3"
 		do_not_attach_to_agent_skeleton="true"
 		particle_intensity="High"
 		base_effect_value="0.7"
@@ -1158,14 +1158,12 @@
 
 	<StatusEffectTemplate
 		id="armour_of_the_righteous" 
-		do_not_attach_to_agent_skeleton="true"
-		particle_id="armour_of_the_righteous"
-		particle_intensity="Low"
+		do_not_attach_to_agent_skeleton="false"
+		particle_id="tor_wp_armour_twinkle"
+		particle_intensity="Medium"
 		base_effect_value="0.4"
 		damage_type="Physical"
 		type="Resistance"
-		rotation="true"
-		rotation_speed="200"
 		/>
 		
 	<StatusEffectTemplate 
@@ -1250,7 +1248,7 @@
 	
 	<StatusEffectTemplate
 		id="healing_hand_tick"
-		particle_id="healing_hand"
+		particle_id="tor_wp_gold_mote_ally"
 		do_not_attach_to_agent_skeleton="true"
 		base_effect_value="5"
 		type="HealthOverTime"
@@ -1454,6 +1452,7 @@
 	<StatusEffectTemplate 
 		id="oath_and_steel_buff_res" 
 		particle_id="psys_energy_sphere"
+		attached_particle_prefab="oath_and_steel_soft_gold"
 		particle_intensity="Low"
 		base_effect_value="0.25"
 		damage_type="Physical"
@@ -1473,8 +1472,10 @@
 	
 	<StatusEffectTemplate
 		id="hearth_and_home_buff_rls"
-		particle_id=""
-		do_not_attach_to_agent_skeleton="true"
+		particle_id="psys_energy_sphere"
+		attached_particle_prefab="hearth_and_home_blue"
+		particle_intensity="Low"
+		do_not_attach_to_agent_skeleton="false"
 		base_effect_value="0.25"
 		applies_for_attack_type="All"
 		type="ReloadSpeedManipulation"
@@ -1501,7 +1502,7 @@
 	
 	<StatusEffectTemplate 
 		id="hearth_and_home_buff_ranged_dmg" 
-		particle_id="psys_energy_sphere"
+		particle_id=""
 		particle_intensity="Low"
 		base_effect_value="0.25"
 		damage_type="Physical"
@@ -1533,7 +1534,7 @@
 
 	<StatusEffectTemplate
 		id="thungni_attribute"
-		particle_id="psys_energy_sphere"
+		particle_id=""
 		do_not_attach_to_agent_skeleton="true"
 		base_effect_value="1.0"
 		applies_for_attack_type="Ranged"
@@ -1565,7 +1566,7 @@
 	
 	<StatusEffectTemplate 
 		id="thungni_stone_and_steel_buff" 
-		particle_id="psys_energy_sphere"
+		particle_id=""
 		particle_intensity="Low"
 		base_effect_value="0.5"
 		damage_type="Magical"
@@ -1876,7 +1877,7 @@
 	
 	<StatusEffectTemplate
 		id="ulric_wrath"
-		particle_id="ulrics_gift"
+		particle_id="none"
 		do_not_attach_to_agent_skeleton="false"
 		base_effect_value="0.03"
 		applies_for_attack_type="All"
@@ -1886,7 +1887,7 @@
 	
 	<StatusEffectTemplate
 		id="wolf_god_bite"
-		particle_id="ulrics_gift"
+		particle_id="none"
 		do_not_attach_to_agent_skeleton="false"
 		base_effect_value="0.06"
 		applies_for_attack_type="All"
@@ -1896,7 +1897,7 @@
 	
 	<StatusEffectTemplate
 		id="ulric_frenzy"
-		particle_id="ulrics_gift"
+		particle_id="none"
 		do_not_attach_to_agent_skeleton="false"
 		base_effect_value="0.15"
 		applies_for_attack_type="All"

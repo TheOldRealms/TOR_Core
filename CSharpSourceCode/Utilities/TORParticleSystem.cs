@@ -26,6 +26,11 @@ namespace TOR_Core.Utilities
 
         public static List<ParticleSystem> ApplyParticleToAgent(Agent agent, string particleId, out List<GameEntity> childEntities, out List<sbyte> particleBoneIndexes, ParticleIntensity intensity = ParticleIntensity.High, bool rootOnly = false)
         {
+            return ApplyParticleToAgent(agent, particleId, out childEntities, out particleBoneIndexes, intensity, rootOnly, null);
+        }
+
+        internal static List<ParticleSystem> ApplyParticleToAgent(Agent agent, string particleId, out List<GameEntity> childEntities, out List<sbyte> particleBoneIndexes, ParticleIntensity intensity, bool rootOnly, string particlePrefab)
+        {
             List<ParticleSystem> particleList = new List<ParticleSystem>();
             childEntities = new List<GameEntity>();
             particleBoneIndexes = new List<sbyte>();
@@ -54,7 +59,7 @@ namespace TOR_Core.Utilities
             for (byte i = 0; i < boneIndexes.Length / (int)intensity; i++)
             {
                 var boneIndex = (sbyte)boneIndexes[i];
-                var particle = ApplyParticleToAgentBone(agent, particleId, boneIndex, out var childEntity);
+                var particle = ApplyParticleToAgentBoneCore(agent, particleId, boneIndex, out var childEntity, 0, default, particlePrefab);
 
                 if (particle != null && childEntity != null)
                 {
@@ -76,6 +81,11 @@ namespace TOR_Core.Utilities
         /// <param name="childEntity">The child entity that the particle is attached to.</param>
         /// <returns>The ParticleSystem that was attached to the agent's bone.</returns>
         public static ParticleSystem ApplyParticleToAgentBone(Agent agent, string particleId, sbyte boneIndex, out GameEntity childEntity, float elevationOffset = 0, Vec3 rotationOffset = default)
+        {
+            return ApplyParticleToAgentBoneCore(agent, particleId, boneIndex, out childEntity, elevationOffset, rotationOffset, null);
+        }
+
+        private static ParticleSystem ApplyParticleToAgentBoneCore(Agent agent, string particleId, sbyte boneIndex, out GameEntity childEntity, float elevationOffset, Vec3 rotationOffset, string particlePrefab)
         {
             childEntity = null;
             if (string.IsNullOrWhiteSpace(particleId) || particleId.Trim().Equals("none", System.StringComparison.OrdinalIgnoreCase))
@@ -107,15 +117,40 @@ namespace TOR_Core.Utilities
                 return null;
             }
 
-            childEntity = GameEntity.CreateEmpty(scene);
-
             MatrixFrame localFrame = new MatrixFrame(Mat3.Identity, new Vec3(0, 0, 0));
             localFrame.rotation.RotateAboutSide(rotationOffset.x.ToRadians());
             localFrame.rotation.RotateAboutForward(rotationOffset.y.ToRadians());
             localFrame.rotation.RotateAboutUp(rotationOffset.z.ToRadians());
             localFrame.Elevate(elevationOffset);
 
-            var particle = ParticleSystem.CreateParticleSystemAttachedToEntity(particleId, childEntity, ref localFrame);
+            ParticleSystem particle;
+            if (string.IsNullOrWhiteSpace(particlePrefab))
+            {
+                childEntity = GameEntity.CreateEmpty(scene);
+                particle = ParticleSystem.CreateParticleSystemAttachedToEntity(particleId, childEntity, ref localFrame);
+            }
+            else
+            {
+                particlePrefab = particlePrefab.Trim();
+                if (!GameEntity.PrefabExists(particlePrefab))
+                {
+                    TORCommon.Log("Attached particle prefab not found: " + particlePrefab, LogLevel.Warn);
+                    return null;
+                }
+
+                // The prefab owns the emitter overrides. Keep the ordinary carrier/bone lifetime and avoid script callbacks.
+                childEntity = GameEntity.Instantiate(scene, particlePrefab, MatrixFrame.Identity, false);
+                if (childEntity == null || childEntity.GetComponentCount(GameEntity.ComponentType.ParticleSystemInstanced) != 1)
+                {
+                    TORCommon.Log("Attached particle prefab must contain one root particle component: " + particlePrefab, LogLevel.Warn);
+                    childEntity?.Remove(0);
+                    childEntity = null;
+                    return null;
+                }
+
+                particle = childEntity.GetComponentAtIndex(0, GameEntity.ComponentType.ParticleSystemInstanced) as ParticleSystem;
+                particle?.SetLocalFrame(in localFrame);
+            }
             if (particle == null)
             {
                 TORCommon.Log("Attempted to apply a null particle to agent bone. Particle ID: " + particleId + ". Agent name: " + agent.Name, LogLevel.Warn);

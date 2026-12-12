@@ -40,6 +40,7 @@ namespace TOR_Core.BattleMechanics.SFX
         {
             _fadeOutBegin = Duration - FadeOutDuration;
             _light = GameEntity.GetLight();
+            if (_light == null) return;
             _light.Intensity = BeginIntensity;
             _init = true;
             this.SetScriptComponentToTick(GetTickRequirement());
@@ -51,7 +52,7 @@ namespace TOR_Core.BattleMechanics.SFX
         protected override void OnTick(float dt)
         {
             base.OnTick(dt);
-            if (!_init) return;
+            if (!_init || _light == null) return;
 
             _timer += dt;
             if (_timer <= FadeInDuration)
@@ -73,14 +74,14 @@ namespace TOR_Core.BattleMechanics.SFX
                 _passedFadeIn = false;
             }
 
-            MathF.Clamp(_currentIntensity, 0f, MaximumIntensity);
+            _currentIntensity = MathF.Clamp(_currentIntensity, 0f, MaximumIntensity);
             _light.Intensity = _currentIntensity;
         }
 
         protected override void OnEditorTick(float dt)
         {
             base.OnEditorTick(dt);
-            if (!_init) return;
+            if (!_init || _light == null) return;
 
             _timer += dt;
             if (_timer <= FadeInDuration && !_passedFadeIn)
@@ -106,7 +107,7 @@ namespace TOR_Core.BattleMechanics.SFX
                 _passedFadeIn = false;
             }
 
-            MathF.Clamp(_currentIntensity, 0f, MaximumIntensity);
+            _currentIntensity = MathF.Clamp(_currentIntensity, 0f, MaximumIntensity);
             _light.Intensity = _currentIntensity;
         }
     }

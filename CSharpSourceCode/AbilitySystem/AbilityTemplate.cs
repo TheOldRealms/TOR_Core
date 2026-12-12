@@ -62,6 +62,10 @@ namespace TOR_Core.AbilitySystem
         [XmlElement]
         public Vec3 LightColorRGB { get; set; } = new Vec3(255, 170, 0);
         [XmlAttribute]
+        public float LightFadeInDuration { get; set; } = 0f;
+        [XmlAttribute]
+        public float LightFadeOutDuration { get; set; } = 0f;
+        [XmlAttribute]
         public float LightFlickeringMagnitude { get; set; } = 1;
         [XmlAttribute]
         public float LightFlickeringInterval { get; set; } = 0.2f;
@@ -75,6 +79,16 @@ namespace TOR_Core.AbilitySystem
         public string SoundEffectToPlay { get; set; } = "";
         [XmlAttribute]
         public bool ShouldSoundLoopOverDuration { get; set; } = true;
+        [XmlAttribute]
+        public float SoundPlaybackDuration { get; set; }
+        [XmlAttribute]
+        public bool KeepMovingVisualUntilSoundEnds { get; set; }
+        [XmlAttribute]
+        public float SoundMinDistance { get; set; } = 0f;
+        [XmlAttribute]
+        public float SoundMaxDistance { get; set; } = 0f;
+        [XmlAttribute]
+        public bool SoundIs2D { get; set; } = false;
         [XmlAttribute]
         public CastType CastType { get; set; } = CastType.Instant;
         [XmlAttribute]
@@ -221,6 +235,8 @@ namespace TOR_Core.AbilitySystem
                 LightIntensity = LightIntensity,
                 LightRadius = LightRadius,
                 LightColorRGB = LightColorRGB,
+                LightFadeInDuration = LightFadeInDuration,
+                LightFadeOutDuration = LightFadeOutDuration,
                 LightFlickeringMagnitude = LightFlickeringMagnitude,
                 LightFlickeringInterval = LightFlickeringInterval,
                 ShadowCastEnabled = ShadowCastEnabled,
@@ -228,6 +244,11 @@ namespace TOR_Core.AbilitySystem
                 ParticleEffectSizeModifier = ParticleEffectSizeModifier,
                 SoundEffectToPlay = SoundEffectToPlay,
                 ShouldSoundLoopOverDuration = ShouldSoundLoopOverDuration,
+                SoundPlaybackDuration = SoundPlaybackDuration,
+                KeepMovingVisualUntilSoundEnds = KeepMovingVisualUntilSoundEnds,
+                SoundMinDistance = SoundMinDistance,
+                SoundMaxDistance = SoundMaxDistance,
+                SoundIs2D = SoundIs2D,
                 CastType = CastType,
                 CastTime = CastTime,
                 AnimationActionName = AnimationActionName,

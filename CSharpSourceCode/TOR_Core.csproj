@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -254,15 +254,20 @@
     <Compile Include="BattleMechanics\SFX\PlayerFlyableObjectScript.cs" />
     <Compile Include="BattleMechanics\SFX\TORFaceEnemy.cs" />
     <Compile Include="BattleMechanics\SFX\TORLightDampener.cs" />
+    <Compile Include="BattleMechanics\SFX\TORAbilityFade.cs" />
     <Compile Include="BattleMechanics\SFX\TORSimpleObjectAnimator.cs" />
     <Compile Include="BattleMechanics\SFX\AbilityVisualClock.cs" />
     <Compile Include="BattleMechanics\SFX\RadiancePillarVisual.cs" />
+    <Compile Include="BattleMechanics\SFX\SigmarHealingHandBeamFade.cs" />
     <Compile Include="BattleMechanics\SFX\TORSpinner.cs" />
     <Compile Include="BattleMechanics\SiegeEarlyVictoryMissionLogic.cs" />
+    <Compile Include="BattleMechanics\SFX\TORHandAnchor.cs" />
     <Compile Include="BattleMechanics\SniperScope\SniperScope.cs" />
+    <Compile Include="BattleMechanics\StatusEffect\RuneStatusVisualCoordinator.cs" />
     <Compile Include="BattleMechanics\StatusEffect\StatusEffectComponent.cs" />
     <Compile Include="BattleMechanics\StatusEffect\StatusEffect.cs" />
     <Compile Include="BattleMechanics\StatusEffect\StatusEffectManager.cs" />
+    <Compile Include="BattleMechanics\StatusEffect\SpellbreakingSweepVisuals.cs" />
     <Compile Include="BattleMechanics\StatusEffect\StatusEffectMissionLogic.cs" />
     <Compile Include="BattleMechanics\StatusEffect\StatusEffectTemplate.cs" />
     <Compile Include="BattleMechanics\TORBattleAgentLogic.cs" />
@@ -291,6 +296,28 @@
     <Compile Include="BattleMechanics\Voice\AgentVoiceComponent.cs" />
     <Compile Include="BattleMechanics\Voice\BattleShoutsMissionLogic.cs" />
     <Compile Include="BattleMechanics\Voice\TORVoiceManager.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\ChainDischarge.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\ChainStormArcs.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\ChainStormThunder.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\ChainStrokeFactory.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\CometApproach.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\CometPlasmaTail.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\DistanceParticleTrail.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\HarmonicConstellations.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\HarmonicStars.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\LightningBoltStroke.cs" />
+    <Compile Include="BattleMechanics\VFX\Heavens\TORConstellation.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\AxeOfUlricSlamVisual.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\SnowKingDecreeVisual.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\UlricPrayerVisuals.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\UlricVfxShared.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\TORUlricIceMantle.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\TORUlricStormMotion.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\TORUlricWolfFrostfire.cs" />
+    <Compile Include="BattleMechanics\VFX\Ulric\UlricVfxSettings.cs" />
+    <Compile Include="BattleMechanics\VFX\Runelord\RunelordStrikeMissionLogic.cs" />
+    <Compile Include="BattleMechanics\VFX\Runelord\UniversalWeaponCoater.cs" />
+    <Compile Include="BattleMechanics\VFX\Runelord\WrathFissureLoader.cs" />
     <Compile Include="CampaignMechanics\Ambush\AI\AiAmbushBehavior.cs" />
     <Compile Include="CampaignMechanics\Ambush\AI\AmbushPropensityRegistry.cs" />
     <Compile Include="CampaignMechanics\Ambush\AmbushCampaignBehavior.cs" />

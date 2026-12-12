@@ -433,14 +433,9 @@ namespace TOR_Core.BattleMechanics.SFX
         }
 
 
-        internal static float StrikeReach(float p) => p <= 0f ? 0f : p >= 1f ? 1f : p * p;
+        internal static float StrikeReach(float p) => TORAbilityFade.StrikeReach(p);
 
-        internal static float FadeLevel(float u)
-        {
-            if (u <= 0f) return 1f;
-            if (u >= 1f) return 0f;
-            return 1f - u * u * (3f - 2f * u);
-        }
+        internal static float FadeLevel(float u) => TORAbilityFade.FadeOutLevel(u);
 
         internal static float Envelope(float since, float rise, float decay)
         {
@@ -449,14 +444,14 @@ namespace TOR_Core.BattleMechanics.SFX
             return (float)Math.Exp(-(since - rise) / decay);
         }
 
-        private static float Clamp01(float v) => v < 0f ? 0f : v > 1f ? 1f : v;
+        private static float Clamp01(float v) => TORAbilityFade.Clamp01(v);
 
         private static float Square(float v) => v * v;
 
         private static float Cube(float v) => v * v * v;
 
-        private static uint ToColor(Vec3 rgb) => new Color(Clamp01(rgb.x), Clamp01(rgb.y), Clamp01(rgb.z), 1f).ToUnsignedInteger();
+        private static uint ToColor(Vec3 rgb) => TORAbilityFade.ToFactorColor(rgb, 1f);
 
-        private static bool IsFinite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
+        private static bool IsFinite(float v) => TORAbilityFade.IsFinite(v);
     }
 }

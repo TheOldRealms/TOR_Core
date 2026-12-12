@@ -14,6 +14,9 @@ namespace TOR_Core.BattleMechanics.StatusEffect
         public string StringID { get; set; }
         [XmlAttribute("particle_id")]
         public string ParticleId { get; set; }
+        // Optional scoped emitter overrides for attached visuals; prefab must contain one root particle component.
+        [XmlAttribute("attached_particle_prefab")]
+        public string AttachedParticlePrefab { get; set; }
         [XmlAttribute("particle_intensity")]
         public ParticleIntensity ParticleIntensity { get; set; }
         [XmlAttribute("apply_particle_to_root_bone_only")]
@@ -81,6 +84,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             {
                 StringID = newId,
                 ParticleId = ParticleId,
+                AttachedParticlePrefab = AttachedParticlePrefab,
                 ParticleIntensity = ParticleIntensity,
                 ApplyToRootBoneOnly = ApplyToRootBoneOnly,
                 DoNotAttachToAgentSkeleton = DoNotAttachToAgentSkeleton,

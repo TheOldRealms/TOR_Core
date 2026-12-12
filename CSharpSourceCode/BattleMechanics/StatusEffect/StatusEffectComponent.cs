@@ -105,6 +105,93 @@ namespace TOR_Core.BattleMechanics.StatusEffect
 
         public bool HasActiveEffects => _currentEffects.Count > 0;
         public bool NeedsStatusEffectTick => _currentEffects.Count > 0 || _statusParticleVisualPool.Count > 0;
+        internal bool IsDisabled => _disabled;
+
+        internal bool HasHarmfulStatusEffects => _currentEffects.Keys.Any(IsEnemyStatusEffect);
+
+        internal bool StartSpellbreakingVisual(float startTime, bool showParticles, SpellbreakingRole role = SpellbreakingRole.Swept) =>
+            !_disabled && (Mission.Current?.GetMissionBehavior<StatusEffectMissionLogic>()?.StartSpellbreakingVisual(Agent, startTime, showParticles, role) ?? false);
+
+        internal static bool GetSpellbreakingVisualEnvelope(float elapsed, out float drain, out float glow, out float flash, out float burst) =>
+            RuneStatusVisualCoordinator.GetSpellbreakingVisualEnvelope(elapsed, out drain, out glow, out flash, out burst);
+
+        internal static string SpellbreakingParticlePrefab(SpellbreakingRole role) =>
+            RuneStatusVisualCoordinator.SpellbreakingParticlePrefab(role);
+
+        internal static float SpellbreakingFallEmission(float elapsed, float glow) =>
+            RuneStatusVisualCoordinator.SpellbreakingFallEmission(elapsed, glow);
+
+        internal void StartOathAndSteelVisualPulses(float startTime)
+        {
+            if (!_disabled)
+                Mission.Current?.GetMissionBehavior<StatusEffectMissionLogic>()?.StartOathAndSteelVisualPulses(Agent, startTime);
+        }
+
+        internal void StartHearthAndHomeVisual(float startTime)
+        {
+            if (!_disabled)
+                Mission.Current?.GetMissionBehavior<StatusEffectMissionLogic>()?.StartHearthAndHomeVisual(Agent, startTime);
+        }
+
+        internal static int GetHearthAndHomeVisualEnvelope(float elapsed, out float emission) =>
+            RuneStatusVisualCoordinator.GetHearthAndHomeVisualEnvelope(elapsed, out emission);
+
+        internal static int GetOathAndSteelVisualPhase(float elapsed) =>
+            RuneStatusVisualCoordinator.GetOathAndSteelVisualPhase(elapsed);
+
+        internal bool TryFindEffectData(Func<StatusEffect, bool> predicate, out EffectData data)
+        {
+            foreach (var pair in _currentEffects)
+            {
+                if (!pair.Value.AttachmentPending && predicate(pair.Key))
+                {
+                    data = pair.Value;
+                    return true;
+                }
+            }
+            data = null;
+            return false;
+        }
+
+        internal bool ValidateAttachedVisuals(EffectData data) =>
+            OwnsAttachedStatusVisuals(data) && data.AttachedSkeleton == GetAttachedVisualSkeleton();
+
+        internal void RestoreAttachedParticles(EffectData data, float emissionRate, bool forceEnable)
+        {
+            if (Mission.Current?.Scene == null || Agent == null || !Agent.HasUsableVisuals() || !OwnsAttachedStatusVisuals(data))
+                return;
+
+            foreach (var particle in data.Particles)
+            {
+                particle.SetRuntimeTimeMultiplier(1f);
+                particle.SetRuntimeEmissionRateMultiplier(emissionRate);
+                if (forceEnable) particle.SetEnable(true);
+            }
+        }
+
+        private static bool OwnsAttachedStatusVisuals(EffectData data)
+        {
+            var skeleton = data?.AttachedSkeleton;
+            if (data == null || !data.IsParticleAttachedToAgentSkeleton || skeleton == null || !skeleton.IsValid ||
+                data.Particles.Count == 0 || data.Particles.Count != data.ParticleBoneIndexes.Count ||
+                data.Particles.Count != data.Entities.Count || (data.PoolEntry != null && !data.PoolEntry.IsInUse))
+            {
+                return false;
+            }
+
+            // A pooled lease can be returned, or the agent's skeleton replaced, before the next hit.
+            for (int i = 0; i < data.Particles.Count; i++)
+            {
+                var particle = data.Particles[i];
+                if (particle == null || data.Entities[i] == null ||
+                    !skeleton.HasBoneComponent(data.ParticleBoneIndexes[i], particle) || !data.Entities[i].HasComponent(particle))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
 
         public override void OnAgentRemoved() => CleanUp();
 
@@ -307,7 +394,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             var poolEntry = AcquireStatusParticleVisuals(
                 particleId,
                 effect.Template.ParticleIntensity,
-                effect.Template.ApplyToRootBoneOnly);
+                effect.Template.ApplyToRootBoneOnly,
+                effect.Template.AttachedParticlePrefab);
 
             if (poolEntry != null)
             {
@@ -323,17 +411,17 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             return CreateUnpooledStatusParticleData(effect, particleId);
         }
 
-        private StatusParticleVisualPoolEntry AcquireStatusParticleVisuals(string particleId, TORParticleSystem.ParticleIntensity intensity, bool rootOnly)
+        private StatusParticleVisualPoolEntry AcquireStatusParticleVisuals(string particleId, TORParticleSystem.ParticleIntensity intensity, bool rootOnly, string particlePrefab)
         {
             if (intensity == TORParticleSystem.ParticleIntensity.Undefined)
             {
                 return null;
             }
 
-            var poolKey = GetStatusParticleVisualPoolKey(particleId, intensity, rootOnly);
+            var poolKey = GetStatusParticleVisualPoolKey(particleId, intensity, rootOnly, particlePrefab);
             if (!_statusParticleVisualPool.TryGetValue(poolKey, out var poolEntry))
             {
-                poolEntry = CreateStatusParticleVisuals(particleId, intensity, rootOnly);
+                poolEntry = CreateStatusParticleVisuals(particleId, intensity, rootOnly, particlePrefab);
                 if (poolEntry == null)
                 {
                     return null;
@@ -356,7 +444,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 if (dormantPoolEntryExpired || !IsStatusParticleVisualPoolEntryUsable(poolEntry))
                 {
                     DestroyStatusParticleVisuals(poolEntry);
-                    poolEntry = CreateStatusParticleVisuals(particleId, intensity, rootOnly);
+                    poolEntry = CreateStatusParticleVisuals(particleId, intensity, rootOnly, particlePrefab);
                     if (poolEntry == null)
                     {
                         _statusParticleVisualPool.Remove(poolKey);
@@ -369,7 +457,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
 
             poolEntry.IsInUse = true;
             poolEntry.LastReleasedMissionTime = -1f;
-            EnableStatusParticleVisuals(poolEntry, true);
+            EnableStatusParticleVisuals(poolEntry, true, resetPlaybackSpeed: !string.IsNullOrWhiteSpace(particlePrefab));
             return poolEntry;
         }
 
@@ -381,7 +469,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 out var entities,
                 out var particleBoneIndexes,
                 effect.Template.ParticleIntensity,
-                effect.Template.ApplyToRootBoneOnly);
+                effect.Template.ApplyToRootBoneOnly,
+                effect.Template.AttachedParticlePrefab);
 
             if (particles.Count == 0)
             {
@@ -401,7 +490,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
         private StatusParticleVisualPoolEntry CreateStatusParticleVisuals(
             string particleId,
             TORParticleSystem.ParticleIntensity intensity,
-            bool rootOnly)
+            bool rootOnly,
+            string particlePrefab)
         {
             var particles = TORParticleSystem.ApplyParticleToAgent(
                 Agent,
@@ -409,7 +499,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 out var entities,
                 out var particleBoneIndexes,
                 intensity,
-                rootOnly);
+                rootOnly,
+                particlePrefab);
 
             if (particles.Count == 0)
             {
@@ -435,12 +526,14 @@ namespace TOR_Core.BattleMechanics.StatusEffect
         private static string GetStatusParticleVisualPoolKey(
             string particleId,
             TORParticleSystem.ParticleIntensity intensity,
-            bool rootOnly)
+            bool rootOnly,
+            string particlePrefab)
         {
-            return particleId.Trim().ToLowerInvariant() + "|" + intensity + "|root=" + rootOnly;
+            var key = particleId.Trim().ToLowerInvariant() + "|" + intensity + "|root=" + rootOnly;
+            return string.IsNullOrWhiteSpace(particlePrefab) ? key : key + "|prefab=" + particlePrefab.Trim().ToLowerInvariant();
         }
 
-        private static void EnableStatusParticleVisuals(StatusParticleVisualPoolEntry poolEntry, bool enable)
+        private static void EnableStatusParticleVisuals(StatusParticleVisualPoolEntry poolEntry, bool enable, bool resetPlaybackSpeed = false)
         {
             foreach (var particle in poolEntry.Particles)
             {
@@ -449,6 +542,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                     continue;
                 }
 
+                // Rune pulses can leave their pooled particles accelerated.
+                if (resetPlaybackSpeed) particle.SetRuntimeTimeMultiplier(1f);
                 particle.SetRuntimeEmissionRateMultiplier(enable ? 1f : 0f);
                 particle.SetEnable(enable);
 
@@ -603,6 +698,10 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             {
                 return;
             }
+
+            Mission.Current?.GetMissionBehavior<StatusEffectMissionLogic>()?.OnEffectVisualsRemoved(Agent, data);
+
+            if (data.AttachmentPending) return;
 
             if (data.PoolEntry != null)
             {
@@ -888,11 +987,77 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             return list;
         }
 
+        internal bool TryGetStatusEffect(string statusId, int castId, out StatusEffect effect)
+        {
+            effect = _currentEffects.Keys.FirstOrDefault(current =>
+                (current.Template.StringID == statusId ||
+                 current.Template.StringID.StartsWith(statusId + "*cloned*", StringComparison.Ordinal)) &&
+                current.CastId == castId);
+            return effect != null;
+        }
+
+        internal bool ContainsStatusEffect(StatusEffect effect)
+        {
+            return effect != null && _currentEffects.Keys.Any(current => ReferenceEquals(current, effect));
+        }
+
+        internal void SetStatusEffectParticleEmission(StatusEffect effect, bool enabled)
+        {
+            if (effect == null) return;
+            EffectData data = null;
+            foreach (var pair in _currentEffects)
+            {
+                if (ReferenceEquals(pair.Key, effect))
+                {
+                    data = pair.Value;
+                    break;
+                }
+            }
+            if (data == null || !data.IsParticleAttachedToAgentSkeleton || data.Particles == null || data.ParticleBoneIndexes == null)
+                return;
+
+            var skeleton = data.AttachedSkeleton;
+            var currentSkeleton = GetAttachedVisualSkeleton();
+            if (skeleton == null || !skeleton.IsValid || currentSkeleton == null || !skeleton.Equals(currentSkeleton))
+                return;
+
+            int count = Math.Min(data.Particles.Count, data.ParticleBoneIndexes.Count);
+            for (int i = 0; i < count; i++)
+            {
+                var particle = data.Particles[i];
+                var boneIndex = data.ParticleBoneIndexes[i];
+                if (particle == null || !skeleton.HasBoneComponent(boneIndex, particle)) continue;
+                particle.SetRuntimeEmissionRateMultiplier(enabled ? 1f : 0f);
+                particle.SetEnable(enabled);
+                if (enabled) particle.Restart();
+            }
+        }
         public int GetActiveEffectCount(string effectId)
         {
             return _currentEffects.Keys.Count(effect =>
                 effect.Template.StringID == effectId ||
                 effect.Template.StringID.StartsWith(effectId + "*cloned*", StringComparison.Ordinal));
+        }
+
+        internal bool AttachPendingRuneVisual(EffectData pending)
+        {
+            // An expired/replaced effect or a removed agent must never acquire a new visual lease.
+            var effect = pending.Effect;
+            if (_disabled || !_currentEffects.TryGetValue(effect, out var current) || !ReferenceEquals(current, pending) ||
+                !pending.AttachmentPending || Agent == null || !Agent.IsActive() || !Agent.HasUsableVisuals())
+                return false;
+
+            var attached = CreateAttachedStatusParticleData(effect, effect.Template.ParticleId.Trim());
+            _currentEffects[effect] = attached;
+            SetInitialRuneEmission(attached);
+            return true;
+        }
+
+        private static void SetInitialRuneEmission(EffectData data)
+        {
+            if (!RuneStatusVisualCoordinator.IsHearthAndHomeVisualEffect(data.Effect)) return;
+            // Keep a newly leased attachment quiet while its matching audio waits in the cosmetic queue.
+            foreach (var particle in data.Particles) particle.SetRuntimeEmissionRateMultiplier(0.35f);
         }
 
         private void AddEffect(StatusEffect effect)
@@ -953,6 +1118,14 @@ namespace TOR_Core.BattleMechanics.StatusEffect
                 data = new EffectData(effect, particles, entities);
                 data.IsParticleAttachedToAgentSkeleton = false;
             }
+            else if (hasVisibleParticle && !string.IsNullOrWhiteSpace(effect.Template.AttachedParticlePrefab) &&
+                     (RuneStatusVisualCoordinator.IsOathAndSteelVisualEffect(effect) || RuneStatusVisualCoordinator.IsHearthAndHomeVisualEffect(effect)) &&
+                     Mission.Current?.GetMissionBehavior<StatusEffectMissionLogic>() is { } logic)
+            {
+                // Publish the gameplay effect immediately. Only the native attachment waits for the visual budget.
+                data = new EffectData(effect);
+                logic.QueueRuneAttachment(this, data);
+            }
             else
             {
                 data = CreateAttachedStatusParticleData(effect, particleId);
@@ -960,6 +1133,8 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             }
 
             _currentEffects.Add(effect, data);
+
+            if (!data.AttachmentPending) SetInitialRuneEmission(data);
 
             if (wasDormant)
             {
@@ -970,6 +1145,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
 
         private void CleanUp()
         {
+            Mission.Current?.GetMissionBehavior<StatusEffectMissionLogic>()?.ClearAgentRuneVisuals(Agent, allowNativeCleanup: true);
             foreach (var item in _currentEffects.ToList())
             {
                 RemoveVisuals(item.Value);
@@ -990,7 +1166,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             CleanUp();
         }
 
-        private sealed class StatusParticleVisualPoolEntry
+        internal sealed class StatusParticleVisualPoolEntry
         {
             public StatusParticleVisualPoolEntry(
                 string particleId,
@@ -1021,8 +1197,15 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             public float LastReleasedMissionTime { get; set; } = -1f;
         }
 
-        private class EffectData
+        internal class EffectData
         {
+            // Pending records have no native lease or particle lists until the coordinator drains them.
+            internal EffectData(StatusEffect effect)
+            {
+                Effect = effect;
+                AttachmentPending = true;
+            }
+
             public EffectData(
                 StatusEffect effect,
                 List<ParticleSystem> particles,
@@ -1045,6 +1228,7 @@ namespace TOR_Core.BattleMechanics.StatusEffect
             public Skeleton AttachedSkeleton { get; set; }
             public StatusEffect Effect { get; set; }
             public StatusParticleVisualPoolEntry PoolEntry { get; set; }
+            internal bool AttachmentPending { get; }
             public bool IsParticleAttachedToAgentSkeleton { get; set; } = true;
         }
         private class EffectAggregate

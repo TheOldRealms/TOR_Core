@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TaleWorlds.Core;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
+using TOR_Core.Audio;
 using TOR_Core.BattleMechanics.AI.CommonAIFunctions;
 using TOR_Core.BattleMechanics.TriggeredEffect;
 using TOR_Core.Utilities;
@@ -29,7 +31,9 @@ namespace TOR_Core.AbilitySystem.Scripts
         private float _additionalDuration = 0;
         private Vec3 _previousFrameOrigin = Vec3.Zero;
         private bool _lifeTimeExpired;
+        private float _visualEndTime;
         private GameEntity _entity;
+        private Light _abilityLight;
         private int _castId = -1;
 
         public Agent CasterAgent => _casterAgent;
@@ -44,6 +48,7 @@ namespace TOR_Core.AbilitySystem.Scripts
         }
         public Ability Ability => _ability;
         public bool IsFading { get; private set; }
+        public bool IsVisualOnly { get; private set; }
         public Vec3 CurrentGlobalPosition => GameEntity.GetGlobalFrame().origin;
         public Vec3 LastFrameGlobalPosition => _previousFrameOrigin;
         public bool HasTickedOnce => _hasTickedOnce;
@@ -81,14 +86,20 @@ namespace TOR_Core.AbilitySystem.Scripts
         {
             _ability = ability;
             _entity = entity;
+            _abilityLight = _entity?.GetLight();
             var soundEffectToPlay = _ability.Template.SoundEffectToPlay?.Trim();
             if (!string.IsNullOrEmpty(soundEffectToPlay) && soundEffectToPlay != "none")
             {
-                _soundIndex = SoundEvent.GetEventIdFromString(soundEffectToPlay);
+                _soundIndex = TORAudioManager.ResolveEventId(soundEffectToPlay);
 
                 if (_soundIndex < 0)
                 {
                     TORCommon.Log($"Sound effect '{soundEffectToPlay}' not found for ability '{_ability.Template.StringID}'.", NLog.LogLevel.Warn);
+                    return;
+                }
+
+                if (_ability.Template.SoundIs2D)
+                {
                     return;
                 }
 
@@ -118,10 +129,21 @@ namespace TOR_Core.AbilitySystem.Scripts
 
             if (_ability == null) return;
 
+            if (IsVisualOnly)
+            {
+                UpdateAbilityLight(isVisualOnly: true);
+                if ((Mission.Current?.CurrentTime ?? Game.Current.ApplicationTime) >= _visualEndTime)
+                    Stop();
+                else if (!IsFading)
+                    UpdatePosition(GameEntity.GetGlobalFrame(), dt);
+                return;
+            }
+
             OnBeforeTick(dt);
 
             _timeSinceLastTick += dt;
             UpdateLifeTime(dt);
+            UpdateAbilityLight(isVisualOnly: false);
 
             if (IsFading) return;
 
@@ -165,7 +187,10 @@ namespace TOR_Core.AbilitySystem.Scripts
 
             if (_lifeTimeExpired)
             {
-                Stop();
+                if (_visualEndTime > 0f && (Mission.Current?.CurrentTime ?? Game.Current.ApplicationTime) < _visualEndTime)
+                    IsVisualOnly = true;
+                else
+                    Stop();
             }
         }
 
@@ -209,6 +234,18 @@ namespace TOR_Core.AbilitySystem.Scripts
 
         private void UpdateSound(Vec3 position)
         {
+            var template = _ability.Template;
+            if (template.SoundIs2D)
+            {
+                if (!_soundStarted && _soundIndex >= 0)
+                {
+                    SoundEvent.PlaySound2D(_soundIndex);
+                    _soundStarted = true;
+                }
+                StopOrReleaseSpellSound();
+                return;
+            }
+
             if (_sound == null)
             {
                 return;
@@ -234,6 +271,7 @@ namespace TOR_Core.AbilitySystem.Scripts
                 _soundStarted = false;
             }
 
+            AbilityManagerMissionLogic.ApplySoundDistance(_sound, template.SoundMinDistance, template.SoundMaxDistance);
             _sound.SetPosition(position);
 
             if (IsSoundPlaying())
@@ -243,10 +281,21 @@ namespace TOR_Core.AbilitySystem.Scripts
 
             if (!_soundStarted)
             {
-                _sound.Play();
+                bool started = _sound.Play();
                 _soundStarted = true;
+                if (started && !template.ShouldSoundLoopOverDuration && template.SoundPlaybackDuration > 0f)
+                {
+                    var audioOwner = Mission.Current.GetMissionBehavior<AbilityManagerMissionLogic>();
+                    if (audioOwner != null)
+                    {
+                        var endTime = audioOwner.TrackSpellSound(_sound, this, template.SoundPlaybackDuration);
+                        if (template.KeepMovingVisualUntilSoundEnds && template.AbilityEffectType == AbilityEffectType.Wind)
+                            _visualEndTime = endTime;
+                        _sound = null;
+                    }
+                }
             }
-            else if (_ability.Template.ShouldSoundLoopOverDuration)
+            else if (template.ShouldSoundLoopOverDuration)
             {
                 _sound.Play();
             }
@@ -255,6 +304,34 @@ namespace TOR_Core.AbilitySystem.Scripts
                 _sound.Release();
                 _sound = null;
             }
+        }
+
+        private void UpdateAbilityLight(bool isVisualOnly)
+        {
+            if (_ability == null) return;
+            var template = _ability.Template;
+            if (template.LightFadeInDuration <= 0f && template.LightFadeOutDuration <= 0f) return;
+
+            _abilityLight ??= _entity?.GetLight() ?? GameEntity.GetLight();
+            if (_abilityLight == null || !template.HasLight) return;
+
+            float totalDuration = Math.Max(0.05f, template.Duration + _additionalDuration);
+            float age = Math.Max(0f, _abilityLife);
+            float level;
+            if (isVisualOnly && template.LightFadeOutDuration <= 0.001f)
+            {
+                level = 0f;
+            }
+            else
+            {
+                if (isVisualOnly) age = totalDuration; // hold faded out if past spell duration
+
+                float fadeIn = template.LightFadeInDuration > 0.001f ? TOR_Core.BattleMechanics.SFX.TORAbilityFade.SmoothStep(age / template.LightFadeInDuration) : 1f;
+                float fadeOut = template.LightFadeOutDuration > 0.001f ? TOR_Core.BattleMechanics.SFX.TORAbilityFade.SmoothStep((totalDuration - age) / template.LightFadeOutDuration) : 1f;
+                level = Math.Min(fadeIn, fadeOut);
+            }
+            _abilityLight.Intensity = template.LightIntensity * level;
+            _abilityLight.SetVisibility(level > 0.002f);
         }
 
         private bool IsSoundPlaying()
@@ -373,6 +450,7 @@ namespace TOR_Core.AbilitySystem.Scripts
 
             OnBeforeRemoved(removeReason);
             StopOrReleaseSpellSound();
+            _abilityLight = null;
             _ability = null;
             _entity = null;
             _casterAgent = null;
@@ -387,6 +465,11 @@ namespace TOR_Core.AbilitySystem.Scripts
             {
                 var frame = GameEntity.GetGlobalFrame();
                 TriggerEffects(frame.origin, frame.origin.NormalizedCopy());
+            }
+            if (_abilityLight != null && _ability != null && (_ability.Template.LightFadeInDuration > 0f || _ability.Template.LightFadeOutDuration > 0f))
+            {
+                _abilityLight.Intensity = 0f;
+                _abilityLight.SetVisibility(false);
             }
             IsFading = true;
             _entity?.FadeOut(0.05f, true);

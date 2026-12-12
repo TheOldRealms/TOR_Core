@@ -1,3 +1,4 @@
+using TaleWorlds.Engine;
 using NLog;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ using TaleWorlds.MountAndBlade;
 using TaleWorlds.MountAndBlade.CustomBattle;
 using TOR_Core.AbilitySystem.Crosshairs;
 using TOR_Core.AbilitySystem.Scripts;
+using TOR_Core.BattleMechanics.VFX.Runelord;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.CharacterDevelopment.CareerSystem;
 using TOR_Core.Extensions;
@@ -34,6 +36,7 @@ namespace TOR_Core.AbilitySystem
         // Anvil of Doom position for Runelord proximity check
         public  Vec3 AnvilOfDoomPosition { get; set; } = Vec3.Invalid;
         public bool IsAnvilPlaced { get; set; } = false;
+        internal WeakGameEntity PlacedAnvil { get; set; }
         public const float AnvilProximityRadius = 15f;
 
 
@@ -235,6 +238,8 @@ namespace TOR_Core.AbilitySystem
 
         private void OnCastStart(Ability ability)
         {
+            if (RunelordStrikeMissionLogic.IsRunelordRune(ability?.StringID))
+                RunelordStrikeMissionLogic.Current?.OnRuneCastStarted(ability, Agent);
             if (Agent != null && Agent.IsAIControlled && Agent.IsActive()
                 && ability.Template.AbilityType == AbilityType.Spell
                 && !AbilityManagerMissionLogic.IsLevitateWeapon(Agent.WieldedWeapon)
@@ -272,6 +277,8 @@ namespace TOR_Core.AbilitySystem
 
         private void OnCastCancelled(Ability ability)
         {
+            if (RunelordStrikeMissionLogic.IsRunelordRune(ability?.StringID))
+                RunelordStrikeMissionLogic.Current?.OnRuneCastCancelled(ability, Agent);
             ScheduleAIMainHandRestoreIfNeeded();
             var manager = Mission.Current.GetMissionBehavior<AbilityManagerMissionLogic>();
             if (manager != null)

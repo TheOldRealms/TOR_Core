@@ -21,6 +21,14 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
         [XmlAttribute]
         public float SoundEffectLength { get; set; } = 2.5f;
         [XmlAttribute]
+        public float SoundPlaybackDuration { get; set; } = 0f;
+        [XmlAttribute]
+        public float SoundMinDistance { get; set; } = 0f;
+        [XmlAttribute]
+        public float SoundMaxDistance { get; set; } = 0f;
+        [XmlAttribute]
+        public bool SoundIs2D { get; set; } = false;
+        [XmlAttribute]
         public DamageType DamageType { get; set; } = DamageType.Fire;
         [XmlAttribute]
         public int DamageAmount { get; set; } = 50;
@@ -53,8 +61,13 @@ namespace TOR_Core.BattleMechanics.TriggeredEffect
             {
                 StringID = newId,
                 BurstParticleEffectPrefab = BurstParticleEffectPrefab,
+                DoNotAlignParticleEffectPrefabOnImpact = DoNotAlignParticleEffectPrefabOnImpact,
                 SoundEffectId = SoundEffectId,
                 SoundEffectLength = SoundEffectLength,
+                SoundPlaybackDuration = SoundPlaybackDuration,
+                SoundMinDistance = SoundMinDistance,
+                SoundMaxDistance = SoundMaxDistance,
+                SoundIs2D = SoundIs2D,
                 DamageType = DamageType,
                 DamageAmount = DamageAmount,
                 Radius = Radius,
