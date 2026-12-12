@@ -546,6 +546,7 @@
 		<Followers>
 		</Followers>
 		<ReligiousTroops>
+            <ReligiousTroop id="NPCCharacter.tor_gs_savage_orc" />
         </ReligiousTroops>
 		<ReligiousArtifacts>
 			<ArtifactItem id="Item.tor_learn_gs_enchant_gork_brutal_kunnin" />
@@ -578,6 +579,7 @@
 		<Followers>
 		</Followers>
 		<ReligiousTroops>
+            <ReligiousTroop id="NPCCharacter.tor_gs_savage_orc" />
         </ReligiousTroops>
 		<ReligiousArtifacts>
 			<ArtifactItem id="Item.tor_learn_gs_enchant_mork_kunningly_brutal" />

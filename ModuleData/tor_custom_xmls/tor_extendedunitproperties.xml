@@ -1013,7 +1013,16 @@
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
   </CharacterExtendedInfo>
-<CharacterExtendedInfo id="tor_we_eternal_guard">
+  <CharacterExtendedInfo id="tor_we_kings_bowman">
+    <Abilities />
+    <Attributes />
+    <Resistances />
+    <DamageAmplifiers />
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_we_eternal_guard">
     <Abilities />
     <Attributes />
     <Resistances />
@@ -1050,7 +1059,16 @@
     </DamageProportions>
     <ResourceCost ResourceType="ForestHarmony" UpkeepCost="0" UpgradeCost="15" />
   </CharacterExtendedInfo>
-<CharacterExtendedInfo id="tor_we_deepwood_scout">
+  <CharacterExtendedInfo id="tor_we_scout">
+    <Abilities />
+    <Attributes />
+    <Resistances />
+    <DamageAmplifiers />
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_we_deepwood_scout">
     <Abilities />
     <Attributes>
       <string>Piercing</string>
@@ -1452,7 +1470,23 @@
     </DamageProportions>
     <ResourceCost ResourceType="OathGold" UpkeepCost="0" UpgradeCost="9" />
   </CharacterExtendedInfo>
-<CharacterExtendedInfo id="tor_dw_ranger">
+  <CharacterExtendedInfo id="tor_dw_grudge_raker">
+    <Abilities />
+    <Attributes>
+      <string>Piercing</string>
+    </Attributes>
+    <Resistances>
+      <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Fire" ReductionPercent="0.35" />
+      <ResistanceTuple ResistedDamageType="Lightning" ReductionPercent="0.35" />
+    </Resistances>
+    <DamageAmplifiers />
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+    <ResourceCost ResourceType="OathGold" UpkeepCost="0" UpgradeCost="9" />
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_dw_ranger">
     <Abilities />
     <Attributes />
     <Resistances>
@@ -10978,7 +11012,39 @@
       <string>Orion</string>
     </Attributes>
   </CharacterExtendedInfo>
-<CharacterExtendedInfo id="new_entry_1">
+  <CharacterExtendedInfo id="tor_m_convict">
+    <Attributes>
+      <string>Expendable</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_m_ducal_decapitator">
+    <Attributes>
+      <string>Expendable</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_m_horse_thief">
+    <Attributes>
+      <string>Expendable</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_beast_gor_gougehorn">
+    <Attributes>
+      <string>MonsterAttack</string>
+    </Attributes>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="new_entry_1">
     <DamageProportions><DamageProportionTuple DamageType="Magical" Percent="0.90" /><DamageProportionTuple DamageType="Physical" Percent="0.10" /></DamageProportions>
   <Resistances><ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.70" /></Resistances><DamageAmplifiers><AmplifierTuple AmplifiedDamageType="Magical" DamageAmplifier="0.30" /></DamageAmplifiers></CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_greenknight_leader">
@@ -11144,5 +11210,10 @@
     <Attributes>
       <string>SpellCaster</string>
     </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_empire_duke_champion">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
   </CharacterExtendedInfo>
 </ArrayOfCharacterExtendedInfo>

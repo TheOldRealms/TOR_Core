@@ -2036,7 +2036,51 @@
 		<skill id="Spellcraft"
 		       value="0" />
 	</SkillSet>
-  <SkillSet id="tor_skills_karlfranz">
+	<SkillSet id="tor_skills_khorne_lord">
+		<skill id="Athletics"
+		       value="310" />
+		<skill id="Riding"
+		       value="150" />
+		<skill id="OneHanded"
+		       value="275" />
+		<skill id="TwoHanded"
+		       value="340" />
+		<skill id="Polearm"
+		       value="100" />
+		<skill id="Bow"
+		       value="0" />
+		<skill id="Crossbow"
+		       value="0" />
+		<skill id="Throwing"
+		       value="250" />
+		<skill id="Crafting"
+		       value="0" />
+		<skill id="Engineering"
+		       value="255" />
+		<skill id="Medicine"
+		       value="130" />
+		<skill id="Steward"
+		       value="240" />
+		<skill id="Tactics"
+		       value="260" />
+		<skill id="Scouting"
+		       value="180" />
+		<skill id="Charm"
+		       value="0" />
+		<skill id="Leadership"
+		       value="220" />
+		<skill id="Roguery"
+		       value="200" />
+		<skill id="Trade"
+		       value="0" />
+		<skill id="Gunpowder"
+		       value="0" />
+		<skill id="Faith"
+		       value="200" />
+		<skill id="Spellcraft"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_karlfranz">
 		<skill id="Athletics"
 		       value="300" />
 		<skill id="Riding"
@@ -2552,7 +2596,27 @@
 		<skill id="Spellcraft"
 		       value="200" />
 	</SkillSet>
-  <SkillSet id="tor_skills_level6">
+	<SkillSet id="tor_skills_level1">
+		<skill id="Athletics"
+		       value="20" />
+		<skill id="Riding"
+		       value="20" />
+		<skill id="OneHanded"
+		       value="20" />
+		<skill id="TwoHanded"
+		       value="20" />
+		<skill id="Polearm"
+		       value="20" />
+		<skill id="Bow"
+		       value="20" />
+		<skill id="Crossbow"
+		       value="20" />
+		<skill id="Gunpowder"
+		       value="20" />
+		<skill id="Throwing"
+		       value="20" />
+	</SkillSet>
+	<SkillSet id="tor_skills_level6">
 		<skill id="Athletics"
 		       value="30" />
 		<skill id="Riding"
@@ -2692,7 +2756,27 @@
 		<skill id="Throwing"
 		       value="210" />
 	</SkillSet>
-  <SkillSet id="tor_skills_level46">
+	<SkillSet id="tor_skills_level41">
+		<skill id="Athletics"
+		       value="240" />
+		<skill id="Riding"
+		       value="240" />
+		<skill id="OneHanded"
+		       value="240" />
+		<skill id="TwoHanded"
+		       value="240" />
+		<skill id="Polearm"
+		       value="240" />
+		<skill id="Bow"
+		       value="240" />
+		<skill id="Crossbow"
+		       value="240" />
+		<skill id="Gunpowder"
+		       value="240" />
+		<skill id="Throwing"
+		       value="240" />
+	</SkillSet>
+	<SkillSet id="tor_skills_level46">
 		<skill id="Athletics"
 		       value="270" />
 		<skill id="Riding"
@@ -2712,7 +2796,437 @@
 		<skill id="Throwing"
 		       value="270" />
 	</SkillSet>
-  <SkillSet id="tor_skills_troll">
+	<SkillSet id="tor_skills_dwarf_commoner">
+		<skill id="Athletics"
+		       value="30" />
+		<skill id="OneHanded"
+		       value="50" />
+		<skill id="TwoHanded"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_dawi">
+		<skill id="Athletics"
+		       value="40" />
+		<skill id="OneHanded"
+		       value="60" />
+		<skill id="TwoHanded"
+		       value="60" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_militia">
+		<skill id="Athletics"
+		       value="50" />
+		<skill id="OneHanded"
+		       value="100" />
+		<skill id="TwoHanded"
+		       value="100" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_miner">
+		<skill id="Athletics"
+		       value="70" />
+		<skill id="OneHanded"
+		       value="100" />
+		<skill id="TwoHanded"
+		       value="140" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_scout">
+		<skill id="Athletics"
+		       value="70" />
+		<skill id="OneHanded"
+		       value="115" />
+		<skill id="TwoHanded"
+		       value="115" />
+		<skill id="Crossbow"
+		       value="140" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_slayer">
+		<skill id="Athletics"
+		       value="135" />
+		<skill id="OneHanded"
+		       value="190" />
+		<skill id="TwoHanded"
+		       value="190" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_prospector">
+		<skill id="Athletics"
+		       value="90" />
+		<skill id="OneHanded"
+		       value="100" />
+		<skill id="TwoHanded"
+		       value="140" />
+		<skill id="Throwing"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_warrior">
+		<skill id="Athletics"
+		       value="90" />
+		<skill id="OneHanded"
+		       value="160" />
+		<skill id="TwoHanded"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_quarreller">
+		<skill id="Athletics"
+		       value="80" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="150" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_thunderer">
+		<skill id="Athletics"
+		       value="80" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="90" />
+		<skill id="Gunpowder"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_veteran_quarreller">
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="120" />
+		<skill id="Crossbow"
+		       value="225" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_sharpshooter">
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="150" />
+		<skill id="TwoHanded"
+		       value="150" />
+		<skill id="Gunpowder"
+		       value="225" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_ranger">
+		<skill id="Athletics"
+		       value="150" />
+		<skill id="OneHanded"
+		       value="155" />
+		<skill id="TwoHanded"
+		       value="155" />
+		<skill id="Crossbow"
+		       value="225" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_oldguard">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="OneHanded"
+		       value="180" />
+		<skill id="TwoHanded"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_longbeard">
+		<skill id="Athletics"
+		       value="110" />
+		<skill id="OneHanded"
+		       value="225" />
+		<skill id="TwoHanded"
+		       value="225" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_troll_slayer">
+		<skill id="Athletics"
+		       value="175" />
+		<skill id="OneHanded"
+		       value="260" />
+		<skill id="TwoHanded"
+		       value="260" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_giant_slayer">
+		<skill id="Athletics"
+		       value="175" />
+		<skill id="OneHanded"
+		       value="280" />
+		<skill id="TwoHanded"
+		       value="280" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_ol_deadeye">
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="OneHanded"
+		       value="155" />
+		<skill id="TwoHanded"
+		       value="155" />
+		<skill id="Crossbow"
+		       value="250" />
+		<skill id="Throwing"
+		       value="250" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_ironbreaker">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="OneHanded"
+		       value="280" />
+		<skill id="TwoHanded"
+		       value="225" />
+		<skill id="Throwing"
+		       value="280" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_hammerer">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="OneHanded"
+		       value="225" />
+		<skill id="TwoHanded"
+		       value="280" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_ironbeard">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="OneHanded"
+		       value="300" />
+		<skill id="TwoHanded"
+		       value="225" />
+		<skill id="Gunpowder"
+		       value="300" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_irondrake">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="OneHanded"
+		       value="175" />
+		<skill id="TwoHanded"
+		       value="150" />
+		<skill id="Gunpowder"
+		       value="300" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_irondrake_trollhammer">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="OneHanded"
+		       value="175" />
+		<skill id="TwoHanded"
+		       value="150" />
+		<skill id="Gunpowder"
+		       value="300" />
+	</SkillSet>
+	<SkillSet id="tor_skills_dwarf_gatekeeper">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="OneHanded"
+		       value="225" />
+		<skill id="TwoHanded"
+		       value="300" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc">
+		<skill id="Athletics"
+		       value="40" />
+		<skill id="OneHanded"
+		       value="30" />
+		<skill id="TwoHanded"
+		       value="30" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc_boy">
+		<skill id="Athletics"
+		       value="60" />
+		<skill id="OneHanded"
+		       value="60" />
+		<skill id="TwoHanded"
+		       value="50" />
+		<skill id="Polearm"
+		       value="20" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin">
+		<skill id="Athletics"
+		       value="20" />
+		<skill id="OneHanded"
+		       value="15" />
+		<skill id="Polearm"
+		       value="20" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc_boar_boy">
+		<skill id="Athletics"
+		       value="80" />
+		<skill id="Riding"
+		       value="110" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="80" />
+		<skill id="Polearm"
+		       value="100" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc_choppa">
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="100" />
+		<skill id="TwoHanded"
+		       value="100" />
+		<skill id="Polearm"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_skills_arrer_boy">
+		<skill id="Athletics"
+		       value="80" />
+		<skill id="OneHanded"
+		       value="50" />
+		<skill id="TwoHanded"
+		       value="20" />
+		<skill id="Polearm"
+		       value="50" />
+		<skill id="Bow"
+		       value="100" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_wolf_rida">
+		<skill id="Athletics"
+		       value="40" />
+		<skill id="Riding"
+		       value="70" />
+		<skill id="OneHanded"
+		       value="20" />
+		<skill id="Polearm"
+		       value="70" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_stikka">
+		<skill id="Athletics"
+		       value="40" />
+		<skill id="OneHanded"
+		       value="35" />
+		<skill id="Polearm"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_wolf_rida_archer">
+		<skill id="Athletics"
+		       value="50" />
+		<skill id="Riding"
+		       value="80" />
+		<skill id="OneHanded"
+		       value="30" />
+		<skill id="Polearm"
+		       value="60" />
+		<skill id="Bow"
+		       value="75" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_nasty_skulker">
+		<skill id="Athletics"
+		       value="90" />
+		<skill id="OneHanded"
+		       value="60" />
+		<skill id="Polearm"
+		       value="70" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_archer">
+		<skill id="Athletics"
+		       value="35" />
+		<skill id="OneHanded"
+		       value="30" />
+		<skill id="Polearm"
+		       value="40" />
+		<skill id="Bow"
+		       value="60" />
+	</SkillSet>
+	<SkillSet id="tor_skills_arrer_boy_boss">
+		<skill id="Athletics"
+		       value="110" />
+		<skill id="OneHanded"
+		       value="80" />
+		<skill id="TwoHanded"
+		       value="50" />
+		<skill id="Polearm"
+		       value="50" />
+		<skill id="Bow"
+		       value="130" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_wolf_rida_boss">
+		<skill id="Athletics"
+		       value="70" />
+		<skill id="Riding"
+		       value="120" />
+		<skill id="OneHanded"
+		       value="80" />
+		<skill id="Polearm"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_skills_goblin_boss">
+		<skill id="Athletics"
+		       value="110" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="Polearm"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc_boar_boy_big">
+		<skill id="Athletics"
+		       value="130" />
+		<skill id="Riding"
+		       value="170" />
+		<skill id="OneHanded"
+		       value="150" />
+		<skill id="TwoHanded"
+		       value="140" />
+		<skill id="Polearm"
+		       value="170" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc_big_un">
+		<skill id="Athletics"
+		       value="150" />
+		<skill id="OneHanded"
+		       value="165" />
+		<skill id="TwoHanded"
+		       value="150" />
+		<skill id="Polearm"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_skills_orc_boss">
+		<skill id="Athletics"
+		       value="180" />
+		<skill id="OneHanded"
+		       value="195" />
+		<skill id="TwoHanded"
+		       value="195" />
+		<skill id="Polearm"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_skills_black_orc">
+		<skill id="Athletics"
+		       value="190" />
+		<skill id="OneHanded"
+		       value="200" />
+		<skill id="TwoHanded"
+		       value="200" />
+		<skill id="Polearm"
+		       value="170" />
+	</SkillSet>
+	<SkillSet id="tor_skills_black_orc_brute">
+		<skill id="Athletics"
+		       value="210" />
+		<skill id="OneHanded"
+		       value="250" />
+		<skill id="TwoHanded"
+		       value="220" />
+		<skill id="Polearm"
+		       value="200" />
+	</SkillSet>
+	<SkillSet id="tor_skills_black_orc_boss">
+		<skill id="Athletics"
+		       value="270" />
+		<skill id="OneHanded"
+		       value="290" />
+		<skill id="TwoHanded"
+		       value="270" />
+		<skill id="Polearm"
+		       value="250" />
+	</SkillSet>
+	<SkillSet id="tor_skills_black_orc_berzerka">
+		<skill id="Athletics"
+		       value="270" />
+		<skill id="OneHanded"
+		       value="270" />
+		<skill id="TwoHanded"
+		       value="290" />
+		<skill id="Polearm"
+		       value="250" />
+	</SkillSet>
+	<SkillSet id="tor_skills_troll">
 		<skill id="Athletics"
 		       value="270" />
 		<skill id="OneHanded"
@@ -2722,7 +3236,403 @@
 		<skill id="Polearm"
 		       value="90" />
 	</SkillSet>
-  <!-- Per-unit troop skills from the Unit_testing_the_old_realms balancing sheet -->
+	<SkillSet id="tor_skills_asrai_servant">
+		<skill id="OneHanded"
+		       value="30" />
+		<skill id="TwoHanded"
+		       value="20" />
+		<skill id="Polearm"
+		       value="30" />
+		<skill id="Bow"
+		       value="30" />
+		<skill id="Throwing"
+		       value="30" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="Athletics"
+		       value="40" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_hall_servant">
+		<skill id="OneHanded"
+		       value="50" />
+		<skill id="TwoHanded"
+		       value="30" />
+		<skill id="Polearm"
+		       value="50" />
+		<skill id="Bow"
+		       value="35" />
+		<skill id="Throwing"
+		       value="50" />
+		<skill id="Riding"
+		       value="20" />
+		<skill id="Athletics"
+		       value="60" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_glade_guard">
+		<skill id="OneHanded"
+		       value="75" />
+		<skill id="TwoHanded"
+		       value="45" />
+		<skill id="Polearm"
+		       value="45" />
+		<skill id="Bow"
+		       value="120" />
+		<skill id="Throwing"
+		       value="45" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_kings_bowman">
+		<skill id="OneHanded"
+		       value="95" />
+		<skill id="TwoHanded"
+		       value="55" />
+		<skill id="Polearm"
+		       value="55" />
+		<skill id="Bow"
+		       value="155" />
+		<skill id="Throwing"
+		       value="55" />
+		<skill id="Riding"
+		       value="30" />
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_eternal_guard">
+		<skill id="OneHanded"
+		       value="75" />
+		<skill id="TwoHanded"
+		       value="75" />
+		<skill id="Polearm"
+		       value="100" />
+		<skill id="Bow"
+		       value="65" />
+		<skill id="Throwing"
+		       value="75" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_eternal_warden">
+		<skill id="OneHanded"
+		       value="95" />
+		<skill id="TwoHanded"
+		       value="95" />
+		<skill id="Polearm"
+		       value="135" />
+		<skill id="Bow"
+		       value="75" />
+		<skill id="Throwing"
+		       value="95" />
+		<skill id="Riding"
+		       value="30" />
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_glade_rider">
+		<skill id="OneHanded"
+		       value="75" />
+		<skill id="TwoHanded"
+		       value="45" />
+		<skill id="Polearm"
+		       value="45" />
+		<skill id="Bow"
+		       value="115" />
+		<skill id="Throwing"
+		       value="75" />
+		<skill id="Riding"
+		       value="105" />
+		<skill id="Athletics"
+		       value="85" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_glade_knight">
+		<skill id="OneHanded"
+		       value="95" />
+		<skill id="TwoHanded"
+		       value="55" />
+		<skill id="Polearm"
+		       value="55" />
+		<skill id="Bow"
+		       value="145" />
+		<skill id="Throwing"
+		       value="95" />
+		<skill id="Riding"
+		       value="140" />
+		<skill id="Athletics"
+		       value="105" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_ranger">
+		<skill id="OneHanded"
+		       value="50" />
+		<skill id="TwoHanded"
+		       value="30" />
+		<skill id="Polearm"
+		       value="30" />
+		<skill id="Bow"
+		       value="85" />
+		<skill id="Throwing"
+		       value="30" />
+		<skill id="Riding"
+		       value="35" />
+		<skill id="Athletics"
+		       value="70" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_deepwood_scout">
+		<skill id="OneHanded"
+		       value="75" />
+		<skill id="TwoHanded"
+		       value="45" />
+		<skill id="Polearm"
+		       value="45" />
+		<skill id="Bow"
+		       value="120" />
+		<skill id="Throwing"
+		       value="45" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_master_scout">
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="70" />
+		<skill id="Polearm"
+		       value="70" />
+		<skill id="Bow"
+		       value="185" />
+		<skill id="Throwing"
+		       value="70" />
+		<skill id="Riding"
+		       value="35" />
+		<skill id="Athletics"
+		       value="155" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_waywatcher">
+		<skill id="OneHanded"
+		       value="140" />
+		<skill id="TwoHanded"
+		       value="80" />
+		<skill id="Polearm"
+		       value="80" />
+		<skill id="Bow"
+		       value="215" />
+		<skill id="Throwing"
+		       value="80" />
+		<skill id="Riding"
+		       value="40" />
+		<skill id="Athletics"
+		       value="180" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_waywatcher_sentinel">
+		<skill id="OneHanded"
+		       value="165" />
+		<skill id="TwoHanded"
+		       value="95" />
+		<skill id="Polearm"
+		       value="95" />
+		<skill id="Bow"
+		       value="245" />
+		<skill id="Throwing"
+		       value="95" />
+		<skill id="Riding"
+		       value="45" />
+		<skill id="Athletics"
+		       value="205" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_wardancer">
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="95" />
+		<skill id="Polearm"
+		       value="75" />
+		<skill id="Bow"
+		       value="40" />
+		<skill id="Throwing"
+		       value="90" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="Athletics"
+		       value="105" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_bladesinger">
+		<skill id="OneHanded"
+		       value="145" />
+		<skill id="TwoHanded"
+		       value="155" />
+		<skill id="Polearm"
+		       value="120" />
+		<skill id="Bow"
+		       value="50" />
+		<skill id="Throwing"
+		       value="145" />
+		<skill id="Riding"
+		       value="35" />
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_wildwood_ranger">
+		<skill id="OneHanded"
+		       value="165" />
+		<skill id="TwoHanded"
+		       value="165" />
+		<skill id="Polearm"
+		       value="165" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Throwing"
+		       value="120" />
+		<skill id="Riding"
+		       value="75" />
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_wildwood_warden">
+		<skill id="OneHanded"
+		       value="225" />
+		<skill id="TwoHanded"
+		       value="225" />
+		<skill id="Polearm"
+		       value="225" />
+		<skill id="Bow"
+		       value="115" />
+		<skill id="Throwing"
+		       value="165" />
+		<skill id="Riding"
+		       value="100" />
+		<skill id="Athletics"
+		       value="220" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_wild_rider">
+		<skill id="OneHanded"
+		       value="175" />
+		<skill id="TwoHanded"
+		       value="140" />
+		<skill id="Polearm"
+		       value="195" />
+		<skill id="Bow"
+		       value="100" />
+		<skill id="Throwing"
+		       value="140" />
+		<skill id="Riding"
+		       value="185" />
+		<skill id="Athletics"
+		       value="150" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_stag_knight">
+		<skill id="OneHanded"
+		       value="210" />
+		<skill id="TwoHanded"
+		       value="165" />
+		<skill id="Polearm"
+		       value="225" />
+		<skill id="Bow"
+		       value="115" />
+		<skill id="Throwing"
+		       value="165" />
+		<skill id="Riding"
+		       value="230" />
+		<skill id="Athletics"
+		       value="175" />
+		<skill id="Crossbow"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_dryad">
+		<skill id="OneHanded"
+		       value="135" />
+		<skill id="TwoHanded"
+		       value="120" />
+		<skill id="Polearm"
+		       value="90" />
+		<skill id="Bow"
+		       value="0" />
+		<skill id="Throwing"
+		       value="90" />
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="Crossbow"
+		       value="0" />
+		<skill id="Riding"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_treeman">
+		<skill id="OneHanded"
+		       value="255" />
+		<skill id="TwoHanded"
+		       value="235" />
+		<skill id="Polearm"
+		       value="180" />
+		<skill id="Throwing"
+		       value="180" />
+		<skill id="Athletics"
+		       value="270" />
+		<skill id="Bow"
+		       value="0" />
+		<skill id="Crossbow"
+		       value="0" />
+		<skill id="Riding"
+		       value="0" />
+	</SkillSet>
+	<SkillSet id="tor_skills_asrai_ancient_treeman">
+		<skill id="OneHanded"
+		       value="290" />
+		<skill id="TwoHanded"
+		       value="265" />
+		<skill id="Polearm"
+		       value="205" />
+		<skill id="Throwing"
+		       value="205" />
+		<skill id="Athletics"
+		       value="300" />
+		<skill id="Bow"
+		       value="0" />
+		<skill id="Crossbow"
+		       value="0" />
+		<skill id="Riding"
+		       value="0" />
+	</SkillSet>
+<!-- Per-unit troop skills from the Unit_testing_the_old_realms balancing sheet -->
 	<SkillSet id="tor_unitskills_empire_villager">
 		<skill id="Athletics"
 		       value="15" />
@@ -2863,7 +3773,27 @@
 		<skill id="Throwing"
 		       value="90" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_empire_sergeant">
+	<SkillSet id="tor_unitskills_empire_duke_champion">
+		<skill id="Athletics"
+		       value="150" />
+		<skill id="Riding"
+		       value="30" />
+		<skill id="OneHanded"
+		       value="140" />
+		<skill id="TwoHanded"
+		       value="160" />
+		<skill id="Polearm"
+		       value="115" />
+		<skill id="Bow"
+		       value="65" />
+		<skill id="Crossbow"
+		       value="65" />
+		<skill id="Gunpowder"
+		       value="25" />
+		<skill id="Throwing"
+		       value="115" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_sergeant">
 		<skill id="Athletics"
 		       value="140" />
 		<skill id="Riding"
@@ -3023,7 +3953,207 @@
 		<skill id="Throwing"
 		       value="65" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_empire_trainee_artillery_crew">
+	<SkillSet id="tor_unitskills_empire_noble_cavalry">
+		<skill id="Athletics"
+		       value="95" />
+		<skill id="Riding"
+		       value="120" />
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="95" />
+		<skill id="Polearm"
+		       value="135" />
+		<skill id="Bow"
+		       value="55" />
+		<skill id="Crossbow"
+		       value="20" />
+		<skill id="Gunpowder"
+		       value="25" />
+		<skill id="Throwing"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_knight">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="Riding"
+		       value="150" />
+		<skill id="OneHanded"
+		       value="145" />
+		<skill id="TwoHanded"
+		       value="120" />
+		<skill id="Polearm"
+		       value="165" />
+		<skill id="Bow"
+		       value="65" />
+		<skill id="Crossbow"
+		       value="25" />
+		<skill id="Gunpowder"
+		       value="30" />
+		<skill id="Throwing"
+		       value="115" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_reiksguard_knight">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="Riding"
+		       value="150" />
+		<skill id="OneHanded"
+		       value="145" />
+		<skill id="TwoHanded"
+		       value="120" />
+		<skill id="Polearm"
+		       value="165" />
+		<skill id="Bow"
+		       value="65" />
+		<skill id="Crossbow"
+		       value="25" />
+		<skill id="Gunpowder"
+		       value="30" />
+		<skill id="Throwing"
+		       value="115" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_reiksguard_innercircle_knight">
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Riding"
+		       value="225" />
+		<skill id="OneHanded"
+		       value="210" />
+		<skill id="TwoHanded"
+		       value="165" />
+		<skill id="Polearm"
+		       value="225" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="35" />
+		<skill id="Gunpowder"
+		       value="40" />
+		<skill id="Throwing"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_pistolier">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="Riding"
+		       value="160" />
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="70" />
+		<skill id="Polearm"
+		       value="70" />
+		<skill id="Bow"
+		       value="120" />
+		<skill id="Crossbow"
+		       value="120" />
+		<skill id="Gunpowder"
+		       value="165" />
+		<skill id="Throwing"
+		       value="115" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_outrider">
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Riding"
+		       value="225" />
+		<skill id="OneHanded"
+		       value="165" />
+		<skill id="TwoHanded"
+		       value="95" />
+		<skill id="Polearm"
+		       value="95" />
+		<skill id="Bow"
+		       value="165" />
+		<skill id="Crossbow"
+		       value="165" />
+		<skill id="Gunpowder"
+		       value="225" />
+		<skill id="Throwing"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_innercircle_knight">
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Riding"
+		       value="225" />
+		<skill id="OneHanded"
+		       value="210" />
+		<skill id="TwoHanded"
+		       value="165" />
+		<skill id="Polearm"
+		       value="225" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="35" />
+		<skill id="Gunpowder"
+		       value="40" />
+		<skill id="Throwing"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_demigryph_knight">
+		<skill id="Athletics"
+		       value="210" />
+		<skill id="Riding"
+		       value="285" />
+		<skill id="OneHanded"
+		       value="270" />
+		<skill id="TwoHanded"
+		       value="210" />
+		<skill id="Polearm"
+		       value="290" />
+		<skill id="Bow"
+		       value="115" />
+		<skill id="Crossbow"
+		       value="45" />
+		<skill id="Gunpowder"
+		       value="50" />
+		<skill id="Throwing"
+		       value="205" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_valiant_outrider_grenade">
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Riding"
+		       value="225" />
+		<skill id="OneHanded"
+		       value="165" />
+		<skill id="TwoHanded"
+		       value="95" />
+		<skill id="Polearm"
+		       value="95" />
+		<skill id="Bow"
+		       value="165" />
+		<skill id="Crossbow"
+		       value="165" />
+		<skill id="Gunpowder"
+		       value="225" />
+		<skill id="Throwing"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_novice_engineer">
+		<skill id="Athletics"
+		       value="25" />
+		<skill id="Riding"
+		       value="20" />
+		<skill id="OneHanded"
+		       value="15" />
+		<skill id="TwoHanded"
+		       value="15" />
+		<skill id="Polearm"
+		       value="15" />
+		<skill id="Bow"
+		       value="15" />
+		<skill id="Crossbow"
+		       value="30" />
+		<skill id="Gunpowder"
+		       value="30" />
+		<skill id="Throwing"
+		       value="15" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_empire_trainee_artillery_crew">
 		<skill id="Athletics"
 		       value="70" />
 		<skill id="Riding"
@@ -3783,7 +4913,27 @@
 		<skill id="Throwing"
 		       value="205" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_br_caravan_guard">
+	<SkillSet id="tor_unitskills_br_lost_son">
+		<skill id="Athletics"
+		       value="235" />
+		<skill id="Riding"
+		       value="290" />
+		<skill id="OneHanded"
+		       value="290" />
+		<skill id="TwoHanded"
+		       value="290" />
+		<skill id="Polearm"
+		       value="300" />
+		<skill id="Bow"
+		       value="120" />
+		<skill id="Crossbow"
+		       value="50" />
+		<skill id="Gunpowder"
+		       value="55" />
+		<skill id="Throwing"
+		       value="205" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_br_caravan_guard">
 		<skill id="Athletics"
 		       value="90" />
 		<skill id="Riding"
@@ -4063,7 +5213,67 @@
 		<skill id="Throwing"
 		       value="115" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_m_outcast_errant">
+	<SkillSet id="tor_unitskills_m_convict">
+		<skill id="Athletics"
+		       value="110" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="90" />
+		<skill id="Polearm"
+		       value="90" />
+		<skill id="Bow"
+		       value="50" />
+		<skill id="Crossbow"
+		       value="50" />
+		<skill id="Gunpowder"
+		       value="20" />
+		<skill id="Throwing"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_m_ducal_decapitator">
+		<skill id="Athletics"
+		       value="150" />
+		<skill id="Riding"
+		       value="30" />
+		<skill id="OneHanded"
+		       value="140" />
+		<skill id="TwoHanded"
+		       value="160" />
+		<skill id="Polearm"
+		       value="115" />
+		<skill id="Bow"
+		       value="65" />
+		<skill id="Crossbow"
+		       value="65" />
+		<skill id="Gunpowder"
+		       value="25" />
+		<skill id="Throwing"
+		       value="115" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_m_horse_thief">
+		<skill id="Athletics"
+		       value="115" />
+		<skill id="Riding"
+		       value="165" />
+		<skill id="OneHanded"
+		       value="115" />
+		<skill id="TwoHanded"
+		       value="65" />
+		<skill id="Polearm"
+		       value="65" />
+		<skill id="Bow"
+		       value="65" />
+		<skill id="Crossbow"
+		       value="65" />
+		<skill id="Gunpowder"
+		       value="25" />
+		<skill id="Throwing"
+		       value="150" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_m_outcast_errant">
 		<skill id="Athletics"
 		       value="115" />
 		<skill id="Riding"
@@ -4283,7 +5493,27 @@
 		<skill id="Throwing"
 		       value="45" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_we_eternal_guard">
+	<SkillSet id="tor_unitskills_we_kings_bowman">
+		<skill id="Athletics"
+		       value="125" />
+		<skill id="Riding"
+		       value="30" />
+		<skill id="OneHanded"
+		       value="95" />
+		<skill id="TwoHanded"
+		       value="55" />
+		<skill id="Polearm"
+		       value="55" />
+		<skill id="Bow"
+		       value="155" />
+		<skill id="Crossbow"
+		       value="90" />
+		<skill id="Gunpowder"
+		       value="20" />
+		<skill id="Throwing"
+		       value="55" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_we_eternal_guard">
 		<skill id="Athletics"
 		       value="100" />
 		<skill id="Riding"
@@ -4363,7 +5593,27 @@
 		<skill id="Throwing"
 		       value="120" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_we_deepwood_scout">
+	<SkillSet id="tor_unitskills_we_scout">
+		<skill id="Athletics"
+		       value="70" />
+		<skill id="Riding"
+		       value="35" />
+		<skill id="OneHanded"
+		       value="50" />
+		<skill id="TwoHanded"
+		       value="30" />
+		<skill id="Polearm"
+		       value="30" />
+		<skill id="Bow"
+		       value="85" />
+		<skill id="Crossbow"
+		       value="45" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="30" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_we_deepwood_scout">
 		<skill id="Athletics"
 		       value="100" />
 		<skill id="Riding"
@@ -4963,7 +6213,27 @@
 		<skill id="Throwing"
 		       value="70" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_dw_ranger">
+	<SkillSet id="tor_unitskills_dw_grudge_raker">
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="OneHanded"
+		       value="125" />
+		<skill id="TwoHanded"
+		       value="70" />
+		<skill id="Polearm"
+		       value="70" />
+		<skill id="Bow"
+		       value="115" />
+		<skill id="Crossbow"
+		       value="125" />
+		<skill id="Gunpowder"
+		       value="175" />
+		<skill id="Throwing"
+		       value="70" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_dw_ranger">
 		<skill id="Athletics"
 		       value="100" />
 		<skill id="Riding"
@@ -7423,7 +8693,27 @@
 		<skill id="Throwing"
 		       value="160" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_vc_caravan_captain">
+	<SkillSet id="tor_unitskills_vc_ghoul">
+		<skill id="Athletics"
+		       value="100" />
+		<skill id="Riding"
+		       value="40" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="65" />
+		<skill id="Polearm"
+		       value="35" />
+		<skill id="Bow"
+		       value="40" />
+		<skill id="Crossbow"
+		       value="40" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_vc_caravan_captain">
 		<skill id="Athletics"
 		       value="115" />
 		<skill id="Riding"
@@ -8003,7 +9293,407 @@
 		<skill id="Throwing"
 		       value="70" />
 	</SkillSet>
-  <SkillSet id="tor_unitskills_dog_braganza_02">
+	<SkillSet id="tor_unitskills_beast_bandit_ungor_scavenger">
+		<skill id="Athletics"
+		       value="55" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="OneHanded"
+		       value="45" />
+		<skill id="TwoHanded"
+		       value="25" />
+		<skill id="Polearm"
+		       value="45" />
+		<skill id="Bow"
+		       value="15" />
+		<skill id="Crossbow"
+		       value="15" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="45" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beast_bandit_ungor_raider">
+		<skill id="Athletics"
+		       value="95" />
+		<skill id="Riding"
+		       value="40" />
+		<skill id="OneHanded"
+		       value="70" />
+		<skill id="TwoHanded"
+		       value="40" />
+		<skill id="Polearm"
+		       value="40" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="70" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="40" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beast_bandit_ungor_halfhorn_chief">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="Riding"
+		       value="20" />
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="90" />
+		<skill id="Polearm"
+		       value="90" />
+		<skill id="Bow"
+		       value="50" />
+		<skill id="Crossbow"
+		       value="50" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_ungor">
+		<skill id="Athletics"
+		       value="55" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="OneHanded"
+		       value="45" />
+		<skill id="TwoHanded"
+		       value="25" />
+		<skill id="Polearm"
+		       value="45" />
+		<skill id="Bow"
+		       value="15" />
+		<skill id="Crossbow"
+		       value="15" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="45" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_shielded_ungor">
+		<skill id="Athletics"
+		       value="95" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="70" />
+		<skill id="Polearm"
+		       value="70" />
+		<skill id="Bow"
+		       value="40" />
+		<skill id="Crossbow"
+		       value="40" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="70" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_ungor_raider">
+		<skill id="Athletics"
+		       value="95" />
+		<skill id="Riding"
+		       value="40" />
+		<skill id="OneHanded"
+		       value="70" />
+		<skill id="TwoHanded"
+		       value="40" />
+		<skill id="Polearm"
+		       value="40" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="70" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="40" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_ungor_chief_raider">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="Riding"
+		       value="50" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="50" />
+		<skill id="Polearm"
+		       value="50" />
+		<skill id="Bow"
+		       value="120" />
+		<skill id="Crossbow"
+		       value="90" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_ungor_chief">
+		<skill id="Athletics"
+		       value="120" />
+		<skill id="Riding"
+		       value="20" />
+		<skill id="OneHanded"
+		       value="120" />
+		<skill id="TwoHanded"
+		       value="90" />
+		<skill id="Polearm"
+		       value="90" />
+		<skill id="Bow"
+		       value="50" />
+		<skill id="Crossbow"
+		       value="50" />
+		<skill id="Gunpowder"
+		       value="15" />
+		<skill id="Throwing"
+		       value="90" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_gor">
+		<skill id="Athletics"
+		       value="165" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="OneHanded"
+		       value="145" />
+		<skill id="TwoHanded"
+		       value="155" />
+		<skill id="Polearm"
+		       value="115" />
+		<skill id="Bow"
+		       value="25" />
+		<skill id="Crossbow"
+		       value="25" />
+		<skill id="Gunpowder"
+		       value="20" />
+		<skill id="Throwing"
+		       value="140" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_gor_foerender">
+		<skill id="Athletics"
+		       value="190" />
+		<skill id="Riding"
+		       value="30" />
+		<skill id="OneHanded"
+		       value="170" />
+		<skill id="TwoHanded"
+		       value="180" />
+		<skill id="Polearm"
+		       value="135" />
+		<skill id="Bow"
+		       value="30" />
+		<skill id="Crossbow"
+		       value="30" />
+		<skill id="Gunpowder"
+		       value="25" />
+		<skill id="Throwing"
+		       value="165" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_gor_manripper">
+		<skill id="Athletics"
+		       value="225" />
+		<skill id="Riding"
+		       value="90" />
+		<skill id="OneHanded"
+		       value="230" />
+		<skill id="TwoHanded"
+		       value="230" />
+		<skill id="Polearm"
+		       value="225" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="90" />
+		<skill id="Gunpowder"
+		       value="85" />
+		<skill id="Throwing"
+		       value="160" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_gor_gougehorn">
+		<skill id="Athletics"
+		       value="255" />
+		<skill id="Riding"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="260" />
+		<skill id="TwoHanded"
+		       value="260" />
+		<skill id="Polearm"
+		       value="255" />
+		<skill id="Bow"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="100" />
+		<skill id="Gunpowder"
+		       value="95" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastmen_minotaur">
+		<skill id="Athletics"
+		       value="230" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="OneHanded"
+		       value="245" />
+		<skill id="TwoHanded"
+		       value="245" />
+		<skill id="Polearm"
+		       value="170" />
+		<skill id="Bow"
+		       value="35" />
+		<skill id="Crossbow"
+		       value="35" />
+		<skill id="Gunpowder"
+		       value="30" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastman_khorngor">
+		<skill id="Athletics"
+		       value="255" />
+		<skill id="Riding"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="260" />
+		<skill id="TwoHanded"
+		       value="260" />
+		<skill id="Polearm"
+		       value="255" />
+		<skill id="Bow"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="100" />
+		<skill id="Gunpowder"
+		       value="95" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastman_pestigor">
+		<skill id="Athletics"
+		       value="255" />
+		<skill id="Riding"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="260" />
+		<skill id="TwoHanded"
+		       value="260" />
+		<skill id="Polearm"
+		       value="255" />
+		<skill id="Bow"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="100" />
+		<skill id="Gunpowder"
+		       value="95" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastman_slaangor">
+		<skill id="Athletics"
+		       value="255" />
+		<skill id="Riding"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="260" />
+		<skill id="TwoHanded"
+		       value="260" />
+		<skill id="Polearm"
+		       value="255" />
+		<skill id="Bow"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="100" />
+		<skill id="Gunpowder"
+		       value="95" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_beastman_tzaangor">
+		<skill id="Athletics"
+		       value="255" />
+		<skill id="Riding"
+		       value="100" />
+		<skill id="OneHanded"
+		       value="260" />
+		<skill id="TwoHanded"
+		       value="260" />
+		<skill id="Polearm"
+		       value="255" />
+		<skill id="Bow"
+		       value="100" />
+		<skill id="Crossbow"
+		       value="100" />
+		<skill id="Gunpowder"
+		       value="95" />
+		<skill id="Throwing"
+		       value="180" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_cygor">
+		<skill id="Athletics"
+		       value="290" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="OneHanded"
+		       value="310" />
+		<skill id="TwoHanded"
+		       value="310" />
+		<skill id="Polearm"
+		       value="215" />
+		<skill id="Bow"
+		       value="45" />
+		<skill id="Crossbow"
+		       value="45" />
+		<skill id="Gunpowder"
+		       value="40" />
+		<skill id="Throwing"
+		       value="225" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_giant">
+		<skill id="Athletics"
+		       value="290" />
+		<skill id="Riding"
+		       value="15" />
+		<skill id="OneHanded"
+		       value="310" />
+		<skill id="TwoHanded"
+		       value="310" />
+		<skill id="Polearm"
+		       value="215" />
+		<skill id="Bow"
+		       value="45" />
+		<skill id="Crossbow"
+		       value="45" />
+		<skill id="Gunpowder"
+		       value="40" />
+		<skill id="Throwing"
+		       value="225" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_dog_braganza_01">
+		<skill id="Athletics"
+		       value="90" />
+		<skill id="Riding"
+		       value="25" />
+		<skill id="OneHanded"
+		       value="90" />
+		<skill id="TwoHanded"
+		       value="50" />
+		<skill id="Polearm"
+		       value="50" />
+		<skill id="Bow"
+		       value="90" />
+		<skill id="Crossbow"
+		       value="130" />
+		<skill id="Gunpowder"
+		       value="50" />
+		<skill id="Throwing"
+		       value="50" />
+	</SkillSet>
+	<SkillSet id="tor_unitskills_dog_braganza_02">
 		<skill id="Athletics"
 		       value="115" />
 		<skill id="Riding"
@@ -10327,987 +12017,4 @@
 		<skill id="Spellcraft"
 		       value="0" />
 	</SkillSet>
-
-
-	<SkillSet id="tor_skills_arrer_boy">
-		<skill id="Athletics"
-			   value="80" />
-		<skill id="OneHanded"
-			   value="50" />
-		<skill id="TwoHanded"
-			   value="20" />
-		<skill id="Polearm"
-			   value="50" />
-		<skill id="Bow"
-			   value="100" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_arrer_boy_boss">
-		<skill id="Athletics"
-			   value="110" />
-		<skill id="OneHanded"
-			   value="80" />
-		<skill id="TwoHanded"
-			   value="50" />
-		<skill id="Polearm"
-			   value="50" />
-		<skill id="Bow"
-			   value="130" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_black_orc_berzerka">
-		<skill id="Athletics"
-			   value="270" />
-		<skill id="OneHanded"
-			   value="270" />
-		<skill id="TwoHanded"
-			   value="290" />
-		<skill id="Polearm"
-			   value="250" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_black_orc_boss">
-		<skill id="Athletics"
-			   value="270" />
-		<skill id="OneHanded"
-			   value="290" />
-		<skill id="TwoHanded"
-			   value="270" />
-		<skill id="Polearm"
-			   value="250" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_black_orc_brute">
-		<skill id="Athletics"
-			   value="210" />
-		<skill id="OneHanded"
-			   value="250" />
-		<skill id="TwoHanded"
-			   value="220" />
-		<skill id="Polearm"
-			   value="200" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_commoner">
-		<skill id="Athletics"
-			   value="30" />
-		<skill id="OneHanded"
-			   value="50" />
-		<skill id="TwoHanded"
-			   value="50" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_dawi">
-		<skill id="Athletics"
-			   value="40" />
-		<skill id="OneHanded"
-			   value="60" />
-		<skill id="TwoHanded"
-			   value="60" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_gatekeeper">
-		<skill id="Athletics"
-			   value="125" />
-		<skill id="OneHanded"
-			   value="225" />
-		<skill id="TwoHanded"
-			   value="300" />
-	</SkillSet>
- 
-	<SkillSet id="tor_skills_dwarf_giant_slayer">
-		<skill id="Athletics"
-			   value="175" />
-		<skill id="OneHanded"
-			   value="280" />
-		<skill id="TwoHanded"
-			   value="280" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_hammerer">
-		<skill id="Athletics"
-			   value="125" />
-		<skill id="OneHanded"
-			   value="225" />
-		<skill id="TwoHanded"
-			   value="280" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_ironbeard">
-		<skill id="Athletics"
-			   value="125" />
-		<skill id="OneHanded"
-			   value="300" />
-		<skill id="TwoHanded"
-			   value="225" />
-		<skill id="Gunpowder"
-			   value="300" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_ironbreaker">
-		<skill id="Athletics"
-			   value="125" />
-		<skill id="OneHanded"
-			   value="280" />
-		<skill id="TwoHanded"
-			   value="225" />
-		<skill id="Throwing"
-			   value="280" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_irondrake">
-		<skill id="Athletics"
-			   value="125" />
-		<skill id="OneHanded"
-			   value="175" />
-		<skill id="TwoHanded"
-			   value="150" />
-		<skill id="Gunpowder"
-			   value="300" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_irondrake_trollhammer">
-		<skill id="Athletics"
-			   value="125" />
-		<skill id="OneHanded"
-			   value="175" />
-		<skill id="TwoHanded"
-			   value="150" />
-		<skill id="Gunpowder"
-			   value="300" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_longbeard">
-		<skill id="Athletics"
-			   value="110" />
-		<skill id="OneHanded"
-			   value="225" />
-		<skill id="TwoHanded"
-			   value="225" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_militia">
-		<skill id="Athletics"
-			   value="50" />
-		<skill id="OneHanded"
-			   value="100" />
-		<skill id="TwoHanded"
-			   value="100" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_miner">
-		<skill id="Athletics"
-			   value="70" />
-		<skill id="OneHanded"
-			   value="100" />
-		<skill id="TwoHanded"
-			   value="140" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_dwarf_ol_deadeye">
-		<skill id="Athletics"
-			   value="165" />
-		<skill id="OneHanded"
-			   value="155" />
-		<skill id="TwoHanded"
-			   value="155" />
-		<skill id="Crossbow"
-			   value="250" />
-		<skill id="Throwing"
-			   value="250" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_dwarf_oldguard">
-		<skill id="Athletics"
-			   value="120" />
-		<skill id="OneHanded"
-			   value="180" />
-		<skill id="TwoHanded"
-			   value="180" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_prospector">
-		<skill id="Athletics"
-			   value="90" />
-		<skill id="OneHanded"
-			   value="100" />
-		<skill id="TwoHanded"
-			   value="140" />
-		<skill id="Throwing"
-			   value="160" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_quarreller">
-		<skill id="Athletics"
-			   value="80" />
-		<skill id="OneHanded"
-			   value="90" />
-		<skill id="TwoHanded"
-			   value="90" />
-		<skill id="Crossbow"
-			   value="150" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_dwarf_ranger">
-		<skill id="Athletics"
-			   value="150" />
-		<skill id="OneHanded"
-			   value="155" />
-		<skill id="TwoHanded"
-			   value="155" />
-		<skill id="Crossbow"
-			   value="225" />
-		<skill id="Throwing"
-			   value="180" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_scout">
-		<skill id="Athletics"
-			   value="70" />
-		<skill id="OneHanded"
-			   value="115" />
-		<skill id="TwoHanded"
-			   value="115" />
-		<skill id="Crossbow"
-			   value="140" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_sharpshooter">
-		<skill id="Athletics"
-			   value="100" />
-		<skill id="OneHanded"
-			   value="150" />
-		<skill id="TwoHanded"
-			   value="150" />
-		<skill id="Gunpowder"
-			   value="225" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_slayer">
-		<skill id="Athletics"
-			   value="135" />
-		<skill id="OneHanded"
-			   value="190" />
-		<skill id="TwoHanded"
-			   value="190" />
-	</SkillSet>
-
-			   
-	<SkillSet id="tor_skills_dwarf_thunderer">
-		<skill id="Athletics"
-			   value="80" />
-		<skill id="OneHanded"
-			   value="90" />
-		<skill id="TwoHanded"
-			   value="90" />
-		<skill id="Gunpowder"
-			   value="180" />
-	</SkillSet>
-
-	
-	<SkillSet id="tor_skills_dwarf_troll_slayer">
-		<skill id="Athletics"
-			   value="175" />
-		<skill id="OneHanded"
-			   value="260" />
-		<skill id="TwoHanded"
-			   value="260" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_dwarf_veteran_quarreller">
-		<skill id="Athletics"
-			   value="100" />
-		<skill id="OneHanded"
-			   value="120" />
-		<skill id="TwoHanded"
-			   value="120" />
-		<skill id="Crossbow"
-			   value="225" />
-	</SkillSet>
-
-			   
-	<SkillSet id="tor_skills_dwarf_warrior">
-		<skill id="Athletics"
-			   value="90" />
-		<skill id="OneHanded"
-			   value="160" />
-		<skill id="TwoHanded"
-			   value="160" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_goblin_archer">
-		<skill id="Athletics"
-			   value="35" />
-		<skill id="OneHanded"
-			   value="30" />
-		<skill id="Polearm"
-			   value="40" />
-		<skill id="Bow"
-			   value="60" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_goblin_boss">
-		<skill id="Athletics"
-			   value="110" />
-		<skill id="OneHanded"
-			   value="90" />
-		<skill id="Polearm"
-			   value="90" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_goblin_nasty_skulker">
-		<skill id="Athletics"
-			   value="90" />
-		<skill id="OneHanded"
-			   value="60" />
-		<skill id="Polearm"
-			   value="70" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_goblin_stikka">
-		<skill id="Athletics"
-			   value="40" />
-		<skill id="OneHanded"
-			   value="35" />
-		<skill id="Polearm"
-			   value="50" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_goblin_wolf_rida">
-		<skill id="Athletics"
-			   value="40" />
-		<skill id="Riding"
-			   value="70" />
-		<skill id="OneHanded"
-			   value="20" />
-		<skill id="Polearm"
-			   value="70" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_goblin_wolf_rida_archer">
-		<skill id="Athletics"
-			   value="50" />
-		<skill id="Riding"
-			   value="80" />
-		<skill id="OneHanded"
-			   value="30" />
-		<skill id="Polearm"
-			   value="60" />
-		<skill id="Bow"
-			   value="75" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_goblin_wolf_rida_boss">
-		<skill id="Athletics"
-			   value="70" />
-		<skill id="Riding"
-			   value="120" />
-		<skill id="OneHanded"
-			   value="80" />
-		<skill id="Polearm"
-			   value="90" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_orc_big_un">
-		<skill id="Athletics"
-			   value="150" />
-		<skill id="OneHanded"
-			   value="165" />
-		<skill id="TwoHanded"
-			   value="150" />
-		<skill id="Polearm"
-			   value="50" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_orc_boar_boy">
-		<skill id="Athletics"
-			   value="80" />
-		<skill id="Riding"
-			   value="110" />
-		<skill id="OneHanded"
-			   value="90" />
-		<skill id="TwoHanded"
-			   value="80" />
-		<skill id="Polearm"
-			   value="100" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_orc_boar_boy_big">
-		<skill id="Athletics"
-			   value="130" />
-		<skill id="Riding"
-			   value="170" />
-		<skill id="OneHanded"
-			   value="150" />
-		<skill id="TwoHanded"
-			   value="140" />
-		<skill id="Polearm"
-			   value="170" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_orc_boss">
-		<skill id="Athletics"
-			   value="180" />
-		<skill id="OneHanded"
-			   value="195" />
-		<skill id="TwoHanded"
-			   value="195" />
-		<skill id="Polearm"
-			   value="50" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_orc_boy">
-		<skill id="Athletics"
-			   value="60" />
-		<skill id="OneHanded"
-			   value="60" />
-		<skill id="TwoHanded"
-			   value="50" />
-		<skill id="Polearm"
-			   value="20" />
-	</SkillSet>
-
-
-	<SkillSet id="tor_skills_orc_choppa">
-		<skill id="Athletics"
-			   value="100" />
-		<skill id="OneHanded"
-			   value="100" />
-		<skill id="TwoHanded"
-			   value="100" />
-		<skill id="Polearm"
-			   value="50" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_ancient_treeman">
-		<skill id="OneHanded"
-		       value="290" />
-		<skill id="TwoHanded"
-		       value="265" />
-		<skill id="Polearm"
-		       value="205" />
-		<skill id="Throwing"
-		       value="205" />
-		<skill id="Athletics"
-		       value="300" />
-		<skill id="Bow"
-		       value="0" />
-		<skill id="Crossbow"
-		       value="0" />
-		<skill id="Riding"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_bladesinger">
-		<skill id="OneHanded"
-		       value="145" />
-		<skill id="TwoHanded"
-		       value="155" />
-		<skill id="Polearm"
-		       value="120" />
-		<skill id="Bow"
-		       value="50" />
-		<skill id="Throwing"
-		       value="145" />
-		<skill id="Riding"
-		       value="35" />
-		<skill id="Athletics"
-		       value="165" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_deepwood_scout">
-		<skill id="OneHanded"
-		       value="75" />
-		<skill id="TwoHanded"
-		       value="45" />
-		<skill id="Polearm"
-		       value="45" />
-		<skill id="Bow"
-		       value="120" />
-		<skill id="Throwing"
-		       value="45" />
-		<skill id="Riding"
-		       value="25" />
-		<skill id="Athletics"
-		       value="100" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_dryad">
-		<skill id="OneHanded"
-		       value="135" />
-		<skill id="TwoHanded"
-		       value="120" />
-		<skill id="Polearm"
-		       value="90" />
-		<skill id="Bow"
-		       value="0" />
-		<skill id="Throwing"
-		       value="90" />
-		<skill id="Athletics"
-		       value="125" />
-		<skill id="Crossbow"
-		       value="0" />
-		<skill id="Riding"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_eternal_guard">
-		<skill id="OneHanded"
-		       value="75" />
-		<skill id="TwoHanded"
-		       value="75" />
-		<skill id="Polearm"
-		       value="100" />
-		<skill id="Bow"
-		       value="65" />
-		<skill id="Throwing"
-		       value="75" />
-		<skill id="Riding"
-		       value="25" />
-		<skill id="Athletics"
-		       value="100" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_eternal_warden">
-		<skill id="OneHanded"
-		       value="95" />
-		<skill id="TwoHanded"
-		       value="95" />
-		<skill id="Polearm"
-		       value="135" />
-		<skill id="Bow"
-		       value="75" />
-		<skill id="Throwing"
-		       value="95" />
-		<skill id="Riding"
-		       value="30" />
-		<skill id="Athletics"
-		       value="125" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_glade_guard">
-		<skill id="OneHanded"
-		       value="75" />
-		<skill id="TwoHanded"
-		       value="45" />
-		<skill id="Polearm"
-		       value="45" />
-		<skill id="Bow"
-		       value="120" />
-		<skill id="Throwing"
-		       value="45" />
-		<skill id="Riding"
-		       value="25" />
-		<skill id="Athletics"
-		       value="100" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_glade_knight">
-		<skill id="OneHanded"
-		       value="95" />
-		<skill id="TwoHanded"
-		       value="55" />
-		<skill id="Polearm"
-		       value="55" />
-		<skill id="Bow"
-		       value="145" />
-		<skill id="Throwing"
-		       value="95" />
-		<skill id="Riding"
-		       value="140" />
-		<skill id="Athletics"
-		       value="105" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_glade_rider">
-		<skill id="OneHanded"
-		       value="75" />
-		<skill id="TwoHanded"
-		       value="45" />
-		<skill id="Polearm"
-		       value="45" />
-		<skill id="Bow"
-		       value="115" />
-		<skill id="Throwing"
-		       value="75" />
-		<skill id="Riding"
-		       value="105" />
-		<skill id="Athletics"
-		       value="85" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_hall_servant">
-		<skill id="OneHanded"
-		       value="50" />
-		<skill id="TwoHanded"
-		       value="30" />
-		<skill id="Polearm"
-		       value="50" />
-		<skill id="Bow"
-		       value="35" />
-		<skill id="Throwing"
-		       value="50" />
-		<skill id="Riding"
-		       value="20" />
-		<skill id="Athletics"
-		       value="60" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_kings_bowman">
-		<skill id="OneHanded"
-		       value="95" />
-		<skill id="TwoHanded"
-		       value="55" />
-		<skill id="Polearm"
-		       value="55" />
-		<skill id="Bow"
-		       value="155" />
-		<skill id="Throwing"
-		       value="55" />
-		<skill id="Riding"
-		       value="30" />
-		<skill id="Athletics"
-		       value="125" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_master_scout">
-		<skill id="OneHanded"
-		       value="120" />
-		<skill id="TwoHanded"
-		       value="70" />
-		<skill id="Polearm"
-		       value="70" />
-		<skill id="Bow"
-		       value="185" />
-		<skill id="Throwing"
-		       value="70" />
-		<skill id="Riding"
-		       value="35" />
-		<skill id="Athletics"
-		       value="155" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_ranger">
-		<skill id="OneHanded"
-		       value="50" />
-		<skill id="TwoHanded"
-		       value="30" />
-		<skill id="Polearm"
-		       value="30" />
-		<skill id="Bow"
-		       value="85" />
-		<skill id="Throwing"
-		       value="30" />
-		<skill id="Riding"
-		       value="35" />
-		<skill id="Athletics"
-		       value="70" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_servant">
-		<skill id="OneHanded"
-		       value="30" />
-		<skill id="TwoHanded"
-		       value="20" />
-		<skill id="Polearm"
-		       value="30" />
-		<skill id="Bow"
-		       value="30" />
-		<skill id="Throwing"
-		       value="30" />
-		<skill id="Riding"
-		       value="15" />
-		<skill id="Athletics"
-		       value="40" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_stag_knight">
-		<skill id="OneHanded"
-		       value="210" />
-		<skill id="TwoHanded"
-		       value="165" />
-		<skill id="Polearm"
-		       value="225" />
-		<skill id="Bow"
-		       value="115" />
-		<skill id="Throwing"
-		       value="165" />
-		<skill id="Riding"
-		       value="230" />
-		<skill id="Athletics"
-		       value="175" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_treeman">
-		<skill id="OneHanded"
-		       value="255" />
-		<skill id="TwoHanded"
-		       value="235" />
-		<skill id="Polearm"
-		       value="180" />
-		<skill id="Throwing"
-		       value="180" />
-		<skill id="Athletics"
-		       value="270" />
-		<skill id="Bow"
-		       value="0" />
-		<skill id="Crossbow"
-		       value="0" />
-		<skill id="Riding"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_wardancer">
-		<skill id="OneHanded"
-		       value="90" />
-		<skill id="TwoHanded"
-		       value="95" />
-		<skill id="Polearm"
-		       value="75" />
-		<skill id="Bow"
-		       value="40" />
-		<skill id="Throwing"
-		       value="90" />
-		<skill id="Riding"
-		       value="25" />
-		<skill id="Athletics"
-		       value="105" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_waywatcher">
-		<skill id="OneHanded"
-		       value="140" />
-		<skill id="TwoHanded"
-		       value="80" />
-		<skill id="Polearm"
-		       value="80" />
-		<skill id="Bow"
-		       value="215" />
-		<skill id="Throwing"
-		       value="80" />
-		<skill id="Riding"
-		       value="40" />
-		<skill id="Athletics"
-		       value="180" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_waywatcher_sentinel">
-		<skill id="OneHanded"
-		       value="165" />
-		<skill id="TwoHanded"
-		       value="95" />
-		<skill id="Polearm"
-		       value="95" />
-		<skill id="Bow"
-		       value="245" />
-		<skill id="Throwing"
-		       value="95" />
-		<skill id="Riding"
-		       value="45" />
-		<skill id="Athletics"
-		       value="205" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_wild_rider">
-		<skill id="OneHanded"
-		       value="175" />
-		<skill id="TwoHanded"
-		       value="140" />
-		<skill id="Polearm"
-		       value="195" />
-		<skill id="Bow"
-		       value="100" />
-		<skill id="Throwing"
-		       value="140" />
-		<skill id="Riding"
-		       value="185" />
-		<skill id="Athletics"
-		       value="150" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_wildwood_ranger">
-		<skill id="OneHanded"
-		       value="165" />
-		<skill id="TwoHanded"
-		       value="165" />
-		<skill id="Polearm"
-		       value="165" />
-		<skill id="Bow"
-		       value="90" />
-		<skill id="Throwing"
-		       value="120" />
-		<skill id="Riding"
-		       value="75" />
-		<skill id="Athletics"
-		       value="165" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-
-	<SkillSet id="tor_skills_asrai_wildwood_warden">
-		<skill id="OneHanded"
-		       value="225" />
-		<skill id="TwoHanded"
-		       value="225" />
-		<skill id="Polearm"
-		       value="225" />
-		<skill id="Bow"
-		       value="115" />
-		<skill id="Throwing"
-		       value="165" />
-		<skill id="Riding"
-		       value="100" />
-		<skill id="Athletics"
-		       value="220" />
-		<skill id="Crossbow"
-		       value="0" />
-	</SkillSet>
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-	
-
-	
-
-	
-	
-	
-	
-
-	
-	
-	
-	
-	
-	 
-	
-
-	
-	
-	
-
-	
-	
-	
-
-	
-			   
-	
-			   
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
-	
-
-	
-	
-	
-	
-	
-
-	
-
-	
-	
-
-	
-	
-  </SkillSets>
+</SkillSets>
