@@ -157,7 +157,7 @@ namespace TOR_Core.Missions.AmbushMission
                 list.Add(new AmbushFormation { Class = cls, Troops = troops });
                 return list;
             }
-            int chunks = System.Math.Max(1, model.PlayerMaxChunksPerClass);
+            int chunks = System.Math.Min(model.PlayerMaxChunksPerClass, 2);
             SplitEven(troops, chunks, cls, list);
             return list;
         }

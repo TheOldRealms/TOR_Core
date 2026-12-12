@@ -1244,7 +1244,7 @@
 		<skill id="Spellcraft"
 		       value="0" />
 	</SkillSet>
-	<SkillSet id="tor_skills_berserker_lord">
+	<SkillSet id="tor_skills_dualwield_lord">
 		<skill id="Athletics"
 		       value="300" />
 		<skill id="Riding"
@@ -3632,8 +3632,6 @@
 		<skill id="Riding"
 		       value="0" />
 	</SkillSet>
-
-	<!-- Warherd of the Moonfather lord skill templates. -->
 	<SkillSet id="tor_skills_beastmen_ndhiub_lord">
 		<skill id="Athletics"
 		       value="250" />
@@ -3854,7 +3852,6 @@
 		<skill id="Spellcraft"
 		       value="300" />
 	</SkillSet>
-	<!-- Per-unit troop skills from the Unit_testing_the_old_realms balancing sheet -->
 	<SkillSet id="tor_unitskills_empire_villager">
 		<skill id="Athletics"
 		       value="15" />
@@ -4653,6 +4650,8 @@
 		<skill id="Gunpowder"
 		       value="15" />
 		<skill id="Throwing"
+		       value="85" />
+		<skill id="DualWield"
 		       value="85" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_empire_prophet">
@@ -5934,6 +5933,8 @@
 		       value="15" />
 		<skill id="Throwing"
 		       value="90" />
+		<skill id="DualWield"
+		       value="90" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_we_shadowdancer">
 		<skill id="Athletics"
@@ -5973,6 +5974,8 @@
 		<skill id="Gunpowder"
 		       value="25" />
 		<skill id="Throwing"
+		       value="145" />
+		<skill id="DualWield"
 		       value="145" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_we_wildwood_ranger">
@@ -6654,6 +6657,8 @@
 		       value="30" />
 		<skill id="Throwing"
 		       value="90" />
+		<skill id="DualWield"
+		       value="105" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_dw_troll_slayer">
 		<skill id="Athletics"
@@ -7234,6 +7239,8 @@
 		       value="15" />
 		<skill id="Throwing"
 		       value="90" />
+		<skill id="DualWield"
+		       value="75" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_gs_goblin_archer">
 		<skill id="Athletics"
@@ -10994,6 +11001,8 @@
 		       value="95" />
 		<skill id="Throwing"
 		       value="40" />
+		<skill id="DualWield"
+		       value="70" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_ror_klumpfs_buccaneer">
 		<skill id="Athletics"
@@ -11014,6 +11023,8 @@
 		       value="160" />
 		<skill id="Throwing"
 		       value="65" />
+		<skill id="DualWield"
+		       value="115" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_ror_sternieste_skeleton">
 		<skill id="Athletics"
@@ -12338,5 +12349,7 @@
 		       value="0" />
 		<skill id="Spellcraft"
 		       value="0" />
+		<skill id="DualWield"
+		       value="75" />
 	</SkillSet>
 </SkillSets>

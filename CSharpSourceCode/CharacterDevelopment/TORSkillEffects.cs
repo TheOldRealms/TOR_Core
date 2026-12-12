@@ -1,5 +1,6 @@
 ﻿using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TOR_Core.BattleMechanics.DualWield;
 using TOR_Core.Extensions;
 
 namespace TOR_Core.CharacterDevelopment
@@ -17,6 +18,8 @@ namespace TOR_Core.CharacterDevelopment
         private SkillEffect _blessingDuration;
         private SkillEffect _prayerDuration;
         private SkillEffect _ambushSpottingBonus;
+        private SkillEffect _dualWieldSwingSpeed;
+        private SkillEffect _dualWieldMovementSpeed;
 
         public static TORSkillEffects Instance { get; private set; }
         public static SkillEffect GunReloadSpeed => Instance._gunReloadSpeed;
@@ -31,6 +34,8 @@ namespace TOR_Core.CharacterDevelopment
         public static SkillEffect FaithWardSave => Instance._faithWardSave;
         public static SkillEffect BlessingDuration => Instance._blessingDuration;
         public static SkillEffect AmbushSpottingBonus => Instance._ambushSpottingBonus;
+        public static SkillEffect DualWieldSwingSpeed => Instance._dualWieldSwingSpeed;
+        public static SkillEffect DualWieldMovementSpeed => Instance._dualWieldMovementSpeed;
 
         public TORSkillEffects()
         {
@@ -46,12 +51,14 @@ namespace TOR_Core.CharacterDevelopment
             _prayerEffectiveness = Game.Current.ObjectManager.RegisterPresumedObject(new SkillEffect("PrayerEffectiveness"));
             _prayerDuration = Game.Current.ObjectManager.RegisterPresumedObject(new SkillEffect("PrayerDuration"));
             _ambushSpottingBonus = Game.Current.ObjectManager.RegisterPresumedObject(new SkillEffect("AmbushSpottingBonus"));
+            _dualWieldSwingSpeed = Game.Current.ObjectManager.RegisterPresumedObject(new SkillEffect("DualWieldSwingSpeed"));
+            _dualWieldMovementSpeed = Game.Current.ObjectManager.RegisterPresumedObject(new SkillEffect("DualWieldMovementSpeed"));
 
             _gunReloadSpeed.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_gun_reload_speed", "Gunpowder firearms reload speed: +{a0} %"),
             TORSkills.GunPowder, PartyRole.Personal, 0.0007f, EffectIncrementType.AddFactor, 0f, 0f);
 
             _gunAccuracy.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_gun_accuracy", "Gunpowder firearms accuracy: +{a0} %"),
-            TORSkills.GunPowder, PartyRole.Personal, -0.0005f, EffectIncrementType.AddFactor);
+            TORSkills.GunPowder, PartyRole.Personal, 0.0005f, EffectIncrementType.AddFactor, 0f, 0f);
 
             _spellEffectiveness.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_spell_effectiveness", "Spell effectiveness: +{a0} %"),
             TORSkills.Spellcraft, PartyRole.Personal, 0.0005f, EffectIncrementType.AddFactor, 0f, 0f);
@@ -80,6 +87,15 @@ namespace TOR_Core.CharacterDevelopment
 
             _ambushSpottingBonus.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_ambush_spotting", "Ambush detection: +{a0} % (combined from leader and Scout, higher dominates)"),
             DefaultSkills.Scouting, PartyRole.Scout, 0.0015f, EffectIncrementType.AddFactor);
+
+            // DualWield display effects. Coefficients MUST stay in sync with
+            // DualWieldBonusModel.SwingSpeedPerLevel / MovementSpeedPerLevel so
+            // the "Personal: X" tooltip reads the same number the runtime applies.
+            _dualWieldSwingSpeed.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_dualwield_swing_speed", "Paired-weapons swing speed: +{a0} %"),
+            TORSkills.DualWield, PartyRole.Personal, DualWieldBonusModel.SwingSpeedPerLevel, EffectIncrementType.AddFactor, 0f, 0f);
+
+            _dualWieldMovementSpeed.Initialize(TORTextHelper.GetTextObject("tor_skill_effect_dualwield_movement_speed", "Paired-weapons movement speed: +{a0} %"),
+            TORSkills.DualWield, PartyRole.Personal, DualWieldBonusModel.MovementSpeedPerLevel, EffectIncrementType.AddFactor, 0f, 0f);
         }
     }
 }

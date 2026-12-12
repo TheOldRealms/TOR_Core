@@ -468,59 +468,112 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_empire_flagellant_template" culture="Culture.empire">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_flail_001" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_003" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_flail_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_003" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_002" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_flail_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_001" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_002" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_002" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_flail_002" />
-      <Equipment slot="Head" id="Item.tor_empire_head_helm_flagellant_003" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_003" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_004" />
+      <Equipment slot="Item1" id="battania_mace_2_t2" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_003" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_flail_003" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_004" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_flail_002" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_001" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_002" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_003" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_flail_002" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_flail_003" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_002" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_015" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_flail_003" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_003" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_017" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_018" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_003" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_flail_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_009" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_001" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_003" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_010" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_flail_001" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_003" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_flail_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_003" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_002" />
+      <Equipment slot="Item1" id="tor_empire_weapon_mace_flagellant_flail_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_empire_doom_prophet_template" culture="Culture.empire">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_002" />
-      <Equipment slot="Head" id="Item.tor_empire_head_helm_flagellant_003" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_002" />
-      <Equipment slot="Cape" id="Item.tor_empire_body_yoke_worn_002" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_002" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_018" />
+      <Equipment slot="Cape" id="tor_empire_body_yoke_worn_002" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_002" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_002" />
-      <Equipment slot="Head" id="Item.tor_empire_head_helm_flagellant_002" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_003" />
-      <Equipment slot="Cape" id="Item.tor_empire_body_yoke_worn_001" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_002" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_004" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_006" />
+      <Equipment slot="Cape" id="tor_empire_flagellant_shoulder_hood_001" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_002" />
-      <Equipment slot="Head" id="Item.tor_empire_head_helm_flagellant_001" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_004" />
-      <Equipment slot="Cape" id="Item.tor_empire_body_yoke_worn_001" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_002" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_006" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_013" />
+      <Equipment slot="Cape" id="tor_empire_body_yoke_worn_001" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_002" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_002" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_004" />
+      <Equipment slot="Cape" id="tor_empire_flagellant_shoulder_001" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_002" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_002" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_005" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_010" />
+      <Equipment slot="Cape" id="tor_empire_flagellant_shoulder_hood_001" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_flagellant_002" />
-      <Equipment slot="Head" id="Item.tor_empire_head_helm_flagellant_003" />
-      <Equipment slot="Body" id="Item.tor_empire_flagellant_armor_002" />
-      <Equipment slot="Cape" id="Item.tor_empire_body_yoke_worn_002" />
-      <Equipment slot="Gloves" id="Item.tor_empire_arm_bracers_flagellant_001" />
+      <Equipment slot="Item0" id="tor_empire_weapon_mace_flagellant_002" />
+      <Equipment slot="Head" id="tor_empire_head_helm_flagellant_001" />
+      <Equipment slot="Body" id="tor_empire_flagellant_armor_018" />
+      <Equipment slot="Cape" id="tor_empire_body_yoke_worn_002" />
+      <Equipment slot="Gloves" id="tor_empire_arm_bracers_flagellant_002" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_empire_wh_retinue_template" culture="Culture.empire">
@@ -796,11 +849,13 @@
       <Equipment slot="Item0" id="Item.woodland_axe_t3" />
       <Equipment slot="Body" id="Item.bandit_fur_a" />
       <Equipment slot="Leg" id="Item.belted_leather_boots" />
+      <Equipment slot="Item1" id="Item.woodland_axe_t3" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.woodland_axe_t3" />
       <Equipment slot="Body" id="Item.bandit_fur_a" />
       <Equipment slot="Leg" id="Item.belted_leather_boots" />
+      <Equipment slot="Item1" id="Item.woodland_axe_t3" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_gear_practice_dummy_empire_template" culture="Culture.empire">
@@ -4752,18 +4807,20 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_wardancer_template" culture="Culture.battania">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_we_head_mask_dancer_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_dancer_001" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_dancer_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_dancer_001" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_we_head_mask_dancer_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_dancer_001" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_dancer_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_dancer_001" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_shadowdancer_template" culture="Culture.battania">
@@ -4789,6 +4846,8 @@
       <Equipment slot="Body" id="Item.tor_we_body_armor_dancer_001" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_dancer_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_dancer_001" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
+      <Equipment slot="Item2" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_wildrider_spear_001" />
@@ -4796,6 +4855,8 @@
       <Equipment slot="Body" id="Item.tor_we_body_armor_dancer_001" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_dancer_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_dancer_001" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
+      <Equipment slot="Item2" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_wildwood_ranger_template" culture="Culture.battania">
@@ -4956,7 +5017,7 @@
   <EquipmentRoster id="tor_we_deepwood_scout_template" culture="Culture.battania">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_008" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
@@ -4967,7 +5028,7 @@
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_011" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
@@ -4978,7 +5039,7 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_008" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
@@ -5063,7 +5124,7 @@
   <EquipmentRoster id="tor_we_caravan_ranged_template" culture="Culture.battania">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_009" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
@@ -5072,7 +5133,7 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_009" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
@@ -5083,7 +5144,7 @@
   <EquipmentRoster id="tor_we_caravan_ranged_elite_template" culture="Culture.battania">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_009" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_b" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_b" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
@@ -5094,7 +5155,7 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_009" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_b" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_b" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
@@ -5107,7 +5168,7 @@
   <EquipmentRoster id="tor_we_glade_rider_template" culture="Culture.battania">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_004" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_gladeguard_001" />
@@ -5119,7 +5180,7 @@
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_007" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Head" id="Item.tor_we_head_mask_dancer_001" />
@@ -5132,7 +5193,7 @@
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_010" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Head" id="Item.tor_we_head_mask_fabric_001" />
@@ -5145,7 +5206,7 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_004" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_gladeguard_001" />
@@ -5333,7 +5394,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_shield_eternalguard_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_spear_001" />
@@ -5348,7 +5409,7 @@
       <Equipment slot="Item2" id="Item.default_arrows" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_003" />
       <Equipment slot="Item2" id="Item.default_arrows" />
     </EquipmentSet>
@@ -5363,7 +5424,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_shield_eternalguard_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_spear_001" />
@@ -5378,7 +5439,7 @@
       <Equipment slot="Item2" id="Item.default_arrows" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_003" />
       <Equipment slot="Item2" id="Item.default_arrows" />
     </EquipmentSet>
@@ -5393,7 +5454,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_shield_eternalguard_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_spear_001" />
@@ -5408,7 +5469,7 @@
       <Equipment slot="Item2" id="Item.default_arrows" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_007" />
       <Equipment slot="Item2" id="Item.default_arrows" />
     </EquipmentSet>
@@ -5519,7 +5580,7 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_he_weapon_spearmen_spear_001" />
       <Equipment slot="Item1" id="Item.heavy_heater_shield" />
-      <Equipment slot="Item2" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item2" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_he_head_helm_spearmen_001" />
       <Equipment slot="Body" id="Item.tor_eo_body_kithband_metal_scale_001" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
@@ -5528,7 +5589,7 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_he_weapon_spearmen_spear_001" />
       <Equipment slot="Item1" id="Item.heavy_heater_shield" />
-      <Equipment slot="Item2" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item2" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eo_head_helm_kithband_helmet_001" />
       <Equipment slot="Body" id="Item.tor_eo_body_kithband_metal_scale_001" />
       <Equipment slot="Gloves" id="Item.highland_gloves" />
@@ -5537,7 +5598,7 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_he_weapon_spearmen_spear_001" />
       <Equipment slot="Item1" id="Item.heavy_heater_shield" />
-      <Equipment slot="Item2" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item2" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eo_head_helm_kithband_helmet_001" />
       <Equipment slot="Body" id="Item.tor_eo_body_kithband_metal_scale_001" />
       <Equipment slot="Gloves" id="Item.highland_gloves" />
@@ -5546,7 +5607,7 @@
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_he_weapon_spearmen_spear_001" />
       <Equipment slot="Item1" id="Item.heavy_heater_shield" />
-      <Equipment slot="Item2" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item2" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_he_head_helm_spearmen_001" />
       <Equipment slot="Body" id="Item.tor_eo_body_kithband_metal_scale_001" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
@@ -5555,7 +5616,7 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_eo_veteran_kithband_warrior_sword_template" culture="Culture.eonir">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.heavy_heater_shield" />
       <Equipment slot="Head" id="Item.tor_eo_head_dragon_helmet_001" />
       <Equipment slot="Body" id="Item.tor_eo_body_kithband_metal_scale_001" />
@@ -5573,7 +5634,7 @@
       <Equipment slot="Leg" id="Item.highland_boots" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.heavy_heater_shield" />
       <Equipment slot="Head" id="Item.tor_eo_head_dragon_helmet_001" />
       <Equipment slot="Body" id="Item.tor_eo_body_kithband_metal_scale_001" />
@@ -5729,7 +5790,7 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_eo_thug_template" culture="Culture.eonir">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_civil_001" />
       <Equipment slot="Cape" id="Item.battania_cloak_b" />
@@ -5737,13 +5798,13 @@
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_003" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_civil_002" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_civil_001" />
       <Equipment slot="Cape" id="Item.battania_cloak_b" />
@@ -5753,25 +5814,25 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_eo_expert_thug_template" culture="Culture.eonir">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_002" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_003" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_003" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
@@ -5779,7 +5840,7 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_eo_master_thug_template" culture="Culture.eonir">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
       <Equipment slot="Cape" id="Item.a_battania_cloak_a" />
@@ -5787,14 +5848,14 @@
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_002" />
       <Equipment slot="Cape" id="Item.battania_cloak_b" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_003" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_003" />
       <Equipment slot="Cape" id="Item.a_battania_cloak_a" />
@@ -5802,7 +5863,7 @@
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
       <Equipment slot="Cape" id="Item.a_battania_cloak_a" />
@@ -6130,12 +6191,12 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_eonir_tournament_template_one_participant_v1" culture="Culture.eonir">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_013" />
       <Equipment slot="Item2" id="Item.tor_we_tournament_arrows" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_013" />
       <Equipment slot="Item2" id="Item.tor_we_tournament_arrows" />
     </EquipmentSet>
@@ -6146,7 +6207,7 @@
       <Equipment slot="Item1" id="Item.worn_horsemans_kite_shield" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_013" />
       <Equipment slot="Item2" id="Item.tor_we_tournament_arrows" />
     </EquipmentSet>
@@ -6168,7 +6229,7 @@
       <Equipment slot="Item1" id="Item.worn_horsemans_kite_shield" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_bow_013" />
       <Equipment slot="Item2" id="Item.tor_we_tournament_arrows" />
     </EquipmentSet>
@@ -8729,16 +8790,24 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_dw_slayer_template" culture="Culture.sturgia">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Item0" id="tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Item1" id="tor_dwarf_weapon_axe_slayer_1h_001" />
       <Equipment slot="Body" id="Item.tor_dw_body_armour_slayer_novice_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_dwarf_weapon_greataxe_002_001" />
       <Equipment slot="Body" id="Item.tor_dw_body_armour_slayer_novice_001" />
       <Equipment slot="Gloves" id="Item.tor_dw_arm_bracers_slayer_novice_001" />
+      <Equipment slot="Item0" id="Item.tor_dwarf_weapon_greataxe_002_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Body" id="Item.tor_dw_body_armour_slayer_novice_001" />
+      <Equipment slot="Item1" id="tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Leg" id="Item.tor_dw_leg_boots_basic_dawi_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Item0" id="tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Item1" id="tor_dwarf_weapon_axe_slayer_1h_001" />
       <Equipment slot="Body" id="Item.tor_dw_body_armour_slayer_novice_001" />
     </EquipmentSet>
   </EquipmentRoster>
@@ -9672,6 +9741,7 @@
       <Equipment slot="Cape" id="Item.tor_greenskin_shoulderpads_goblin_001" />
       <Equipment slot="Gloves" id="Item.tor_greenskin_bracers_goblin_002" />
       <Equipment slot="Leg" id="Item.tor_greenskin_leg_boots_goblin_002" />
+      <Equipment slot="Item1" id="Item.pugio" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.pugio" />
@@ -9679,6 +9749,7 @@
       <Equipment slot="Cape" id="Item.tor_greenskin_shoulderpads_goblin_001" />
       <Equipment slot="Gloves" id="Item.tor_greenskin_bracers_goblin_002" />
       <Equipment slot="Leg" id="Item.tor_greenskin_leg_boots_goblin_002" />
+      <Equipment slot="Item1" id="Item.pugio" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_gs_goblin_boss_template" culture="Culture.aserai">
@@ -12175,30 +12246,33 @@
   <EquipmentRoster id="tor_marienburg_private_militia_template" culture="Culture.empire">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.khuzait_sword_3_t3" />
-      <Equipment slot="Item1" id="Item.tor_empire_weapon_gun_flintlock_pistol_006" />
-      <Equipment slot="Item2" id="Item.tor_neutral_weapon_ammo_stone_musket_ball" />
+      <Equipment slot="Item1" id="Item.hooked_cleaver" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_gun_flintlock_pistol_006" />
       <Equipment slot="Head" id="Item.tor_empire_head_hat_woodsman_001" />
       <Equipment slot="Body" id="Item.aketon" />
       <Equipment slot="Cape" id="Item.southern_shawl" />
       <Equipment slot="Leg" id="Item.fine_town_boots" />
+      <Equipment slot="Item3" id="Item.tor_neutral_weapon_ammo_stone_musket_ball" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.khuzait_sword_3_t3" />
-      <Equipment slot="Item1" id="Item.tor_empire_weapon_gun_flintlock_pistol_006" />
-      <Equipment slot="Item2" id="Item.tor_neutral_weapon_ammo_stone_musket_ball" />
+      <Equipment slot="Item1" id="Item.pugio" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_gun_flintlock_pistol_006" />
       <Equipment slot="Head" id="Item.cervelliere_over_arming_coif" />
       <Equipment slot="Body" id="Item.leather_coat" />
       <Equipment slot="Cape" id="Item.southern_shawl" />
       <Equipment slot="Leg" id="Item.fine_town_boots" />
+      <Equipment slot="Item3" id="Item.tor_neutral_weapon_ammo_stone_musket_ball" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.khuzait_sword_3_t3" />
-      <Equipment slot="Item1" id="Item.tor_empire_weapon_gun_flintlock_pistol_006" />
-      <Equipment slot="Item2" id="Item.tor_neutral_weapon_ammo_stone_musket_ball" />
+      <Equipment slot="Item1" id="Item.hooked_cleaver" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_gun_flintlock_pistol_006" />
       <Equipment slot="Head" id="Item.tor_empire_head_hat_woodsman_001" />
       <Equipment slot="Body" id="Item.aketon" />
       <Equipment slot="Cape" id="Item.southern_shawl" />
       <Equipment slot="Leg" id="Item.fine_town_boots" />
+      <Equipment slot="Item3" id="Item.tor_neutral_weapon_ammo_stone_musket_ball" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_klumpf_buccaneers_template" culture="Culture.empire">
@@ -12215,11 +12289,11 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.ridged_sabre_sword_t4" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_gun_flintlock_001" />
-      <Equipment slot="Item2" id="Item.tor_neutral_weapon_ammo_musket_ball" />
-      <Equipment slot="Item3" id="Item.studded_round_shield" />
       <Equipment slot="Head" id="Item.tor_empire_head_hat_woodsman_001" />
       <Equipment slot="Body" id="Item.tor_empire_body_armor_free_company_001" />
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_greatsword_002" />
+      <Equipment slot="Item2" id="Item.tor_neutral_weapon_ammo_musket_ball" />
+      <Equipment slot="Item3" id="Item.studded_round_shield" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.khuzait_sword_5_t4" />
@@ -13849,15 +13923,31 @@
   <EquipmentRoster id="tor_beast_slaangor_template" culture="Culture.beastmen">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
-      <Equipment slot="Item1" id="Item.tor_beastmen_shield_slaangor_defend_claw_001" />
+      <Equipment slot="Item1" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
       <Equipment slot="Head" id="Item.tor_beastmen_head_slaangor_hood_001" />
+      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_slaangor_001" />
+      <Equipment slot="Cape" id="Item.tor_beastmen_slaangor_shoulderpads_001" />
+      <Equipment slot="Leg" id="Item.tor_beastmen_legs_slaangor_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
+      <Equipment slot="Item1" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
+      <Equipment slot="Head" id="Item.tor_beastmen_head_slaangor_hood_002" />
+      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_slaangor_001" />
+      <Equipment slot="Cape" id="Item.tor_beastmen_slaangor_shoulderpads_001" />
+      <Equipment slot="Leg" id="Item.tor_beastmen_legs_slaangor_001" />
+    </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
+      <Equipment slot="Item1" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
+      <Equipment slot="Head" id="Item.tor_beastmen_head_slaangor_hood_003" />
       <Equipment slot="Body" id="Item.tor_beastmen_body_armour_slaangor_001" />
       <Equipment slot="Cape" id="Item.tor_beastmen_slaangor_shoulderpads_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_slaangor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
-      <Equipment slot="Item1" id="Item.tor_beastmen_shield_slaangor_defend_claw_001" />
+      <Equipment slot="Item1" id="Item.tor_beastmen_weapon_slaangor_claw_001" />
       <Equipment slot="Head" id="Item.tor_beastmen_head_slaangor_hood_001" />
       <Equipment slot="Body" id="Item.tor_beastmen_body_armour_slaangor_001" />
       <Equipment slot="Cape" id="Item.tor_beastmen_slaangor_shoulderpads_001" />
@@ -16642,14 +16732,14 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_people_notable_rogue_leader" culture="Culture.battania">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
       <Equipment slot="Cape" id="Item.a_battania_cloak_a" />
       <Equipment slot="Gloves" id="Item.highland_gloves" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_001" />
       <Equipment slot="Cape" id="Item.a_battania_cloak_a" />
       <Equipment slot="Gloves" id="Item.highland_gloves" />
@@ -16658,7 +16748,7 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_people_notable_rogue" culture="Culture.battania">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_civil_001" />
       <Equipment slot="Cape" id="Item.battania_cloak_b" />
@@ -16666,7 +16756,7 @@
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_003" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_civil_001" />
       <Equipment slot="Cape" id="Item.battania_cloak_b" />
@@ -17198,7 +17288,7 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_wardancer_lord_2_template" culture="Culture.battania">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_spear_003" />
       <Equipment slot="Head" id="Item.tor_we_head_mask_dancer_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_wildrider_001" />
@@ -17206,7 +17296,7 @@
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_lord_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item0" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item1" id="Item.tor_we_weapon_spear_003" />
       <Equipment slot="Head" id="Item.tor_we_head_mask_dancer_001" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_wildrider_001" />
@@ -17703,7 +17793,7 @@
   <EquipmentRoster id="tor_eo_ghoststrider_template" culture="Culture.eonir">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_012" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Item3" id="Item.piercing_arrows" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
@@ -17714,7 +17804,7 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_012" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Item3" id="Item.piercing_arrows" />
       <Equipment slot="Head" id="Item.tor_eonir_head_mask_fabric_001" />
@@ -20541,7 +20631,7 @@
   <EquipmentRoster id="tor_cc_eo_protector_wards_2" culture="Culture.eonir">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_013" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_002" />
       <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_gladeguard_001" />
@@ -20550,7 +20640,7 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_013" />
-      <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
+      <Equipment slot="Item1" id="tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_militia_002" />
       <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_gladeguard_001" />
@@ -21158,11 +21248,11 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_cc_dw_slayer_3" culture="Culture.sturgia">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Item0" id="tor_dwarf_weapon_axe_slayer_1h_001" />
       <Equipment slot="Body" id="Item.tor_dw_body_armour_slayer_novice_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_dwarf_weapon_axe_slayer_1h_001" />
+      <Equipment slot="Item0" id="tor_dwarf_weapon_axe_slayer_1h_001" />
       <Equipment slot="Body" id="Item.tor_dw_body_armour_slayer_novice_001" />
     </EquipmentSet>
   </EquipmentRoster>
