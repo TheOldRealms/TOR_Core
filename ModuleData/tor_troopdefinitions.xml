@@ -78,7 +78,6 @@
       <face_key_template value="BodyProperty.fighter_empireofman_elite" />
     </face>
     <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_empire_duke_champion" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_empire_greatsword_template" />
@@ -892,7 +891,6 @@
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.tor_m_manatarms_halberd" />
       <upgrade_target id="NPCCharacter.tor_m_yeoman" />
-      <upgrade_target id="NPCCharacter.tor_m_convict" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_m_manatarms_template" />
@@ -1069,7 +1067,6 @@
       </beard_tags>
     </face>
     <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_we_kings_bowman" />
       <upgrade_target id="NPCCharacter.tor_we_glade_rider" />
     </upgrade_targets>
     <Equipments>
@@ -1631,7 +1628,6 @@
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.tor_dw_sharpshooter" />
-      <upgrade_target id="NPCCharacter.tor_dw_grudge_raker" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_dw_thunderer_template" />
@@ -3617,7 +3613,6 @@
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.tor_chaos_darksoul_of_chaos" />
-      <upgrade_target id="NPCCharacter.tor_chaos_nefarious_of_chaos" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_chaos_cult_acolyte_template" />
@@ -3732,7 +3727,6 @@
       <face_key_template value="BodyProperty.gor" />
     </face>
     <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_beast_gor_gougehorn" />
     </upgrade_targets>
     <Equipments>
       <EquipmentSet id="tor_beast_gor_manripper_template" />
