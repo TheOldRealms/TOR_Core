@@ -28,6 +28,21 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
         private static Dictionary<string, string> _bannerResources = [];
         private static ExtendedInfoManager _instance;
         private static readonly Dictionary<string, List<string>> _settlementInfos = [];
+
+        // Spellcaster subset of _heroInfos, rebuilt on daily tick and incrementally
+        // maintained on hero create/kill. HourlyTick iterates this instead of
+        // _heroInfos so the per-hour cost is proportional to the spellcaster count
+        // (tens) rather than the non-notable alive hero count (hundreds to low thousands).
+        // Max staleness for a newly-eligible hero: 1 in-game day.
+        private readonly List<HeroExtendedInfo> _spellcasterInfos = [];
+        private const string SpellcasterAttribute = "SpellCaster";
+
+        // Blessed-party subset of _partyInfos. Vast majority of parties have no
+        // active blessing at any time, and the old HourlyTick loop wrote -1/null
+        // to the blessing fields of every non-blessed entry on every tick.
+        // Maintained incrementally via AddBlessingToParty / HourlyTick expiry /
+        // OnPartyDestroyed, with a rebuild on session start for loaded saves.
+        private readonly List<MobilePartyExtendedInfo> _partiesWithActiveBlessing = [];
         private readonly string _torUnitPropertiesPath = TORPaths.TORCoreModuleExtendedDataPath + "tor_extendedunitproperties.xml";
 
         public static ExtendedInfoManager Instance => _instance;
@@ -100,6 +115,13 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
 
         private void DailyTick()
         {
+            // Refresh the spellcaster cache once per in-game day. Handles the case where a
+            // hero's SpellCaster attribute is set at runtime via a path that doesn't go
+            // through OnHeroCreated (e.g. late attribute additions from career progression
+            // code we didn't hook explicitly). Max staleness for winds-of-magic regen is
+            // therefore bounded to one in-game day.
+            RebuildSpellcasterCache();
+
             //Sly : until(if) custom resources are ever implemented for AI heroes, there's no point in calculating the resource upkeep for every hero.
             //foreach (var entry in _heroInfos)
             //{
@@ -206,6 +228,13 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
             var success = _characterInfos.Any(x => x.Value.ResourceCost != null);
             EnsurePartyInfos();
             HideVanillaUnitsInEncyclopedia();
+            // Loaded saves already have _heroInfos populated from SyncData; prime the
+            // spellcaster cache now so HourlyTick isn't empty on the first in-game hour.
+            // Fresh saves overwrite this via OnNewGameCreatedPartialFollowUpEnd after
+            // InitializeHeroes fills _heroInfos for the first time. Same story for
+            // _partyInfos and the blessing cache (CurrentBlessingStringId is saveable).
+            RebuildSpellcasterCache();
+            RebuildBlessingCache();
         }
 
         private void HideVanillaUnitsInEncyclopedia()
@@ -228,22 +257,24 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
             {
                 InitializeHeroes();
                 EnsurePartyInfos();
+                RebuildSpellcasterCache();
+                RebuildBlessingCache();
             }
         }
 
-        private void HourlyTick() //I wonder if this could be done on the quarter daily tick instead and reduce the load significantly? The quarter tick is party-based, it could be performed on the main party's quarter tick, ie QuarterDailyTick above.
+        private void HourlyTick()
         {
-            //fill winds of magic
-            foreach (var hero in Hero.AllAliveHeroes)//Sly : do clanless spellcasters exist? iterate through clans then heroes instead and skip irrelevant ones?
-                //could this not just iterate _heroInfos and check spellcasters? What would this assume about how heroes are added to _heroInfos?
+
+            // Fill winds of magic for the cached spellcaster subset. The daily-tick
+            // rebuild + create/kill maintenance keep _spellcasterInfos in sync, so we
+            // skip the per-hero AllAttributes.Contains("SpellCaster") allocation+scan
+            // that would otherwise run once per non-notable alive hero every hour.
+            foreach (var heroInfo in _spellcasterInfos)
             {
-                if (hero.IsNotable)
+                var hero = heroInfo.BaseCharacter?.HeroObject;
+                if (hero == null)
                     continue;
-                if (!_heroInfos.TryGetValue(hero.GetInfoKey(), out var heroInfo))
-                    continue;
-                if (!heroInfo.AllAttributes.Contains("SpellCaster"))
-                    continue;
-                
+
                 var bonusRegen = 1f;
                 if (hero.GetPerkValue(TORPerks.Spellcraft.Catalyst) &&
                     hero.CurrentSettlement != null &&
@@ -254,17 +285,23 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
 
                 heroInfo.AddCustomResource("WindsOfMagic", heroInfo.WindsOfMagicRechargeRate * bonusRegen);
             }
-            //count down blessing duration
-            foreach (var entry in _partyInfos)
+            // Count down blessing duration. Iterate only parties with an active
+            // blessing (maintained by AddBlessingToParty + OnPartyDestroyed + the
+            // expiry branch below). Reverse iteration so RemoveAt(i) on expiry is
+            // safe without allocating a snapshot.
+            for (int i = _partiesWithActiveBlessing.Count - 1; i >= 0; i--)
             {
-                if (!string.IsNullOrWhiteSpace(entry.Value.CurrentBlessingStringId) && entry.Value.CurrentBlessingRemainingDuration > 0)
+                var info = _partiesWithActiveBlessing[i];
+                if (info.CurrentBlessingRemainingDuration > 1)
                 {
-                    entry.Value.CurrentBlessingRemainingDuration--;
+                    info.CurrentBlessingRemainingDuration--;
                 }
                 else
                 {
-                    entry.Value.CurrentBlessingRemainingDuration = -1;
-                    entry.Value.CurrentBlessingStringId = null;
+                    // Blessing has expired this tick (or was already inert).
+                    info.CurrentBlessingRemainingDuration = -1;
+                    info.CurrentBlessingStringId = null;
+                    _partiesWithActiveBlessing.RemoveAt(i);
                 }
             }
         }
@@ -284,6 +321,12 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
                 if (hero.Template != null) InitializeTemplatedHeroStats(hero);
                 hero.AddCultureSpecificCustomResource(0);
                 hero.HitPoints = hero.MaxHitPoints; //the extended info feeds MaxHitpoints, so a hero whose info was only just created is still carrying the smaller pre-info value
+
+                // Catch heroes that start life as spellcasters (XML template with the
+                // attribute baked in). Mid-life transitions are picked up by the daily
+                // RebuildSpellcasterCache.
+                if (info.AllAttributes.Contains(SpellcasterAttribute))
+                    _spellcasterInfos.Add(info);
             }
         }
 
@@ -291,9 +334,40 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
         {
             //should perform a similar check to whatever is required to be added to the dictionary in the first place - idk if notables are being checked against this
             if (victim.IsNotable) return;
-            if (_heroInfos.ContainsKey(victim.GetInfoKey()))
+            if (_heroInfos.TryGetValue(victim.GetInfoKey(), out var info))
             {
                 _heroInfos.Remove(victim.GetInfoKey());
+                _spellcasterInfos.Remove(info);  // no-op when victim wasn't a cached spellcaster
+            }
+        }
+
+        /// <summary>
+        /// Rebuilds <see cref="_spellcasterInfos"/> from <see cref="_heroInfos"/>. Called on
+        /// session launch, new-game finalisation, and daily tick. Cheap: one pass over the
+        /// hero-info dict, pays an <c>AllAttributes</c> allocation per entry.
+        /// </summary>
+        private void RebuildSpellcasterCache()
+        {
+            _spellcasterInfos.Clear();
+            foreach (var info in _heroInfos.Values)
+            {
+                if (info.AllAttributes.Contains(SpellcasterAttribute))
+                    _spellcasterInfos.Add(info);
+            }
+        }
+
+        /// <summary>
+        /// Rebuilds <see cref="_partiesWithActiveBlessing"/> from <see cref="_partyInfos"/>.
+        /// Call on session launch so loaded saves (where blessing state is restored via
+        /// SyncData) have a populated cache before the first HourlyTick.
+        /// </summary>
+        private void RebuildBlessingCache()
+        {
+            _partiesWithActiveBlessing.Clear();
+            foreach (var info in _partyInfos.Values)
+            {
+                if (info.CurrentBlessingRemainingDuration > 0 && !string.IsNullOrWhiteSpace(info.CurrentBlessingStringId))
+                    _partiesWithActiveBlessing.Add(info);
             }
         }
 
@@ -442,7 +516,11 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
 
         private void OnPartyDestroyed(MobileParty destroyedParty, PartyBase destroyerParty)
         {
-            if (destroyedParty.IsLordParty && _partyInfos.TryGetValue(destroyedParty.StringId, out _)) _partyInfos.Remove(destroyedParty.StringId);
+            if (destroyedParty.IsLordParty && _partyInfos.TryGetValue(destroyedParty.StringId, out var info))
+            {
+                _partyInfos.Remove(destroyedParty.StringId);
+                _partiesWithActiveBlessing.Remove(info);  // no-op when the party wasn't blessed
+            }
         }
 
         private void EnsurePartyInfos()
@@ -457,8 +535,14 @@ namespace TOR_Core.Extensions.ExtendedInfoSystem
         {
             CheckToAddPartyInfo(party);
             var partyId = party.StringId;
-            _partyInfos[partyId].CurrentBlessingStringId = blessingId;
-            _partyInfos[partyId].CurrentBlessingRemainingDuration = duration;
+            var info = _partyInfos[partyId];
+            info.CurrentBlessingStringId = blessingId;
+            info.CurrentBlessingRemainingDuration = duration;
+            // Register in the hot-loop cache if not already present. Re-blessing an
+            // already-blessed party just overwrites the fields above; no duplicate
+            // registration needed.
+            if (duration > 0 && !_partiesWithActiveBlessing.Contains(info))
+                _partiesWithActiveBlessing.Add(info);
         }
 
         public static string GetBannerImageResource(Banner banner)

@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,6 +10,42 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// The agent-spawn entry point for DualWield. Prefix installs test
+/// loadouts + probes NPC agents for DW eligibility; postfix wires
+/// the just-spawned agent into the DualWield state machine
+/// (<c>ForceOffHandPairing</c>, action-set swap, stat refresh).
+///
+/// Problem: a DW NPC needs several things done AT spawn, in a
+/// specific order relative to vanilla:
+///   - Before the engine wields: swap in a DW action set so
+///     left-stance animations are available on the skeleton
+///   - After the engine wields slot 0: manually call
+///     <see cref="DualWieldWieldingPatches.ForceOffHandPairing"/> to
+///     wield the banner-slot off-hand weapon (vanilla never would)
+///   - Also log diagnostic probes of the action cache so missing
+///     clips surface in the DW log the first time any DW agent spawns
+/// A MissionBehavior can't intercept the spawn pipeline early enough;
+/// Yotthani's design hooks directly into <c>Mission.SpawnAgent</c>.
+///
+/// Secondary responsibility: the "TestNpcDualWield" dev feature.
+/// When the DualWieldSettings test flag is set, the prefix randomly
+/// assigns an off-hand item to spawning NPCs from a culture-specific
+/// pool so a tester can observe DW behavior without editing
+/// individual NPC loadouts.
+///
+/// Why not non-patching: <c>SpawnAgent</c> is the single funnel for
+/// every agent built in a mission. No alternative seam sees both the
+/// pre-spawn <c>AgentBuildData</c> and the post-spawn <c>Agent</c>
+/// with the right timing.
+///
+/// Scope: prefix + postfix on <c>Mission.SpawnAgent</c>. Prefix runs
+/// the test-loadout injection + culture-pool resolution; postfix
+/// runs the action-set swap, state-manager register, and
+/// <c>ForceOffHandPairing</c> call. Both gated hard on
+/// <c>DualWieldSettings.EnableDualWield</c> + agent being a human NPC
+/// (player is wired through on-demand paths instead).
+/// </summary>
 [HarmonyPatchCategory("LatePatches")]
 [HarmonyPatch(typeof(Mission), "SpawnAgent")]
 public static class DualWieldSpawnPatches
@@ -130,6 +160,12 @@ public static class DualWieldSpawnPatches
 		}
 	}
 
+	/// <summary>
+	/// True if the item is a one-handed sword / axe / mace / dagger
+	/// (WeaponClass 1 / 2 / 4 / 6) and not a shield. Items whose
+	/// StringId starts with <c>dw_test_</c> (dev test loadout) are
+	/// excluded so they don't feed into culture-pool construction.
+	/// </summary>
 	private static bool IsOneHandedMelee(ItemObject item)
 	{
 		if (item == null || ((MBObjectBase)item).StringId.StartsWith("dw_test_"))
@@ -149,6 +185,13 @@ public static class DualWieldSpawnPatches
 		return true;
 	}
 
+	/// <summary>
+	/// Returns the distinct 1h melee weapons already owned by a
+	/// character across every battle equipment loadout. Feeds
+	/// <see cref="CulturePool"/> so TestNpcDualWield assigns off-hand
+	/// weapons that culturally fit (a greenskin gets greenskin axes,
+	/// not empire swords).
+	/// </summary>
 	private static List<ItemObject> OwnOneHanded(BasicCharacterObject ch)
 	{
 		List<ItemObject> list = new List<ItemObject>();
@@ -171,6 +214,13 @@ public static class DualWieldSpawnPatches
 		return list;
 	}
 
+	/// <summary>
+	/// Cached pool of 1h melee weapons that non-hero troops of the
+	/// given culture + race own. Built on first ask by scanning
+	/// every matching <see cref="BasicCharacterObject"/> and
+	/// collecting its <see cref="OwnOneHanded"/> items. Empty
+	/// list for unknown culture. Cache lives for the whole session.
+	/// </summary>
 	private static List<ItemObject> CulturePool(BasicCultureObject culture, int race)
 	{
 		if (culture == null)
@@ -210,12 +260,25 @@ public static class DualWieldSpawnPatches
 		return value;
 	}
 
+	/// <summary>
+	/// True if a dual-wield variant of the monster's action set
+	/// exists in the loaded animation data. Pre-check before
+	/// committing to swap the agent to a DW set.
+	/// </summary>
 	private static bool HasDualWieldSet(Monster monster, bool female)
 	{
 		MBActionSet val = DualWieldSet(monster, female, out var _);
 		return val.IsValid;
 	}
 
+	/// <summary>
+	/// Resolves the DW variant of a monster's action set. Tries two
+	/// naming conventions in order: the monster's own action set code
+	/// with "_dw" suffix, then the generic "_warrior_dw" fallback.
+	/// Results cached in <c>_dwSets</c> to avoid re-querying the
+	/// engine. Returns <see cref="MBActionSet.InvalidActionSet"/> and
+	/// the attempted name when nothing resolves.
+	/// </summary>
 	private static MBActionSet DualWieldSet(Monster monster, bool female, out string code)
 	{
 		string text;
@@ -260,6 +323,15 @@ public static class DualWieldSpawnPatches
 		return MBActionSet.InvalidActionSet;
 	}
 
+	/// <summary>
+	/// Dev-only loadout injector: when
+	/// <c>DualWieldSettings.TestNpcDualWield</c> is on, randomly
+	/// assigns a culture-appropriate 1h melee weapon from the
+	/// matching <see cref="CulturePool"/> into a spawning NPC's
+	/// off-hand slot so playtesters can observe DW behaviour across
+	/// the roster without hand-editing XMLs. No-op for the player
+	/// and for agents with override equipment.
+	/// </summary>
 	private static void TestNpcDualWield(AgentBuildData data)
 	{
 		try
@@ -507,6 +579,13 @@ public static class DualWieldSpawnPatches
 		}
 	}
 
+	/// <summary>
+	/// One-shot per action-set-code diagnostic: resolves each
+	/// <see cref="ProbeActions"/> name against both the agent's
+	/// current action set and the DW set, logs the resolved action
+	/// index. Helps confirm from the DW log that the DW set
+	/// actually has the clips we expect (and that the swap worked).
+	/// </summary>
 	private static void LogClipsOnce(Agent agent, string code, MBActionSet dwSet)
 	{
 		if (!_clipsLogged.Add(code))
@@ -544,6 +623,13 @@ public static class DualWieldSpawnPatches
 		}
 	}
 
+	/// <summary>
+	/// Post-spawn registration path for a player whose DW eligibility
+	/// wasn't established at spawn time (e.g. they picked up a second
+	/// 1h after the fight started). Registers them in the state
+	/// manager and routes through StartSingle if the off-hand isn't
+	/// already wielded (wheel-down draws it when they want it).
+	/// </summary>
 	internal static void RegisterPlayerLate(Agent agent)
 	{
 		if (agent != null && agent.IsActive())
@@ -560,6 +646,13 @@ public static class DualWieldSpawnPatches
 		}
 	}
 
+	/// <summary>
+	/// Swaps the agent's <c>MBActionSet</c> to the DW variant
+	/// resolved via <see cref="DualWieldSet"/>. If no DW set exists
+	/// for this monster, leaves the vanilla set in place. Fires
+	/// <see cref="LogClipsOnce"/> first so the DW log shows the
+	/// before/after action availability.
+	/// </summary>
 	private static void UseDualWieldActionSet(Agent agent)
 	{
 		try

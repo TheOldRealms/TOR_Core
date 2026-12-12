@@ -1,14 +1,27 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System.Diagnostics;
 using System.Text;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
-internal static class DwPerf
+/// <summary>
+/// Lightweight sampling profiler for DW's hot paths. Each named slot
+/// (Tick / NpcWatch / Stats / LimbRay / ...) accumulates CPU ticks
+/// and call counts between <see cref="Report"/> calls; the report
+/// prints ms-per-second per slot into the DW log so a playtester
+/// can spot which part of DW is spending the frame budget.
+///
+/// Slots marked Nested=true don't count toward the "our code
+/// total" because they execute inside a parent slot (e.g.
+/// NpcStrikes runs inside Tick).
+///
+/// Usage per hot path:
+/// <code>
+///   long started = DualWieldPerf.Start();
+///   // ... work ...
+///   DualWieldPerf.Stop(DualWieldPerf.Slots, started);
+/// </code>
+/// </summary>
+internal static class DualWieldPerf
 {
 	public const int Tick = 0;
 
@@ -97,6 +110,12 @@ internal static class DwPerf
 		_calls[slot]++;
 	}
 
+	/// <summary>
+	/// Emits one line with per-slot ms/s and calls/s for the window
+	/// since the last Report, then zeros the counters. The sum of
+	/// non-nested slots is the "our code" total. Returns an empty
+	/// string if the window is degenerately short (just started).
+	/// </summary>
 	public static string Report()
 	{
 		long elapsedTicks = _clock.ElapsedTicks;

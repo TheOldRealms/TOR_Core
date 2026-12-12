@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using System.Reflection;
 using TOR_Core.BattleMechanics.DualWield;
@@ -17,6 +11,33 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// Debug-only probe that logs the geometric relationship between the
+/// attacker's hand bones (l/r clavicle, l/r finger0) and the
+/// collision contact point whenever a melee hit resolves. Helps
+/// diagnose off-hand swing calibration — whether the collision
+/// happened on the correct side of the body, whether the blade was
+/// actually within reach, whether the swing frame matches the
+/// animation claim.
+///
+/// Problem: when a DualWield left strike misses or lands in a
+/// surprising place, we need to see where the blade actually was in
+/// world space at contact time. Vanilla logs nothing useful at that
+/// moment. The alternative to a probe is bisecting through code.
+///
+/// Why not non-patching: <c>MeleeHitCallback</c> is the single place
+/// where attacker, victim, blow direction, and collision data meet.
+/// There's no post-hit event with the full tuple; the model events
+/// fire too late (after the blow has been applied, world positions
+/// already moved).
+///
+/// Scope: single prefix on <c>Mission.MeleeHitCallback</c>, gated
+/// hard on <c>DualWieldSettings.Get().DebugMode</c> so release
+/// builds pay zero cost (branch predicted, no allocations). Capped
+/// at 60 log lines per mission so a long battle doesn't drown the
+/// log. Off-by-default, flip DebugMode to enable when hunting a
+/// reach bug.
+/// </summary>
 [HarmonyPatchCategory("LatePatches")]
 [HarmonyPatch]
 public static class WeaponReachProbe
@@ -118,6 +139,14 @@ public static class WeaponReachProbe
 		}
 	}
 
+	/// <summary>
+	/// Companion probe: when the hit's victim is the player, logs the
+	/// engine's collision result + the player's current actions on
+	/// both animation channels + the action-type/direction. Helps
+	/// diagnose cases where an NPC left-strike seems to land on the
+	/// player but shows unexpected block/parry behaviour. Capped at
+	/// 40 lines; off by default (gated by DebugMode via the caller).
+	/// </summary>
 	private static void PlayerHitProbe(ref AttackCollisionData cd, Agent attacker, Agent victim)
 	{
 		if (_playerHits >= 40)
@@ -174,6 +203,11 @@ public static class WeaponReachProbe
 		}
 	}
 
+	/// <summary>
+	/// Angle in degrees between two vectors, or 999 for a degenerate
+	/// (zero-length) second vector. Used by the probe to report
+	/// swing-vs-contact geometry.
+	/// </summary>
 	private static float Angle(Vec3 a, Vec3 b)
 	{
 		float length = b.Length;

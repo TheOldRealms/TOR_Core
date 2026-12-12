@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using TOR_Core.BattleMechanics.DualWield;
 using TaleWorlds.Core;
@@ -14,6 +8,25 @@ using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// On-demand diagnostic dumper for an agent's animation + skeleton +
+/// monster state. Not a Harmony patch itself -- called from inside
+/// other DualWield patches / mission behaviors when something is
+/// about to do something unsafe (an unusual bone index, a possibly-
+/// null skeleton, an action-cache miss) and we want a snapshot in
+/// the DW log before the engine crashes native-side.
+///
+/// Why it lives here: originally invoked only from Harmony patch
+/// paths (<c>WeaponReachProbe</c>, the slaangor spawn carve-out) so
+/// it sits in the same folder as its callers. Safe for other
+/// DualWield code to invoke — every section is try/wrapped and the
+/// final "=== end (survived) ===" line lets you confirm from the
+/// log whether the dump itself was the thing that tore down.
+///
+/// Usage: <c>AnimDiagnostics.Dump(agent, "spawn-carveout")</c> emits
+/// a labeled block into the DW debug log. See <c>DualWieldLog.cs</c>
+/// for the log file location.
+/// </summary>
 public static class AnimDiagnostics
 {
 	private static void L(string label, string msg)
@@ -21,6 +34,14 @@ public static class AnimDiagnostics
 		DualWieldLog.Log("[Diag " + label + "] " + msg);
 	}
 
+	/// <summary>
+	/// Emits a labeled block of the agent's current animation,
+	/// skeleton, monster, and frame state into the DW log. Every
+	/// section is try-wrapped; the final "survived" marker lets a
+	/// playtester confirm from the log whether the dump itself tore
+	/// down (null skeleton, invalid bones, etc). Call before any code
+	/// that might trip a native crash on this agent.
+	/// </summary>
 	public static void Dump(Agent agent, string label)
 	{
 		if (agent == null || !agent.IsActive())

@@ -1,15 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 (permission 2026-11-24).
-// Original (MCM-driven user settings) rewritten as a minimal static-config
-// singleton: TOR doesn't ship MCM, so there is no in-game toggle UI; the
-// values below are the DEFAULTS from Yotthani's original class.
-//
-// This class IS the "DualWieldConfig" referenced in feral-combat Task 10
-// (always-on config). The DualWieldSettings name is kept so the ~200
-// vendored call sites don't churn; the content is the always-on config.
-//
-// If any field proves worth exposing to end-users later, wire it up when TOR
-// adopts a settings story. Until then it's compile-time constants.
-
 using TaleWorlds.InputSystem;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
@@ -93,6 +81,11 @@ public class DualWieldSettings
         return 1f;
     }
 
+    /// <summary>
+    /// Displays a cyan in-game message prefixed with "[DualWield]",
+    /// gated on <see cref="DebugMode"/>. For quick on-screen trace
+    /// during playtest without touching the DW log file.
+    /// </summary>
     public static void DebugLog(string message)
     {
         if (Get().DebugMode)
@@ -101,6 +94,11 @@ public class DualWieldSettings
         }
     }
 
+    /// <summary>
+    /// Like <see cref="DebugLog"/> but with caller-supplied text and
+    /// colour -- no automatic "[DualWield]" prefix. Still gated on
+    /// <see cref="DebugMode"/>.
+    /// </summary>
     public static void DebugMessage(string text, Color color)
     {
         if (Get().DebugMode)

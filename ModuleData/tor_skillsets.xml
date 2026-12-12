@@ -1244,7 +1244,7 @@
 		<skill id="Spellcraft"
 		       value="0" />
 	</SkillSet>
-	<SkillSet id="tor_skills_berserker_lord">
+	<SkillSet id="tor_skills_dualwield_lord">
 		<skill id="Athletics"
 		       value="300" />
 		<skill id="Riding"
@@ -4651,7 +4651,7 @@
 		       value="15" />
 		<skill id="Throwing"
 		       value="85" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="85" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_empire_prophet">
@@ -5933,7 +5933,7 @@
 		       value="15" />
 		<skill id="Throwing"
 		       value="90" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="90" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_we_shadowdancer">
@@ -5975,7 +5975,7 @@
 		       value="25" />
 		<skill id="Throwing"
 		       value="145" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="145" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_we_wildwood_ranger">
@@ -6657,7 +6657,7 @@
 		       value="30" />
 		<skill id="Throwing"
 		       value="90" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="105" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_dw_troll_slayer">
@@ -7239,7 +7239,7 @@
 		       value="15" />
 		<skill id="Throwing"
 		       value="90" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="75" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_gs_goblin_archer">
@@ -11001,7 +11001,7 @@
 		       value="95" />
 		<skill id="Throwing"
 		       value="40" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="70" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_ror_klumpfs_buccaneer">
@@ -11023,7 +11023,7 @@
 		       value="160" />
 		<skill id="Throwing"
 		       value="65" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="115" />
 	</SkillSet>
 	<SkillSet id="tor_unitskills_ror_sternieste_skeleton">
@@ -12349,7 +12349,7 @@
 		       value="0" />
 		<skill id="Spellcraft"
 		       value="0" />
-		<skill id="Berserk"
+		<skill id="DualWield"
 		       value="75" />
 	</SkillSet>
 </SkillSets>

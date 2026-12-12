@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using System.Collections.Generic;
 using TOR_Core.BattleMechanics.DualWield;
@@ -16,6 +10,46 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// The central wield-state manager for DualWield. Postfix on
+/// <c>OnWieldedItemIndexChange</c> runs every time any hand's
+/// wielded slot changes and keeps the dual-wield pair coherent:
+/// re-pairs the off-hand when the mainhand changes, clears the
+/// off-hand when the mainhand goes empty, maintains the player's
+/// "left as main" draw gesture, re-attaches claws (natural
+/// weapons) that the engine tries to sheath mid-combat, and
+/// publishes helper APIs used by the sibling DualWield patches
+/// (<c>ForceOffHandPairing</c>, <c>PrepareLeftAsMain</c>,
+/// <c>ScrollUp</c>/<c>Down</c>, <c>TryGetPlayerLeft</c>, etc).
+///
+/// Problem: vanilla's wield pipeline fires one event — "slot X is
+/// now in hand Y" — and has no notion of "these two slots form a
+/// dual-wield pair, keep them in lockstep". When the engine
+/// un-wields the off-hand for ANY reason (weapon-rater decision,
+/// ranged swap, animation state change, formation order) the pair
+/// breaks and vanilla will never put it back. For natural-weapon
+/// loadouts (slaangor claws) this means the agent silently drops
+/// to single-wielding ~90 ms after spawn even though both items
+/// are still in equipment slots.
+///
+/// Why not non-patching: the agent's wielded-item-change event is
+/// the only reliable moment where we know a hand just changed AND
+/// the engine has settled its own state. A MissionBehavior watching
+/// for changes would miss sub-frame re-wield loops; reflecting on
+/// <c>Agent</c> internals every frame would be worse. The one
+/// postfix also publishes a <c>_isAutoEquipping</c> re-entry guard
+/// so our own re-wields don't recursively fire the same path.
+///
+/// Scope: single postfix on <c>Agent.OnWieldedItemIndexChange</c>,
+/// taking <c>(isOffHand, isWieldedInstantly, isWieldedOnSpawn)</c>
+/// as its decision inputs. Off-hand events route to re-pair carve-
+/// outs (claws stay in hand) + the player-left tracking table.
+/// Main-hand events drive <c>ForceOffHandPairing</c> for NPCs and
+/// player left-as-main reshuffling. Hard-gated on
+/// <c>DualWieldMissionBehavior.IsActive</c> and the <c>_isAutoEquipping</c>
+/// flag so the postfix is a no-op outside missions and during our
+/// own synchronous re-wields.
+/// </summary>
 [HarmonyPatchCategory("LatePatches")]
 [HarmonyPatch(typeof(Agent), "OnWieldedItemIndexChange")]
 public static class DualWieldWieldingPatches
@@ -76,7 +110,7 @@ public static class DualWieldWieldingPatches
 	[HarmonyPostfix]
 	public static void Postfix(Agent __instance, bool isOffHand, bool isWieldedInstantly, bool isWieldedOnSpawn)
 	{
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		try
 		{
 			if (!DualWieldMissionBehavior.IsActive || _isAutoEquipping)
@@ -104,7 +138,7 @@ public static class DualWieldWieldingPatches
 				// via DW log: nine isOffHand=True events (one per slaangor)
 				// ~90ms after AttachOffHandWeapon fires, with no re-wield.
 				// This carve-out re-attaches when the offhand is empty and
-				// slot 1 holds a Berserk-governed item.
+				// slot 1 holds a DualWield-governed item.
 				if (DualWieldStateManager.IsDualWielding(__instance)
 					&& __instance.GetOffhandWieldedItemIndex() == (EquipmentIndex)(-1)
 					&& __instance.Equipment[(EquipmentIndex)1].Item?.IsDualWieldItem() == true)
@@ -132,10 +166,18 @@ public static class DualWieldWieldingPatches
 		}
 		finally
 		{
-			DwPerf.Stop(5, started);
+			DualWieldPerf.Stop(5, started);
 		}
 	}
 
+	/// <summary>
+	/// Public re-pair entry point: given an agent whose mainhand is a
+	/// 1h melee weapon but off-hand is empty (or the wrong weapon),
+	/// finds a valid partner weapon in equipment and wields it in the
+	/// off-hand. Called from the spawn postfix, the un-wield carve-
+	/// out, and the ranged hybrid "pair again" path. Early-outs if
+	/// mainhand is empty / not 1h melee / shield.
+	/// </summary>
 	public static void ForceOffHandPairing(Agent agent, bool instant = true, bool onSpawn = false)
 	{
 		if (agent == null || Mission.Current == null)
@@ -220,6 +262,14 @@ public static class DualWieldWieldingPatches
 		missionBehavior.RemoveOffHandAttachment(agent);
 	}
 
+	/// <summary>
+	/// Latches onto a dual-wield pair that the engine has ALREADY
+	/// established on its own (both hands hold valid 1h melee weapons).
+	/// Registers the agent in the state manager and tracks the off-hand
+	/// slot so our wield-change postfix knows what pair to maintain.
+	/// Used when an NPC loadout naturally produces a DW state without
+	/// going through our ForceOffHandPairing path.
+	/// </summary>
 	public static void AdoptHeldOffhand(Agent agent, DualWieldMissionBehavior behavior)
 	{
 		EquipmentIndex offhandWieldedItemIndex = agent.GetOffhandWieldedItemIndex();
@@ -253,6 +303,12 @@ public static class DualWieldWieldingPatches
 		DualWieldLog.Log($"[Wield] {name}: left hand took slot {arg} '{((item != null) ? ((MBObjectBase)item).StringId : null)}' on its own - dual wield on");
 	}
 
+	/// <summary>
+	/// Wipes every per-agent tracking dictionary used by the wielding
+	/// patch (off-hand slots, player-left table, draw-gesture state,
+	/// sheath timers, etc). Called on mission teardown so nothing
+	/// from the previous mission leaks into the next.
+	/// </summary>
 	public static void ClearTrackingState()
 	{
 		_trackedOffHand.Clear();
@@ -264,6 +320,12 @@ public static class DualWieldWieldingPatches
 		_leftSheathing.Clear();
 	}
 
+	/// <summary>
+	/// Low-level partner attach: wraps a <c>AttachOffHandWeapon</c>
+	/// call in the <c>_isAutoEquipping</c> re-entry guard so our own
+	/// re-wield doesn't recursively trip our wield-change postfix.
+	/// Records the paired slot for later tracking.
+	/// </summary>
 	private static void AttachPartner(Agent agent, DualWieldMissionBehavior behavior, EquipmentIndex slot, EquipmentIndex mainIndex)
 	{
 		_isAutoEquipping = true;
@@ -282,6 +344,14 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Look up which equipment slot the player explicitly chose to be
+	/// their off-hand (via draw-left-as-main or scroll-cycle). Used by
+	/// <see cref="DualWieldOffhandFlagsPatch"/> to distinguish the
+	/// player's chosen off-hand from the auto-paired NPC one.
+	/// Returns false (and <c>left = -1</c>) if the agent hasn't made
+	/// an explicit off-hand choice yet.
+	/// </summary>
 	internal static bool TryGetPlayerLeft(Agent agent, out EquipmentIndex left)
 	{
 		left = (EquipmentIndex)(-1);
@@ -292,6 +362,14 @@ public static class DualWieldWieldingPatches
 		return false;
 	}
 
+	/// <summary>
+	/// Gate helper used by the player-only interception patches
+	/// (DualWieldDrawLeftAsMainPatch, DualWieldScrollPatch): returns
+	/// true when the given agent is the main player, the DW mission
+	/// behavior is active, and DW is enabled. <c>behavior</c> comes
+	/// back populated for the caller to act on. Also suppresses when
+	/// the <c>_isAutoEquipping</c> re-entry guard is set.
+	/// </summary>
 	internal static bool OwnsPlayerWield(Agent agent, out DualWieldMissionBehavior behavior)
 	{
 		behavior = null;
@@ -311,6 +389,13 @@ public static class DualWieldWieldingPatches
 		return behavior != null;
 	}
 
+	/// <summary>
+	/// True if the agent carries any item with the HeldInOffHand
+	/// item flag (<c>0x80000</c>) in their equipment. Used to
+	/// distinguish naturally-off-hand items (torches, chalices,
+	/// etc.) from regular 1h weapons that we're putting in the
+	/// off-hand via DW logic.
+	/// </summary>
 	private static bool HasXmlOffhandItem(Agent agent)
 	{
 		for (EquipmentIndex val = (EquipmentIndex)0; (int)val <= 3; val = (EquipmentIndex)(val + 1))
@@ -323,6 +408,12 @@ public static class DualWieldWieldingPatches
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the agent's currently tracked off-hand slot, or
+	/// <c>EquipmentIndex.None</c> if they aren't paired. Helper for
+	/// the scroll-cycle / reshuffle paths that need to know "what's
+	/// currently the player's left" before computing the next state.
+	/// </summary>
 	private static EquipmentIndex LeftSlotOf(Agent agent)
 	{
 		for (EquipmentIndex val = (EquipmentIndex)0; (int)val <= 3; val = (EquipmentIndex)(val + 1))
@@ -343,6 +434,12 @@ public static class DualWieldWieldingPatches
 		return (EquipmentIndex)(-1);
 	}
 
+	/// <summary>
+	/// Picks which equipment slot should become the player's off-hand
+	/// given their current mainhand. Iterates slots 0-3 looking for
+	/// the next populated 1h melee weapon that isn't the mainhand
+	/// itself. Returns <c>None</c> if no candidate exists.
+	/// </summary>
 	private static EquipmentIndex ChooseLeft(Agent agent, EquipmentIndex main)
 	{
 		EquipmentIndex val = LeftSlotOf(agent);
@@ -357,7 +454,7 @@ public static class DualWieldWieldingPatches
 			{
 				array[i] = IsOneHandedMeleeWeapon(agent.Equipment[(EquipmentIndex)i]);
 			}
-			int num = DwRules.LeftSlot((int)main, -1, array);
+			int num = DualWieldRules.LeftSlot((int)main, -1, array);
 			if (num < 0)
 			{
 				return (EquipmentIndex)(-1);
@@ -367,6 +464,12 @@ public static class DualWieldWieldingPatches
 		return (EquipmentIndex)(-1);
 	}
 
+	/// <summary>
+	/// Predicate: is this weapon eligible to BE the mainhand of a
+	/// dual-wield pair? True for non-empty 1h melee weapons.
+	/// Used when scrolling to pick the next valid mainhand in the
+	/// cycle.
+	/// </summary>
 	private static bool MainHandCandidate(MissionWeapon weapon)
 	{
 		if (weapon.IsEmpty || weapon.Item == null || weapon.CurrentUsageItem == null)
@@ -387,6 +490,14 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Handles mousewheel-up weapon cycle for a dual-wielding player.
+	/// Rotates through DW-coherent pair combinations: if currently
+	/// single-wielding and another 1h is available, pair in; if
+	/// already dual, cycle to the next (main, off) pair; if no more
+	/// pairs available, fall through to vanilla cycle. Returns true
+	/// if we handled the scroll (suppress vanilla).
+	/// </summary>
 	internal static bool ScrollUp(Agent agent, DualWieldMissionBehavior behavior, EquipmentIndex main)
 	{
 		FinishLeftSheath(agent, "put away, the wheel was turned again");
@@ -420,6 +531,12 @@ public static class DualWieldWieldingPatches
 		return true;
 	}
 
+	/// <summary>
+	/// Reads the current equip-weapon animation on animation channel 1
+	/// (the off-hand channel). Returns the action name + normalised
+	/// progress through the clip, or ("", 0) if no equip clip is
+	/// running right now.
+	/// </summary>
 	private static string EquipActionNow(Agent agent, out float progress)
 	{
 		progress = 0f;
@@ -441,6 +558,12 @@ public static class DualWieldWieldingPatches
 		return null;
 	}
 
+	/// <summary>
+	/// Given a draw/equip action name, finds its matching sheath
+	/// action (reverse-direction animation) so an aborted draw can
+	/// be played out via its unsheath counterpart. Returns the
+	/// cached <see cref="ActionIndexCache"/> and the resolved name.
+	/// </summary>
 	private static ActionIndexCache SheathTwin(string equip, out string name)
 	{
 		string text = equip.Substring("act_equip_".Length);
@@ -454,6 +577,14 @@ public static class DualWieldWieldingPatches
 		return result;
 	}
 
+	/// <summary>
+	/// Kicks off the left-hand sheathing sequence: picks the
+	/// appropriate sheath animation for the held item, schedules
+	/// the "actually un-wield" callback for mid-animation, and
+	/// registers an entry in <c>_leftSheathing</c> so the tick
+	/// path knows a sheath is in-flight. Returns false if the item
+	/// has no matching sheath animation.
+	/// </summary>
 	private static bool StartLeftSheath(Agent agent, EquipmentIndex held)
 	{
 		try
@@ -488,6 +619,13 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Terminal step of the sheath sequence: calls
+	/// <see cref="ClearHeldOffhand"/> to actually un-wield the
+	/// off-hand (now that the animation is past the "contact point"
+	/// where the weapon leaves the hand) and clears the sheath
+	/// tracking entry.
+	/// </summary>
 	private static void FinishLeftSheath(Agent agent, string why)
 	{
 		if (_leftSheathing.TryGetValue(agent.Index, out var _))
@@ -498,6 +636,12 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Counterpart to <see cref="StartLeftSheath"/>: fires the draw
+	/// animation for the left-hand weapon and registers a
+	/// <c>_leftDrawing</c> entry. Used when the player cycles to a
+	/// paired loadout and the off-hand needs to be visibly drawn.
+	/// </summary>
 	private static bool DrawLeft(Agent agent, EquipmentIndex left)
 	{
 		if (!LeftGestures)
@@ -526,6 +670,13 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Per-tick driver for the left-hand draw and sheath gesture
+	/// state machines. Advances entries in <c>_leftGesture</c> and
+	/// <c>_leftSheathing</c>, fires the "actually wield" / "actually
+	/// un-wield" callbacks at the right animation progress. Called
+	/// from the mission behavior's main tick for the player only.
+	/// </summary>
 	internal static void TickLeftGestures(Agent agent, DualWieldMissionBehavior behavior)
 	{
 		if (agent == null || Mission.Current == null)
@@ -599,6 +750,12 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Marks the player as "single-wielding by choice" so the DW
+	/// pipeline won't auto-pair them until they explicitly opt back
+	/// in via scroll / draw-left gesture. Adds them to
+	/// <c>_singleByChoice</c>.
+	/// </summary>
 	internal static void StartSingle(Agent agent)
 	{
 		if (agent != null)
@@ -607,6 +764,11 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// True if the weapon is non-empty and its current usage item is
+	/// a shield. Local helper so the scroll-cycle paths can quickly
+	/// distinguish shields from 1h melee partners.
+	/// </summary>
 	private static bool IsShield(MissionWeapon weapon)
 	{
 		if (!weapon.IsEmpty && weapon.CurrentUsageItem != null)
@@ -616,6 +778,11 @@ public static class DualWieldWieldingPatches
 		return false;
 	}
 
+	/// <summary>
+	/// Scans forward from the given slot for the next populated
+	/// shield in equipment. Used by the scroll-cycle path so wheeling
+	/// up past a DW pair reaches a sword+shield option.
+	/// </summary>
 	private static EquipmentIndex NextShield(Agent agent, EquipmentIndex after)
 	{
 		for (int i = (((int)after != -1) ? (int)(after + 1) : 0); i <= 3; i++)
@@ -628,6 +795,12 @@ public static class DualWieldWieldingPatches
 		return (EquipmentIndex)(-1);
 	}
 
+	/// <summary>
+	/// Mirror of <see cref="ScrollUp"/>: handles mousewheel-down
+	/// weapon cycle for a dual-wielding player. Rotates through the
+	/// coherent (main, off) pair combinations in reverse order,
+	/// returning true when handled so the vanilla cycle is suppressed.
+	/// </summary>
 	internal static bool ScrollDown(Agent agent, DualWieldMissionBehavior behavior, EquipmentIndex main)
 	{
 		FinishLeftSheath(agent, "put away, the wheel was turned again");
@@ -652,12 +825,12 @@ public static class DualWieldWieldingPatches
 					array[i] = IsOneHandedMeleeWeapon(agent.Equipment[(EquipmentIndex)i]);
 				}
 				int num = ((!flag || (int)offhandWieldedItemIndex == -1 || !IsOneHandedMeleeWeapon(agent.Equipment[offhandWieldedItemIndex])) ? (-1) : ((int)offhandWieldedItemIndex));
-				int num2 = ((flag && num < 0) ? (-1) : DwRules.NextLeftOnWheel((int)main, num, array));
+				int num2 = ((flag && num < 0) ? (-1) : DualWieldRules.NextLeftOnWheel((int)main, num, array));
 				val2 = (EquipmentIndex)((num2 < 0) ? (-1) : num2);
 			}
 		}
 		MissionWeapon val3;
-		switch (DwRules.WheelDownOffhand(flag, flag2, (int)val2 != -1, (int)val != -1))
+		switch (DualWieldRules.WheelDownOffhand(flag, flag2, (int)val2 != -1, (int)val != -1))
 		{
 		case 0:
 			PutLeftAway(agent, behavior, "wheel down");
@@ -709,6 +882,13 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Clean exit from dual-wielding for the player: plays the left-
+	/// sheath animation if one's available, otherwise immediately
+	/// clears the held off-hand. Also tells the mission behavior to
+	/// drop its off-hand attachment (visuals + stat updates). Reason
+	/// string goes into the DW log for later diagnosis.
+	/// </summary>
 	private static void PutLeftAway(Agent agent, DualWieldMissionBehavior behavior, string why)
 	{
 		_singleByChoice.Add(agent.Index);
@@ -748,6 +928,12 @@ public static class DualWieldWieldingPatches
 		DualWieldLog.Log("[Wield] " + agent.Name + ": left weapon away (" + why + ") - single weapon");
 	}
 
+	/// <summary>
+	/// Plays a sound at the agent's left-hand position via the
+	/// mission's sound manager. Used by the sheath/draw gesture code
+	/// to trigger the vanilla "sheathe" / "unsheathe" sound effects
+	/// at the right moment in the animation.
+	/// </summary>
 	private static void PlayLeftSound(Agent agent, string path)
 	{
 		try
@@ -764,6 +950,14 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Implements "draw this slot as main-hand while keeping the
+	/// existing mainhand in the off-hand" for the player. Called from
+	/// <see cref="DualWieldDrawLeftAsMainPatch"/> before vanilla's
+	/// wield runs: we reshuffle so vanilla's upcoming wield puts the
+	/// requested slot in main, and we put the former mainhand back
+	/// via <see cref="SetLeftSlot"/>.
+	/// </summary>
 	internal static void PrepareLeftAsMain(Agent agent, DualWieldMissionBehavior behavior, EquipmentIndex slot)
 	{
 		if ((int)slot == -1 || HasXmlOffhandItem(agent))
@@ -801,6 +995,12 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Sets the player's explicit left-hand slot choice, triggering a
+	/// re-equip of both the new off-hand and the previous off-hand
+	/// (which now goes back as a plain stored weapon). Diff-based --
+	/// no-op if the choice hasn't changed.
+	/// </summary>
 	private static void SetLeftSlot(Agent agent, EquipmentIndex left)
 	{
 		EquipmentIndex val = LeftSlotOf(agent);
@@ -812,6 +1012,14 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// Re-fires <c>EquipWeaponWithNewEntity</c> for a slot to create a
+	/// fresh weapon entity — necessary when the DW pair layout changes
+	/// so the engine rebuilds the visual + physics representation
+	/// with the correct hand bone. Skips if the slot's weapon is
+	/// already wielded on the correct hand. Wrapped in the
+	/// <c>_isAutoEquipping</c> guard so our re-equip doesn't recurse.
+	/// </summary>
 	private static void Reequip(Agent agent, EquipmentIndex slot, string how)
 	{
 		if ((int)slot == -1)
@@ -850,6 +1058,13 @@ public static class DualWieldWieldingPatches
 		DualWieldLog.Log(string.Format("[Wield] {0}: slot {1} '{2}' equipped {3}", array));
 	}
 
+	/// <summary>
+	/// Drops the off-hand blade specifically so a two-handed ranged
+	/// weapon can be drawn. Called from <see cref="NpcRangedHybrids"/>
+	/// when a hybrid NPC's enemy moves out of melee range and they
+	/// want the bow back. Removes the attachment, un-pairs, and
+	/// clears the held off-hand via <see cref="ClearHeldOffhand"/>.
+	/// </summary>
 	internal static void ReleaseLeftForRanged(Agent agent, DualWieldMissionBehavior behavior, string why)
 	{
 		_trackedOffHand.Remove(agent.Index);
@@ -869,12 +1084,21 @@ public static class DualWieldWieldingPatches
 		DualWieldLog.Log("[Ranged] " + agent.Name + ": left blade away (" + why + ") - the AI may take the bow");
 	}
 
+	/// <summary>
+	/// Un-wields whatever is in the off-hand via a direct
+	/// <c>SetWieldedItemIndexAsClient(OffHand, -1)</c>. Carves out
+	/// DualWield-governed natural weapons (claws): those are part of
+	/// the body and must stay in the hand for the agent's lifetime
+	/// -- the carve-out prevents the engine from sheathing claws
+	/// mid-combat. Wrapped in <c>_isAutoEquipping</c> to prevent
+	/// recursive re-firing of our wield-change postfix.
+	/// </summary>
 	private static void ClearHeldOffhand(Agent agent, string why)
 	{
 		try
 		{
 			EquipmentIndex offhandWieldedItemIndex = agent.GetOffhandWieldedItemIndex();
-			// Claws (GovernedBy=Berserk) are part of the body and must stay in
+			// Claws (GovernedBy=DualWield) are part of the body and must stay in
 			// hand for the agent's lifetime. Covers both single-hand-claw and
 			// dual-wielded-claw agents; the engine must not sheath the claw
 			// mid-combat.
@@ -902,6 +1126,12 @@ public static class DualWieldWieldingPatches
 		}
 	}
 
+	/// <summary>
+	/// True if the weapon's item flags include HeldInOffHand
+	/// (<c>0x80000</c>) AND it's a 1h melee weapon. Used to spot
+	/// naturally-off-hand items (chalices etc.) that qualify as a
+	/// DW partner.
+	/// </summary>
 	private static bool CarriesOffhandFlag(MissionWeapon weapon)
 	{
 		if (!weapon.IsEmpty && weapon.Item != null && (weapon.Item.ItemFlags & (ItemFlags)0x80000) != 0)
@@ -911,6 +1141,13 @@ public static class DualWieldWieldingPatches
 		return false;
 	}
 
+	/// <summary>
+	/// Classifier used throughout the wielding pipeline: true iff the
+	/// weapon is non-empty, non-shield, and has a WeaponClass of
+	/// OneHandedSword / OneHandedAxe / Mace / Dagger. Reads the
+	/// current usage item so switch-configurable weapons are
+	/// evaluated by what they ARE right now.
+	/// </summary>
 	internal static bool IsOneHandedMeleeWeapon(MissionWeapon weapon)
 	{
 		if (weapon.IsEmpty || weapon.CurrentUsageItem == null)

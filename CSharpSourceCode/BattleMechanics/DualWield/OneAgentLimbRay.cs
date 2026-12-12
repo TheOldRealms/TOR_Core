@@ -1,8 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System;
 using System.Diagnostics;
 using System.Globalization;
@@ -15,6 +10,22 @@ using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Low-level raycast against a single agent's per-bone capsule
+/// skeleton. Bannerlord's engine exposes a broad-phase ray that
+/// walks the whole scene, but no managed API to test a single
+/// agent -- for DW's left-strike hit detection we need per-agent
+/// tests so friendly-fire and reach pruning fit into the frame
+/// budget. This class pokes the native TaleWorlds.Native functions
+/// <c>BuildCapsules</c> + <c>TestRay</c> directly via byte-pattern
+/// scanning + <c>P/Invoke</c>.
+///
+/// Fragile by design -- a Bannerlord patch may shift the function
+/// bodies. <see cref="Install"/> runs a byte-pattern scan on first
+/// use with a few wild-card positions to tolerate minor compiler
+/// changes; <see cref="Cast"/> falls back to doing nothing (returns
+/// false) if the scan failed.
+/// </summary>
 internal static class OneAgentLimbRay
 {
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -178,6 +189,13 @@ internal static class OneAgentLimbRay
 		}
 	}
 
+	/// <summary>
+	/// Locates the native BuildCapsules + TestRay function bodies in
+	/// the loaded TaleWorlds.Native module via byte-pattern scan.
+	/// Called lazily on first <see cref="Cast"/>. Sets <c>_buildAt</c>
+	/// and <c>_testAt</c>, or leaves them null (disabling Cast) if
+	/// the scan found nothing / found non-unique matches.
+	/// </summary>
 	private static void Install()
 	{
 		_state = -1;
@@ -232,6 +250,13 @@ internal static class OneAgentLimbRay
 	[DllImport("kernel32.dll", EntryPoint = "GetCurrentProcess")]
 	private static extern IntPtr CurrentProcess();
 
+	/// <summary>
+	/// Scans a loaded module's memory for a unique match of the given
+	/// byte pattern, treating the <paramref name="wildCount"/> bytes
+	/// starting at <paramref name="wildFrom"/> as wildcards (anything
+	/// matches). Returns the match address, or <c>IntPtr.Zero</c> if
+	/// zero or multiple matches exist (both are unsafe).
+	/// </summary>
 	private static IntPtr FindUnique(IntPtr module, int size, byte[] body, int wildFrom, int wildCount)
 	{
 		byte[] array = new byte[1048576 + body.Length];
@@ -272,6 +297,11 @@ internal static class OneAgentLimbRay
 		return (IntPtr)num;
 	}
 
+	/// <summary>
+	/// Byte-for-byte comparison of memory at <paramref name="address"/>
+	/// against <paramref name="expected"/>, via ReadProcessMemory.
+	/// Used by <see cref="FindUnique"/> to validate candidate hits.
+	/// </summary>
 	private static bool Matches(IntPtr address, byte[] expected)
 	{
 		for (int i = 0; i < expected.Length; i++)
@@ -284,6 +314,15 @@ internal static class OneAgentLimbRay
 		return true;
 	}
 
+	/// <summary>
+	/// Cast a thick ray from <paramref name="from"/> to
+	/// <paramref name="to"/> against a single agent's capsule
+	/// skeleton. Lazily resolves the native functions via
+	/// <see cref="Install"/> on first call. Returns true + the
+	/// hit distance + which bone was hit; false (and out = 0) if
+	/// the native scan failed, the ray missed, or the agent is
+	/// invalid.
+	/// </summary>
 	public static bool Cast(Agent agent, Vec3 from, Vec3 to, float thickness, out float distance, out sbyte bone)
 	{
 		distance = float.MaxValue;
@@ -352,6 +391,12 @@ internal static class OneAgentLimbRay
 		return BitConverter.ToSingle(BitConverter.GetBytes(Marshal.ReadInt32(p, offset)), 0);
 	}
 
+	/// <summary>
+	/// Records a hit-origin distance sample (how far the ray origin
+	/// was from the actual bone capsule hit). Feeds a histogram used
+	/// by <see cref="TakeSummary"/> to confirm the ray was cast from
+	/// a sensible place.
+	/// </summary>
 	public static void NoteHitOrigin(bool human, float originToRay)
 	{
 		int num = Math.Min(8, Math.Max(0, (int)(originToRay / 0.5f)));
@@ -373,6 +418,13 @@ internal static class OneAgentLimbRay
 		}
 	}
 
+	/// <summary>
+	/// Validation probe: compares our single-agent raycast result
+	/// against the engine's full-scene raycast result for the same
+	/// ray. Accumulates per-kind agreement counters so the Balance
+	/// / TakeSummary report can show how often our Cast agrees with
+	/// vanilla -- any divergence is a potential correctness bug.
+	/// </summary>
 	public static void Compare(Agent engine, float engineDist, sbyte engineBone, int engineKind, Agent ours, float ourDist, sbyte ourBone, int oursKind, float rayLen, bool engineWasCandidate, float engineOrigin)
 	{
 		_rays++;
@@ -486,6 +538,12 @@ internal static class OneAgentLimbRay
 		return stringBuilder.Append(string.Format(CultureInfo.InvariantCulture, ", max {0:0.00} m", max)).ToString();
 	}
 
+	/// <summary>
+	/// Consumes the accumulated <see cref="Compare"/> counters and
+	/// returns a formatted summary line for the Balance report.
+	/// Zeros the counters as a side effect so the next window
+	/// starts fresh.
+	/// </summary>
 	public static string TakeSummary()
 	{
 		if (_casts == 0 && _rays == 0)

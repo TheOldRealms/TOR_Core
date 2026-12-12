@@ -26,8 +26,8 @@ namespace TOR_Core.Models
         /// <summary>
         /// Fraction of vanilla weapon-skill XP (OneHanded etc.) kept when the
         /// main hero lands a hit while dual-wielding. The remaining share is
-        /// the price of routing most of the XP into Berserk via
-        /// <see cref="GrantBerserkXpForHit"/>.
+        /// the price of routing most of the XP into DualWield via
+        /// <see cref="GrantDualWieldXpForHit"/>.
         /// </summary>
         private const float DualWieldMainHandXpShare = 0.25f;
 
@@ -40,15 +40,15 @@ namespace TOR_Core.Models
             var xpAmount = base.GetXpFromHit(attackerTroop, captain, attackedTroop, party, damage, isFatal, missionType);
 
             // Main hero landed this while dual-wielding: scale vanilla XP to 25%
-            // because Berserk is already getting the full damage-scaled XP in
-            // addition via DualWieldMissionBehavior.OnAgentHit -> GrantBerserkXpForHit.
+            // because DualWield is already getting the full damage-scaled XP in
+            // addition via DualWieldMissionBehavior.OnAgentHit -> GrantDualWieldXpForHit.
             if (attackerTroop != null
                 && Hero.MainHero != null
                 && attackerTroop == Hero.MainHero.CharacterObject
                 && Agent.Main != null
                 && DualWieldStateManager.IsDualWielding(Agent.Main))
             {
-                xpAmount.AddFactor(DualWieldMainHandXpShare - 1f, TORSkills.Berserk?.Name);
+                xpAmount.AddFactor(DualWieldMainHandXpShare - 1f, TORSkills.DualWield?.Name);
             }
 
             var previousFactor = xpAmount.SumOfFactors;
@@ -99,19 +99,19 @@ namespace TOR_Core.Models
         }
 
         /// <summary>
-        /// Grant Berserk XP to the main hero on top of the vanilla weapon-skill
+        /// Grant DualWield XP to the main hero on top of the vanilla weapon-skill
         /// XP when they land a hit while dual-wielding. Called from
         /// <c>DualWieldMissionBehavior.OnAgentHit</c>, which is the reliable
         /// firing point for every hit including Yotthani's <c>LeftBladeStrike</c>
         /// offhand path (that one bypasses <c>MissionLogic.OnScoreHit</c> via
         /// a direct <c>Mission.MeleeHitCallback</c> invocation). Formula lives
-        /// here so Berserk tuning sits alongside the other combat-XP math.
+        /// here so DualWield tuning sits alongside the other combat-XP math.
         /// </summary>
-        public void GrantBerserkXpForHit(Agent affector, Agent affected, Blow blow)
+        public void GrantDualWieldXpForHit(Agent affector, Agent affected, Blow blow)
         {
             if (affector == null || !affector.IsMainAgent || Hero.MainHero == null) return;
             if (!DualWieldStateManager.IsDualWielding(affector)) return;
-            if (TORSkills.Berserk == null) return;
+            if (TORSkills.DualWield == null) return;
             if (blow.IsMissile) return;
 
             // Scale by inflicted damage (parity with the Roguery grant in
@@ -119,7 +119,7 @@ namespace TOR_Core.Models
             int xp = Math.Max(1, (int)(blow.InflictedDamage * 0.5f));
             if (affected != null && affected.Health < 1f) xp += 20;
 
-            Hero.MainHero.AddSkillXp(TORSkills.Berserk, xp);
+            Hero.MainHero.AddSkillXp(TORSkills.DualWield, xp);
         }
 
         /// <summary>

@@ -1,6 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -14,6 +11,26 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Per-agent off-hand swing simulator. For a left strike the engine
+/// plays the animation but does NOT produce a hit event (the main-
+/// hand attack system owns that). This class fills the gap: while
+/// the clip plays, it traces the blade through space, builds guard
+/// candidate meshes for nearby enemies, raycasts via
+/// <see cref="OneAgentLimbRay"/> to find the first bone hit, picks
+/// the right impact SFX / particle, and feeds damage back through
+/// <see cref="Mission.RegisterBlow"/>.
+///
+/// One instance per potential striker (player + each NPC dual
+/// wielder). The <see cref="Start"/> / <see cref="Tick"/> /
+/// <see cref="Stop"/> lifecycle is driven by
+/// <see cref="DualWieldMissionBehavior"/>.
+///
+/// Thread-static <see cref="ApplyingLeftHit"/> flag is read by
+/// <see cref="DualWieldCombatPatches"/> to recognise hits that
+/// originated from this path (so the off-hand damage multiplier
+/// applies correctly).
+/// </summary>
 public sealed class LeftBladeStrike
 {
 	private struct GuardLine
@@ -232,6 +249,13 @@ public sealed class LeftBladeStrike
 
 	public static bool ApplyingLeftHit { get; private set; }
 
+	/// <summary>
+	/// Begin a left-strike for this agent. Captures the weapon state,
+	/// resolves the clip's collision window via
+	/// <see cref="CombatWindows"/>, builds the initial list of
+	/// candidate targets and guards, and marks the simulator Active
+	/// so <see cref="Tick"/> starts processing it.
+	/// </summary>
 	public void Start(Agent attacker, EquipmentIndex offSlot, string clipName, Agent.UsageDirection aimDirection, int channel = 0)
 	{
 		_attacker = attacker;
@@ -292,6 +316,13 @@ public sealed class LeftBladeStrike
 		_riderStrike = attacker.HasMount && !attacker.IsMainAgent;
 	}
 
+	/// <summary>
+	/// Terminate the swing. Clears per-swing state, reports the final
+	/// outcome into the DW log (max tip speed, hit count) and feeds
+	/// the <see cref="DualWieldBalance"/> stat counters. Called from
+	/// <see cref="Tick"/> when the clip ends and on external aborts
+	/// (agent killed / un-wielded / staggered).
+	/// </summary>
 	public void Stop(string why)
 	{
 		if (_attacker != null && (_hitStopLeft > 0f || _sceneHoldLeft > 0f))
@@ -353,6 +384,14 @@ public sealed class LeftBladeStrike
 		_attacker = null;
 	}
 
+	/// <summary>
+	/// Per-frame simulation step: advances the animation progress,
+	/// computes the blade's base/tip in world space, during the
+	/// collision window sweeps against candidate agents, detects
+	/// shield/weapon parries vs clean hits, applies damage once
+	/// per victim, and triggers impact VFX/SFX. Terminates via
+	/// <see cref="Stop"/> when the clip ends.
+	/// </summary>
 	public void Tick(float dt)
 	{
 		if (_attacker == null)
@@ -440,14 +479,14 @@ public sealed class LeftBladeStrike
 			_prevProgress = num2;
 			return;
 		}
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		MissionWeapon weapon = _attacker.Equipment[_slot];
 		WeaponComponentData currentUsageItem = weapon.CurrentUsageItem;
 		MBAgentVisuals agentVisuals = _attacker.AgentVisuals;
 		Skeleton val = ((agentVisuals != null) ? agentVisuals.GetSkeleton() : null);
 		if (weapon.IsEmpty || currentUsageItem == null || (NativeObject)(object)val == (NativeObject)null)
 		{
-			DwPerf.Stop(8, started);
+			DualWieldPerf.Stop(8, started);
 			Stop("no weapon");
 			return;
 		}
@@ -486,7 +525,7 @@ public sealed class LeftBladeStrike
 		float num3 = WeaponReach(weapon, currentUsageItem);
 		Vec3 origin = val2.origin;
 		Vec3 val4 = origin + val3 * num3;
-		DwPerf.Stop(8, started);
+		DualWieldPerf.Stop(8, started);
 		if (!_hasPrev || dt <= 0f)
 		{
 			_prevBase = origin;
@@ -514,9 +553,9 @@ public sealed class LeftBladeStrike
 		}
 		if (flag2 && num4 >= 3.5f)
 		{
-			long started2 = DwPerf.Start();
+			long started2 = DualWieldPerf.Start();
 			Sweep(weapon, currentUsageItem, origin, val4, num4, num3);
-			DwPerf.Stop(10, started2);
+			DualWieldPerf.Stop(10, started2);
 			_sweptLast = _attacker != null;
 		}
 		else
@@ -537,6 +576,12 @@ public sealed class LeftBladeStrike
 		return false;
 	}
 
+	/// <summary>
+	/// Flushes the stale-frame counter (number of ticks where the
+	/// blade position was unchanged from the previous frame, usually
+	/// a sign the agent froze) and returns it as a summary string
+	/// for the Balance report.
+	/// </summary>
 	public static string TakeStaleSummary()
 	{
 		if (_strikesAll == 0)
@@ -548,6 +593,13 @@ public sealed class LeftBladeStrike
 		return result;
 	}
 
+	/// <summary>
+	/// Effective reach of a wielded off-hand weapon in metres: the
+	/// weapon-length value from its usage item, converted to engine
+	/// units + a small grip offset. Used by the strike spawner and
+	/// the mounted-strike classifier to decide whether a target is
+	/// in reach.
+	/// </summary>
 	internal static float WeaponReach(MissionWeapon weapon, WeaponComponentData usage)
 	{
 		float num = Math.Max(0.2f, usage.GetRealWeaponLength());
@@ -588,9 +640,15 @@ public sealed class LeftBladeStrike
 		return value;
 	}
 
+	/// <summary>
+	/// Builds the per-victim list of "guard lines" (shield-edge or
+	/// parry-weapon line segments) that this strike should test
+	/// against before counting a hit. Calculated once at Start to
+	/// avoid per-tick rebuild cost.
+	/// </summary>
 	private void CollectGuards()
 	{
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		_guards.Clear();
 		_guardBase.Clear();
 		_guardTip.Clear();
@@ -622,7 +680,7 @@ public sealed class LeftBladeStrike
 			_guards.Clear();
 			DualWieldLog.Log("[LH-Blade] guard collect failed: " + ex.Message);
 		}
-		DwPerf.Stop(9, started);
+		DualWieldPerf.Stop(9, started);
 	}
 
 	private static GuardLine[] GuardLinesOf(Agent a)
@@ -745,6 +803,14 @@ public sealed class LeftBladeStrike
 		return val5.Length;
 	}
 
+	/// <summary>
+	/// Per-tick sweep of the blade segment (bas → tip) through space,
+	/// against the current candidate agents + guards. Finds the
+	/// closest contact for this frame, resolves blocked vs clean hit
+	/// via <see cref="IsBlocked"/>, and feeds <see cref="ApplyHit"/>
+	/// if we got through. This is the core geometric heart of the
+	/// left-strike detection.
+	/// </summary>
 	private void Sweep(MissionWeapon weapon, WeaponComponentData usage, Vec3 bas, Vec3 tip, float tipSpeed, float length)
 	{
 		Mission current = Mission.Current;
@@ -832,7 +898,7 @@ public sealed class LeftBladeStrike
 			Agent val7 = null;
 			if (!flag)
 			{
-				long started = DwPerf.Start();
+				long started = DualWieldPerf.Start();
 				if (_limbMode == 2 && OneAgentLimbRay.Available)
 				{
 					val7 = CastAtCandidates(val, val2, length2, out dist, out bone);
@@ -866,20 +932,20 @@ public sealed class LeftBladeStrike
 						OneAgentLimbRay.Compare(flag2 ? val7 : null, dist, bone, flag2 ? LimbKind(val7) : (-1), val8, dist2, bone2, LimbKind(val8), length2, engineWasCandidate, engineOrigin);
 					}
 				}
-				DwPerf.Stop(13, started);
+				DualWieldPerf.Stop(13, started);
 			}
 			if (val7 != null && dist <= length2 + 0.03f && bone >= 0 && IsTarget(val7))
 			{
 				_hitThisStrike.Add(val7.Index);
 				Vec3 point = val + val4 * (MathF.Min(dist, length2) / length2);
 				float along2 = ((i <= _steps) ? MathF.Min(dist, length) : length);
-				long started2 = DwPerf.Start();
+				long started2 = DualWieldPerf.Start();
 				bool flag3 = IsBlocked(val7, out var withShield);
 				if (!flag3)
 				{
 					flag3 = AiReactionBlock(val7, out withShield);
 				}
-				DwPerf.Stop(15, started2);
+				DualWieldPerf.Stop(15, started2);
 				if (flag3)
 				{
 					DualWieldBalance.LeftBlocked(_attacker);
@@ -901,15 +967,15 @@ public sealed class LeftBladeStrike
 				MeleeCollisionReaction val9 = ApplyHit(val7, weapon, usage, bone, point, along2, tipSpeed, tip - _prevTip, flag3, withShield, out var progress2);
 				if (flag3 || (int)val9 == 3 || (int)val9 == 2)
 				{
-					started2 = DwPerf.Start();
+					started2 = DualWieldPerf.Start();
 					PlayBlockedReaction(flag3 ? "blocked" : ((object)val9/*cast due to constrained. prefix*/).ToString(), progress2);
 					Stop(flag3 ? "blocked" : ("weapon " + ((object)val9/*cast due to constrained. prefix*/).ToString()));
-					DwPerf.Stop(15, started2);
+					DualWieldPerf.Stop(15, started2);
 					break;
 				}
-				started2 = DwPerf.Start();
+				started2 = DualWieldPerf.Start();
 				StartHitStop();
-				DwPerf.Stop(15, started2);
+				DualWieldPerf.Stop(15, started2);
 				if ((int)val9 != 0 || _lastMomentum <= 0f)
 				{
 					_spent = true;
@@ -918,9 +984,9 @@ public sealed class LeftBladeStrike
 			}
 			else if (_steps != 2 || i == _steps + 1)
 			{
-				long started3 = DwPerf.Start();
+				long started3 = DualWieldPerf.Start();
 				bool flag4 = current.Scene.RayCastForClosestEntityOrTerrain(val, val2, out num6, out point2, out entity, 0.02f, (BodyFlags)540127625);
-				DwPerf.Stop(14, started3);
+				DualWieldPerf.Stop(14, started3);
 				if (flag4 && num6 <= length2 && !PassesThrough(entity))
 				{
 					float contactTime;
@@ -1139,6 +1205,13 @@ public sealed class LeftBladeStrike
 		return num;
 	}
 
+	/// <summary>
+	/// For every registered candidate agent, run a
+	/// <see cref="OneAgentLimbRay.Cast"/> and keep the closest hit.
+	/// Returns the winning agent + hit distance + bone, or null.
+	/// Pruned for perf by <see cref="CastAtCandidate"/>'s
+	/// distance-prefilter.
+	/// </summary>
 	private Agent CastAtCandidates(Vec3 from, Vec3 to, float rayLen, out float dist, out sbyte bone)
 	{
 		dist = float.MaxValue;
@@ -1214,6 +1287,12 @@ public sealed class LeftBladeStrike
 		return (float)Math.Sqrt(num7 * num7 + num8 * num8);
 	}
 
+	/// <summary>
+	/// Filters the universe of agents to just valid targets for this
+	/// strike: non-null, active, not the attacker, not already dead,
+	/// not on the attacker's team (unless friendly-fire is enabled).
+	/// Prevents the sweep from registering self-hits or paper hits.
+	/// </summary>
 	private bool IsTarget(Agent victim)
 	{
 		if (victim == _attacker || !victim.IsActive() || _hitThisStrike.Contains(victim.Index))
@@ -1285,9 +1364,9 @@ public sealed class LeftBladeStrike
 			string text = ActionCache.BlockedOf(_actionName);
 			ActionIndexCache val = ActionCache.Get(text);
 			bool upright = false;
-			if (val.Index < 0 && text != DwRules.WithoutHeight(text))
+			if (val.Index < 0 && text != DualWieldRules.WithoutHeight(text))
 			{
-				val = ActionCache.Get(text = DwRules.WithoutHeight(text));
+				val = ActionCache.Get(text = DualWieldRules.WithoutHeight(text));
 				upright = true;
 			}
 			if (val.Index < 0)
@@ -1303,7 +1382,7 @@ public sealed class LeftBladeStrike
 			}
 			if (flag)
 			{
-				DualWieldBalance.ThrownBack(_attacker, DwRules.HeightOfAction(text), upright);
+				DualWieldBalance.ThrownBack(_attacker, DualWieldRules.HeightOfAction(text), upright);
 			}
 		}
 		catch (Exception ex)
@@ -1312,6 +1391,12 @@ public sealed class LeftBladeStrike
 		}
 	}
 
+	/// <summary>
+	/// Rolls whether the victim's AI should instinctively throw up a
+	/// block right now (even if they weren't already defending). Uses
+	/// their reaction skill, their current facing, and a random roll.
+	/// True → treat the strike as parried.
+	/// </summary>
 	private bool AiReactionBlock(Agent victim, out bool withShield)
 	{
 		withShield = false;
@@ -1380,6 +1465,12 @@ public sealed class LeftBladeStrike
 		}
 	}
 
+	/// <summary>
+	/// Triggers the victim's parry animation. <paramref name="shield"/>
+	/// picks between the shield-defend clip and the weapon-parry clip.
+	/// Fires only if the victim isn't already in a defend clip (so we
+	/// don't re-trigger per frame while the strike keeps brushing).
+	/// </summary>
 	private void PlayDefend(Agent victim, bool shield)
 	{
 		try
@@ -1433,6 +1524,12 @@ public sealed class LeftBladeStrike
 		}
 	}
 
+	/// <summary>
+	/// True if the strike would be parried by the victim's current
+	/// guard or shield. Considers facing direction, guard-up anim
+	/// state, shield coverage arc, and reaction skill. Also returns
+	/// whether the parry used a shield (vs weapon).
+	/// </summary>
 	private bool IsBlocked(Agent victim, out bool withShield)
 	{
 		withShield = false;
@@ -1522,6 +1619,12 @@ public sealed class LeftBladeStrike
 		return "wood_shield";
 	}
 
+	/// <summary>
+	/// Plays the impact SFX + particle effect at the hit point.
+	/// Picks the right sound bank for the victim's material
+	/// (flesh / mail / shield) and the correct particle type for
+	/// the damage kind (blunt / cut / pierce / blocked).
+	/// </summary>
 	private void PlayImpact(Agent victim, Vec3 point, Vec3 dir, AttackCollisionData result, HitParticleResultData particles, bool blocked, bool withShield, DamageTypes damageType)
 	{
 		try
@@ -1680,19 +1783,34 @@ public sealed class LeftBladeStrike
 		}
 	}
 
+	/// <summary>
+	/// Public hit application entry point: sets
+	/// <see cref="ApplyingLeftHit"/> so downstream combat patches
+	/// know this blow came from the left-strike path, then delegates
+	/// to <see cref="ApplyHitCore"/> for the actual damage call.
+	/// Resets the flag in finally.
+	/// </summary>
 	private MeleeCollisionReaction ApplyHit(Agent victim, MissionWeapon weapon, WeaponComponentData usage, sbyte bone, Vec3 point, float along, float tipSpeed, Vec3 motion, bool blocked, bool withShield, out float progress)
 	{
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		try
 		{
 			return ApplyHitCore(victim, weapon, usage, bone, point, along, tipSpeed, motion, blocked, withShield, out progress);
 		}
 		finally
 		{
-			DwPerf.Stop(11, started);
+			DualWieldPerf.Stop(11, started);
 		}
 	}
 
+	/// <summary>
+	/// Builds the full <see cref="Blow"/> + <see cref="AttackCollisionData"/>
+	/// for the detected hit, calls <c>Mission.RegisterBlow</c> to
+	/// apply damage/kill/stun, and returns the resulting reaction
+	/// (bounce / continue / rebound). Handles both clean hits and
+	/// blocked hits -- the block path still registers the blow but
+	/// with 0 damage so vanilla parry FX trigger.
+	/// </summary>
 	private MeleeCollisionReaction ApplyHitCore(Agent victim, MissionWeapon weapon, WeaponComponentData usage, sbyte bone, Vec3 point, float along, float tipSpeed, Vec3 motion, bool blocked, bool withShield, out float progress)
 	{
 		progress = 0.5f;

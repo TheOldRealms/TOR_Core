@@ -1,13 +1,25 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System.Collections.Generic;
 using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Two-level per-agent membership tracker for DualWield.
+///
+/// <list type="bullet">
+/// <item><description><b>Registered</b> = this agent's loadout is DW-eligible and
+///   the DW pipeline treats them as a dual-wielder (equipment state).
+///   Queried as <see cref="IsDualWielding"/>.</description></item>
+/// <item><description><b>Paired</b> = this agent is currently in the transient
+///   synchronous-swing substate where off-hand animation ticks
+///   alongside the main hand. Queried as <see cref="IsPaired"/>.</description></item>
+/// </list>
+///
+/// The two are deliberately separate: stat bonuses gate on
+/// <see cref="IsDualWielding"/> so they apply continuously with the
+/// loadout; animation plumbing gates on <see cref="IsPaired"/> so it
+/// only fires during the narrow swing window.
+/// </summary>
 public static class DualWieldStateManager
 {
 	private static readonly HashSet<int> _registered = new HashSet<int>();

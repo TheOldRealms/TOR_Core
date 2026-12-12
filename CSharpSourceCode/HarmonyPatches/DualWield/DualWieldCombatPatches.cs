@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using System.Reflection;
 using TOR_Core.BattleMechanics.DualWield;
@@ -12,6 +6,30 @@ using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// Scales melee blow magnitude at compute-time to apply (a) an off-hand
+/// damage multiplier when the current strike is a left-hand swing, and
+/// (b) a worn-armour penalty on dual-wielding victims.
+///
+/// Problem: vanilla's <c>ComputeBlowMagnitudeMelee</c> treats every
+/// hit the same. There's no way to say "this specific hit was delivered
+/// by the left blade" (off-hand strikes should hit for less than the
+/// main-hand) or "this victim is dual-wielding" (they're trading armour
+/// for aggression, so take extra damage). Both have to land inside the
+/// magnitude pipeline.
+///
+/// Why not non-patching: <c>MissionCombatMechanicsHelper</c> is a
+/// static helper with no model override point for this specific
+/// method. <c>StrikeMagnitudeModel</c> exists but doesn't receive the
+/// per-hit context we need (whether the hit is from the off-hand).
+///
+/// Scope: single postfix on <c>MissionCombatMechanicsHelper.ComputeBlowMagnitudeMelee</c>.
+/// The off-hand multiplier gates on <see cref="DualWieldRules.OffHandHit"/>
+/// so only left-blade strikes get scaled (not the player's manual
+/// left-stance main hand). The victim armour penalty is suppressed
+/// when Armory's <c>ArmoryStrikeMagnitudeModel</c> is active — Armory
+/// does its own damage calc and would double-apply.
+/// </summary>
 [HarmonyPatchCategory("LatePatches")]
 [HarmonyPatch]
 public static class DualWieldCombatPatches
@@ -23,6 +41,13 @@ public static class DualWieldCombatPatches
 		return AccessTools.Method(typeof(MissionCombatMechanicsHelper), "ComputeBlowMagnitudeMelee", (Type[])null, (Type[])null);
 	}
 
+	/// <summary>
+	/// True if the active <see cref="StrikeMagnitudeModel"/> is
+	/// TOR_Armory's "ArmoryStrikeMagnitudeModel". Used to suppress
+	/// DW's own armour penalty so we don't double-apply damage when
+	/// Armory is the one doing the final damage calc. Logs once on
+	/// first detection so a playtester sees why the penalty is off.
+	/// </summary>
 	internal static bool ArmoryActive()
 	{
 		bool flag = false;
@@ -45,7 +70,7 @@ public static class DualWieldCombatPatches
 	[HarmonyPostfix]
 	public static void Postfix(AttackInformation attackInformation, ref float baseMagnitude, ref float specialMagnitude)
 	{
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		try
 		{
 			if (!DualWieldMissionBehavior.IsActive || !DualWieldSettings.Get().EnableDualWield)
@@ -59,9 +84,9 @@ public static class DualWieldCombatPatches
 			// during Yotthani's narrow synchronous-swing window.
 			if (attackerAgent != null && (DualWieldStateManager.IsDualWielding(attackerAgent) || LeftBladeStrike.ApplyingLeftHit))
 			{
-				if (DwRules.OffHandHit(LeftBladeStrike.ApplyingLeftHit, attackerAgent.IsMainAgent && DualWieldMissionBehavior.LeftHanded))
+				if (DualWieldRules.OffHandHit(LeftBladeStrike.ApplyingLeftHit, attackerAgent.IsMainAgent && DualWieldMissionBehavior.LeftHanded))
 				{
-					float offhandMult = BerserkBonusModel.OffHandDamageMultiplier(attackerAgent);
+					float offhandMult = DualWieldBonusModel.OffHandDamageMultiplier(attackerAgent);
 					baseMagnitude *= offhandMult;
 					specialMagnitude *= offhandMult;
 					if (DualWieldSettings.Get().DebugMode)
@@ -103,7 +128,7 @@ public static class DualWieldCombatPatches
 		}
 		finally
 		{
-			DwPerf.Stop(7, started);
+			DualWieldPerf.Stop(7, started);
 		}
 	}
 }

@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using TOR_Core.BattleMechanics.DualWield;
 using HarmonyLib;
@@ -14,6 +8,43 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// At weapon-equip time, rewrites the off-hand weapon's in-memory
+/// <c>WeaponStatsData</c> so the engine treats it correctly as a
+/// dual-wield off-hand: usage index redirected to <c>tor_dw_offhand</c>,
+/// grip rolled to a left-hand friendly angle, and item flags mutated
+/// to match a left-attached weapon.
+///
+/// Problem: the engine computes a weapon's stats + grip from the
+/// item's own XML on equip. For a dual-wielded one-hander in the
+/// off-hand, vanilla's defaults are wrong on three fronts:
+///   - usage set: points at the mainhand usage, so left-swing
+///     animations don't resolve
+///   - grip roll: the weapon mesh faces "main-hand forward" (0/180 deg
+///     depending on the <c>HeldInOffHand</c> flag) instead of the
+///     tilted-blade pose a dual-wielder expects
+///   - flags: lacks the off-hand attach bits the engine needs to
+///     anchor the entity to the left-hand bone correctly
+/// Fixing these in XML would break the weapon's main-hand use; the
+/// fix has to be conditional on "wielded as off-hand right now".
+///
+/// A secondary responsibility: for NPCs that are dual-wielding, apply
+/// the <c>FreeReinHand</c> flag to the mainhand weapon so the free-
+/// rein-on-mount idle fires (a two-handed idle prevents reining; the
+/// mainhand needs to look "single-handed" to the mount AI).
+///
+/// Why not non-patching: <c>WeaponEquipped</c> is the one callback
+/// that receives both the slot being equipped and a mutable
+/// <c>WeaponStatsData[]</c>. No model, no event, no VM reach that
+/// stats bag.
+///
+/// Scope: prefix on <c>Agent.WeaponEquipped</c>. For the player the
+/// off-hand slot is whatever <c>TryGetPlayerLeft</c> returned; for
+/// NPCs it's slot 1 (vanilla left) or slot 4 (Yotthani banner
+/// reshuffle target). Mainhand-equip calls flow into
+/// <c>FreeReinHand</c>; off-hand-equip calls flow into
+/// <c>SetLeftUsage</c> + <c>RollLeft</c> + <c>SetLeftFlags</c>.
+/// </summary>
 [HarmonyPatchCategory("LatePatches")]
 [HarmonyPatch(typeof(Agent), "WeaponEquipped")]
 public static class DualWieldOffhandFlagsPatch
@@ -128,6 +159,15 @@ public static class DualWieldOffhandFlagsPatch
 		}
 	}
 
+	/// <summary>
+	/// Sets the "free rein hand" flag (bit 0x200000) on a mainhand
+	/// weapon's stats, which switches the mount-idle anim to the one-
+	/// handed variant. Needed because a dual-wielding NPC's mainhand
+	/// reads as two-handed to the native mount AI by default -- without
+	/// this flag the agent can't rein the horse while holding a 1h.
+	/// Gated on the <c>FreeReinHand</c> setting and only applied if
+	/// the slot actually holds a 1h melee weapon.
+	/// </summary>
 	private static void FreeReinHand(Agent agent, EquipmentIndex slot, WeaponStatsData[] data)
 	{
 		if (DualWieldSettings.Get().FreeReinHand && DualWieldWieldingPatches.IsOneHandedMeleeWeapon(agent.Equipment[slot]))
@@ -148,6 +188,13 @@ public static class DualWieldOffhandFlagsPatch
 		}
 	}
 
+	/// <summary>
+	/// Redirects an off-hand weapon's <c>ItemUsageIndex</c> to the
+	/// <c>tor_dw_offhand</c> usage set so the engine picks left-stance
+	/// animations and the tor_dw_offhand root-set is honoured by the
+	/// mainhand's XSLT-injected defend variants. Resolves the usage
+	/// index lazily once per session (cached).
+	/// </summary>
 	private static void SetLeftUsage(WeaponStatsData[] data)
 	{
 		if (_dwOffhandUsage == -2)
@@ -163,6 +210,17 @@ public static class DualWieldOffhandFlagsPatch
 		}
 	}
 
+	/// <summary>
+	/// Rotates the off-hand weapon's grip frame so a mesh designed
+	/// for the right hand sits correctly in the left hand. Base roll
+	/// is 180 deg for items flagged <c>HeldInOffHand</c> (grip already
+	/// natural), 270 deg otherwise. User setting
+	/// <c>OffhandWeaponRoll</c> adjusts this. An extra +50 (or -40
+	/// for edge-lead swings, flag 0x200000000) tilts the blade so it
+	/// leads cleanly on the arc. For edge-lead cases also flips the
+	/// hand orientation via <see cref="TurnedInHand"/>. Returns the
+	/// final applied roll in degrees for logging.
+	/// </summary>
 	private static float RollLeft(WeaponStatsData[] data, ItemObject item)
 	{
 		float num = (((item.ItemFlags & (ItemFlags)0x80000) != 0) ? 180f : 270f);
@@ -196,6 +254,12 @@ public static class DualWieldOffhandFlagsPatch
 		return result;
 	}
 
+	/// <summary>
+	/// Mirrors a <see cref="MatrixFrame"/> across the y/z plane, so a
+	/// right-hand-oriented weapon reads correctly when held in the
+	/// left hand. Negates y and z components of each basis vector.
+	/// Used by <see cref="RollLeft"/> for edge-lead swings.
+	/// </summary>
 	private static MatrixFrame TurnedInHand(MatrixFrame f)
 	{
 		f.rotation.s = new Vec3(f.rotation.s.x, 0f - f.rotation.s.y, 0f - f.rotation.s.z, -1f);
@@ -205,6 +269,12 @@ public static class DualWieldOffhandFlagsPatch
 		return f;
 	}
 
+	/// <summary>
+	/// Clears the two "attach bone" bits (<c>AttachMask = 0x300</c>)
+	/// and sets the off-hand attach bits (<c>OffHandBits = 0x80100</c>)
+	/// on the weapon's properties. Tells the engine to anchor this
+	/// weapon entity to the left-hand bone.
+	/// </summary>
 	private static void SetLeftFlags(WeaponStatsData[] data)
 	{
 		for (int i = 0; i < data.Length; i++)

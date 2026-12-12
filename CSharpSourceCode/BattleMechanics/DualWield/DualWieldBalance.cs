@@ -1,8 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -10,6 +5,22 @@ using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Mission-long tally of NPC dual-wielder performance. Every
+/// swing (right or left), every hit, kill, block, parry,
+/// friendly-fire incident, and guard sample flows into a global
+/// counter that <see cref="Report"/> prints as a one-line summary
+/// every <see cref="REPORT_EVERY"/> seconds and at mission end.
+///
+/// The output line is the one you see as <c>[Balance] interim: ...</c>
+/// in <c>DualWield_debug.log</c>: hit rate, left:right ratio,
+/// counter-chance, parry success, friendly-fire share, guard uptime,
+/// rider-stance strike metrics. Designed to be read while playtest-
+/// ing new DW content to spot regressions quickly.
+///
+/// Thread safety: accessed only from the mission tick + hit callbacks
+/// so no locking. <see cref="Reset"/> clears everything (mission end).
+/// </summary>
 public static class DualWieldBalance
 {
 	private const float REPORT_EVERY = 60f;
@@ -171,6 +182,11 @@ public static class DualWieldBalance
 		_sinceReport = (_sinceSample = 0f);
 	}
 
+	/// <summary>
+	/// True if the agent is a human NPC (not the player, not a mount).
+	/// Used by the tally entry points to route player events to the
+	/// dedicated player-side counters.
+	/// </summary>
 	public static bool IsNpc(Agent a)
 	{
 		if (a != null && !a.IsPlayerControlled)
@@ -185,6 +201,14 @@ public static class DualWieldBalance
 		_rightBlocked++;
 	}
 
+	/// <summary>
+	/// Record an NPC left-strike event. <paramref name="followUp"/>
+	/// means "triggered right after this NPC's own right-hand hit";
+	/// <paramref name="lead"/> means "AI-initiated opening strike".
+	/// Neither flag = counter-strike after being blocked. Report
+	/// shows the mix as "N leading strikes, M own follow-ups,
+	/// K counters" to tune the DualWieldSettings probabilities.
+	/// </summary>
 	public static void LeftFired(bool followUp, bool lead = false)
 	{
 		_leftFired++;
@@ -238,6 +262,11 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Player-side analog to <see cref="LeftFired"/>: tallied into the
+	/// "player: left N strikes, N from horseback, ..." branch of the
+	/// Balance report so player DW can be tuned independently of NPC.
+	/// </summary>
 	public static void PlayerLeftFired(bool mounted)
 	{
 		_pLeftFired++;
@@ -247,6 +276,11 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Player-side hit recorder: breaks down into left-vs-right and
+	/// tracks damage + kills so the Balance report can show the
+	/// player's own DW effectiveness alongside NPCs'.
+	/// </summary>
 	public static void PlayerHit(bool left, int damage, bool killed)
 	{
 		if (damage <= 0)
@@ -284,6 +318,13 @@ public static class DualWieldBalance
 		_leftMounted++;
 	}
 
+	/// <summary>
+	/// Records an on-foot NPC left-strike per channel (0 or 1).
+	/// Channel 1 is the standard off-hand animation channel; some
+	/// configurations fire on channel 0 instead. Report shows the
+	/// breakdown so the <c>NpcFootLeftChannel1</c> setting can be
+	/// validated.
+	/// </summary>
 	public static void NpcFootStrike(int channel)
 	{
 		if (channel == 0 || channel == 1)
@@ -292,11 +333,24 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Tally for a mounted dual-wielder left-strike gate — which
+	/// branch of the mounted-reach decision tree fired. Gate codes
+	/// are indexed into <c>_riderGates</c>; the Balance report
+	/// prints "rider gates: [N0] [N1] ..." so the mounted-strike
+	/// paths can be tuned.
+	/// </summary>
 	public static void Rider(int gate)
 	{
 		_rider[gate]++;
 	}
 
+	/// <summary>
+	/// Records why a mounted dual-wielder didn't pick a target this
+	/// tick. Why-codes feed a per-reason counter so the Balance
+	/// report shows the dominant reason ("no enemy", "all out of
+	/// reach", "arc blocked by ally", etc).
+	/// </summary>
 	public static void RiderNoTargetWhy(int why)
 	{
 		if (why >= 0 && why < _riderNoTargetWhy.Length)
@@ -305,11 +359,24 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Records the polar coordinates (bearing / distance) at which a
+	/// mounted dual-wielder picked an enemy for a left strike. Used
+	/// to build the "zones" histogram in the Balance report so the
+	/// mounted reach calibration can be inspected.
+	/// </summary>
 	public static void RiderTarget(int agentIndex, float deg, float dist)
 	{
 		_riderTarget[agentIndex] = string.Format(CultureInfo.InvariantCulture, "{0:0} deg {1:0.0} m", deg, dist);
 	}
 
+	/// <summary>
+	/// End-of-swing outcome for a mounted left strike: did the sweep
+	/// meet a body, did it wound, was it blocked, did it hit a friend
+	/// (and where). Appends to the per-action-name tally so each
+	/// mounted-strike action gets its own outcome line in the Balance
+	/// report.
+	/// </summary>
 	public static void RiderStrikeEnded(string action, bool metABody, bool wounded, bool blocked, int friend, string friendWhere, int attackerIndex = -1)
 	{
 		if (string.IsNullOrEmpty(action))
@@ -345,6 +412,11 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Increments the outcome columns (metABody / wounded / blocked /
+	/// friend) on the per-row counter grid used by both rider and
+	/// on-foot strike tallies.
+	/// </summary>
 	private static void Tally(int[,] t, int row, bool metABody, bool wounded, bool blocked, int friend)
 	{
 		t[row, 0]++;
@@ -366,6 +438,10 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Formats a single-row outcome summary for the Balance report
+	/// line: e.g. "12 met, 4 wounded, 3 blocked, 1 friend".
+	/// </summary>
 	private static string Outcome(int[,] t, int row)
 	{
 		return string.Format("{0} of {1} met a body - {2} wounded an enemy, {3} blocked, {4} on a friend", new object[5]
@@ -378,6 +454,12 @@ public static class DualWieldBalance
 		});
 	}
 
+	/// <summary>
+	/// Records a left strike that got "thrown back" by height
+	/// mismatch (e.g. crouching enemy under a horizontal swing).
+	/// Height bucket + upright flag feed the "thrown back by height"
+	/// histogram that tunes the left-blade pitch-variant selection.
+	/// </summary>
 	public static void ThrownBack(Agent attacker, int height, bool upright)
 	{
 		_thrownBack[(!IsNpc(attacker)) ? 1u : 0u, Math.Max(-2, Math.Min(2, height)) + 2]++;
@@ -387,6 +469,11 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Record a blow that actually met a friend-team body. Breaks
+	/// down by whether the attacker was a dual-wielder so the Balance
+	/// report can show DW friendly-fire share vs non-DW baseline.
+	/// </summary>
 	public static void FriendCollision(bool dualWielder)
 	{
 		if (dualWielder)
@@ -399,6 +486,11 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// NPC-side hit recorder: separates left-hand vs right-hand hits,
+	/// tracks damage + kills, and feeds into the "N hits, N dmg,
+	/// N kills" summary per hand.
+	/// </summary>
 	public static void Hit(bool left, int damage, bool killed)
 	{
 		if (damage <= 0)
@@ -425,6 +517,12 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Tracks consecutive hits on one victim within 2 seconds ("stun
+	/// chains"). Grows a per-(attacker, victim) sliding window and
+	/// records chain length + longest streak so the Balance report
+	/// can compare DW stun-chain-per-100-hits vs non-DW baseline.
+	/// </summary>
 	public static void ChainHit(Agent attacker, Agent victim, bool dualWielder, float now)
 	{
 		if (attacker == null || victim == null)
@@ -482,6 +580,11 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Accumulates dt; returns true every <see cref="REPORT_EVERY"/>
+	/// seconds to signal the caller it should run <see cref="Report"/>
+	/// for a mid-mission interim dump. False otherwise.
+	/// </summary>
 	public static bool Tick(float dt)
 	{
 		_sinceReport += dt;
@@ -499,6 +602,13 @@ public static class DualWieldBalance
 		return true;
 	}
 
+	/// <summary>
+	/// Per-frame sample of the agent's current guard animation.
+	/// Accumulated into per-direction uptime counters so the Balance
+	/// report can show "guards held: up N s, bottom N s, left N s,
+	/// right N s" -- lets us spot DW agents stuck in the wrong
+	/// guard stance.
+	/// </summary>
 	public static void SampleGuard(string action)
 	{
 		if (!string.IsNullOrEmpty(action) && action.Contains("guard_"))
@@ -522,6 +632,13 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Flushes the full Balance summary to the DW log as one labeled
+	/// line. Called at <paramref name="when"/>-labeled points (e.g.
+	/// "interim", "mission end"). Does NOT clear counters — call
+	/// <see cref="Reset"/> for that. Keeps formatting compact so the
+	/// line fits in one log entry for easier diffing between runs.
+	/// </summary>
 	public static void Report(string when)
 	{
 		int num = 0;
@@ -626,6 +743,10 @@ public static class DualWieldBalance
 		}
 	}
 
+	/// <summary>
+	/// Formats part / whole as a "N%" string, or "-" for degenerate
+	/// (whole == 0). Used throughout the Report output for shares.
+	/// </summary>
 	private static string Pct(float part, float whole)
 	{
 		if (!(whole > 0f))
@@ -635,6 +756,10 @@ public static class DualWieldBalance
 		return (part / whole).ToString("0%");
 	}
 
+	/// <summary>
+	/// Formats count normalised to per-100-hits (e.g. for stun chains
+	/// per 100 hits). Returns "-" if hits is 0.
+	/// </summary>
 	private static string Per100(int count, int hits)
 	{
 		if (hits <= 0)

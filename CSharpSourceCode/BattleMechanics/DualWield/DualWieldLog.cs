@@ -1,13 +1,16 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System;
 using System.IO;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// DualWield-dedicated debug log file at
+/// <c>%USERPROFILE%/Documents/Mount and Blade II Bannerlord/Logs/DualWield_debug.log</c>.
+/// Separate from the general TOR log so DW's high-frequency wield /
+/// strike / balance entries don't drown the main log. Capped at 25 MB
+/// by default; <see cref="Unlimited"/> flips the cap off for deep-dive
+/// debugging. All methods are thread-safe via a single static lock.
+/// </summary>
 public static class DualWieldLog
 {
 	private const long MaxBytes = 26214400L;
@@ -42,6 +45,13 @@ public static class DualWieldLog
 		}
 	}
 
+	/// <summary>
+	/// Rotates the log: current file is renamed to .prev.log (replacing
+	/// any older .prev.log), a fresh log is opened with a timestamped
+	/// header, and the write counter + cap flag reset. Called at
+	/// session start so each run gets a clean log without losing the
+	/// previous session for comparison.
+	/// </summary>
 	public static void Clear()
 	{
 		if (LogPath == null)
@@ -85,13 +95,20 @@ public static class DualWieldLog
 		}
 	}
 
+	/// <summary>
+	/// Appends a timestamped line to the DW log. Opens the writer
+	/// lazily if needed. Hard-caps writes at <see cref="MaxBytes"/>
+	/// (25 MB) with a one-shot "limit reached" sentinel line, unless
+	/// <see cref="Unlimited"/> is set. Flushes at most twice per
+	/// second to avoid flush-storm perf cost.
+	/// </summary>
 	public static void Log(string message)
 	{
 		if (LogPath == null)
 		{
 			return;
 		}
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		try
 		{
 			lock (Lock)
@@ -128,7 +145,7 @@ public static class DualWieldLog
 		}
 		finally
 		{
-			DwPerf.Stop(12, started);
+			DualWieldPerf.Stop(12, started);
 		}
 	}
 
@@ -146,6 +163,11 @@ public static class DualWieldLog
 		}
 	}
 
+	/// <summary>
+	/// Verbose-only variant: emits the message ONLY when
+	/// <see cref="Unlimited"/> is on. Use for high-frequency trace
+	/// entries that would blow the 25 MB cap in a normal session.
+	/// </summary>
 	public static void Verbose(string message)
 	{
 		if (Unlimited)

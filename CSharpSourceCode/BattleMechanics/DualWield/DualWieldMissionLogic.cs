@@ -7,7 +7,7 @@ namespace TOR_Core.BattleMechanics.DualWield
 {
     /// <summary>
     /// Phase 1 of the dual-wield revival. Auto-wields a second
-    /// Berserk-governed attack weapon into the offhand when the
+    /// DualWield-governed attack weapon into the offhand when the
     /// mainhand already holds one, and re-wields it if the vanilla
     /// weapon rater un-wields it mid-combat.
     ///
@@ -16,9 +16,9 @@ namespace TOR_Core.BattleMechanics.DualWield
     /// per-frame <c>Tick</c> state machine, fires for all agents (not
     /// just Agent.Main).
     ///
-    /// Berserk governs dual-wield of ATTACK offhand weapons (two
+    /// DualWield governs dual-wield of ATTACK offhand weapons (two
     /// claws, two swords). Detection is the explicit
-    /// <c>GovernedBy = Berserk</c> tag on <c>ExtendedItemObjectProperties</c>,
+    /// <c>GovernedBy = DualWield</c> tag on <c>ExtendedItemObjectProperties</c>,
     /// NOT the presence of a forearm mesh (which would also catch
     /// defensive-claw items and other passive offhand forearm skins).
     /// See <see cref="ItemObjectExtensions.IsDualWieldItem"/>.
@@ -29,6 +29,13 @@ namespace TOR_Core.BattleMechanics.DualWield
     /// </summary>
     public class DualWieldMissionLogic : MissionLogic
     {
+        /// <summary>
+        /// Subscribes each new human agent's <c>OnAgentWieldedItemChange</c>
+        /// to <see cref="OnWieldedItemChange"/> so an un-wielded off-hand
+        /// DW weapon can be immediately re-paired. Fires the handler once
+        /// at build time too so agents that spawn already with a DW
+        /// loadout get paired on frame 0.
+        /// </summary>
         public override void OnAgentBuild(Agent agent, Banner banner)
         {
             base.OnAgentBuild(agent, banner);
@@ -39,9 +46,9 @@ namespace TOR_Core.BattleMechanics.DualWield
         }
 
         /// <summary>
-        /// Single case: if mainhand is a Berserk-governed attack
+        /// Single case: if mainhand is a DualWield-governed attack
         /// weapon and the offhand is empty, search equipment slots
-        /// for another Berserk-governed item and wield it offhand.
+        /// for another DualWield-governed item and wield it offhand.
         /// Re-fires every wield-change so a weapon-rater
         /// un-wield triggers an immediate re-wield.
         /// </summary>

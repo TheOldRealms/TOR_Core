@@ -10,7 +10,6 @@
     <Parameter Name="HasExtraSkills" DefaultValue="true" />
   </Parameters>
   <Constants>
-
     <Constant Name="CharacterDeveloper.SkillButtonBackground.Width" BrushLayer="Default" BrushName="CharacterDeveloper.SkillButtonBackground" BrushValueType="Width" />
     <Constant Name="CharacterDeveloper.SkillButtonBackground.Height" BooleanCheck="*HasExtraSkills" OnTrue="!CharacterDeveloper.SkillButtonBackground.Height.Small" OnFalse="!CharacterDeveloper.SkillButtonBackground.Height.Default" />
 
@@ -32,7 +31,6 @@
   <Window>
     <SkillGridItemButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="!CharacterDeveloper.SkillButtonBackground.Height" VerticalAlignment="Top" CanLearnBrush="CharacterDeveloper.SkillButtonBackground" CannotLearnBrush="CharacterDeveloper.SkillButtonBackground.CannotLearn" Command.Click="ExecuteInspect" CurrentFocusLevel="@CurrentFocusLevel" FocusLevelWidget="FocusLevelWidget" IsSelected="@IsInspected" Command.AlternateClick="ExecuteShowSkillConcept" CanLearnSkill="@CanLearnSkill" IsHidden="@IsPlaceholder">
       <Children>
-
         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="!NameText.Height" VerticalAlignment="Top" MarginLeft="10" Brush="CharacterDeveloper.GridSkillName.Text" IsEnabled="@CanLearnSkill" Text="@NameText" DoNotAcceptEvents="true"/>
 
         <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!SkillIconShadow.Width" SuggestedHeight="!SkillIconShadow.Height" HorizontalAlignment="Left" MarginLeft="!SkillIconShadow.MarginLeft" MarginTop="!SkillIconShadow.MarginTop" Sprite="CharacterDeveloper\skills_icon_shadow" IsDisabled="true">
@@ -64,8 +62,6 @@
             <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Center" Brush.FontSize="18"  IntText="@NumOfUnopenedPerks" ClipContents="false"/>
           </Children>
         </ValueBasedVisibilityWidget>
-
-
       </Children>
     </SkillGridItemButtonWidget>
   </Window>

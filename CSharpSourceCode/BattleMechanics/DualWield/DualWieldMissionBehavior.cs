@@ -1,7 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full MissionBehavior port, ilspycmd decompile artifacts
-// hand-fixed. Replaces the Phase 1 DualWieldMissionLogic stub.
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -24,6 +20,32 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// The per-mission DualWield driver. Owns:
+///   - the <c>_offHandSlots</c> table of NPC dual-wielders (which
+///     slot each one's off-hand weapon lives in)
+///   - every live <see cref="LeftBladeStrike"/> simulator (player and
+///     NPC)
+///   - the per-mode input state machines
+///     (Separate/Alternating/Manual) that the player can switch
+///     between
+///   - the per-tick NPC left-strike dispatcher
+///     (<see cref="TickNpcLeft"/> + <see cref="WatchNpcRightSwings"/>)
+///   - the mounted left-strike target picker
+///     (<see cref="FireNpcLeftMounted"/>)
+///   - <see cref="NpcRangedHybrids"/> ticking
+///
+/// Exposes publics for cross-file calls:
+/// <see cref="AttachOffHandWeapon"/> / <see cref="RemoveOffHandAttachment"/>
+/// (registration into/out of the pair state), <see cref="LeftStrikeSpeed"/>
+/// (skill-scaled anim speed), <see cref="IsActive"/> (missions can
+/// ask "is DW live").
+///
+/// Two public overrides are the main lifecycle entry points:
+/// <see cref="OnMissionTick"/> drives per-frame work;
+/// <see cref="OnAgentHit"/> / <see cref="OnMeleeHit"/> /
+/// <see cref="OnAgentRemoved"/> hook combat events.
+/// </summary>
 public class DualWieldMissionBehavior : MissionBehavior
 {
 	private readonly HashSet<int> _agentsWithAttachment = new HashSet<int>();
@@ -414,6 +436,13 @@ public class DualWieldMissionBehavior : MissionBehavior
 		DualWieldLog.Unlimited = true;
 	}
 
+	/// <summary>
+	/// Enumerates the 24 "dwc_"-prefixed mirrored action names that
+	/// the DW pack exposes (release / quick-release / blocked /
+	/// ready × 6 directions × left stance). Used by
+	/// <see cref="BuildDwcActions"/> to pre-resolve them into
+	/// <see cref="ActionIndexCache"/> entries.
+	/// </summary>
 	private static string[] BuildDwcNames()
 	{
 		List<string> list = new List<string>();
@@ -433,6 +462,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return list.ToArray();
 	}
 
+	/// <summary>
+	/// Resolves each name in <see cref="BuildDwcNames"/> into an
+	/// <see cref="ActionIndexCache"/>. Cached statically so the
+	/// ~24-entry resolve happens exactly once per session.
+	/// </summary>
 	private static ActionIndexCache[] BuildDwcActions(string prefix)
 	{
 		ActionIndexCache[] array = new ActionIndexCache[_dwcNames.Length];
@@ -443,6 +477,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return array;
 	}
 
+	/// <summary>
+	/// Given a requested direction, returns the direction that the
+	/// agent's current off-hand actually supports. Applies thrust-
+	/// becomes-overswing substitution for low-thrust-damage weapons
+	/// via <see cref="DualWieldRules.ThrustBecomesOverswing"/>.
+	/// </summary>
 	private Agent.UsageDirection LeftUsable(Agent agent, Agent.UsageDirection dir)
 	{
 		if ((int)dir != 1)
@@ -460,7 +500,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 			{
 				return dir;
 			}
-			return (Agent.UsageDirection)((!DwRules.ThrustBecomesOverswing(val.CurrentUsageItem.ThrustDamage)) ? ((int)dir) : 0);
+			return (Agent.UsageDirection)((!DualWieldRules.ThrustBecomesOverswing(val.CurrentUsageItem.ThrustDamage)) ? ((int)dir) : 0);
 		}
 		catch
 		{
@@ -468,6 +508,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// True if the agent's off-hand weapon is a dagger (WeaponClass
+	/// == Dagger). Daggers get special treatment (backstab arc,
+	/// forward-grip toggle).
+	/// </summary>
 	private bool OffhandIsDagger(Agent agent)
 	{
 		try
@@ -485,6 +530,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// True if the agent's off-hand weapon uses a flail usage set.
+	/// Flails have different swing anims (chain-head arc) so they
+	/// route through the flail-specific clip family.
+	/// </summary>
 	private bool OffhandIsFlail(Agent agent)
 	{
 		try
@@ -512,6 +562,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Per-tick handler for the player's off-hand usage toggle (e.g.
+	/// switch dagger forward/reverse grip). Watches for the toggle
+	/// input, runs <see cref="StartLeftTurn"/> to play the swap anim
+	/// and update the weapon's usage index.
+	/// </summary>
 	private void ProcessOffhandUsageToggle(Agent agent)
 	{
 		bool flag = false;
@@ -588,6 +644,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Writes a new usage index onto the player's off-hand weapon
+	/// (used when toggling dagger grip, flail variant, etc). Logs
+	/// the transition. Called from <see cref="StartLeftTurn"/> after
+	/// the swap animation reaches its mid-point.
+	/// </summary>
 	private void ApplyLeftUsage(Agent agent, EquipmentIndex slot, MissionWeapon w, int next, string how)
 	{
 		int currentUsageIndex = w.CurrentUsageIndex;
@@ -605,6 +667,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		InformationManager.DisplayMessage(new InformationMessage("Left weapon: " + (flag ? "reverse grip" : "normal grip"), Colors.Cyan));
 	}
 
+	/// <summary>
+	/// Kicks off the left-hand usage toggle animation (grip-flip or
+	/// stance change), registers a per-agent tracking entry so the
+	/// tick path knows a turn is in-flight, and schedules
+	/// <see cref="ApplyLeftUsage"/> at the mid-animation callback.
+	/// </summary>
 	private bool StartLeftTurn(Agent agent, EquipmentIndex slot, MissionWeapon w, int next)
 	{
 		try
@@ -652,6 +720,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Advances a left-hand usage-toggle animation per-frame. When it
+	/// reaches the apply-progress threshold, calls
+	/// <see cref="ApplyLeftUsage"/> to commit the new usage index.
+	/// </summary>
 	private void TickLeftTurn(Agent agent)
 	{
 		EquipmentIndex turnSlot = _turnSlot;
@@ -684,6 +757,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Resolves the mirrored (left-stance) release action for the
+	/// agent's currently queued attack direction. Looks up the
+	/// <c>dwc_</c>-prefixed mirror clip from the pre-built
+	/// <see cref="BuildDwcActions"/> table.
+	/// </summary>
 	private ActionIndexCache MirrorForDirection(Agent agent)
 	{
 		Agent.UsageDirection dir = (Agent.UsageDirection)3;
@@ -697,6 +776,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return MirrorForDirection(agent, dir);
 	}
 
+	/// <summary>
+	/// Full-form <see cref="MirrorForDirection"/> with explicit
+	/// direction parameter. Used when the caller wants to resolve a
+	/// different swing than what the engine currently has queued.
+	/// </summary>
 	private ActionIndexCache MirrorForDirection(Agent agent, Agent.UsageDirection dir)
 	{
 		if (agent != null && agent.HasMount)
@@ -770,7 +854,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 	{
 		try
 		{
-			return (!agent.HasMount && !FootChannel1(agent)) ? DwRules.StrikeHeight(agent.LookDirection.z) : 0;
+			return (!agent.HasMount && !FootChannel1(agent)) ? DualWieldRules.StrikeHeight(agent.LookDirection.z) : 0;
 		}
 		catch
 		{
@@ -784,10 +868,10 @@ public class DualWieldMissionBehavior : MissionBehavior
 		{
 			return act;
 		}
-		ActionIndexCache result = ActionCache.Get(DwRules.AtHeight(ActionCache.NameOf(act), height));
+		ActionIndexCache result = ActionCache.Get(DualWieldRules.AtHeight(ActionCache.NameOf(act), height));
 		if (result.Index < 0 && (height < -1 || height > 1))
 		{
-			result = ActionCache.Get(DwRules.AtHeight(ActionCache.NameOf(act), Math.Sign(height)));
+			result = ActionCache.Get(DualWieldRules.AtHeight(ActionCache.NameOf(act), Math.Sign(height)));
 		}
 		if (result.Index < 0)
 		{
@@ -796,11 +880,19 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return result;
 	}
 
+	/// <summary>
+	/// Resolves the ready-stance action for the agent's queued attack
+	/// direction (the pre-swing wind-up pose). Used when the player
+	/// enters a left-hand ready stance.
+	/// </summary>
 	private ActionIndexCache ReadyForDirection(Agent agent)
 	{
 		return ReadyForDirection(agent, SafeAttackDirection(agent));
 	}
 
+	/// <summary>
+	/// Explicit-direction form of <see cref="ReadyForDirection"/>.
+	/// </summary>
 	private ActionIndexCache ReadyForDirection(Agent agent, Agent.UsageDirection dir)
 	{
 		if (agent != null && agent.HasMount)
@@ -870,6 +962,14 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return _rdyRight;
 	}
 
+	/// <summary>
+	/// Registers an agent as actively dual-wielding with the given
+	/// off-hand slot. Records in <c>_offHandSlots</c> so the
+	/// per-tick NPC-LH path can find them, hooks any mount-change
+	/// callback, and tells <see cref="DualWieldStateManager"/>
+	/// the pair is live. Called from spawn + the engine un-wield
+	/// re-pair carve-outs.
+	/// </summary>
 	public void AttachOffHandWeapon(Agent agent, EquipmentIndex offHandSlot)
 	{
 		if (agent == null || !agent.IsActive())
@@ -934,13 +1034,20 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Un-pair: removes agent from <c>_offHandSlots</c>, un-sets
+	/// Paired in state manager. If <paramref name="keepInHand"/> is
+	/// false (default), also un-wields the off-hand weapon --
+	/// EXCEPT for GovernedBy=DualWield items (claws), which stay in
+	/// the hand per the "part of the body" rule.
+	/// </summary>
 	public void RemoveOffHandAttachment(Agent agent, bool keepInHand = false)
 	{
 		if (agent == null || !_agentsWithAttachment.Contains(agent.Index))
 		{
 			return;
 		}
-		// Claws (GovernedBy=Berserk) are part of the body and must stay in
+		// Claws (GovernedBy=DualWield) are part of the body and must stay in
 		// hand for the agent's lifetime. Covers both single-hand-claw and
 		// dual-wielded-claw agents; the engine must not sheath the claw
 		// mid-combat.
@@ -1666,20 +1773,33 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Per-frame entry point. Runs every live <see cref="LeftBladeStrike"/>'s
+	/// <c>Tick</c>, advances <see cref="TickNpcLeft"/> + mode state
+	/// machines, ticks <see cref="NpcRangedHybrids"/>, feeds
+	/// <see cref="DualWieldBalance"/>, and periodically emits a
+	/// <see cref="DualWieldPerf"/> / Balance report into the DW log.
+	/// </summary>
 	public override void OnMissionTick(float dt)
 	{
 		base.OnMissionTick(dt);
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		try
 		{
 			MissionTick(dt);
 		}
 		finally
 		{
-			DwPerf.Stop(0, started);
+			DualWieldPerf.Stop(0, started);
 		}
 	}
 
+	/// <summary>
+	/// The real per-frame body (<see cref="OnMissionTick"/> is just
+	/// perf-instrumented wrapper). Ticks player strike state, mode
+	/// state machine, left-strikes, look-bend, mounted-rider pose,
+	/// locomotion probes. Called every frame.
+	/// </summary>
 	private void MissionTick(float dt)
 	{
 		CaptureTick();
@@ -1895,13 +2015,13 @@ public class DualWieldMissionBehavior : MissionBehavior
 		if (_tickCount % 300 == 0)
 		{
 			DualWieldLog.Log($"[Tick] heartbeat #{_tickCount}, tracking {_agentsWithAttachment.Count}, followUps={_followUpCount}");
-			DualWieldLog.Log(DwPerf.Report());
+			DualWieldLog.Log(DualWieldPerf.Report());
 		}
 		if (_tickCount % 60 != 0)
 		{
 			return;
 		}
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		int[] array4 = _agentsWithAttachment.ToArray();
 		foreach (int num3 in array4)
 		{
@@ -1913,9 +2033,16 @@ public class DualWieldMissionBehavior : MissionBehavior
 				_offHandSlots.Remove(num3);
 			}
 		}
-		DwPerf.Stop(3, started);
+		DualWieldPerf.Stop(3, started);
 	}
 
+	/// <summary>
+	/// Public skill-scaled left-strike speed for an agent. Reads
+	/// OneHanded + Vigor/Control attributes, forwards to
+	/// <see cref="DualWieldRules.LeftStrikeSpeed"/>. Used by the
+	/// stat patches to boost player per-strike speed via
+	/// <see cref="AgentDrivenProperties"/>.
+	/// </summary>
 	public static float LeftStrikeSpeed(Agent agent)
 	{
 		try
@@ -1933,7 +2060,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 			catch
 			{
 			}
-			return DwRules.LeftStrikeSpeed(oneHanded, HeroAttributes(agent), off: false);
+			return DualWieldRules.LeftStrikeSpeed(oneHanded, HeroAttributes(agent), off: false);
 		}
 		catch
 		{
@@ -1961,6 +2088,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Updates the player's live strike-speed modifier (animation
+	/// speed scalar on the running left clip) each frame, based on
+	/// DW skill + current loadout. Called from <see cref="MissionTick"/>.
+	/// </summary>
 	private void UpdatePlayerStrikeSlow(Agent agent)
 	{
 		bool flag = agent != null && agent.IsActive();
@@ -2045,6 +2177,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Applies the <see cref="SeparateKeyOverride"/> (RMB → left
+	/// strike remap) if the player is in Separate Mode and the
+	/// override isn't already active; or removes it if they switched
+	/// out of Separate.
+	/// </summary>
 	private void UpdateSeparateKeyOverride(Agent agent)
 	{
 		if (_dwCombatMode != 2 || agent == null || !agent.IsActive() || (agent.HasMount && !MountedLeftOn) || !_agentsWithAttachment.Contains(agent.Index) || !HoldsOurOffhand(agent) || !MainHandOneHanded(agent))
@@ -2091,6 +2229,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Hook called when an agent mounts or dismounts. Re-evaluates
+	/// which channel to use for left strikes (mounted uses a
+	/// different channel than on foot) and clears any mount-mode
+	/// state that's now stale.
+	/// </summary>
 	private void OnMountChanged(Agent agent)
 	{
 		_wasMounted = agent.HasMount;
@@ -2160,6 +2304,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Resolves the mounted-left action (ready or release) for a
+	/// given direction. Composes the base name from
+	/// <see cref="DualWieldRules"/>, then attaches the mount-stance
+	/// variant suffix.
+	/// </summary>
 	private ActionIndexCache MountedAction(Agent agent, Agent.UsageDirection dir, bool ready)
 	{
 		dir = LeftUsable(agent, dir);
@@ -2194,6 +2344,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return baseFlags;
 	}
 
+	/// <summary>
+	/// True while a Separate-mode left strike is still mid-animation
+	/// (progress &lt; endAt). Gates input processing so the player
+	/// can't queue a second RMB strike while the first is still
+	/// playing out.
+	/// </summary>
 	private bool SepStrikeRunning(Agent agent, float endAt = 0.9f)
 	{
 		if (_leftBlade.Stunned)
@@ -2231,6 +2387,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Input processor for Separate Mode (left strike on RMB).
+	/// Checks the rebound-by-key input each tick, fires a left
+	/// strike via <see cref="LeftStrikeInput"/> when the player
+	/// presses the configured key.
+	/// </summary>
 	private void ProcessSeparatedMode(Agent agent)
 	{
 		InputKey val = (InputKey)225;
@@ -2248,9 +2410,17 @@ public class DualWieldMissionBehavior : MissionBehavior
 		LeftStrikeInput(agent, Input.IsKeyDown(val), otherSwingRunning: false, null, "sep");
 	}
 
+	/// <summary>
+	/// Shared player-input fire path for all three modes. Takes a
+	/// <paramref name="keyDown"/> edge detector and an aim-direction
+	/// provider. Validates reach, friendly-fire guard, cooldown; if
+	/// OK fires the strike via <see cref="StartLeftDamage"/>. Returns
+	/// true if a swing was launched (so caller doesn't also fire a
+	/// right-hand swing on the same frame).
+	/// </summary>
 	private bool LeftStrikeInput(Agent agent, bool keyDown, bool otherSwingRunning, Func<Agent.UsageDirection> aim, string tag)
 	{
-		bool flag = otherSwingRunning || SepStrikeRunning(agent, _sepQueued ? DwRules.ChainPoint(_leftBlade.WindowEnd) : 0.9f);
+		bool flag = otherSwingRunning || SepStrikeRunning(agent, _sepQueued ? DualWieldRules.ChainPoint(_leftBlade.WindowEnd) : 0.9f);
 		float currentTime = Mission.Current.CurrentTime;
 		Func<Agent.UsageDirection> func = aim ?? ((Func<Agent.UsageDirection>)(() =>
 		{
@@ -2467,6 +2637,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return true;
 	}
 
+	/// <summary>
+	/// Input processor for Alternating Mode: swings alternate between
+	/// hands on each LMB press. Tracks which hand is next and fires
+	/// the appropriate left/right strike.
+	/// </summary>
 	private void ProcessAlternatingMode(Agent agent)
 	{
 		bool flag = false;
@@ -2496,7 +2671,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 		{
 			_lastRightAt = currentTime;
 		}
-		if (LeftHanded && !_nextIsLeft && !flag && !_windingUp && DwRules.LeftTurnAfterPause(currentTime, _lastRightAt, _sepStrikeAt))
+		if (LeftHanded && !_nextIsLeft && !flag && !_windingUp && DualWieldRules.LeftTurnAfterPause(currentTime, _lastRightAt, _sepStrikeAt))
 		{
 			_nextIsLeft = true;
 			_lastRightDir = (Agent.UsageDirection)(-1);
@@ -2702,6 +2877,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		};
 	}
 
+	/// <summary>
+	/// Dev-only input processor: dedicated hotkeys fire specific
+	/// left-strike clips for calibration testing. Not reachable
+	/// without <see cref="DualWieldSettings.DebugMode"/>.
+	/// </summary>
 	private void ProcessManualTest(Agent agent)
 	{
 		bool flag = Input.IsKeyDown((InputKey)49);
@@ -2846,6 +3026,11 @@ public class DualWieldMissionBehavior : MissionBehavior
 		_dwcWasDown = flag9;
 	}
 
+	/// <summary>
+	/// Tells the agent to play a specific action on its left-hand
+	/// channel. Fallback used in manual test mode and when the mode
+	/// dispatcher wants to force a particular clip for debugging.
+	/// </summary>
 	private void FireClipAction(Agent agent, ActionIndexCache act, string name)
 	{
 		try
@@ -2915,6 +3100,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Low-level clip player that bypasses the engine's action system
+	/// and writes directly to the agent's animation channel. Used
+	/// when we need exact frame-accurate playback for diagnostic
+	/// capture (not for real gameplay strikes).
+	/// </summary>
 	private void PlayClipDirect(Agent agent, string clipId, string animName)
 	{
 		try
@@ -2975,11 +3166,22 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Cycles the player between Separate / Alternating / Manual
+	/// modes (and Off). Bound to the mode-cycle hotkey. Shows an
+	/// on-screen message confirming the new mode.
+	/// </summary>
 	private void CycleDWMode(Agent agent)
 	{
 		SetDWMode(agent, (_dwCombatMode != 1) ? 1 : 2, persist: true);
 	}
 
+	/// <summary>
+	/// If the player hasn't explicitly chosen a mode this session,
+	/// snap their mode to whatever <see cref="DualWieldSettings"/>
+	/// currently says. Called when a setting changes so the live
+	/// mode follows without a mission restart.
+	/// </summary>
 	private void FollowSettingsMode(Agent agent)
 	{
 		int attackMode;
@@ -3011,6 +3213,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Actually switches mode: runs the key-override apply/revert
+	/// for Separate, resets per-mode state, and optionally persists
+	/// the choice to <see cref="DualWieldSettings"/> so the mode
+	/// sticks across missions.
+	/// </summary>
 	private void SetDWMode(Agent agent, int mode, bool persist)
 	{
 		_dwCombatMode = mode;
@@ -3046,11 +3254,18 @@ public class DualWieldMissionBehavior : MissionBehavior
 		_nextIsLeft = false;
 	}
 
+	/// <summary>
+	/// Hooked into every agent hit event, including DW left-strike
+	/// blows (which set <see cref="LeftBladeStrike.ApplyingLeftHit"/>
+	/// so we can distinguish them here). Routes XP via
+	/// <see cref="TORCombatXpModel.GrantDualWieldXpForHit"/> and
+	/// forwards to <see cref="DualWieldBalance"/> for tally.
+	/// </summary>
 	public override void OnAgentHit(Agent affectedAgent, Agent affectorAgent, in MissionWeapon affectorWeapon, in Blow blow, in AttackCollisionData attackCollisionData)
 	{
 		base.OnAgentHit(affectedAgent, affectorAgent, in affectorWeapon, in blow, in attackCollisionData);
 		(Campaign.Current?.Models?.CombatXpModel as TOR_Core.Models.TORCombatXpModel)
-			?.GrantBerserkXpForHit(affectorAgent, affectedAgent, blow);
+			?.GrantDualWieldXpForHit(affectorAgent, affectedAgent, blow);
 		try
 		{
 			Blow val;
@@ -3092,9 +3307,16 @@ public class DualWieldMissionBehavior : MissionBehavior
 	private void AdjustNpcStrikeCap(float dt, float strikeSeconds)
 	{
 		_npcStrikeCap = _strikeCap.Update(dt, strikeSeconds);
-		DwPerf.StrikeCap = _npcStrikeCap;
+		DualWieldPerf.StrikeCap = _npcStrikeCap;
 	}
 
+	/// <summary>
+	/// Per-swing melee hit callback. Feeds the Balance tally for the
+	/// attacker (right-hand hits, blocks, friendly fire, ChainHit
+	/// tracking) and, for NPC dual-wielders, triggers the "right just
+	/// landed → consider a follow-up left" decision path in
+	/// <see cref="WatchNpcRightSwings"/>.
+	/// </summary>
 	public override void OnMeleeHit(Agent attacker, Agent victim, bool isCanceled, AttackCollisionData collisionData)
 	{
 		base.OnMeleeHit(attacker, victim, isCanceled, collisionData);
@@ -3137,9 +3359,16 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// NPC left-strike dispatcher: drains the pending counter queue
+	/// (NPCs queued for a left strike by <see cref="WatchNpcRightSwings"/>
+	/// after a right-hand hit), ticks live strikes, decays cooldowns,
+	/// adjusts the dynamic strike cap. Called every frame from
+	/// <see cref="OnMissionTick"/>.
+	/// </summary>
 	private void TickNpcLeft(float dt)
 	{
-		long started = DwPerf.Start();
+		long started = DualWieldPerf.Start();
 		_npcStrikesDue.Clear();
 		if (_npcStrikes.Count > 0)
 		{
@@ -3156,9 +3385,9 @@ public class DualWieldMissionBehavior : MissionBehavior
 			}
 		}
 		_npcStrikesRunning = _npcStrikesDue.Count;
-		AdjustNpcStrikeCap(dt, DwPerf.Seconds(started));
-		DwPerf.Concurrent(_npcStrikesRunning + (_leftBlade.Active ? 1 : 0));
-		DwPerf.Stop(2, started);
+		AdjustNpcStrikeCap(dt, DualWieldPerf.Seconds(started));
+		DualWieldPerf.Concurrent(_npcStrikesRunning + (_leftBlade.Active ? 1 : 0));
+		DualWieldPerf.Stop(2, started);
 		if (_npcLeftCooldown.Count > 0)
 		{
 			foreach (int item2 in new List<int>(_npcLeftCooldown.Keys))
@@ -3175,9 +3404,9 @@ public class DualWieldMissionBehavior : MissionBehavior
 			}
 		}
 		ReleaseHeldNpcs();
-		started = DwPerf.Start();
+		started = DualWieldPerf.Start();
 		WatchNpcRightSwings();
-		DwPerf.Stop(1, started);
+		DualWieldPerf.Stop(1, started);
 		if (_npcCounterQueue.Count > 0)
 		{
 			List<Agent> list = new List<Agent>(_npcCounterQueue);
@@ -3202,7 +3431,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 		{
 			return;
 		}
-		started = DwPerf.Start();
+		started = DualWieldPerf.Start();
 		int num2 = (_guardSamplePart = (_guardSamplePart + 1) % 8);
 		foreach (int key in _offHandSlots.Keys)
 		{
@@ -3223,9 +3452,15 @@ public class DualWieldMissionBehavior : MissionBehavior
 				}
 			}
 		}
-		DwPerf.Stop(3, started);
+		DualWieldPerf.Stop(3, started);
 	}
 
+	/// <summary>
+	/// Returns the subset of attack directions whose swing arc is
+	/// clear of allies (via <see cref="DualWieldRules.AllyInTheArc"/>).
+	/// <paramref name="allies"/> comes back as a short diagnostic
+	/// string describing which arcs had allies (for the DW log).
+	/// </summary>
 	private List<Agent.UsageDirection> SafeLeftDirections(Agent agent, out string allies)
 	{
 		bool flag = false;
@@ -3276,15 +3511,15 @@ public class DualWieldMissionBehavior : MissionBehavior
 				if (flag6)
 				{
 					float allyDeg = (float)(Math.Atan2(num3, num2) * 180.0 / Math.PI);
-					if (DwRules.AllyInTheArc(-1, allyDeg, length, deg, dist, num))
+					if (DualWieldRules.AllyInTheArc(-1, allyDeg, length, deg, dist, num))
 					{
 						flag3 = true;
 					}
-					if (DwRules.AllyInTheArc(1, allyDeg, length, deg, dist, num))
+					if (DualWieldRules.AllyInTheArc(1, allyDeg, length, deg, dist, num))
 					{
 						flag4 = true;
 					}
-					if (DwRules.AllyInTheArc(0, allyDeg, length, deg, dist, num))
+					if (DualWieldRules.AllyInTheArc(0, allyDeg, length, deg, dist, num))
 					{
 						flag5 = true;
 					}
@@ -3312,6 +3547,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return _npcDirs;
 	}
 
+	/// <summary>
+	/// Returns the effective reach of the agent's left-hand weapon
+	/// in metres (weapon length + grip offset via
+	/// <see cref="LeftBladeStrike.WeaponReach"/>), or 0 if no valid
+	/// off-hand is wielded.
+	/// </summary>
 	private float LeftReach(Agent agent)
 	{
 		try
@@ -3331,6 +3572,13 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return 1.4f;
 	}
 
+	/// <summary>
+	/// Finds the nearest enemy within <paramref name="reach"/> metres
+	/// ahead of the agent (forward cone defined by <paramref name="fwd"/>
+	/// / <paramref name="side"/>). Returns true + polar coords, or
+	/// false if nothing in reach. Used by both strike direction
+	/// picking and NPC-mounted strike target selection.
+	/// </summary>
 	private bool NearestEnemyAhead(Agent agent, Vec2 me, Vec2 fwd, Vec2 side, float reach, out float deg, out float dist)
 	{
 		deg = 0f;
@@ -3365,9 +3613,15 @@ public class DualWieldMissionBehavior : MissionBehavior
 		catch
 		{
 		}
-		return DwRules.LeadsWithLeft(agent.Index, share);
+		return DualWieldRules.LeadsWithLeft(agent.Index, share);
 	}
 
+	/// <summary>
+	/// Per-tick: if this agent's <see cref="LeftLeads"/> die roll
+	/// came up and they're not already mid-swing, queue a leading
+	/// left strike (fire BEFORE the right, not after). Rare —
+	/// gated by <see cref="DualWieldSettings.NpcLeftLeadShare"/>.
+	/// </summary>
 	private void TryLeadLeft(Agent a)
 	{
 		bool hasMount = a.HasMount;
@@ -3387,6 +3641,14 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Per-tick: iterate every NPC dual-wielder, check if their
+	/// mainhand just committed a swing. If so, roll
+	/// <see cref="DualWieldRules.LeftChance"/> for whether to queue
+	/// a follow-up left strike; also decide independently whether
+	/// this agent should LEAD with a left (via <see cref="LeftLeads"/>).
+	/// Queued agents are picked up by <see cref="TickNpcLeft"/>.
+	/// </summary>
 	private void WatchNpcRightSwings()
 	{
 		if (_offHandSlots.Count == 0 || Mission.Current == null)
@@ -3505,6 +3767,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Quick reach gate for NPC left-strike decisions: true if ANY
+	/// enemy sits within the agent's left-blade reach. Cheaper
+	/// pre-filter than the full <see cref="SafeLeftDirections"/>
+	/// enumeration.
+	/// </summary>
 	private bool EnemyInReach(Agent agent)
 	{
 		try
@@ -3605,14 +3873,27 @@ public class DualWieldMissionBehavior : MissionBehavior
 		catch
 		{
 		}
-		return DwRules.LeftChance(setting, aiLevel);
+		return DualWieldRules.LeftChance(setting, aiLevel);
 	}
 
+	/// <summary>
+	/// Shorthand for <see cref="FireNpcLeft(Agent, string)"/> with
+	/// why = "counter". Used by the counter-strike queue after an
+	/// NPC's right was blocked.
+	/// </summary>
 	private void FireNpcLeft(Agent agent)
 	{
 		FireNpcLeft(agent, "counter");
 	}
 
+	/// <summary>
+	/// Actually launches the queued left strike for an NPC. Picks a
+	/// safe swing direction (<see cref="SafeLeftDirections"/> to
+	/// avoid friendly-fire), the correct height variant for the
+	/// enemy, and fires the animation + <see cref="LeftBladeStrike"/>
+	/// simulator. For mounted NPCs delegates to
+	/// <see cref="FireNpcLeftMounted"/>.
+	/// </summary>
 	private void FireNpcLeft(Agent agent, string why)
 	{
 		try
@@ -3763,6 +4044,14 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Mounted variant of <see cref="FireNpcLeft"/>: uses the
+	/// mounted-strike classifier (<see cref="MountedTarget"/>,
+	/// <see cref="MountedAllyInTheWay"/>) to pick a target in the
+	/// correct forward/lateral zone, composes the reach-variant
+	/// action name via <see cref="DualWieldRules.MountedLeftSlashReach"/>,
+	/// and fires through <see cref="LeftBladeStrike"/>.
+	/// </summary>
 	private void FireNpcLeftMounted(Agent agent, EquipmentIndex slot, string why)
 	{
 		if (!MountedTarget(agent, out var side, out var deg, out var dist, out var onFoot))
@@ -3794,10 +4083,10 @@ public class DualWieldMissionBehavior : MissionBehavior
 		if (((side == -1 || side == 1) & onFoot) && act.Index >= 0)
 		{
 			float lateral = dist * (float)Math.Sin((double)deg * Math.PI / 180.0);
-			string text = ((side == -1) ? DwRules.MountedLeftSlashReach(lateral) : DwRules.MountedRightSlashReach(lateral));
+			string text = ((side == -1) ? DualWieldRules.MountedLeftSlashReach(lateral) : DualWieldRules.MountedRightSlashReach(lateral));
 			if (text != "_lo")
 			{
-				ActionIndexCache val2 = ActionCache.Get(DwRules.WithoutHeight(ActionCache.NameOf(act)) + text);
+				ActionIndexCache val2 = ActionCache.Get(DualWieldRules.WithoutHeight(ActionCache.NameOf(act)) + text);
 				if (val2.Index >= 0)
 				{
 					act = val2;
@@ -3846,6 +4135,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// For diagnostics / Balance tally: when a mounted NPC couldn't
+	/// find a left-strike target, returns a why-code (no enemy /
+	/// out of reach / arc blocked / etc.) via
+	/// <see cref="DualWieldRules.MountedMissWhy"/>.
+	/// </summary>
 	private int MountedNoTargetWhy(Agent agent)
 	{
 		try
@@ -3884,7 +4179,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 			{
 				return 0;
 			}
-			int num5 = ((flag && MeasuredRiderZones) ? DwRules.MountedMissWhyOnFoot(num3, num4, num) : DwRules.MountedMissWhy(num3, num4, num));
+			int num5 = ((flag && MeasuredRiderZones) ? DualWieldRules.MountedMissWhyOnFoot(num3, num4, num) : DualWieldRules.MountedMissWhy(num3, num4, num));
 			if (_npcNoTargetLogs++ < 40)
 			{
 				CultureInfo invariantCulture = CultureInfo.InvariantCulture;
@@ -3920,6 +4215,13 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Picks a mounted left-strike target: finds the closest enemy
+	/// via <see cref="NearestEnemyAhead"/>, classifies which side
+	/// they're on via <see cref="DualWieldRules.MountedStrikeSide"/>,
+	/// returns their polar coords. <paramref name="onFoot"/> indicates
+	/// whether the target is on foot (affects pitch-variant choice).
+	/// </summary>
 	private bool MountedTarget(Agent agent, out int side, out float deg, out float dist, out bool onFoot)
 	{
 		side = 0;
@@ -3972,12 +4274,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 						float num3 = val4.X * asVec.X + val4.Y * asVec.Y;
 						float num4 = val4.X * asVec2.X + val4.Y * asVec2.Y;
 						bool flag = MeasuredRiderZones && !item.HasMount;
-						int num5 = (flag ? DwRules.MountedStrikeAtManOnFoot(num3, num4, num, item.GetEyeGlobalPosition().z - item.Position.z + 0.1f) : DwRules.MountedStrikeSide(num3, num4, num));
+						int num5 = (flag ? DualWieldRules.MountedStrikeAtManOnFoot(num3, num4, num, item.GetEyeGlobalPosition().z - item.Position.z + 0.1f) : DualWieldRules.MountedStrikeSide(num3, num4, num));
 						if (num5 == 99 && !flag && !item.HasMount)
 						{
-							num5 = DwRules.MountedFrontDiagonal(num3, num4, num);
+							num5 = DualWieldRules.MountedFrontDiagonal(num3, num4, num);
 						}
-						if (num5 == -1 && !flag && !item.HasMount && DwRules.MountedLeftSlashTooFar(num4))
+						if (num5 == -1 && !flag && !item.HasMount && DualWieldRules.MountedLeftSlashTooFar(num4))
 						{
 							continue;
 						}
@@ -3986,7 +4288,7 @@ public class DualWieldMissionBehavior : MissionBehavior
 						{
 							if (num5 == 0 && !flag)
 							{
-								num5 = (item.HasMount ? 3 : DwRules.MountedAheadStrike(num3, num4, (int)LeftUsable(agent, (Agent.UsageDirection)1) == 1));
+								num5 = (item.HasMount ? 3 : DualWieldRules.MountedAheadStrike(num3, num4, (int)LeftUsable(agent, (Agent.UsageDirection)1) == 1));
 							}
 							float length = val4.Length;
 							if (!(length >= dist))
@@ -4012,6 +4314,13 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return dist < float.MaxValue;
 	}
 
+	/// <summary>
+	/// Friendly-fire guard for a mounted strike: scans allies in the
+	/// sweep arc + distance band and returns true if any sit between
+	/// the rider and the target. Delegates to
+	/// <see cref="DualWieldRules.AllyInTheArc"/> with the appropriate
+	/// sweep start angle for mounted swings.
+	/// </summary>
 	private bool MountedAllyInTheWay(Agent agent, int side, float targetDeg, float targetDist, bool leaning, bool ahead)
 	{
 		try
@@ -4052,14 +4361,14 @@ public class DualWieldMissionBehavior : MissionBehavior
 					float allyDeg = (float)(Math.Atan2(val4.X * asVec2.X + val4.Y * asVec2.Y, num3) * 180.0 / Math.PI);
 					if ((!flag & leaning) && MeasuredRiderZones)
 					{
-						if (DwRules.AllyBeforeTheTarget(allyDeg, val4.Length, targetDeg, targetDist))
+						if (DualWieldRules.AllyBeforeTheTarget(allyDeg, val4.Length, targetDeg, targetDist))
 						{
 							return true;
 						}
 						continue;
 					}
 					float sweepStartDeg = ((leaning & flag) ? 20f : 100f);
-					if (DwRules.AllyInTheArc(sweepFrom, allyDeg, val4.Length, targetDeg, targetDist, num, sweepStartDeg))
+					if (DualWieldRules.AllyInTheArc(sweepFrom, allyDeg, val4.Length, targetDeg, targetDist, num, sweepStartDeg))
 					{
 						return true;
 					}
@@ -4072,6 +4381,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		return false;
 	}
 
+	/// <summary>
+	/// Gets or creates the agent's <see cref="LeftBladeStrike"/> and
+	/// calls its <c>Start</c> with the given clip + aim direction.
+	/// The common "actually fire the swing" tail used by every mode's
+	/// input processor and the NPC-LH dispatcher.
+	/// </summary>
 	private void StartLeftDamage(Agent agent, string clipName, Agent.UsageDirection aim)
 	{
 		if (_offHandSlots.TryGetValue(agent.Index, out var value))
@@ -4081,6 +4396,12 @@ public class DualWieldMissionBehavior : MissionBehavior
 		}
 	}
 
+	/// <summary>
+	/// Cleanup hook for dead / despawned agents. Stops any live
+	/// <see cref="LeftBladeStrike"/> for this agent, removes them
+	/// from <c>_offHandSlots</c> and <see cref="NpcRangedHybrids"/>,
+	/// and un-registers them in <see cref="DualWieldStateManager"/>.
+	/// </summary>
 	public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
 	{
 		base.OnAgentRemoved(affectedAgent, affectorAgent, agentState, blow);

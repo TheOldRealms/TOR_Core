@@ -554,19 +554,19 @@ namespace TOR_Core.Extensions
         }
 
         /// <summary>
-        /// True if the item declares <c>GovernedBy=Berserk</c> in
+        /// True if the item declares <c>GovernedBy=DualWield</c> in
         /// <c>ExtendedItemObjectProperties</c>. Signals that this is
         /// a dual-wield attack weapon: it should pair into an agent's
         /// offhand via <c>DualWieldMissionLogic</c> and later earn
-        /// XP toward the Berserk skill instead of its weapon-class
+        /// XP toward the DualWield skill instead of its weapon-class
         /// default. Does NOT include defensive-forearm items; they're
-        /// not Berserk-governed.
+        /// not DualWield-governed.
         /// </summary>
         public static bool IsDualWieldItem(this ItemObject item)
         {
             if (item == null) return false;
             var info = item.GetTorSpecificDataReadOnly();
-            return info != null && info.GovernedBy == WeaponGovernance.Berserk;
+            return info != null && info.GovernedBy == WeaponGovernance.DualWield;
         }
     }
 }

@@ -1,18 +1,26 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System.Runtime.CompilerServices;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Classification helpers that answer "is this loadout dual-wield
+/// eligible?". Two overloads work on <see cref="Equipment"/> (spawn
+/// equipment, pre-mission) and <see cref="MissionEquipment"/>
+/// (live, in-mission). The dual-wield shape is: slot 0 is a one-
+/// handed melee weapon AND either slot 1 OR slot 4 (Yotthani's
+/// banner reshuffle target) also holds a one-handed melee weapon.
+/// The <c>allowShield</c> flag lets callers ask the stricter
+/// question "and no slot holds a shield".
+/// </summary>
 public static class DualWieldDetector
 {
 	private static readonly WeaponClass[] ValidWeaponClasses;
 
+	/// <summary>
+	/// Spawn-equipment variant. See the class summary.
+	/// </summary>
 	public static bool IsDualWieldEquipped(Equipment spawnEquipment, bool allowShield = true)
 	{
 		if (spawnEquipment == null)
@@ -48,6 +56,9 @@ public static class DualWieldDetector
 		return false;
 	}
 
+	/// <summary>
+	/// Mission-equipment (live) variant. See the class summary.
+	/// </summary>
 	public static bool IsDualWieldEquipped(MissionEquipment equipment, bool allowShield = true)
 	{
 		if (equipment == null)
@@ -83,6 +94,13 @@ public static class DualWieldDetector
 		return false;
 	}
 
+	/// <summary>
+	/// Specifically for the player's on-demand draw path: returns true
+	/// iff the player carries at least TWO one-handed melee weapons
+	/// across slots 0-3 (the vanilla weapon slots, excludes slot 4
+	/// banner). Used by the scroll-wheel cycle + draw-left-as-main
+	/// paths to decide whether dual-wield is even an option right now.
+	/// </summary>
 	public static bool PlayerCanDualWield(MissionEquipment equipment)
 	{
 		if (equipment == null)
@@ -100,6 +118,13 @@ public static class DualWieldDetector
 		return num >= 2;
 	}
 
+	/// <summary>
+	/// True for the human player agent: either controlled locally
+	/// (Controller == 2 is player-by-mouse-and-keyboard) or an agent
+	/// whose character identity matches <c>Game.Current.PlayerTroop</c>.
+	/// Used to gate player-vs-NPC branches that mostly diverge on
+	/// what triggers off-hand paired-weapon logic.
+	/// </summary>
 	public static bool IsPlayer(Agent agent)
 	{
 		if (agent != null)
@@ -117,6 +142,13 @@ public static class DualWieldDetector
 		return false;
 	}
 
+	/// <summary>
+	/// A "valid one-handed weapon" for DW purposes: non-empty slot,
+	/// has a primary weapon component, is NOT a shield, and whose
+	/// <see cref="WeaponClass"/> is one of
+	/// <see cref="ValidWeaponClasses"/> (OneHandedSword / OneHandedAxe
+	/// / Mace / Dagger). Spawn-equipment overload.
+	/// </summary>
 	private static bool IsValidOneHandedWeapon(EquipmentElement element)
 	{
 		if (!element.IsEmpty)
@@ -143,6 +175,12 @@ public static class DualWieldDetector
 		return false;
 	}
 
+	/// <summary>
+	/// Mission-weapon overload of <see cref="IsValidOneHandedWeapon"/>.
+	/// Reads the current usage item rather than the primary weapon,
+	/// so a weapon whose usage changed at wield time (e.g. polearm
+	/// switch) is evaluated by what it IS right now.
+	/// </summary>
 	private static bool IsValidOneHandedMissionWeapon(MissionWeapon weapon)
 	{
 		if (weapon.IsEmpty || weapon.CurrentUsageItem == null)

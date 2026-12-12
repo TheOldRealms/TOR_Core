@@ -1,12 +1,18 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Adaptive cap on how many NPC left-strikes can run concurrently.
+/// Watches frame time and the fraction of frame budget spent on
+/// strike processing; raises the cap when the game is comfortably
+/// above 55 fps AND strike cost is &lt;2% of frame, lowers it when
+/// the game drops below 40 fps AND strike cost is &gt;5%.
+///
+/// Prevents large melee brawls with many dual-wielders from tanking
+/// frame-rate -- individual strikes aren't skipped, just queued
+/// against the current cap.
+/// </summary>
 public sealed class FluidStrikeCap
 {
 	public const int Min = 16;
@@ -35,6 +41,12 @@ public sealed class FluidStrikeCap
 
 	public int Cap { get; private set; } = 48;
 
+	/// <summary>
+	/// Runs one sample of the adaptive controller. Accumulates the
+	/// moving-average frame time and strike-cost share, then once
+	/// every <see cref="Every"/> seconds decides to raise / lower /
+	/// hold the cap. Returns the current <see cref="Cap"/>.
+	/// </summary>
 	public int Update(float dt, float strikeSeconds = 0f)
 	{
 		if (dt <= 0f || dt > 0.5f)

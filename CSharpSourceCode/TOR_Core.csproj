@@ -100,6 +100,7 @@
     <Compile Include="AbilitySystem\AbilityHUDMissionView.cs" />
     <Compile Include="AbilitySystem\AbilityHUD_VM.cs" />
     <Compile Include="AbilitySystem\AbilityManagerMissionLogic.cs" />
+    <Compile Include="AbilitySystem\AbilityManagerMissionLogic.Shroud.cs" />
     <Compile Include="AbilitySystem\AbilityRadialSelectionItem_VM.cs" />
     <Compile Include="AbilitySystem\AbilityRadialSelectionItemWidget.cs" />
     <Compile Include="AbilitySystem\AbilityRadialSelection_VM.cs" />
@@ -134,16 +135,19 @@
     <Compile Include="AbilitySystem\Scripts\CallOfDaGreen.cs" />
     <Compile Include="AbilitySystem\Scripts\CareerAbilityMissleScript.cs" />
     <Compile Include="AbilitySystem\Scripts\CareerAbilityScript.cs" />
+    <Compile Include="AbilitySystem\Scripts\CollisionObjectScript.cs" />
     <Compile Include="AbilitySystem\Scripts\DoomSeekingScript.cs" />
     <Compile Include="AbilitySystem\Scripts\HawkEyeScript.cs" />
     <Compile Include="AbilitySystem\Scripts\HealScript.cs" />
     <Compile Include="AbilitySystem\Scripts\HexScript.cs" />
+    <Compile Include="AbilitySystem\Scripts\IllusionaryEnemyScript.cs" />
     <Compile Include="AbilitySystem\Scripts\ImpenetrableScript.cs" />
     <Compile Include="AbilitySystem\Scripts\KnightlyChargeScript.cs" />
     <Compile Include="AbilitySystem\Scripts\KnightlyStrikeScript.cs" />
     <Compile Include="AbilitySystem\Scripts\LethalShotScript.cs" />
     <Compile Include="AbilitySystem\Scripts\MindControlScript.cs" />
     <Compile Include="AbilitySystem\Scripts\MissileScript.cs" />
+    <Compile Include="AbilitySystem\Scripts\PenumbralPendulumScript.cs" />
     <Compile Include="AbilitySystem\Scripts\ProjectileScript.cs" />
     <Compile Include="AbilitySystem\Scripts\RedFuryScript.cs" />
     <Compile Include="AbilitySystem\Scripts\ShadowStepScript.cs" />
@@ -245,13 +249,14 @@
     <Compile Include="BattleMechanics\DualWield\ActionCache.cs" />
     <Compile Include="BattleMechanics\DualWield\CombatWindows.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldBalance.cs" />
+    <Compile Include="BattleMechanics\DualWield\DualWieldBonusModel.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldDetector.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldLog.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldMissionBehavior.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldSettings.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldStateManager.cs" />
-    <Compile Include="BattleMechanics\DualWield\DwPerf.cs" />
-    <Compile Include="BattleMechanics\DualWield\DwRules.cs" />
+    <Compile Include="BattleMechanics\DualWield\DualWieldPerf.cs" />
+    <Compile Include="BattleMechanics\DualWield\DualWieldRules.cs" />
     <Compile Include="BattleMechanics\DualWield\FluidStrikeCap.cs" />
     <Compile Include="BattleMechanics\DualWield\LeftBladeStrike.cs" />
     <Compile Include="BattleMechanics\DualWield\NpcRangedHybrids.cs" />
@@ -302,6 +307,7 @@
     <Compile Include="BattleMechanics\TriggeredEffect\Scripts\KnockDownScript.cs" />
     <Compile Include="BattleMechanics\TriggeredEffect\Scripts\PrefabSpawnerScript.cs" />
     <Compile Include="BattleMechanics\TriggeredEffect\Scripts\RuneMagicScripts.cs" />
+    <Compile Include="BattleMechanics\TriggeredEffect\Scripts\ShroudApplyScript.cs" />
     <Compile Include="BattleMechanics\TriggeredEffect\Scripts\SummonScript.cs" />
     <Compile Include="BattleMechanics\TriggeredEffect\Scripts\TraitHelper.cs" />
     <Compile Include="BattleMechanics\TriggeredEffect\TriggeredEffect.cs" />
@@ -326,6 +332,10 @@
     <Compile Include="CampaignMechanics\Assimilation\AssimilationCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\Assimilation\RaceFixCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\BountyMaster\BountyMasterCampaignBehavior.cs" />
+    <Compile Include="CampaignMechanics\AiThinkLod.cs" />
+    <Compile Include="CampaignMechanics\TORNumericOptionData.cs" />
+    <Compile Include="CampaignMechanics\TORPerformancePreferences.cs" />
+    <Compile Include="CampaignMechanics\TORShadowOptionData.cs" />
     <Compile Include="CampaignMechanics\CampaignEventHelpers.cs" />
     <Compile Include="CampaignMechanics\Careers\CareerButtonDialogs.cs" />
     <Compile Include="CampaignMechanics\Careers\CareerDialogOptionsCampaignBehavior.cs" />
@@ -342,12 +352,15 @@
     <Compile Include="CampaignMechanics\CharacterCreation\TORSpecializationStageVM.cs" />
     <Compile Include="CampaignMechanics\Companions\TORAICompanionCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\Companions\TORCompanionsCampaignBehavior.cs" />
+    <Compile Include="CampaignMechanics\Crafting\BlueprintArguments.cs" />
+    <Compile Include="CampaignMechanics\Crafting\BlueprintError.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingModelsExtensions.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingModule.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingPatches.cs" />
     <Compile Include="CampaignMechanics\Crafting\CraftingVMExtension.cs" />
     <Compile Include="CampaignMechanics\Crafting\EnchantableItemVM.cs" />
     <Compile Include="CampaignMechanics\Crafting\EnchantableTraitVM.cs" />
+    <Compile Include="CampaignMechanics\Crafting\EnchanterDonation.cs" />
     <Compile Include="CampaignMechanics\Crafting\EnchanterHelper.cs" />
     <Compile Include="CampaignMechanics\Crafting\EnchanterProgressBehavior.cs" />
     <Compile Include="CampaignMechanics\Crafting\EnchantingIngredientVM.cs" />
@@ -410,6 +423,7 @@
     <Compile Include="CampaignMechanics\Formations\TORFormationAssignments.cs" />
     <Compile Include="CampaignMechanics\Formations\TORFormationCampaignBehavior.cs" />
     <Compile Include="CampaignMechanics\GreenskinAICampaignBehavior.cs" />
+    <Compile Include="CampaignMechanics\MainPartyContextCache.cs" />
     <Compile Include="CampaignMechanics\MapNotifications\TORMapNotification.cs" />
     <Compile Include="CampaignMechanics\MapNotifications\TORMapNotificationView.cs" />
     <Compile Include="CampaignMechanics\PostBattleLoot\PendingLootedTroopManager.cs" />
@@ -580,6 +594,7 @@
     <Compile Include="Extensions\UI\BaseViewModelExtension.cs" />
     <Compile Include="Extensions\UI\CharacterDeveloperHeroItemVMExtension.cs" />
     <Compile Include="Extensions\UI\CharacterDeveloperVMExtension.cs" />
+    <Compile Include="Extensions\UI\OptionGroupVMExtension.cs" />
     <Compile Include="Extensions\UI\ConversationItemVMExtension.cs" />
     <Compile Include="Extensions\UI\HeroEncyclopediaVMExtension.cs" />
     <Compile Include="Extensions\UI\MainMenu\TORMainMenuLinkLauncher.cs" />
@@ -601,6 +616,7 @@
     <Compile Include="Extensions\ViewModelExtensions.cs" />
     <Compile Include="Framework\CraftingCareerHooks.cs" />
     <Compile Include="Framework\ITORModule.cs" />
+    <Compile Include="Framework\Result.cs" />
     <Compile Include="Framework\TorEnchantingIngredients.cs" />
     <Compile Include="Framework\TORModuleAttribute.cs" />
     <Compile Include="Framework\TORSettlementMenuHelpers.cs" />
@@ -609,6 +625,7 @@
     <Compile Include="GameManagers\TORKeyInputManager.cs" />
     <Compile Include="GameManagers\TORShaderGameManager.cs" />
     <Compile Include="HarmonyPatches\AgentPatches.cs" />
+    <Compile Include="HarmonyPatches\AiThinkLodPatches.cs" />
     <Compile Include="HarmonyPatches\AmbushBluffPatches.cs" />
     <Compile Include="HarmonyPatches\AmbushResetDeploymentPatch.cs" />
     <Compile Include="HarmonyPatches\AmbushScoreboardPatch.cs" />
@@ -669,6 +686,7 @@
     <Compile Include="HarmonyPatches\NegotiatorEscapePatch.cs" />
     <Compile Include="HarmonyPatches\NotablesCampaignBehaviorPatches.cs" />
     <Compile Include="HarmonyPatches\ObjectManagerPatches.cs" />
+    <Compile Include="HarmonyPatches\OptionsPerformanceTabPatch.cs" />
     <Compile Include="HarmonyPatches\PartyScreenPerformancePatches.cs" />
     <Compile Include="HarmonyPatches\PerkResetRelatedPatch.cs" />
     <Compile Include="HarmonyPatches\RaceFixPatches.cs" />
@@ -841,6 +859,7 @@
     <Compile Include="Utilities\CTBlog.cs" />
     <Compile Include="Utilities\DictionaryExtensions.cs" />
     <Compile Include="Utilities\ShaderSourceManager.cs" />
+    <Compile Include="Utilities\ShieldDamageHelper.cs" />
     <Compile Include="Utilities\StringExtensions.cs" />
     <Compile Include="Utilities\TextObjectExtension.cs" />
     <Compile Include="Utilities\TORAnimationLogger.cs" />

@@ -1,9 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-//
-// Harmony patch rationale: see the class-level <summary> below for
-// Problem / Why not non-patching / Scope (per feedback_harmony_patch_rationale).
-
 using System;
 using TOR_Core.BattleMechanics.DualWield;
 using TOR_Core.Extensions;
@@ -15,6 +9,37 @@ using TaleWorlds.ObjectSystem;
 
 namespace TOR_Core.HarmonyPatches.DualWield;
 
+/// <summary>
+/// Yotthani's "banner-slot reshuffle": for NPC dual-wielders, moves
+/// the slot-1 off-hand weapon into the banner slot (slot 4) and
+/// blanks slot 1 before vanilla's spawn pipeline wields anything.
+///
+/// Problem: vanilla's NPC spawn code reads slot 0 and slot 1 as a
+/// "main-hand + shield-or-weapon" pair and wields them together. If
+/// slot 1 holds a one-handed weapon (dual-wield intent), the engine's
+/// wield-rater keeps un-wielding it because it doesn't satisfy the
+/// shield-or-off-hand-item criteria. The NPC ends up single-wielding
+/// the slot-0 weapon and never pairs.
+///
+/// The trick: move the slot-1 weapon into slot 4 (the banner slot,
+/// which the engine normally ignores for combat loadouts) so vanilla's
+/// spawn sees a single-weapon loadout -- no un-wielding. Then
+/// <see cref="DualWieldSpawnPatches"/> + <c>ForceOffHandPairing</c>
+/// manually wield slot 4 into the off-hand via
+/// <c>SetWieldedItemIndexAsClient</c>.
+///
+/// Why not non-patching: the spawn-equipment layout is set before any
+/// agent event fires. By the time a MissionBehavior could react, the
+/// engine has already wielded and un-wielded. Only a prefix on
+/// <c>InitializeSpawnEquipment</c> runs early enough.
+///
+/// Scope: prefix on <c>Agent.InitializeSpawnEquipment</c>. Fires only
+/// for NPC humans with DW enabled, skipping the player (whose
+/// dual-wield goes through the on-demand draw path). Reshuffles only
+/// when slot 4 is empty AND the loadout passes
+/// <see cref="DualWieldDetector.IsDualWieldEquipped"/> with
+/// <c>allowShield: false</c> (so sword+shield loadouts stay untouched).
+/// </summary>
 [HarmonyPatchCategory("LatePatches")]
 [HarmonyPatch(typeof(Agent), "InitializeSpawnEquipment")]
 public static class DualWieldNpcBannerSlotPatch

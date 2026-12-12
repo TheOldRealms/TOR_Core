@@ -1,8 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -12,6 +7,15 @@ using TaleWorlds.Library;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Reads the vanilla <c>combat_parameters.xml</c> once and caches each
+/// weapon action's "collision window" -- the normalised animation
+/// progress range [start, end] during which a swing can actually
+/// register a hit. Used by the left-strike pipeline to know when
+/// the off-hand blade's cylinder sweep should check for contacts.
+/// Falls back to [0.30, 0.55] if the file is missing or the
+/// action-id has no combat parameter registered.
+/// </summary>
 public static class CombatWindows
 {
 	public struct Window
@@ -38,18 +42,30 @@ public static class CombatWindows
 
 	private static Dictionary<string, Window> _byId;
 
+	/// <summary>
+	/// Resolves a swing action name to the combat_parameter id that
+	/// vanilla associates with it (e.g. attack_1h -&gt; combat_1h).
+	/// Delegates to <see cref="DualWieldRules.CombatParameterFor"/>
+	/// so the mapping rules live in one place.
+	/// </summary>
 	public static string ParameterIdFor(string actionName)
 	{
-		return DwRules.CombatParameterFor(actionName);
+		return DualWieldRules.CombatParameterFor(actionName);
 	}
 
+	/// <summary>
+	/// Returns the collision window for an action name, allowing
+	/// <see cref="DualWieldRules.AdjustWindow"/> to nudge the start/end
+	/// for specific DW cases (edge-lead on left strikes, dagger
+	/// windows, etc). Returns <c>Fallback</c> if no mapping exists.
+	/// </summary>
 	public static Window For(string actionName)
 	{
 		Load();
 		string text = ParameterIdFor(actionName);
 		if (text != null && _byId.TryGetValue(text, out var value))
 		{
-			DwRules.AdjustWindow(actionName, ref value.Start, ref value.End);
+			DualWieldRules.AdjustWindow(actionName, ref value.Start, ref value.End);
 			return value;
 		}
 		return Fallback;

@@ -1,6 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Full port, ilspycmd decompile artifacts hand-fixed.
-
 using System;
 using System.Collections.Generic;
 using TaleWorlds.InputSystem;
@@ -8,6 +5,19 @@ using TaleWorlds.Library;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Temporarily rewires vanilla's Attack / Defend hotkey bindings so
+/// DualWield can bind the left-hand strike to the right mouse button
+/// (and the block to the middle mouse button) in Separate Mode --
+/// the input mode where left blade swings on RMB instead of forming
+/// a composite with the main-hand swing.
+///
+/// The rewiring is in-memory only; <see cref="SuspendForSave"/> /
+/// <see cref="ResumeAfterSave"/> bracket vanilla's hotkey-save code
+/// (see <c>DualWieldKeySavePatch</c>) so the rewrites never land in
+/// the user's serialised config file. <see cref="Restore"/> undoes
+/// the rewiring on mode exit / mission end.
+/// </summary>
 internal static class SeparateKeyOverride
 {
 	private const string CombatCategory = "CombatHotKeyCategory";
@@ -36,6 +46,14 @@ internal static class SeparateKeyOverride
 
 	public static bool Active => _moved.Count > 0;
 
+	/// <summary>
+	/// Installs the Separate Mode rewires. If already applied with
+	/// the same key, no-op. If the vanilla bindings have been
+	/// reloaded under us (e.g. menu change), restores first then
+	/// re-applies. <paramref name="leftHanded"/> also moves the
+	/// Attack binding so a left-handed player's main-hand swing stays
+	/// on the primary attack button.
+	/// </summary>
 	public static void Apply(InputKey leftHandKey, bool leftHanded = false)
 	{
 		if (Active && _appliedFor == leftHandKey && _appliedLeftHanded == leftHanded)
@@ -137,6 +155,13 @@ internal static class SeparateKeyOverride
 		}
 	}
 
+	/// <summary>
+	/// Reverts each in-memory override back to the player's original
+	/// key before vanilla's config save fires, so the saved file
+	/// carries their real binds, not ours. Returns true if there was
+	/// anything to suspend (signal to pair with
+	/// <see cref="ResumeAfterSave"/>).
+	/// </summary>
 	public static bool SuspendForSave()
 	{
 		if (!Active)
@@ -160,6 +185,11 @@ internal static class SeparateKeyOverride
 		return true;
 	}
 
+	/// <summary>
+	/// Puts the in-memory overrides back after the save has flushed.
+	/// Pair with a prior <see cref="SuspendForSave"/> that returned
+	/// true -- calling with no prior suspend is a no-op.
+	/// </summary>
 	public static void ResumeAfterSave()
 	{
 		foreach (KeyValuePair<Key, InputKey> item in _suspended)
@@ -176,6 +206,11 @@ internal static class SeparateKeyOverride
 		_suspended.Clear();
 	}
 
+	/// <summary>
+	/// Reverts every in-memory override and clears tracking state.
+	/// Called on mode exit, mission end, or re-entry to Apply when
+	/// state needs a reset. Safe to call when nothing is applied.
+	/// </summary>
 	public static void Restore()
 	{
 		if (!Active)
@@ -200,6 +235,11 @@ internal static class SeparateKeyOverride
 		DualWieldLog.Log("[Keys] keys restored");
 	}
 
+	/// <summary>
+	/// Full reset: <see cref="Restore"/> + clear the once-only
+	/// player-notice flag so the "Separate mode" message can show
+	/// again next time Separate is turned back on.
+	/// </summary>
 	public static void Reset()
 	{
 		Restore();

@@ -19,7 +19,7 @@ namespace TOR_Core.Items
     public enum WeaponGovernance
     {
         OneHanded = 0,
-        Berserk = 1
+        DualWield = 1
     }
 
     [Serializable]

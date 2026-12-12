@@ -1,8 +1,3 @@
-// Vendored from Yotthani's DualWield-v0.10.9 mod (permission granted
-// 2026-11-24). Class name prefixed DualWield for TOR namespacing;
-// internal logic preserved as-is. See TORTasks/feral-combat/architecture-
-// dualwield-vendored.md for the big picture.
-
 using System;
 using System.Collections.Generic;
 using TOR_Core.HarmonyPatches.DualWield;
@@ -12,6 +7,18 @@ using TaleWorlds.MountAndBlade;
 
 namespace TOR_Core.BattleMechanics.DualWield;
 
+/// <summary>
+/// Owner of all <see cref="RangedHybridRule"/> state machines for
+/// NPCs that carry BOTH a two-handed ranged weapon (bow / crossbow)
+/// AND dual-wield-eligible melee gear. Ticks once per second; for
+/// each tracked NPC, consults their rule and acts on the returned
+/// Keep/Release/Pair command.
+///
+/// Release = drop the off-hand blade so the two-handed ranged can
+/// draw. Pair = re-wield the off-hand blade when the enemy is close
+/// enough to warrant melee. The agent flips between the two as
+/// enemies approach and retreat.
+/// </summary>
 public sealed class NpcRangedHybrids
 {
 	private const float Every = 1f;
@@ -24,6 +31,11 @@ public sealed class NpcRangedHybrids
 
 	private int _logged;
 
+	/// <summary>
+	/// Starts tracking an NPC. Fires only for non-player agents that
+	/// actually carry a two-handed ranged weapon; others are silently
+	/// ignored. No-op if agent is already tracked.
+	/// </summary>
 	public void Add(Agent agent)
 	{
 		if (agent != null && !agent.IsPlayerControlled && HasTwoHandedRanged(agent))
@@ -48,6 +60,14 @@ public sealed class NpcRangedHybrids
 		_logged = 0;
 	}
 
+	/// <summary>
+	/// Accumulates dt; every <see cref="Every"/> second, steps each
+	/// tracked NPC's rule with (leftHeld, mainOneHanded, rangedReady,
+	/// nearestEnemy) and executes the returned command via
+	/// <see cref="DualWieldWieldingPatches.ReleaseLeftForRanged"/> or
+	/// <c>ForceOffHandPairing</c>. Prunes dead / missing agents from
+	/// the tracker on each tick.
+	/// </summary>
 	public void Tick(float dt, DualWieldMissionBehavior behavior)
 	{
 		if (_rules.Count == 0)
@@ -103,6 +123,12 @@ public sealed class NpcRangedHybrids
 		}
 	}
 
+	/// <summary>
+	/// True iff the agent's loadout contains any non-consumable
+	/// two-handed ranged weapon (WeaponFlag 0x10 is TwoHanded). Used
+	/// at Add-time to decide whether this NPC needs a hybrid rule
+	/// at all, and at tick-time by <see cref="RangedReady"/>.
+	/// </summary>
 	private static bool HasTwoHandedRanged(Agent agent)
 	{
 		for (EquipmentIndex val = (EquipmentIndex)0; (int)val < 5; val = (EquipmentIndex)(val + 1))
@@ -116,6 +142,12 @@ public sealed class NpcRangedHybrids
 		return false;
 	}
 
+	/// <summary>
+	/// True iff the agent carries a two-handed ranged weapon AND has
+	/// at least one matching ammunition stack with amount &gt; 0.
+	/// A bow with an empty quiver returns false -- no point dropping
+	/// the melee off-hand for a weapon that can't fire.
+	/// </summary>
 	private static bool RangedReady(Agent agent)
 	{
 		if (!HasTwoHandedRanged(agent))
@@ -133,6 +165,12 @@ public sealed class NpcRangedHybrids
 		return false;
 	}
 
+	/// <summary>
+	/// Distance in metres to the nearest active enemy human agent.
+	/// Returns <c>float.MaxValue</c> if the agent has no team or
+	/// there are no enemies alive. Uses squared-distance comparison
+	/// internally to avoid N sqrt calls, then sqrts once at return.
+	/// </summary>
 	private static float NearestEnemy(Mission mission, Agent agent)
 	{
 		if (agent.Team == null)

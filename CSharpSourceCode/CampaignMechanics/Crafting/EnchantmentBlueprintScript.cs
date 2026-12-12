@@ -28,49 +28,23 @@ public class EnchantmentBlueprintScript : BaseInventoryUseScript
 
     public EnchantmentBlueprintScript(string[] arguments) : base(arguments)
     {
-        if (arguments.Count() >= 3)
+        var read = BlueprintArguments.Read(FindItemTraitId(arguments), arguments);
+        if (!read.IsSuccess)
         {
-
-            blueprintId = arguments[0];
-
-            if (ItemTrait.All.All(itemTrait => itemTrait.ItemTraitStringId != blueprintId))
-            {
-                throw new TORUseScriptArgumentException($"EnchantmentBluePrintScript failed to find itemtraitID with ID: {blueprintId}.");
-            }
-
-            _requiredSkill = arguments[1];
-            if (Campaign.Current.ObjectManager.GetObject<SkillObject>(_requiredSkill) == null)
-            {
-                throw new TORUseScriptArgumentException($"EnchantmentBluePrintScript failed to find skill with ID: {_requiredSkill}.");
-            }
-
-            if (!int.TryParse(arguments[2], out _requiredSkillValue))
-            {
-                throw new TORUseScriptArgumentException($"EnchantmentBluePrintScript failed to parse XP amount from argument: {arguments[1]}.");
-            }
-
-            if (_requiredSkillValue > 300 || _requiredSkillValue < 0)
-            {
-                throw new TORUseScriptArgumentException($"EnchantmentBluePrintScript failed to parse required Skill Value. Number must be between 0 and 300.");
-            }
-
-            _requiredAttributesOrLores = new List<string>();
-
-            if (_arguments.Length > 3)
-            {
-
-                for (int i = 3; i < _arguments.Length; i++)
-                {
-                    _requiredAttributesOrLores.Add(_arguments[i]);
-                }
-            }
-        }
-        else
-        {
-            throw new TORUseScriptArgumentException("EnchantmentBluePrintScript requires at least 2 arguments: SkillId, XP amount, and learning time in hours.");
+            throw new TORUseScriptArgumentException(string.Join("\n", read.Errors.Select(error => error.ToMessage())));
         }
 
+        var blueprint = read.Value;
+        blueprintId = blueprint.BlueprintId;
+        _requiredSkill = blueprint.Skill.StringId;
+        _requiredSkillValue = blueprint.SkillValue;
+        _requiredAttributesOrLores = blueprint.Restriction == null ? [] : [blueprint.Restriction];
     }
+
+    /// <summary>The script gets only its arguments; find the trait they came from, for the error message.</summary>
+    private static string FindItemTraitId(string[] arguments) => ItemTrait.All.FirstOrDefault(trait =>
+        trait.OnInventoryUseScript?.InventoryScriptArguments?.SequenceEqual(arguments) == true)?.ItemTraitStringId ?? "unknown";
+
     public override void OnUse(MobileParty userParty, ItemObject item)
     {
         // Blueprints are campaign-wide now, so "already learned" is one question rather than
