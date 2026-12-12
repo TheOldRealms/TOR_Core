@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Settlements>
   <!--Custom Settlements-->
   <Settlement id="oak_of_ages" name="{=str_tor_settlements_oak_of_ages}Oak of Ages" owner="Faction.athel_loren_clan_1" posX="1218.711" posY="798.5" culture="Culture.battania" text="{=!}Oak of Ages" gate_posX="1218.711" gate_posY="798.5">
@@ -381,7 +381,7 @@
       <TrollCave id="troll_cave_02" background_crop_position="0.0" background_mesh="troll_cave" battle_scene="TOR_troll_hideout_02_atmo_w_night" wait_mesh="wait_empire_village" gate_rotation="0.0" />
     </Components>
   </Settlement>
-  <Settlement id="troll_cave_03" name="{=str_tor_settlements_troll_cave}Troll Cave" owner="Faction.troll_clan_1" posX="1719.524" posY="867.392" culture="Culture.greenskin" text="{=!}Centuries ago, the hills outside of Mousillon were used as a mass grave to bury the thousands who died of Red Pox. So many victims were there that to this day the soil covering their pits is visible from the city walls. The air here is sometimes poisonous and like the rest of the cursed land the long dead rest uneasily.">
+  <Settlement id="troll_cave_03" name="{=str_tor_settlements_troll_cave}Troll Cave" owner="Faction.troll_clan_1" posX="1604.116" posY="894.6028" culture="Culture.greenskin" text="{=!}Centuries ago, the hills outside of Mousillon were used as a mass grave to bury the thousands who died of Red Pox. So many victims were there that to this day the soil covering their pits is visible from the city walls. The air here is sometimes poisonous and like the rest of the cursed land the long dead rest uneasily.">
     <Components>
       <TrollCave id="troll_cave_03" background_crop_position="0.0" background_mesh="troll_cave" battle_scene="TOR_troll_hideout_02_atmo_w_night" wait_mesh="wait_empire_village" gate_rotation="0.0" />
     </Components>
@@ -15688,7 +15688,7 @@
       <Location id="hideout_center" scene_name="hideout_steppe_002_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_beastmen_15" name="{=Settlements.Settlement.name.hideout_beastmen_15}Ungor Camp" type="Hideout" posX="1618.042" posY="909.632" culture="Culture.steppe_bandits">
+  <Settlement id="hideout_beastmen_15" name="{=Settlements.Settlement.name.hideout_beastmen_15}Ungor Camp" type="Hideout" posX="1629.247" posY="922.032" culture="Culture.steppe_bandits">
     <Components>
       <Hideout id="hideout_beastmen_15" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16779,7 +16779,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_c_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_4" name="{=Settlements.Settlement.name.hideout_norscan_4}Norscan Raider Hideout" type="Hideout" posX="929.032" posY="1352.208" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_4" name="{=Settlements.Settlement.name.hideout_norscan_4}Norscan Raider Hideout" type="Hideout" posX="930.03" posY="1354.871" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_4" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
@@ -16867,7 +16867,7 @@
       <Location id="hideout_center" scene_name="sea_bandit_b_sv" />
     </Locations>
   </Settlement>
-  <Settlement id="hideout_norscan_15" name="{=Settlements.Settlement.name.hideout_norscan_15}Norscan Raider Hideout" type="Hideout" posX="907.221" posY="1258.565" culture="Culture.sea_raiders">
+  <Settlement id="hideout_norscan_15" name="{=Settlements.Settlement.name.hideout_norscan_15}Norscan Raider Hideout" type="Hideout" posX="906.4431" posY="1261.927" culture="Culture.sea_raiders">
     <Components>
       <Hideout id="hideout_norscan_15" map_icon="bandit_hideout_a" background_crop_position="0.0" background_mesh="empire_twn_scene_bg" wait_mesh="wait_hideout_mountain" gate_rotation="0.0" />
     </Components>
