@@ -5920,7 +5920,7 @@
 		</banner_bearer_replacement_weapons>
 	</Culture>
 	<Culture id="steppe_bandits"
-		executioner="NPCCharacter.tor_beast_bandit_ungor_halfhorn_chief"
+		executioner="NPCCharacter.tor_beast_ungor_chief"
 		name="{=str_tor_beastmenfaction}Beastmen Warband"
 		bandit_chief="NPCCharacter.tor_beast_ungor_chief"
 		bandit_raider="NPCCharacter.tor_beast_ungor_raider"
