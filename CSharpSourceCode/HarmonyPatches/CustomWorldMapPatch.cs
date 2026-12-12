@@ -37,19 +37,6 @@ namespace TOR_Core.HarmonyPatches
             __result = TORPaths.TORCoreModuleDataPath + "tor_settlements.xml";
             return false;
         }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(typeof(SettlementPositionScript), "GetSettlementsDistanceCacheFileForCapability")]
-        public static bool ChangeCachePathToTOR(ref bool __result, string moduleId, MobileParty.NavigationType navigationType, ref string filePath)
-        {
-            if (moduleId == "TOR_Core")
-            {
-                filePath = TORPaths.TORCoreModuleDataPath + "settlements_distance_cache_Default.bin";
-                __result = true;
-                return false;
-            }
-            return true;
-        }
     }
 
     // 1.5 moved tracker eligibility into MapTrackerManager and now it rejects quest parties :)
