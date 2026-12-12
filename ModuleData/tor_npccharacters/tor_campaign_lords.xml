@@ -4374,23 +4374,6 @@
       <EquipmentSet id="tor_damsel_template_3" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_parravon_first_9" voice="earnest" age="65" name="{=str_tor_br_lord_parravon_first_9}Guillem de Morêt-Ferde" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_quest_1" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="65" weight="0.7265" build="0.4589" key="0000680B9E2C3A028859A686879A78C774D6946B7A5C536D539437B9898D56E40077B60307C3265800000000000000000000000000000000000000001CF47080" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="6" />
-      <Trait id="Commander" value="4" />
-      <Trait id="Politician" value="4" />
-      <Trait id="Manager" value="4" />
-      <Trait id="Honor" value="5" />
-      <Trait id="Mercy" value="1" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-  </NPCCharacter>
   <NPCCharacter id="tor_br_lord_montfort_factionleader" default_group="cavalry" name="{=str_tor_br_lord_montfort_factionleader}Duke Folcard de Montfort" occupation="Lord" culture="Culture.vlandia" voice="curt" age="31" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
     <face>
       <BodyProperties version="4" age="22" weight="0.7946" build="0.5927" key="0010700F0088020EAA5B4BCA68A232D65738A5A8C7575869664B876857B754940049C60304D7779B00000000000000000000000000000000000000004C846102" />
@@ -4516,23 +4499,6 @@
       <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_3" />
       <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_3" equipmentType="Civilian" />
     </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_montfort_first_8" name="{=str_tor_br_lord_montfort_first_8}Sir Ghadrivaun de Grispoudaine" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="36" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="36" weight="0.2791" build="0.7678" key="0000CC080044300C4673696679B77C8A757C468242CBCBB8663579AC8A8964AC007C46030718C958000000000000000000000000000000000000000024EC7100" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="6" />
-      <Trait id="Commander" value="6" />
-      <Trait id="Politician" value="4" />
-      <Trait id="Manager" value="3" />
-      <Trait id="Honor" value="4" />
-      <Trait id="Mercy" value="5" />
-      <Trait id="Generosity" value="4" />
-    </Traits>
   </NPCCharacter>
   <NPCCharacter id="tor_br_lord_bastonne_factionleader" default_group="cavalry" name="{=str_tor_br_lord_bastonne_factionleader}Duke Bohemond Beastslayer" occupation="Lord" culture="Culture.vlandia" voice="curt" age="35" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
     <face>
@@ -4839,23 +4805,6 @@
       <EquipmentSet id="tor_damsel_template_2" />
       <EquipmentSet id="tor_damsel_template_2" equipmentType="Civilian" />
     </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_bordeleaux_first_9" name="{=str_tor_br_lord_bordeleaux_first_9}Lord Pierre-Alphonse de Domesnils" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="ironic" age="48" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_3" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="48" weight="0.5452" build="0.5631" key="0002640B97FC09D47D4889A488B69FAC61747AB778BA7E521676A2786C3A89740078860307C5C888000000000000000000000000000000000000000034EC2040" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="7" />
-      <Trait id="Commander" value="6" />
-      <Trait id="Politician" value="2" />
-      <Trait id="Manager" value="8" />
-      <Trait id="Honor" value="3" />
-      <Trait id="Mercy" value="3" />
-      <Trait id="Generosity" value="3" />
-    </Traits>
   </NPCCharacter>
   <NPCCharacter id="tor_br_lord_carcassonne_factionleader" default_group="cavalry" name="{=str_tor_br_lord_carcassonne_factionleader}Duke Huebald of Carcassonne" occupation="Lord" culture="Culture.vlandia" voice="curt" age="30" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
     <face>
@@ -5991,23 +5940,6 @@
       <EquipmentSet id="tor_damsel_template_3" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_lyonesse_first_9" name="{=str_tor_br_lord_lyonesse_first_9}Baron Reolas Lemonfor" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="28" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_quest_2" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="28" weight="0.5879" build="0.3668" key="000A94009EB436CF835B59A5DB4A188ECDD4967B8998AD5225665169C49A95680096960309C546C600000000000000000000000000000000000000003B3C3140" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="6" />
-      <Trait id="Commander" value="4" />
-      <Trait id="Politician" value="6" />
-      <Trait id="Manager" value="4" />
-      <Trait id="Honor" value="3" />
-      <Trait id="Mercy" value="3" />
-      <Trait id="Generosity" value="1" />
-    </Traits>
-  </NPCCharacter>
   <NPCCharacter id="tor_br_lord_artois_factionleader" default_group="cavalry" name="{=str_tor_br_lord_artois_factionleader}Duke Chilfroy of Artois" occupation="Lord" culture="Culture.vlandia" voice="curt" age="37" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
     <face>
       <BodyProperties version="4" age="40" weight="0.2207" build="0.9537" key="000A4C054000100E5DC5EE0E29D8483659FF8085A0108100DFF9CF8CBB23F476EFCE06350F6AEB37E3EEFFC499E8F0BE000000000000003F000000003FFC9002" />
@@ -6134,23 +6066,6 @@
       <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_2" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_artois_first_8" name="{=str_tor_br_lord_artois_first_8}Clovis de Bosquet-Roy’s" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="softspoken" age="33" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="33" weight="0.5876" build="0.5813" key="0002B00551000086467C6388B6B83E56A5286154B7BBB65AC3A56CD689A81C390079960307A867C900000000000000000000000000000000000000005CE41140" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="7" />
-      <Trait id="Commander" value="7" />
-      <Trait id="Politician" value="5" />
-      <Trait id="Manager" value="5" />
-      <Trait id="Honor" value="4" />
-      <Trait id="Mercy" value="3" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-  </NPCCharacter>
   <NPCCharacter id="tor_br_lord_gisoreux_factionleader" default_group="cavalry" name="{=str_tor_br_lord_gisoreux_factionleader}Duke Hagen d'Gisoreux" occupation="Lord" culture="Culture.vlandia" voice="curt" age="37" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
     <face>
       <BodyProperties version="4" age="35" weight="0.4213" build="1" key="0010280E4EE4134DBED48BD7B8A675ED77C965AAA0708E834AF64E587C67796C858876240BA9866AF6BDCD9998858565000000000000002B0000000043743042" />
@@ -6276,40 +6191,6 @@
       <EquipmentSet id="tor_damsel_template_3" />
       <EquipmentSet id="tor_damsel_template_3" equipmentType="Civilian" />
     </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_gisoreux_first_8" occupation="Lord" culture="Culture.vlandia" voice="earnest" default_group="cavalry" name="{=str_tor_br_lord_gisoreux_first_8}Lord Pierre le Récupérateur" age="45" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="56" weight="0.8641" key="00022C001A58170B97C49B843637B49D168998A37387548C9284254719B754B50086D6030821D43900000000000000000000000000000000000000002D049000" build="0.3909" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="4" />
-      <Trait id="Commander" value="3" />
-      <Trait id="Politician" value="2" />
-      <Trait id="Manager" value="3" />
-      <Trait id="Honor" value="4" />
-      <Trait id="Mercy" value="3" />
-      <Trait id="Generosity" value="3" />
-    </Traits>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_gisoreux_first_9" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="curt" age="56" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord" name="{=str_tor_br_lord_gisoreux_first_9}Marechal Aimeboire du Vin ">
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="5" />
-      <Trait id="Commander" value="2" />
-      <Trait id="Politician" value="3" />
-      <Trait id="Manager" value="4" />
-      <Trait id="Honor" value="5" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_2" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="47" weight="0.368" build="0.4498" key="001B1C040EE40002776E44BC8A3D69B96DED8D79837AD1532A89596EE5C7739800D766030D99AB6200000000000000000000000000000000000000002BAC1140" />
-    </face>
   </NPCCharacter>
   <NPCCharacter id="tor_m_lord_mousillon_factionleader" default_group="cavalry" name="{=str_tor_m_lord_mousillon_factionleader}The Serpent of Mousillon" occupation="Lord" culture="Culture.mousillon" voice="curt" age="24" skill_template="SkillSet.tor_skills_serpent" race="bretonnian" is_hero="true">
     <face>
@@ -6490,40 +6371,6 @@
       <EquipmentSet id="tor_black_duke_template" />
       <EquipmentSet id="tor_black_duke_template" equipmentType="Civilian" />
     </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_m_lord_mousillon_first_10" name="{=str_tor_m_lord_mousillon_first_10}Erikan Crowfiend" occupation="Lord" default_group="cavalry" culture="Culture.mousillon" voice="earnest" age="40" skill_template="SkillSet.tor_skills_bloodknight_lord" race="vampire">
-    <Equipments>
-      <EquipmentSet id="tor_blooddragon_templar_template" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" key="0002380E5BFC39401A75D9599695268CA814A8648A66786983B1876EBB79BE750065760306C28B6C000000000000000000000000000000000000000032C44000" weight="0.4682" build="0.3493" age="45" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="8" />
-      <Trait id="Commander" value="7" />
-      <Trait id="Politician" value="8" />
-      <Trait id="Manager" value="9" />
-      <Trait id="Honor" value="5" />
-      <Trait id="Mercy" value="-6" />
-      <Trait id="Generosity" value="0" />
-    </Traits>
-  </NPCCharacter>
-  <NPCCharacter id="tor_m_lord_mousillon_first_11" name="{=str_tor_m_lord_mousillon_first_11}Obald the Bonefather" occupation="Lord" default_group="cavalry" culture="Culture.mousillon" voice="ironic" age="90" skill_template="SkillSet.tor_skills_necromancer_lord" race="bretonnian">
-    <Equipments>
-      <EquipmentSet id="tor_necromancer_template" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" weight="0.7688" build="0.0046" key="00008C0E5DE41BD2955A877356889D51C6AB88B61FAC5C3686A5DA35666E47350050C60305A67A9B0000000000000000000000000000000000000000649C7140" age="90" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="6" />
-      <Trait id="Generosity" value="0" />
-      <Trait id="Mercy" value="-6" />
-      <Trait id="Honor" value="5" />
-      <Trait id="Manager" value="7" />
-      <Trait id="Politician" value="6" />
-      <Trait id="Commander" value="7" />
-    </Traits>
   </NPCCharacter>
   <NPCCharacter id="tor_m_lord_mousillon_second_1" default_group="cavalry" name="{=str_tor_m_lord_mousillon_second_1}Lord Aucassin" occupation="Lord" culture="Culture.mousillon" voice="curt" age="24" skill_template="SkillSet.tor_skills_bloodknight_lord" race="vampire" is_hero="true">
     <face>
@@ -12933,56 +12780,6 @@
       <EquipmentSet id="tor_generic_druchii_lord_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_we_orion_factionleader" name="{=str_tor_tor_we_orion_factionleader}Orion, Master of the Wild Hunt" default_group="infantry" occupation="Special" culture="Culture.battania" voice="curt" age="25" race="orion" is_hero="true" skill_template="SkillSet.tor_skills_karlfranz">
-    <face>
-      <BodyProperties version="4" age="25" weight="0.2608" build="0.3997" key="0000AC0FC0B40000B97634CE6774B835537D86629511323BDCB177278A840203010646130048B49500000000000000000000000000000000000000003E040000" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="10" />
-      <Trait id="Commander" value="10" />
-      <Trait id="Politician" value="8" />
-      <Trait id="Manager" value="7" />
-      <Trait id="Honor" value="7" />
-      <Trait id="Mercy" value="-2" />
-      <Trait id="Generosity" value="0" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_we_orion_template" />
-      <EquipmentSet id="tor_we_orion_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_we_orion_spellsinger_1" default_group="infantry" name="{=str_tor_we_orion_spellsinger}Spellsinger" occupation="Special" culture="Culture.battania" voice="softspoken" age="30" race="elf" is_female="true" skill_template="SkillSet.tor_skills_wanderer_guardianmage" is_hero="true">
-    <face>
-      <face_key_template value="BodyProperty.spellsinger" />
-    </face>
-    <Traits>
-      <Trait id="Mercy" value="0" />
-      <Trait id="Valor" value="1" />
-      <Trait id="Honor" value="2" />
-      <Trait id="Genorosity" value="2" />
-      <Trait id="Calculating" value="2" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_we_spellsinger_female_template" />
-      <EquipmentSet id="tor_we_spellsinger_female_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_we_orion_spellsinger_2" default_group="infantry" name="{=str_tor_we_orion_spellsinger}Spellsinger" occupation="Special" culture="Culture.battania" voice="softspoken" age="30" race="elf" is_female="true" skill_template="SkillSet.tor_skills_wanderer_guardianmage" is_hero="true">
-    <face>
-      <face_key_template value="BodyProperty.spellsinger" />
-    </face>
-    <Traits>
-      <Trait id="Mercy" value="0" />
-      <Trait id="Valor" value="1" />
-      <Trait id="Honor" value="1" />
-      <Trait id="Genorosity" value="2" />
-      <Trait id="Calculating" value="2" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_we_spellsinger_female_template" />
-      <EquipmentSet id="tor_we_spellsinger_female_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
   <NPCCharacter id="tor_ungor_chief_factionleader" default_group="infantry" name="{=str_tor_ungor_chief_factionleader}Ungrol Four-Horn" occupation="Lord" culture="Culture.chaos_culture" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" race="ungor" is_hero="true">
     <face>
       <BodyProperties version="4" age="50" weight="0.3" build="1" key="0002F40FD5FC110FFFCA595F5A9939BE86AB678859570700D397AB5675658B9A009F56030993594C00000000000000000000000000000000000000004F245144" />
@@ -13127,96 +12924,6 @@
       <EquipmentSet id="jules_the_jester_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_br_greenknight_leader" name="{=str_tor_br_greenknight_leader}The Green Knight" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="58" skill_template="SkillSet.tor_skills_louenleoncoeur" is_hero="true" race="bretonnian">
-    <face>
-      <BodyProperties version="4" age="43" weight="0.5568" build="0.5163" key="0002780D8044034576A2A6415759B9EA73B77A9971DB846978735A5944668856854C76030C85738C888796AA3686398C000000000000000C00000000418C1002" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="10" />
-      <Trait id="Commander" value="10" />
-      <Trait id="Politician" value="10" />
-      <Trait id="Manager" value="10" />
-      <Trait id="Honor" value="2" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_greenknight_template" />
-      <EquipmentSet id="tor_greenknight_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_fey_leader" name="Morgiana le Fay" default_group="cavalry" occupation="Lord" voice="earnest" age="24" is_female="true" skill_template="SkillSet.tor_skills_queenmarrisith" is_hero="true" culture="Culture.vlandia" race="bretonnian">
-    <Equipments>
-      <EquipmentSet id="tor_fay_enchantress_template" />
-      <EquipmentSet id="tor_fay_enchantress_template" equipmentType="Civilian" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="22" weight="0.0602" build="0.5933" key="0000A40012B44014739A8C4A8784957D5B86A17EAB974B83DD8A3687993D884600A916030A87458D0000000000000000000000000000000000000000455C4044" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="10" />
-      <Trait id="Commander" value="10" />
-      <Trait id="Politician" value="10" />
-      <Trait id="Manager" value="10" />
-      <Trait id="Honor" value="2" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_fey_1" name="Jeneva the Blessed Maid of Mousillon" default_group="infantry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="25" is_female="true" is_hero="true" skill_template="SkillSet.tor_skills_caster_lord" race="bretonnian">
-    <Equipments>
-      <EquipmentSet id="tor_damsel_template_1" />
-      <EquipmentSet id="tor_damsel_template_1" equipmentType="Civilian" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="22" weight="0" build="0.8347" key="0000840613002013358BE43B1563B775ABDB3A3B6828A55734A45827994B26A3008D0603083365BB00000000000000000000000000000000000000005F0C2040" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="5" />
-      <Trait id="Commander" value="5" />
-      <Trait id="Politician" value="5" />
-      <Trait id="Manager" value="5" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="2" />
-      <Trait id="Honor" value="2" />
-    </Traits>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_fey_2" name="Alisse the Haunted" default_group="infantry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="25" is_female="true" is_hero="true" skill_template="SkillSet.tor_skills_caster_lord" race="bretonnian">
-    <Equipments>
-      <EquipmentSet id="tor_damsel_template_2" />
-      <EquipmentSet id="tor_damsel_template_2" equipmentType="Civilian" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="22" weight="0" build="0.8347" key="00000C0013002004358BE43B1563B775ABDB3A3B6828A55734A45827994B26A3008D0603083365BB00000000000000000000000000000000000000005F0C2040" />
-    </face>
-    <Traits>
-      <Trait id="Manager" value="5" />
-      <Trait id="Politician" value="5" />
-      <Trait id="Commander" value="5" />
-      <Trait id="BalancedFightingSkills" value="5" />
-      <Trait id="Honor" value="2" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_fey_3" name="Enchantress Guerrite" default_group="infantry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="25" is_female="true" is_hero="true" skill_template="SkillSet.tor_skills_caster_lord" race="bretonnian">
-    <Equipments>
-      <EquipmentSet id="tor_damsel_template_3" />
-      <EquipmentSet id="tor_damsel_template_3" equipmentType="Civilian" />
-    </Equipments>
-    <face>
-      <BodyProperties version="4" age="22" weight="0" build="0.8347" key="0000AC06D300200A358BE43B1563B775ABDB3A3B6828A55734A45827994B26A3008D0603083365BB00000000000000000000000000000000000000005F0C2040" />
-    </face>
-    <Traits>
-      <Trait id="Commander" value="5" />
-      <Trait id="Politician" value="5" />
-      <Trait id="Manager" value="5" />
-      <Trait id="BalancedFightingSkills" value="5" />
-      <Trait id="Generosity" value="2" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Honor" value="2" />
-    </Traits>
-  </NPCCharacter>
   <NPCCharacter id="tor_dog_clan_hero_braganza" default_group="ranged" name="{=str_tor_dog_clan_hero_braganza}Luka Braganza" occupation="Lord" culture="Culture.empire" voice="curt" age="53" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
     <face>
       <BodyProperties version="4" age="43" weight="0.7" build="1" key="00235C0F170011CED72D7BBFEA8F0E068ABAE6D3A398040054C98B6C767C74DB00FEA6030F6F68AF00000000000000000000000000000000000000003BFC3142" />
@@ -13343,4 +13050,524 @@
       <EquipmentSet id="dog_al_muktar_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_averland_third_5" default_group="cavalry" name="{=str_tor_emp_lord_averland_third_5}Gottfried Von Grünwald" occupation="Lord" culture="Culture.empire" voice="earnest" age="26" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="26" weight="0.3" build="0.3" key="000A380FCFB412CE46846E755B76248930F078CCB5A30979AF980867876A256905DFE6560D6E5CA900000000000000000000000000000000000000003DAC4106" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="7" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="1" />
+      <Trait id="Mercy" value="-1" />
+      <Trait id="Generosity" value="-1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_nordland_second_6" default_group="cavalry" name="{=str_tor_emp_lord_nordland_second_6}Darius der Speer" occupation="Lord" culture="Culture.empire" voice="earnest" age="33" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="33" weight="0.7917" build="0.9923" key="0010AC0F14B43780F4786B4653B7668A97834E7A6828B60075B258CE51A348633249B6240F86E989FC8DC5339D54DAC7000000000000002F0000000061FC9002" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="5" />
+      <Trait id="Politician" value="1" />
+      <Trait id="Manager" value="4" />
+      <Trait id="Honor" value="3" />
+      <Trait id="Mercy" value="-3" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_gsword_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_gsword_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_nordland_third_4" default_group="cavalry" name="{=str_tor_emp_lord_nordland_third_4}Gerard Fluchträger" occupation="Lord" culture="Culture.empire" voice="curt" age="31" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="31" weight="0.6544" build="0.5015" key="0008740D1EA030083483A49B98AB96A67E7BA9A287BAA8653D3A45D79A8678A43297561407778C858A7D4DB4C647C4BE00000000000000170000000036EC2042" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="6" />
+      <Trait id="Politician" value="1" />
+      <Trait id="Manager" value="4" />
+      <Trait id="Honor" value="3" />
+      <Trait id="Mercy" value="-3" />
+      <Trait id="Generosity" value="-1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostermark_first_6" default_group="cavalry" name="{=str_tor_emp_lord_ostermark_first_6}Margrave Oswald Cranach" occupation="Lord" culture="Culture.empire" voice="softspoken" age="35" skill_template="SkillSet.tor_skills_commander_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="35" weight="0.9954" build="0.9985" key="00056C0B8000284C1C766F87FF0FF87975778622F4D866FF03B2FF3F8C95A037EFFEF62409576767FF0100000100010F000000000000002900000000152C9046" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="4" />
+      <Trait id="Politician" value="7" />
+      <Trait id="Manager" value="5" />
+      <Trait id="Honor" value="1" />
+      <Trait id="Mercy" value="1" />
+      <Trait id="Generosity" value="3" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_leather_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_leather_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostermark_first_7" default_group="cavalry" name="{=str_tor_emp_lord_ostermark_first_7}Sir Franz von Kaltenbronnen" occupation="Lord" culture="Culture.empire" voice="earnest" age="51" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="50" weight="0.4815" build="0.4846" key="0000B80F150039047C7664876753888A7577866254C69643B4A546388C957F370077764608E7F0EE77FFFE000001000000000000000000480000000037047142" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="6" />
+      <Trait id="Politician" value="4" />
+      <Trait id="Manager" value="5" />
+      <Trait id="Honor" value="3" />
+      <Trait id="Mercy" value="-3" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostermark_first_8" default_group="cavalry" name="{=str_tor_emp_lord_ostermark_first_8}General André Eislaufer" occupation="Lord" culture="Culture.empire" voice="ironic" age="37" skill_template="SkillSet.tor_skills_commander_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="37" weight="0.7685" build="0.7932" key="00004C054F0031030C7E6F8067438F8A757786F004E696E0CFB64E398CC5E0FF0077762408FAAAACCCF78800000000000000000000000028000000002B1C9045" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="6" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="-1" />
+      <Trait id="Mercy" value="-3" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_heavy_hammer_template" />
+      <EquipmentSet id="tor_generic_empire_lord_heavy_hammer_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostermark_first_9" default_group="cavalry" name="{=str_tor_emp_lord_ostermark_first_9}Henroth Bootsmann" occupation="Lord" culture="Culture.empire" voice="curt" age="67" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="89" weight="0.3102" build="0.2886" key="00004C001A0037CD0C7F648F7F5378FA7577866255C6960FC3B410098000F0EF007556AB08FEF001450000000000000000000000000000A8000000003AFC90C6" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="6" />
+      <Trait id="Commander" value="6" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="1" />
+      <Trait id="Mercy" value="-1" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol2_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol2_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostermark_second_5" default_group="cavalry" name="{=str_tor_emp_lord_ostermark_second_5}Count Karol Steinbergmann" occupation="Lord" culture="Culture.empire" voice="softspoken" age="45" skill_template="SkillSet.tor_skills_commander_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="45" weight="0.3812" build="0.659" key="0000780F00001A40648BCAA59D6925E6739B848BC2127A5698B0639BC5AAA7940077763507898A98A6969800007A68000000000000000037000000003AF49146" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="4" />
+      <Trait id="Politician" value="7" />
+      <Trait id="Manager" value="4" />
+      <Trait id="Honor" value="3" />
+      <Trait id="Mercy" value="1" />
+      <Trait id="Generosity" value="-3" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol2_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol2_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostermark_second_6" default_group="cavalry" name="{=str_tor_emp_lord_ostermark_second_6}Count Engelbrecht Hölzernspeer" occupation="Lord" culture="Culture.empire" voice="earnest" age="29" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="29" weight="0.3968" build="0.2055" key="0000B80C50E42394A4233A3A65D7A89565BA58A49383A96AC4672244D96A7887A27986030B5B7A39364E79A6A8B79265000000000000000B00000000316C80C2" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="6" />
+      <Trait id="Commander" value="5" />
+      <Trait id="Politician" value="3" />
+      <Trait id="Manager" value="4" />
+      <Trait id="Honor" value="3" />
+      <Trait id="Mercy" value="-5" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_ostland_second_4" default_group="cavalry" name="{=str_tor_emp_lord_ostland_second_4}Count Otto von Öbelstein" occupation="Lord" culture="Culture.empire" voice="curt" age="24" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="24" weight="0.6803" build="0.4645" key="000564028044069B7B149D88A26B468999D775A7B776B667CD5BBF69A88B4B9957A756030666D55A7A2AC9484886C78900000000000000060000000032D480C2" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="4" />
+      <Trait id="Commander" value="3" />
+      <Trait id="Politician" value="2" />
+      <Trait id="Manager" value="4" />
+      <Trait id="Honor" value="-1" />
+      <Trait id="Mercy" value="1" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_talabecland_first_8" default_group="cavalry" name="{=str_tor_emp_lord_talabecland_first_8}General Jörg Schmidt" occupation="Lord" culture="Culture.empire" voice="curt" age="36" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="36" weight="0.3965" build="0.2417" key="0002080AC058124FC5796A617AABCC57977789985546D494325C929C88768746E2A466240A7585A5B68A678965AE5AB900000000000000C1000000004B441104" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="7" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="1" />
+      <Trait id="Mercy" value="0" />
+      <Trait id="Generosity" value="-1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_heavy_template" />
+      <EquipmentSet id="tor_generic_empire_lord_heavy_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_talabecland_third_3" default_group="cavalry" name="{=str_tor_emp_lord_talabecland_third_3}Count Gottfried von Liebig" occupation="Lord" culture="Culture.empire" voice="curt" age="39" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="39" weight="0.1" build="0.9522" key="0020640B9214215C7884766DAA3BA93775BCAC89A4635D797A734C89C889ECA7B3AE06350AA76A62EF886A677568533500000000000000BE00000000254C30C4" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="7" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="5" />
+      <Trait id="Mercy" value="1" />
+      <Trait id="Generosity" value="-1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_heavy_demi_template" />
+      <EquipmentSet id="tor_generic_empire_lord_heavy_demi_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_talabecland_third_6" default_group="cavalry" name="{=str_tor_emp_lord_talabecland_third_6}Baron Dieter Bollen" occupation="Lord" culture="Culture.empire" voice="ironic" age="28" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="28" weight="0.8041" build="0.1559" key="0000C80F00E4000655896267B7A7B78995578087C9589146B74A754383549A8C5182C61308A734A556667664655646620000000000000066000000003EFC70C4" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="7" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="0" />
+      <Trait id="Mercy" value="1" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol_template" />
+      <EquipmentSet id="tor_generic_empire_lord_medium_pistol_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_emp_lord_wissenland_third_3" default_group="cavalry" name="{=str_tor_emp_lord_wissenland_third_3}Baron Vincentus Preiss" occupation="Lord" culture="Culture.empire" voice="earnest" age="30" skill_template="SkillSet.tor_skills_warrior_lord" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="30" weight="0.588" build="1" key="000000AC0003384797F643E475CDCBEC34E866155A0F6777441DA4F838BF6AF04BF96460BFFB7A100000000000000000000000000000000000000003D740002" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="5" />
+      <Trait id="Commander" value="7" />
+      <Trait id="Politician" value="5" />
+      <Trait id="Manager" value="6" />
+      <Trait id="Honor" value="1" />
+      <Trait id="Mercy" value="1" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_generic_empire_lord_heavy_template" />
+      <EquipmentSet id="tor_generic_empire_lord_heavy_template" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_black_pit_first_10" default_group="infantry" name="{=str_tor_greenskin_lord_black_pit_first_10}Chief Ignok Danksplatta" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.4192" build="0.3958" key="00053008C1580000E6A349468757856B56A675BA7799DA6616BE56A4BAA573380086660308C7477A45CCBADB4CBCBABC00000000000000160000000027140000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_002" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_002" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_black_pit_first_12" default_group="infantry" name="{=str_tor_greenskin_lord_black_pit_first_12}Chief Nazrunk Gunkpokkitz" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.8234" build="0.4797" key="00027C08C2140000353742B89C8997E2591926DB84BA5B58A458389C276825B900A7C6030A9A2B9845CCBADB4CBCBABC00000000000000160000000059540000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_001" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_001" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_bloody_spearz_second_7" default_group="infantry" name="{=str_tor_greenskin_lord_bloody_spearz_second_7}Warboss Gitnibz Cackletongue" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.5393" build="0.49" key="0002C806014400002C82B46363ACA88598836957E75199C8C2888255BD59597B00B786030BD93EBA45CCBADB4CBCBABC0000000000000016000000003D7C0000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_001" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_001" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_massif_choppas_first_11" default_group="infantry" name="{=str_tor_greenskin_lord_massif_choppas_first_11}Warboss Zaggork" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_orc_lord" is_female="false" race="orc" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.1428" build="0.4605" key="001B8407804400008CB96D3A14648549C694679B7585AE99679942C97785AE8B0057260305ABED5745CCBADB4CBCBABC00000000000000160000000052B40000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_orc_warboss_template_002" />
+      <EquipmentSet id="tor_gs_orc_warboss_template_002" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_massif_choppas_first_12" default_group="infantry" name="{=str_tor_greenskin_lord_massif_choppas_first_12}Warboss Zoggark" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_orc_lord" is_female="false" race="orc" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.1428" build="0.4605" key="001B8407804400008CB96D3A14648549C694679B7585AE99679942C97785AE8B0057260305ABED5745CCBADB4CBCBABC00000000000000160000000052B42000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_orc_warboss_template_001" />
+      <EquipmentSet id="tor_gs_orc_warboss_template_001" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_massif_choppas_second_10" default_group="infantry" name="{=str_tor_greenskin_lord_massif_choppas_second_10}Warboss Bagdud" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_orc_lord" is_female="false" race="orc" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.3466" build="0.4729" key="0005580B830000006BBB87B57B7375996A987892A7B6246AAC878E7577C1867C00C756030C4A9A9745CCBADB4CBCBABC00000000000000160000000029A42000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_orc_warboss_template_002" />
+      <EquipmentSet id="tor_gs_orc_warboss_template_002" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_massif_choppas_second_9" default_group="infantry" name="{=str_tor_greenskin_lord_massif_choppas_second_9}Warboss Gruh" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_orc_lord" is_female="false" race="orc" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.8449" build="0.5672" key="0000CC0E40440000B1C7569C2CB645BB7B9277D66857B397246289875351B5450099D60309B8587C45CCBADB4CBCBABC00000000000000160000000033240000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_orc_warboss_template_002" />
+      <EquipmentSet id="tor_gs_orc_warboss_template_002" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_reavaz_first_11" default_group="infantry" name="{=str_tor_greenskin_lord_reavaz_first_11}Kwartamasta Spiznogg Badspite" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="1" build="0.0787" key="0002700000CC0000679CB553D8847A78276AB898A377565C55B786692B282AAC0081F603084477D645CCBADB4CBCBABC00000000000000160000000022FC0000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_003" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_003" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_reavaz_first_12" default_group="infantry" name="{=str_tor_greenskin_lord_reavaz_first_12}Bordin' Leada Gibgat Poisonarmz" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.811" build="0.6225" key="0000640AC1000000199C8BB97FB777C85ABB48E958488E86656388748A184A820049C6030469799B45CCBADB4CBCBABC00000000000000160000000048840000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_003" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_003" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_red_eye_second_6" default_group="infantry" name="{=str_tor_greenskin_lord_red_eye_second_6}Warboss Nobber Elfbiter" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.3996" build="0.2238" key="0000B40C41CC00009666A6BA36C628865384DA99847594889BA385174867D7C60083660308366BBC45CCBADB4CBCBABC00000000000000160000000003040000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_002" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_002" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_red_eye_second_7" default_group="infantry" name="{=str_tor_greenskin_lord_red_eye_second_7}Warboss Daggit Barkbiter" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_warrior_lord" is_female="false" race="goblin" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.3996" build="0.2238" key="0000B40C41CC00009666A6BA36C628865384DA99847594889BA385174867D7C60083660308366BBC45CCBADB4CBCBABC00000000000000160000000003040000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_goblin_warboss_template_002" />
+      <EquipmentSet id="tor_gs_goblin_warboss_template_002" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="tor_greenskin_lord_skull_smasherz_second_8" default_group="infantry" name="{=str_tor_greenskin_lord_skull_smasherz_second_8}Warboss Dorkork" occupation="Lord" culture="Culture.aserai" voice="curt" age="50" skill_template="SkillSet.tor_skills_orc_lord" is_female="false" race="orc" is_hero="true">
+    <face>
+      <BodyProperties version="4" age="22" weight="0.6559" build="0.5664" key="00022400052C0000CC9456287A983C87A3B9867B56B7BAA7692B8A7CBE85397400FEE6030F55C56745CCBADB4CBCBABC00000000000000160000000069F41000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="8" />
+      <Trait id="Politician" value="8" />
+      <Trait id="Manager" value="8" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="-6" />
+      <Trait id="Generosity" value="0" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_gs_orc_warboss_template_003" />
+      <EquipmentSet id="tor_gs_orc_warboss_template_003" civilian="true" />
+    </Equipments>
+  </NPCCharacter>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 </NPCCharacters>

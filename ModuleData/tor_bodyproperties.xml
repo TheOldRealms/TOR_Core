@@ -12,54 +12,6 @@
                        build="0.5"
                        key="001EB80780CC1C587CBF542F90C08895A377869794EACF0EC4B647398C3BA0340077760307A7497377000000000000000000000000000007000000003AF47002" />
   </BodyProperty>
-  <BodyProperty id="genericwizard">
-    <BodyPropertiesMin version="4"
-                       age="28"
-                       weight="0.0031"
-                       build="0.1"
-                       key="0000000780000000010000000011315107B071100000100021111101800106070B1700BC01111101000000000000000000000000000000000000000056300000" />
-    <BodyPropertiesMax version="4"
-                       age="102.27"
-                       weight="0.4031"
-                       build="0.5"
-                       key="0010A40B80003CDCFEFEEFFEAAAFFFF5FFFFFF979EF8FFFEFFFFFFEFFEFFEFCF0BE760BC0EFFFFFF000000000000000000000000000000000000000077C89005" />
-    <hair_tags>
-      <hair_tag name="Bald" />
-      <hair_tag name="Tousled" />
-      <hair_tag name="Tousled" />
-      <hair_tag name="ShortAndThin" />
-      <hair_tag name="SlickedLong" />
-      <hair_tag name="PartedAndCombedBack" />
-      <hair_tag name="Tousled" />
-      <hair_tag name="Short" />
-      <hair_tag name="ShortAndThin" />
-      <hair_tag name="Short" />
-      <hair_tag name="PageBoy" />
-      <hair_tag name="PageBoy" />
-      <hair_tag name="Bowl" />
-      <hair_tag name="Bowl" />
-      <hair_tag name="Short" />
-      <hair_tag name="Monk Hair" />
-      <hair_tag name="ShortAndThin" />
-    </hair_tags>
-    <beard_tags>
-      <beard_tag name="Cleanshaven" />
-      <beard_tag name="BeardWithShavedCheeks" />
-      <beard_tag name="MediumDutch" />
-      <beard_tag name="Cleanshaven" />
-      <beard_tag name="BrightWizardBeard03" />
-      <beard_tag name="TrimmedDutch" />
-      <beard_tag name="Cleanshaven" />
-      <beard_tag name="BrightWizardBeard04" />
-      <beard_tag name="Cleanshaven" />
-      <beard_tag name="EmpireBeard02" />
-      <beard_tag name="Cleanshaven" />
-      <beard_tag name="EmpireBeard04" />
-      <beard_tag name="EmpireBeard05" />
-      <beard_tag name="Cleanshaven" />
-      <beard_tag name="EmpireBeard05" />
-    </beard_tags>
-  </BodyProperty>
   <BodyProperty id="warriorpriest">
     <BodyPropertiesMin version="4"
                        age="26.03"
@@ -170,18 +122,6 @@
                        weight="0.2948"
                        build="0.8812"
                        key="003F800000000000269C8BCCD8BEBADDA9AB82733338CA137A8A999A2799B98900CD46030CA4588900000000000000000000000000000000FFFFFFFF8194003F" />
-  </BodyProperty>
-  <BodyProperty id="ghoul">
-    <BodyPropertiesMin version="4"
-                       age="25"
-                       weight="0.5578"
-                       build="0.2794"
-                       key="002DA80D8744000085A668C7E728742A3E5A79E69ACE8C867A3833764A3BBB8901D486130D77C62800000000000000000000000000000000000000002FAC0000" />
-    <BodyPropertiesMax version="4"
-                       age="25"
-                       weight="0.6444"
-                       build="0.361"
-                       key="00004C0558B4000067696646C468B8A3734A9E97878BD472463865A8B988749801C5A6130C4B9AA60000000000000000000000000000000000000000578C0000" />
   </BodyProperty>
   <BodyProperty id="harbinger">
     <BodyPropertiesMin version="4"
