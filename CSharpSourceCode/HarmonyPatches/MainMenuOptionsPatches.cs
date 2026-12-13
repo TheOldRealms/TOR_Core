@@ -137,4 +137,32 @@ namespace TOR_Core.HarmonyPatches
             return (Module.CurrentModule.IsOnlyCoreContentEnabled, coreContentDisabledReason);
         }
     }
+
+    [HarmonyPatch]
+    [HarmonyPatchCategory("LatePatches")]
+    public static class MapStateSpikePatches
+    {
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(MapState), "OnActivate")]
+        private static void MapStateOnActivatePostfix()
+        {
+            TOR_Core.Utilities.TORCommon.Log("[SPIKE] MapState.OnActivate postfix", NLog.LogLevel.Info);
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(MapState), "OnActivate")]
+        private static void MapStateOnActivatePrefix()
+        {
+            TOR_Core.Utilities.TORCommon.Log("[SPIKE] MapState.OnActivate PREFIX", NLog.LogLevel.Info);
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(MapState), MethodType.Constructor)]
+        private static void MapStateCtor()
+        {
+            TOR_Core.Utilities.TORCommon.Log("[SPIKE] MapState constructor", NLog.LogLevel.Info);
+        }
+
+    }
+
 }

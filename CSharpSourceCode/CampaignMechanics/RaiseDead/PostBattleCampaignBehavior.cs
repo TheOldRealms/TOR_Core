@@ -106,6 +106,7 @@ namespace TOR_Core.CampaignMechanics.RaiseDead
 
         private void InitializeRaiseableCharacters(CampaignGameStarter starter)
         {
+            TORCommon.Log("[SPIKE] PostBattleCampaignBehavior.InitializeRaiseableCharacters: enter", NLog.LogLevel.Info);
             //Only the basic skeleton upgrading into graveguards and black knights is granted. Sternieste skeletons and other ones are removed. At a future point this can be expanded to include zombies or other minor undead when those are available.
             _raiseableCharacters.Add(MBObjectManager.Instance.GetObject<CharacterObject>("tor_vc_skeleton"));
 

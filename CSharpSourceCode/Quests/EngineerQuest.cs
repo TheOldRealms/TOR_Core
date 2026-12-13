@@ -369,6 +369,7 @@ namespace TOR_Core.Quests
         /// </remarks>
         protected void CorrectHeroOccupationAndClanStatus(CampaignGameStarter campaignGameStarter)
         {
+            TOR_Core.Utilities.TORCommon.Log("[SPIKE] EngineerQuest.CorrectHeroOccupationAndClanStatus: enter", NLog.LogLevel.Info);
             foreach (var quest in Campaign.Current.QuestManager.Quests.WhereQ(x => x.GetType() == typeof(EngineerQuest)))
             {
                 var quest2 = quest as EngineerQuest;

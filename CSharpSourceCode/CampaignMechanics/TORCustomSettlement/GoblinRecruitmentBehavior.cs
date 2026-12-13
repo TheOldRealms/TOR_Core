@@ -129,6 +129,7 @@ public class GoblinRecruitmentBehavior : CampaignBehaviorBase
 
     private void AfterSessionLaunched(CampaignGameStarter obj)
     {
+        TORCommon.Log("[SPIKE] GoblinRecruitmentBehavior.AfterSessionLaunched: enter", NLog.LogLevel.Info);
         var menu = Campaign.Current.GameMenuManager.GetGameMenu("town_artisan");
         TORSettlementMenuHelpers.RearrangeTownMenus(menu, "town_goblin_recruitment", "town_artisan_enchanting");
     }

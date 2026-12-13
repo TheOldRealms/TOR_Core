@@ -777,8 +777,11 @@ public class TORCustomSettlementCampaignBehavior : CampaignBehaviorBase
 
     private void AfterSessionLaunched(CampaignGameStarter obj)
     {
+        TORCommon.Log("[SPIKE] TORCustomSettlementCampaignBehavior.AfterSessionLaunched: enter", NLog.LogLevel.Info);
         var castleMenu = Campaign.Current.GameMenuManager.GetGameMenu("castle");
+        TORCommon.Log("[SPIKE] castleMenu=" + (castleMenu == null ? "null" : "non-null"), NLog.LogLevel.Info);
         TORSettlementMenuHelpers.RearrangeTownMenus(castleMenu, "town_bloodkeep_hire", "castle_prison");
+        TORCommon.Log("[SPIKE] TORCustomSettlementCampaignBehavior.AfterSessionLaunched: exit", NLog.LogLevel.Info);
     }
 
     private void OnSessionLaunched(CampaignGameStarter starter)

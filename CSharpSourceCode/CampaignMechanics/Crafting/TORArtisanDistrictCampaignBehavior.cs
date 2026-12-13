@@ -44,6 +44,7 @@ namespace TOR_Core.CampaignMechanics.Crafting
 
         private void AfterSessionLaunched(CampaignGameStarter obj)
         {
+            TORCommon.Log("[SPIKE] TORArtisanDistrictCampaignBehavior.AfterSessionLaunched: enter", NLog.LogLevel.Info);
             var menu = Campaign.Current.GameMenuManager.GetGameMenu("town");
             menu?.RemoveGameMenuOption("town_smithy");
             TORSettlementMenuHelpers.RearrangeTownMenus(menu, "town_artisan", "town_backstreet");

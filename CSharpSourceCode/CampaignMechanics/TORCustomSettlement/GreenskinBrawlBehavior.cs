@@ -57,6 +57,7 @@ public class GreenskinBrawlBehavior : CampaignBehaviorBase
 
     private void AfterSessionLaunched(CampaignGameStarter obj)
     {
+        TORCommon.Log("[SPIKE] GreenskinBrawlBehavior.AfterSessionLaunched: enter", NLog.LogLevel.Info);
         var menu = Campaign.Current.GameMenuManager.GetGameMenu("town");
         TORSettlementMenuHelpers.RearrangeTownMenus(menu, "town_greenskin_brawl", "recruit_volunteers");
         

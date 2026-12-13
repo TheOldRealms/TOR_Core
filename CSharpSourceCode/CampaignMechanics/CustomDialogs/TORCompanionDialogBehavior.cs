@@ -22,11 +22,13 @@ namespace TOR_Core.CampaignMechanics.CustomDialogs
 
         private void OnAfterSessionLaunched(CampaignGameStarter campaignGameStarter)
         {
+            TORCommon.Log("[SPIKE] TORCompanionDialogBehavior.OnAfterSessionLaunched: enter", NLog.LogLevel.Info);
             // Remove vanilla player dialog options (AddPlayerLine doesn't support priority override)
             // NPC dialog lines (AddDialogLine) can be overridden with priority, so we use vanilla IDs with priority 200
             RemovePlayerLinesForCompanionHiring();
             // Add TOR custom companion dialogs
             AddTORCompanionDialogs(campaignGameStarter);
+            TORCommon.Log("[SPIKE] TORCompanionDialogBehavior.OnAfterSessionLaunched: exit", NLog.LogLevel.Info);
         }
 
         /// <summary>
