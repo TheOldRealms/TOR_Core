@@ -176,7 +176,7 @@ namespace TOR_Core.Extensions
 
         public static bool IsMinotaur(this BasicCharacterObject basicCharacterObject)
         {
-            return basicCharacterObject.Race == FaceGen.GetRaceOrDefault("minotaur");
+            return basicCharacterObject.Race == FaceGen.GetRaceOrDefault("medium_humanoid_monster");
         }
 
         public static bool IsTreeman(this BasicCharacterObject basicCharacterObject)
