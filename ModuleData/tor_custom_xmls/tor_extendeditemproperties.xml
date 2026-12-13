@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ArrayOfExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_neutral_head_helm_001" RaceLock="human">
     <ItemTraits />
@@ -7504,7 +7504,9 @@
     <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="new_entry_1">
-    <DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions>
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_kotr_sword_001">
     <DamageProportions>
@@ -7601,7 +7603,6 @@
     </DamageProportions>
     <Description />
   </ExtendedItemObjectProperties>
-  <!-- Left-hand claw (converted from shield to a second attack claw for Phase 1 dual-wield validation). Hides left hand mesh, renders forearm-skinned claw, DualWielding-governed so DualWieldingWieldMissionLogic auto-wields it into the offhand. -->
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shield_slaangor_defend_claw_001" RaceLock="gor2">
     <HideHand>Left</HideHand>
     <ForearmMesh>slaangor_defend_claw_forearm_mesh</ForearmMesh>
@@ -7609,10 +7610,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <!-- Dual-wield offhand companion to the defense-claw shield. Same mesh,
-       but a OneHandedWeapon with tor_dw_offhand usage root so the engine
-       accepts it as a paired offhand. ForearmVisual visuals mirror the
-       shield version. -->
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_weapon_slaangor_offhand_claw_001" RaceLock="gor2">
     <HideHand>Left</HideHand>
     <ForearmMesh>slaangor_defend_claw_forearm_mesh</ForearmMesh>
@@ -7907,9 +7904,54 @@
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
   </ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_007"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_008"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_fay_enchantress_sword"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_sword_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_003"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_004"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001_copy"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties></ArrayOfExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_007">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_spear_008">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_fay_enchantress_sword">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_sword_002">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_002">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_003">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_004">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001_copy">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_great_bray_shaman_hood_001" RaceLock="gor2" />
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_great_bray_shaman_shoulderpads_001" RaceLock="gor2" />
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_great_bray_shaman_001" RaceLock="gor2" />
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_great_bray_shaman_001" RaceLock="gor2" />
+  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_great_bray_shaman_001" RaceLock="gor2" />
+</ArrayOfExtendedItemObjectProperties>
