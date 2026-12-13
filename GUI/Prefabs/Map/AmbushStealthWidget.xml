@@ -47,13 +47,14 @@
                     Sprite="ambush_watch_triangle"
                     Color="@BorderColor"/>
 
-            <!-- Clickable eye, socketed inside the triangle — nudged upward so
-                 the eye sits closer to the triangle's optical centre, not its base. -->
+            <!-- Clickable eye, socketed inside the triangle. Sized larger than
+                 the socket so it overflows upward; anchored low to sit close to
+                 the time widget below. -->
             <ButtonWidget DoNotPassEventsToChildren="true"
                           WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                          SuggestedWidth="36" SuggestedHeight="36"
+                          SuggestedWidth="83" SuggestedHeight="83"
                           HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                          PositionYOffset="-18"
+                          PositionYOffset="1"
                           Command.Click="ExecuteToggle"
                           Sprite="@EyeSprite">
               <Children>
