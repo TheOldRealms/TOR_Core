@@ -241,6 +241,7 @@
     <Compile Include="BattleMechanics\DamageSystem\DamageType.cs" />
     <Compile Include="BattleMechanics\DamageSystem\TORDamageHelper.cs" />
     <Compile Include="BattleMechanics\Dismemberment\DismembermentMissionLogic.cs" />
+    <Compile Include="BattleMechanics\DualWield\DualWieldBonusModel.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldMissionLogic.cs" />
     <Compile Include="BattleMechanics\DualWield\ActionCache.cs" />
     <Compile Include="BattleMechanics\DualWield\CombatWindows.cs" />
