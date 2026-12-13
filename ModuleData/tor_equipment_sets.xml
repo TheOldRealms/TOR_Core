@@ -6577,7 +6577,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_001" />
@@ -6587,7 +6586,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_001" />
@@ -6597,7 +6595,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_001" />
@@ -6607,7 +6604,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_002" />
@@ -6617,7 +6613,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_002" />
@@ -6627,7 +6622,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_002" />
@@ -6637,7 +6631,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_002" />
@@ -6647,7 +6640,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_003" />
@@ -6657,7 +6649,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_003" />
@@ -6667,7 +6658,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_003" />
@@ -6677,7 +6667,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_polehammer_warrior_priest_003" />
@@ -6687,7 +6676,6 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_kotww_001" />
       <Equipment slot="Horse" id="Item.tor_empire_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
-      <Equipment slot="Head" id="Item.tor_invisible_head_01" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_empire_rural_notable_bailiff" culture="Culture.empire">
@@ -9070,7 +9058,6 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_001" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_002" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9081,7 +9068,6 @@
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_001" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_002" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9092,7 +9078,6 @@
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_001" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_002" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9103,7 +9088,6 @@
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_001" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_002" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9114,7 +9098,6 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_003" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_003" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9125,7 +9108,6 @@
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_003" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_003" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9136,7 +9118,6 @@
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_003" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_003" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9147,7 +9128,6 @@
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_003" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_003" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
@@ -9158,7 +9138,6 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_003" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_002" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_grail_knight_001" />
@@ -9170,7 +9149,6 @@
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_003" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_002" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_grail_knight_001" />
@@ -9182,7 +9160,6 @@
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_003" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_002" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_grail_knight_001" />
@@ -9194,7 +9171,6 @@
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_003" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_kotr_002" />
-      <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_kotr_001" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_grail_knight_001" />
@@ -9368,7 +9344,6 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_br_grail_knight_template" culture="Culture.vlandia">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_003" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_003" />
@@ -9380,7 +9355,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_003" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_003" />
@@ -9401,7 +9375,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_003" />
@@ -9413,10 +9386,8 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_002" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_002" />
@@ -9428,7 +9399,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_002" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_002" />
@@ -9449,7 +9419,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_002" />
@@ -9461,10 +9430,8 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
@@ -9476,7 +9443,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_004" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
@@ -9497,7 +9463,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_004" />
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
@@ -9509,10 +9474,8 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_004" />
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_greathelm_001" />
@@ -9524,7 +9487,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_greathelm_001" />
@@ -9545,7 +9507,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_002" />
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
@@ -9557,10 +9518,8 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_002" />
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
@@ -9572,7 +9531,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_kotr_001" />
@@ -9593,7 +9551,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
@@ -9605,10 +9562,8 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
-      <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_003" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_003" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
@@ -9620,7 +9575,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_005" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_003" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_003" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
@@ -9641,7 +9595,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_005" />
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_003" />
@@ -9653,7 +9606,6 @@
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_005" />
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_bretonnia_tournament_template_one_participant_v1" culture="Culture.vlandia">
@@ -11698,7 +11650,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11710,7 +11661,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11722,7 +11672,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11734,7 +11683,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11746,7 +11694,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_002" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11758,7 +11705,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_002" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11770,7 +11716,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_002" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -11782,7 +11727,6 @@
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_002" />
       <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
@@ -13016,9 +12960,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13027,9 +12969,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13038,9 +12978,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13049,9 +12987,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13060,9 +12996,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13071,9 +13005,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13082,9 +13014,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13093,9 +13023,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_002" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13106,9 +13034,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_001" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Item3" id="Item.piercing_arrows" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_ranger_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13117,9 +13043,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_001" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Item3" id="Item.piercing_arrows" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_ranger_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13128,9 +13052,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_001" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Item3" id="Item.piercing_arrows" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_ranger_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -13139,9 +13061,7 @@
       <Equipment slot="Item1" id="Item.tor_we_weapon_sword_001" />
       <Equipment slot="Item2" id="Item.piercing_arrows" />
       <Equipment slot="Item3" id="Item.piercing_arrows" />
-      <Equipment slot="Head" id="Item.tor_we_head_hood_ranger_006" />
       <Equipment slot="Body" id="Item.tor_we_body_armor_ranger_002" />
-      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_ranger_002" />
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_ranger_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_ranger_001" />
     </EquipmentSet>
@@ -28838,7 +28758,6 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_hornedhunter_template" culture="Culture.empire">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_thaxe_taal_unenchanted" />
       <Equipment slot="Head" id="Item.tor_empire_head_helm_taal_002" />
       <Equipment slot="Body" id="Item.battanian_savage_armor" />
       <Equipment slot="Cape" id="Item.battania_civil_cape" />
@@ -28846,7 +28765,6 @@
       <Equipment slot="Leg" id="Item.ragged_boots" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_thaxe_taal_unenchanted" />
       <Equipment slot="Head" id="Item.tor_empire_head_helm_taal_002" />
       <Equipment slot="Body" id="Item.battanian_savage_armor" />
       <Equipment slot="Cape" id="Item.battania_civil_cape" />
@@ -28854,7 +28772,6 @@
       <Equipment slot="Leg" id="Item.ragged_boots" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_thaxe_taal_unenchanted" />
       <Equipment slot="Head" id="Item.tor_empire_head_helm_taal_002" />
       <Equipment slot="Body" id="Item.battanian_savage_armor" />
       <Equipment slot="Cape" id="Item.battania_civil_cape" />
@@ -28862,7 +28779,6 @@
       <Equipment slot="Leg" id="Item.ragged_boots" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_thaxe_taal_unenchanted" />
       <Equipment slot="Head" id="Item.tor_empire_head_helm_taal_002" />
       <Equipment slot="Body" id="Item.battanian_savage_armor" />
       <Equipment slot="Cape" id="Item.battania_civil_cape" />
@@ -30396,7 +30312,6 @@
       <Equipment slot="Item1" id="Item.seax" />
       <Equipment slot="Head" id="Item.imperial_leather_coif" />
       <Equipment slot="Body" id="Item.nordic_sloven" />
-      <Equipment slot="Cape" id="Item.battania_scarf_b" />
       <Equipment slot="Leg" id="Item.wrapped_leather_boots" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
@@ -30404,7 +30319,6 @@
       <Equipment slot="Item1" id="Item.seax" />
       <Equipment slot="Head" id="Item.imperial_leather_coif" />
       <Equipment slot="Body" id="Item.nordic_sloven" />
-      <Equipment slot="Cape" id="Item.battania_scarf_b" />
       <Equipment slot="Leg" id="Item.wrapped_leather_boots" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
@@ -30412,7 +30326,6 @@
       <Equipment slot="Item1" id="Item.seax" />
       <Equipment slot="Head" id="Item.imperial_leather_coif" />
       <Equipment slot="Body" id="Item.nordic_sloven" />
-      <Equipment slot="Cape" id="Item.battania_scarf_b" />
       <Equipment slot="Leg" id="Item.wrapped_leather_boots" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
@@ -30420,7 +30333,6 @@
       <Equipment slot="Item1" id="Item.seax" />
       <Equipment slot="Head" id="Item.imperial_leather_coif" />
       <Equipment slot="Body" id="Item.nordic_sloven" />
-      <Equipment slot="Cape" id="Item.battania_scarf_b" />
       <Equipment slot="Leg" id="Item.wrapped_leather_boots" />
     </EquipmentSet>
     <EquipmentSet>
@@ -35288,105 +35200,61 @@
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.pointed_falchion_sword_t4" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_young_gor_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_young_gor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_young_gor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.pointed_falchion_sword_t4" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_young_gor_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_young_gor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_young_gor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.pointed_falchion_sword_t4" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_young_gor_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_young_gor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_young_gor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.pointed_falchion_sword_t4" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_young_gor_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_young_gor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_young_gor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_beast_gor_foerender_template" culture="Culture.steppe_bandits">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.strapped_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_helm_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_shoulder_shoulderpad_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.strapped_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_helm_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_shoulder_shoulderpad_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.strapped_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_helm_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_shoulder_shoulderpad_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.strapped_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_helm_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_shoulder_shoulderpad_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
       <Equipment slot="Cape" id="Item.tor_chaos_shoulder_fur_marauder_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
       <Equipment slot="Cape" id="Item.tor_chaos_shoulder_fur_marauder_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
       <Equipment slot="Cape" id="Item.tor_chaos_shoulder_fur_marauder_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.sturgia_old_shield_b" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_young_gor" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_gor_002" />
       <Equipment slot="Cape" id="Item.tor_chaos_shoulder_fur_marauder_001" />
       <Equipment slot="Gloves" id="Item.tor_chaos_arm_bracers_marauder_001" />
       <Equipment slot="Leg" id="Item.tor_beastmen_legs_gor_001" />
@@ -35395,101 +35263,41 @@
   <EquipmentRoster id="tor_beast_gor_manripper_template" culture="Culture.steppe_bandits">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.sturgia_2haxe_2_t5" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.sturgia_2haxe_2_t5" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.sturgia_2haxe_2_t5" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.sturgia_2haxe_2_t5" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.northern_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.northern_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.northern_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
-      <Equipment slot="Item0" id="Item.tor_beastmen_weapn_axe_gor_001" />
       <Equipment slot="Item1" id="Item.northern_round_shield" />
-      <Equipment slot="Head" id="Item.tor_beastmen_head_truegor_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_truegor_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_truegor_shoulderpads_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_truegor_001" />
-      <Equipment slot="Leg" id="Item.tor_beastmen_legs_truegor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_beast_minotaur_template" culture="Culture.steppe_bandits">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_beastmen_weapon_greataxe_minotaur_001" />
-      <Equipment slot="Head" id="Item.tor_beastmen_minotaur_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_armour_minotaur_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_minotaur_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_necklace_minotaur_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_beastmen_weapon_greataxe_minotaur_001" />
-      <Equipment slot="Head" id="Item.tor_beastmen_minotaur_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_armour_minotaur_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_minotaur_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_necklace_minotaur_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_beastmen_weapon_greataxe_minotaur_001" />
-      <Equipment slot="Head" id="Item.tor_beastmen_minotaur_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_armour_minotaur_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_minotaur_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_necklace_minotaur_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_beastmen_weapon_greataxe_minotaur_001" />
-      <Equipment slot="Head" id="Item.tor_beastmen_minotaur_facemask_001" />
-      <Equipment slot="Body" id="Item.tor_beastmen_armour_minotaur_001" />
-      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_minotaur_001" />
-      <Equipment slot="Cape" id="Item.tor_beastmen_necklace_minotaur_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_empire_deserter_scout_template" culture="Culture.empire">
@@ -39246,7 +39054,6 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_louen_template" culture="Culture.vlandia">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_sword_couronne" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_louen_leoncoeur" />
@@ -39258,7 +39065,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_sword_couronne" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_louen_leoncoeur" />
@@ -39270,7 +39076,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_sword_couronne" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_louen_leoncoeur" />
@@ -39282,7 +39087,6 @@
       <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_sword_couronne" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_grail_knight_001" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_louen_leoncoeur" />
@@ -40368,36 +40172,16 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_fay_enchantress_template" culture="Culture.vlandia">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
-      <Equipment slot="Item1" id="Item.tor_weapon_levitate_focus_placeholder" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_fay_enchantress" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_fay_enchantress" />
       <Equipment slot="Horse" id="Item.tor_we_mount_unicorn_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_kelpiearmour_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
-      <Equipment slot="Item1" id="Item.tor_weapon_levitate_focus_placeholder" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_fay_enchantress" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_fay_enchantress" />
       <Equipment slot="Horse" id="Item.tor_we_mount_unicorn_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_kelpiearmour_001" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
-      <Equipment slot="Item1" id="Item.tor_weapon_levitate_focus_placeholder" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_fay_enchantress" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_fay_enchantress" />
       <Equipment slot="Horse" id="Item.tor_we_mount_unicorn_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_kelpiearmour_001" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_kotr_sword_001" />
-      <Equipment slot="Item1" id="Item.tor_weapon_levitate_focus_placeholder" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_fay_enchantress" />
-      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_fay_enchantress" />
       <Equipment slot="Horse" id="Item.tor_we_mount_unicorn_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_kelpiearmour_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_bretonnian_knight_template" culture="Culture.vlandia">
@@ -40559,7 +40343,6 @@
   <EquipmentRoster id="tor_prophetess_template" culture="Culture.vlandia">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.sturgia_noble_sword_4_t5" />
-      <Equipment slot="Item1" id="Item.tor_prophetess_staff_levitate" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_staff_proph_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_prophetess_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_prophetess_001" />
@@ -40570,7 +40353,6 @@
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.sturgia_noble_sword_4_t5" />
-      <Equipment slot="Item1" id="Item.tor_prophetess_staff_levitate" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_staff_proph_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_prophetess_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_prophetess_001" />
@@ -40581,7 +40363,6 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.sturgia_noble_sword_4_t5" />
-      <Equipment slot="Item1" id="Item.tor_prophetess_staff_levitate" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_staff_proph_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_prophetess_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_prophetess_001" />
@@ -40592,7 +40373,6 @@
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.sturgia_noble_sword_4_t5" />
-      <Equipment slot="Item1" id="Item.tor_prophetess_staff_levitate" />
       <Equipment slot="Item2" id="Item.tor_bretonnia_weapon_staff_proph_001" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_prophetess_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_prophetess_001" />
@@ -46622,7 +46402,7 @@
       <Equipment slot="Leg" id="Item.turndown_leather_boots" />
     </EquipmentSet>
   </EquipmentRoster>
-  <EquipmentRoster id="tor_cc_magister_apprentice_heavens_4" culture="Culture.empire" Leg="Item.tor_empire_leg_boots_celestial_wizard_001">
+  <EquipmentRoster id="tor_cc_magister_apprentice_heavens_4" culture="Culture.empire">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.sturgia_sword_1_t2" />
       <Equipment slot="Body" id="Item.tor_empire_body_robe_celestial_wizard_001" />
@@ -50093,30 +49873,18 @@
   <EquipmentRoster id="tor_qnpc_eonir_envoy_druchii" culture="Culture.eonir">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_de_weapon_sword_001" />
-      <Equipment slot="Body" id="Item.tor_de_body_armor_witchelf_014" />
-      <Equipment slot="Cape" id="Item.tor_de_shoulder_pauldrons_sorcerer_001" />
       <Equipment slot="Head" id="Item.tor_de_head_crown_supreme_sorceress_002" />
-      <Equipment slot="Gloves" id="Item.tor_de_arm_bracers_witchelf_007" />
-      <Equipment slot="Leg" id="Item.tor_de_leg_boots_witchelf_003" />
     </EquipmentSet>
     <EquipmentSet civilian="true">
       <Equipment slot="Item0" id="Item.tor_de_weapon_sword_001" />
-      <Equipment slot="Body" id="Item.tor_de_body_armor_witchelf_014" />
-      <Equipment slot="Cape" id="Item.tor_de_shoulder_pauldrons_sorcerer_001" />
       <Equipment slot="Head" id="Item.tor_de_head_crown_supreme_sorceress_002" />
-      <Equipment slot="Gloves" id="Item.tor_de_arm_bracers_witchelf_007" />
-      <Equipment slot="Leg" id="Item.tor_de_leg_boots_witchelf_003" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_de_weapon_sword_001" />
-      <Equipment slot="Body" id="Item.tor_de_body_armor_witchelf_014" />
-      <Equipment slot="Cape" id="Item.tor_de_shoulder_pauldrons_sorcerer_001" />
       <Equipment slot="Head" id="Item.tor_de_head_crown_supreme_sorceress_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian" civilian="true">
       <Equipment slot="Item0" id="Item.tor_de_weapon_sword_001" />
-      <Equipment slot="Body" id="Item.tor_de_body_armor_witchelf_014" />
-      <Equipment slot="Cape" id="Item.tor_de_shoulder_pauldrons_sorcerer_001" />
       <Equipment slot="Head" id="Item.tor_de_head_crown_supreme_sorceress_002" />
     </EquipmentSet>
   </EquipmentRoster>
@@ -51782,12 +51550,48 @@
   
   
   
-  
-  
-  
-  
-  
-  
-  
-  
+  <EquipmentRoster id="tor_morglum_template" culture="Culture.aserai">
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.tor_greenskin_weapon_greataxe_black_orc_001" />
+      <Equipment slot="Head" id="Item.tor_greenskin_orc_black_5_helmet_001" />
+      <Equipment slot="Cape" id="Item.tor_greenskin_shoulderpads_orc_black_5_001" />
+      <Equipment slot="Gloves" id="Item.tor_greenskin_bracers_orc_black_5_001" />
+      <Equipment slot="Leg" id="Item.tor_greenskin_boots_orc_black_5_001" />
+    </EquipmentSet>
+    <EquipmentSet civilian="true">
+      <Equipment slot="Item0" id="Item.tor_greenskin_weapon_greataxe_black_orc_001" />
+      <Equipment slot="Head" id="Item.tor_greenskin_orc_black_5_helmet_001" />
+      <Equipment slot="Cape" id="Item.tor_greenskin_shoulderpads_orc_black_5_001" />
+      <Equipment slot="Gloves" id="Item.tor_greenskin_bracers_orc_black_5_001" />
+      <Equipment slot="Leg" id="Item.tor_greenskin_boots_orc_black_5_001" />
+    </EquipmentSet>
+  </EquipmentRoster>
+  <EquipmentRoster id="tor_we_sceolen_lord_template" culture="Culture.battania">
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
+      <Equipment slot="Item1" id="Item.tor_we_weapon_shield_lord_001" />
+      <Equipment slot="Item2" id="Item.tor_we_weapon_bow_013" />
+      <Equipment slot="Item3" id="Item.bodkin_arrows_b" />
+      <Equipment slot="Head" id="Item.tor_we_head_helmet_elluin_001" />
+      <Equipment slot="Body" id="Item.tor_we_body_armor_elluin_001" />
+      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_elluin_001" />
+      <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_elluin_001" />
+      <Equipment slot="Leg" id="Item.tor_we_leg_boots_elluin_001" />
+      <Equipment slot="Horse" id="Item.noble_horse_battania" />
+      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+    </EquipmentSet>
+    <EquipmentSet civilian="true">
+      <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
+      <Equipment slot="Item1" id="Item.tor_we_weapon_shield_lord_001" />
+      <Equipment slot="Item2" id="Item.tor_we_weapon_bow_013" />
+      <Equipment slot="Item3" id="Item.bodkin_arrows_b" />
+      <Equipment slot="Head" id="Item.tor_we_head_helmet_elluin_001" />
+      <Equipment slot="Body" id="Item.tor_we_body_armor_elluin_001" />
+      <Equipment slot="Cape" id="Item.tor_we_shoulder_cape_elluin_001" />
+      <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_elluin_001" />
+      <Equipment slot="Leg" id="Item.tor_we_leg_boots_elluin_001" />
+      <Equipment slot="Horse" id="Item.noble_horse_battania" />
+      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+    </EquipmentSet>
+  </EquipmentRoster>
 </EquipmentRosters>

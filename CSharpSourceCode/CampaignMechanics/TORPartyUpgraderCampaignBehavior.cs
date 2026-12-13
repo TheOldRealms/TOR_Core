@@ -43,6 +43,7 @@ namespace TOR_Core.CampaignMechanics
 
         private void CalculateTemplateDataOnLoad(CampaignGameStarter starter)
         {
+            TOR_Core.Utilities.TORCommon.Log("[SPIKE] TORPartyUpgraderCampaignBehavior.CalculateTemplateDataOnLoad: enter", NLog.LogLevel.Info);
             //bandit cultures don't usually have a culture template, and I'm not sure if it would be used if they did
             var cultures = MBObjectManager.Instance.GetObjectTypeList<BasicCultureObject>().WhereQ(x => !x.IsBandit);
             foreach (var culture in cultures)

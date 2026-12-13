@@ -277,10 +277,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_invisible_head_01" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_vc_head_head_spirit_host_001" RaceLock="spirit_host">
     <ItemTraits />
     <Description />
@@ -446,10 +442,6 @@
     <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_chaos_head_helm_marauder_004" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_head_helm_green_knight" RaceLock="human">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -637,10 +629,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_head_hood_ranger_006" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_we_head_dryad_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -653,19 +641,7 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_head_orion_horns_autumn" RaceLock="orion">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_head_orion_horns" RaceLock="orion">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_accessories_001" RaceLock="minotaur">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_minotaur_facemask_001" RaceLock="minotaur">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -1277,10 +1253,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_shoulder_pauldron_green_knight" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_shoulder_pauldron_knight_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -1357,10 +1329,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_shoulder_cape_ranger_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_we_shoulder_cape_exiled_wizard_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -1370,14 +1338,6 @@
     <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="we_spellsinger_neck_f" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_shoulder_cape_orion_autumn" RaceLock="orion">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_shoulder_cape_orion" RaceLock="orion">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -1475,74 +1435,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sos_003" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sos_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sos_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sorcerer_004" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sorcerer_003" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_light_witch_elf_003" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_light_witch_elf_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_light_witch_elf_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_khaine_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_khaine_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_khaine_003" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_witch_elf_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_witch_elf_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_witch_elf_003" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_witch_elf_004" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sorcerer_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_shoulder_pauldrons_sorcerer_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_greenskin_shoulderpads_orc_shaman_001" RaceLock="orc">
     <ItemTraits />
     <Description />
@@ -1626,148 +1518,8 @@
    <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_gor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
-  </ExtendedItemObjectProperties>  
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_truegor_facemask_003" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>   
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_truegor_shoulderpads_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_truegor_shoulderpads_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>   
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_truegor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_truegor_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>   
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_truegor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties> 
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_truegor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>    
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_young_gor" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties> 
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_young_gor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_young_gor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties> 
-    <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_young_gor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties> 
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_helmet_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_helmet_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_helmet_003" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_helmet_004" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_horns_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_horns_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_gor_lord_horns_003" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_gor_lord_shoulderpads_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shoulder_cape_gor_lord_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shoulder_cape_gor_lord_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_gor_lord_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_gor_lord_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_gor_lord_003" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_gor_lord_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_gor_lord_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_gor_lord_003" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_gor_lord_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_gor_lord_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_bestigor_shoulderpads_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shoulder_necklace_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shoulder_shoulderpad_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shoulder_shoulderpads_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_necklace_minotaur_001" RaceLock="minotaur">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -1987,10 +1739,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_vc_body_loincloth_ghoul_001" RaceLock="ghoul">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_vc_body_breastplate_skeleton_002" RaceLock="skeleton">
     <ItemTraits />
     <Description />
@@ -2127,15 +1875,7 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_body_armour_green_knight" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_body_armor_knight_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_body_armor_knight_003" RaceLock="human">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -2319,14 +2059,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_body_armor_orion_autumn" RaceLock="orion">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_we_body_armor_orion" RaceLock="orion">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_eo_body_kithband_leather_scale_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -2437,70 +2169,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_001" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_002" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_003" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_004" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_005" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_006" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_007" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_008" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_009" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_010" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_011" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_012" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_013" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_014" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_015" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_body_armor_witchelf_016" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_tilean_body_armor_knight_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -2603,31 +2271,11 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_armour_minotaur_001" RaceLock="minotaur">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_minotaur_001" RaceLock="minotaur">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_bestigor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_gor_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_gor_002" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_bestigor_facemask_001" RaceLock="gor2">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_helm_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -2851,10 +2499,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_arm_gauntlet_green_knight" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_arm_gauntlet_questing_knight_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -3037,15 +2681,7 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_minotaur_001" RaceLock="minotaur">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_hands_minotaur_001" RaceLock="minotaur">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_bestigor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -3407,10 +3043,6 @@
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_leg_boots_green_knight" RaceLock="human">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_leg_boots_knight_001" RaceLock="human">
     <ItemTraits />
     <Description />
@@ -3692,10 +3324,6 @@
     <Description />
   </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_accessories_2_001" RaceLock="minotaur">
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_bestigor_001" RaceLock="gor2">
     <ItemTraits />
     <Description />
   </ExtendedItemObjectProperties>
@@ -4160,14 +3788,6 @@
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_empire_weapon_axe_kotww_miracle_001">
-    <ItemTraits>
-      <ItemTrait>emp_blessing_ulric_white_wolf_axe</ItemTrait>
-    </ItemTraits>
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_weapon_axe_ungor_001">
     <ItemTraits />
     <DamageProportions>
@@ -4322,12 +3942,6 @@
     <ItemTraits>
       <ItemTrait>emp_miracle_taal_stoneaxe</ItemTrait>
     </ItemTraits>
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_empire_weapon_thaxe_taal_unenchanted">
-    <ItemTraits />
     <DamageProportions>
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
@@ -6148,11 +5762,6 @@
       <ItemTrait>magical_res_amp_10</ItemTrait>
     </ItemTraits>
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_prophetess_staff_levitate">
-    <ItemTraits>
-      <ItemTrait>magical_res_amp_10</ItemTrait>
-    </ItemTraits>
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_vc_nm_staff_001_combined">
     <ItemTraits>
       <ItemTrait>magical_res_amp_10</ItemTrait>
@@ -7120,60 +6729,6 @@
     </ItemTraits>
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_sarriel_whisper">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_sarriel_whisper</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_anvil_vaul">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_anvil_vaul</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_veil_ladrielle">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_veil_ladrielle</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_daroir_soulgem">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_daroir_soulgem</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_silver_tower_eyes">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_silver_tower_eyes</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_soulbound_shafts">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_soulbound_shafts</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_blood_aenarion">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_blood_aenarion</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_blood_aenarion_melee">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_blood_aenarion_melee</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_grace_toriour">
-    <ItemTraits>
-      <ItemTrait>learn_eo_enchant_grace_toriour</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_learn_gs_brutality_gork">
     <ItemTraits>
       <ItemTrait>learn_gs_enchant_brutality_gork</ItemTrait>
@@ -7420,126 +6975,7 @@
     </ItemTraits>
     <Description />
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_weapn_axe_gor_001">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_emp_enchant_myrmidia_wisdom">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_myrmidia_wisdom</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_gs_enchant_mork_kunningly_brutal">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_mork_kunningly_brutal</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_dw_rune_grimnir_slayers_oath">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_grimnir_slayers_oath</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_dw_rune_grungni_drongrundum_spirit">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_grungni_drongrundum_spirit</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_dw_rune_valaya_ancestor_queen_salve">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_valaya_ancestor_queen_salve</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_asrai_enchant_vaul_draugnir_breath">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_vaul_draugnir_breath</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_eo_enchant_asuryan_phoenix_eternal">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_asuryan_phoenix_eternal</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_asrai_enchant_loec_tricksters_dance">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_loec_tricksters_dance</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_learn_gs_enchant_gork_brutal_kunnin">
-    <ItemTraits>
-      <ItemTrait>learn_miracle_gork_brutal_kunnin</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="new_entry_1">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="0.50" />
-      <DamageProportionTuple DamageType="Magical" Percent="0.50" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_kotr_sword_001">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_dolorous_blade">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="0.50" />
-      <DamageProportionTuple DamageType="Magical" Percent="0.50" />
-    </DamageProportions>
-    <ItemTraits>
-      <ItemTrait>bret_dolorous_blade_gale</ItemTrait>
-    </ItemTraits>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_shield_green_knight">
-    <ItemTraits>
-      <ItemTrait>unique_green_knight_shield</ItemTrait>
-    </ItemTraits>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bret_weapon_mace_knight_001">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_sword_couronne">
-    <ItemTraits>
-      <ItemTrait>unique_enchantment_couronne</ItemTrait>
-    </ItemTraits>
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_greenskin_body_armour_bulaks_bloody" RaceLock="orc">
-    <ItemTraits>
-      <ItemTrait>unique_bulaks_spirit</ItemTrait>
-      <ItemTrait>unique_bulaks_spirit_magic</ItemTrait>
-    </ItemTraits>
-    <Description />
-  </ExtendedItemObjectProperties>
-<ExtendedItemObjectProperties ItemStringId="tor_bretonnian_lost_sons_trident_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_lance_lost_sons_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_we_weapon_orion_spear"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_bret_weapon_mace_fish_hook_flail"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_vc_ghoul_1h_mace_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_vc_ghoul_1h_mace_002"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_empire_weapon_axe_kotww_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_greatsword_knight_001"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="cygor_boulder"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties><ExtendedItemObjectProperties ItemStringId="tor_greenskin_bow_003_copy"><DamageProportions><DamageProportionTuple DamageType="Physical" Percent="1.00" /></DamageProportions></ExtendedItemObjectProperties>
   <!-- Right-Hand Attack Claw: Hides ONLY Right Hand (gor_hands_v2) and renders forearm-skinned claw mesh -->
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_weapon_slaangor_claw_001" RaceLock="gor2">
-    <HideHand>Right</HideHand>
-    <ForearmMesh>slaangor_claw_forearm_mesh</ForearmMesh>
-    <ItemTraits />
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-    <Description />
-  </ExtendedItemObjectProperties>
   <!-- Uncomment once slaangor_block_claw is imported and added to tor_shields.xml:
-  <ExtendedItemObjectProperties ItemStringId="tor_beastmen_shield_slaangor_block_claw_001" RaceLock="gor2">
-    <HideHand>Left</HideHand>
-    <ItemTraits />
-    <Description />
-  </ExtendedItemObjectProperties>
   -->
 </ArrayOfExtendedItemObjectProperties>
