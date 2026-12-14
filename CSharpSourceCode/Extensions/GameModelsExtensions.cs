@@ -51,5 +51,10 @@ namespace TOR_Core.Extensions
         {
             return models.GetGameModels().OfType<TORSiegeEngineCalculationModel>().LastOrDefault();
         }
+
+        public static TORWitchHunterInquisitionModel GetWitchHunterInquisitionModel(this GameModels models)
+        {
+            return models.GetGameModels().OfType<TORWitchHunterInquisitionModel>().LastOrDefault();
+        }
     }
 }

@@ -297,6 +297,7 @@ namespace TOR_Core
                 gameStarterObject.AddModel(new TORCrimeModel());
                 gameStarterObject.AddModel(new TORSettlementSecurityModel());
                 gameStarterObject.AddModel(new TORMinorFactionsModel());
+                gameStarterObject.AddModel(new TORWitchHunterInquisitionModel());
                 gameStarterObject.AddModel(new TORClanTierModel());
                 gameStarterObject.AddModel(new TORCombatXpModel());
                 gameStarterObject.AddModel(new TORDamageParticleModel());
