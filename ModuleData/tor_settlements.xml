@@ -5190,6 +5190,7 @@
       <Location id="house_2" scene_name="empire_house_d_interior_house" />
       <Location id="house_3" scene_name="empire_house_d_interior_house" />
       <Location id="alley" />
+      <Location id="tor_witchhunter_chapterhouse" scene_name="TOR_POI_empire_witch_hunter_house_atmo_w_night" />
     </Locations>
     <CommonAreas>
       <Area type="Backstreet" name="{=a0MVffcN}Backstreet" />
