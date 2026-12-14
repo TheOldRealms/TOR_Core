@@ -1673,6 +1673,28 @@ namespace TOR_Core.Utilities
             return $"Set Inquisition rank to {inq.Rank}. Counters: minor={inq.MinorCompleted}, major={inq.MajorCompleted}. Minor cap={inq.MinorBountyCap}, major cap={inq.MajorBountyCap}.\n";
         }
 
+        /// <summary>
+        /// Debug: dump the nearby-infested-hideout faction set for a chapterhouse
+        /// settlement. Clears the day cache first so the operator always sees a
+        /// fresh scan. Arg: chapterhouse settlement StringId (e.g. town_ST1).
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_debug_regional", "tor")]
+        public static string DumpChapterhouseRegionalAvailability(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Dump the nearby-infested-hideout faction set for a chapterhouse. Arg: settlement StringId (e.g. town_ST1).\n";
+
+            var s = Settlement.Find(arguments[0]);
+            if (s == null) return $"Settlement '{arguments[0]}' not found.\n";
+
+            ChapterhouseRegionalAvailability.ClearCache();
+            var factions = ChapterhouseRegionalAvailability.NearbyInfestedHideoutFactions(s);
+            if (factions.Count == 0)
+                return $"{s.Name} ({s.StringId}): no infested hideouts in radius.\n";
+            return $"{s.Name} ({s.StringId}): {factions.Count} nearby bandit faction(s): {string.Join(", ", factions)}\n";
+        }
+
         private static string AggregateOutput(string topicHeader, List<string> matchedSpells) =>
             matchedSpells.Aggregate(
                 $"\n{topicHeader}\n",
