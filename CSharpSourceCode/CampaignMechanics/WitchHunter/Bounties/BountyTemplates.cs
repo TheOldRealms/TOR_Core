@@ -14,6 +14,29 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
     /// </summary>
     public static class BountyTemplates
     {
+        // Bandit-clan StringIds for regional eligibility. Audited against
+        // ModuleData/tor_clans.xml (2026-12-14): the seven is_bandit="true"
+        // clans. Hideout cultures map onto these clans via default_party_template:
+        //   forest_bandits   -> chaos_cultists party template
+        //   sea_raiders      -> norscan_sea_raider_bandit_party
+        //   steppe_bandits   -> ungor_bandit_party (beastmen)
+        //   greenskin_bandits-> greenskin_bandit_template
+        //   mountain_bandits -> empire_deserters
+        //   desert_bandits   -> br_bandit_party (Bretonnian)
+        //   looters          -> tor_looter_template (goblin raiders)
+        private static readonly string[] CultHideouts    = { "forest_bandits" };
+        private static readonly string[] NorscanHideouts = { "sea_raiders" };
+        private static readonly string[] BeastHideouts   = { "steppe_bandits" };
+        // Chaos Warriors have no dedicated hideout culture — treat any Chaos-flavored
+        // region (Norscan or cultist) as plausible for their larger warbands.
+        private static readonly string[] ChaosWarriorHideouts = { "sea_raiders", "forest_bandits" };
+        // Undead hosts rise wherever there is unrest. No hideout culture is a
+        // clean proxy; accept any infested bandit presence as "this region has
+        // trouble" and let the narrative carry it.
+        private static readonly string[] AnyBanditHideouts =
+            { "looters", "mountain_bandits", "forest_bandits", "steppe_bandits",
+              "sea_raiders", "desert_bandits", "greenskin_bandits" };
+
         private static readonly Dictionary<string, BountyTemplate> _all = new()
         {
             // ---- Minor: KillTroops
@@ -28,7 +51,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_kill_cultists_brief",
                 briefFallback: "There is cult activity we have confirmed. Put {COUNT} of them to the sword and the Order will pay you in prestige.",
                 titleKey: "tor_wh_bounty_minor_kill_cultists_title",
-                titleFallback: "Cull the Cultists"),
+                titleFallback: "Cull the Cultists",
+                eligibleHideoutFactions: CultHideouts),
 
             // Template id retained for save compatibility; matcher and copy
             // now target Norscan specifically. Chaos Warriors (non-Norscan
@@ -44,7 +68,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_kill_chaos_brief",
                 briefFallback: "The Norscans raid our villages. Put {COUNT} of their heads on pikes — the Order can spare gold for that work.",
                 titleKey: "tor_wh_bounty_minor_kill_chaos_title",
-                titleFallback: "Thin the Norscan Hordes"),
+                titleFallback: "Thin the Norscan Hordes",
+                eligibleHideoutFactions: NorscanHideouts),
 
             // Commented out per Zedforen's PR #46 feedback #10: undead belong
             // to the Major tier (vampire counts / necromantic hosts), not the
@@ -76,7 +101,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_capture_cultists_brief",
                 briefFallback: "The Order needs captives for interrogation. Bring {COUNT} living chaos cultists to the chapterhouse — any chapterhouse will do.",
                 titleKey: "tor_wh_bounty_minor_capture_cultists_title",
-                titleFallback: "Captives for the Interrogators"),
+                titleFallback: "Captives for the Interrogators",
+                eligibleHideoutFactions: CultHideouts),
 
             ["minor_capture_chaos"] = new BountyTemplate(
                 id: "minor_capture_chaos", tier: BountyTier.Minor,
@@ -89,7 +115,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_capture_chaos_brief",
                 briefFallback: "Norscan warbands grow bold. Take {COUNT} of them alive — the Order will pay well for prisoners of their calibre.",
                 titleKey: "tor_wh_bounty_minor_capture_chaos_title",
-                titleFallback: "Norscan Prisoners Wanted Alive"),
+                titleFallback: "Norscan Prisoners Wanted Alive",
+                eligibleHideoutFactions: NorscanHideouts),
 
             // ---- Minor: DefeatParties
             ["minor_defeat_cultists"] = new BountyTemplate(
@@ -103,7 +130,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_defeat_cultists_brief",
                 briefFallback: "Our scouts have spotted {COUNT} cultist bands on the roads. Scatter them.",
                 titleKey: "tor_wh_bounty_minor_defeat_cultists_title",
-                titleFallback: "Scatter the Cultist Bands"),
+                titleFallback: "Scatter the Cultist Bands",
+                eligibleHideoutFactions: CultHideouts),
 
             ["minor_defeat_chaos_raids"] = new BountyTemplate(
                 id: "minor_defeat_chaos_raids", tier: BountyTier.Minor,
@@ -116,7 +144,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_defeat_chaos_raids_brief",
                 briefFallback: "Norscans are burning villages. Break {COUNT} of their raiding parties and the Order will see you paid.",
                 titleKey: "tor_wh_bounty_minor_defeat_chaos_raids_title",
-                titleFallback: "Break the Norscan Raiders"),
+                titleFallback: "Break the Norscan Raiders",
+                eligibleHideoutFactions: NorscanHideouts),
 
             // ---- Minor: ClearHideout. HideoutMatches checks the hideout
             // settlement id directly — the troop rosters inside hideouts use
@@ -141,7 +170,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_clear_cultist_hideouts_brief",
                 briefFallback: "The Order has mapped {COUNT} active beastmen lairs. Burn them out.",
                 titleKey: "tor_wh_bounty_minor_clear_cultist_hideouts_title",
-                titleFallback: "Burn the Beastmen Lairs"),
+                titleFallback: "Burn the Beastmen Lairs",
+                eligibleHideoutFactions: BeastHideouts),
 
             ["minor_clear_chaos_hideouts"] = new BountyTemplate(
                 id: "minor_clear_chaos_hideouts", tier: BountyTier.Minor,
@@ -155,7 +185,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_minor_clear_chaos_hideouts_brief",
                 briefFallback: "Norscan bands have dug in near our settlements. Dig {COUNT} of them out.",
                 titleKey: "tor_wh_bounty_minor_clear_chaos_hideouts_title",
-                titleFallback: "Root Out the Norscan Hideouts"),
+                titleFallback: "Root Out the Norscan Hideouts",
+                eligibleHideoutFactions: NorscanHideouts),
 
             // ---- Major: higher-stakes rewards, broader counts, mid-to-late-game pitch.
             // Values anchor on the Empire Quests Mechanics spreadsheet with Major-tier
@@ -176,7 +207,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_kill_chaos_brief",
                 briefFallback: "The plate-armoured warriors of the Dark Gods march south. Put {COUNT} chaos warriors in the ground. The Order will reward you handsomely.",
                 titleKey: "tor_wh_bounty_major_kill_chaos_title",
-                titleFallback: "Cull the Chaos Warriors"),
+                titleFallback: "Cull the Chaos Warriors",
+                eligibleHideoutFactions: ChaosWarriorHideouts),
 
             ["major_defeat_chaos_warbands"] = new BountyTemplate(
                 id: "major_defeat_chaos_warbands", tier: BountyTier.Major,
@@ -189,7 +221,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_defeat_chaos_warbands_brief",
                 briefFallback: "Full warbands of chaos warriors bear down on the north. Break {COUNT} of them — not Norscan raiders, warbands led by the warriors of the Dark Gods. The Order will know your name afterwards.",
                 titleKey: "tor_wh_bounty_major_defeat_chaos_warbands_title",
-                titleFallback: "Break the Chaos Warbands"),
+                titleFallback: "Break the Chaos Warbands",
+                eligibleHideoutFactions: ChaosWarriorHideouts),
 
             ["major_clear_chaos_lairs"] = new BountyTemplate(
                 id: "major_clear_chaos_lairs", tier: BountyTier.Major,
@@ -202,7 +235,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_clear_chaos_lairs_brief",
                 briefFallback: "Fortified strongholds held by the warriors of Chaos have taken root. Burn {COUNT} of them — these are not minor cells. The Order will pay a king's ransom for the service.",
                 titleKey: "tor_wh_bounty_major_clear_chaos_lairs_title",
-                titleFallback: "Burn the Chaos Strongholds"),
+                titleFallback: "Burn the Chaos Strongholds",
+                eligibleHideoutFactions: ChaosWarriorHideouts),
 
             // Major Norscan — larger-scale raids than the Minor variants.
             ["major_kill_norscan"] = new BountyTemplate(
@@ -216,7 +250,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_kill_norscan_brief",
                 briefFallback: "A Norscan horde has crossed the Sea of Claws in force. Put {COUNT} of them in the ground before they reach the heartlands.",
                 titleKey: "tor_wh_bounty_major_kill_norscan_title",
-                titleFallback: "Scour the Norscan Horde"),
+                titleFallback: "Scour the Norscan Horde",
+                eligibleHideoutFactions: NorscanHideouts),
 
             ["major_defeat_norscan_warbands"] = new BountyTemplate(
                 id: "major_defeat_norscan_warbands", tier: BountyTier.Major,
@@ -229,7 +264,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_defeat_norscan_warbands_brief",
                 briefFallback: "The Norscans move as a warhost, not raiders. Scatter {COUNT} of their warbands and the Order will see your deeds remembered.",
                 titleKey: "tor_wh_bounty_major_defeat_norscan_warbands_title",
-                titleFallback: "Scatter the Norscan Warhost"),
+                titleFallback: "Scatter the Norscan Warhost",
+                eligibleHideoutFactions: NorscanHideouts),
 
             // Major Cultists — the heretical campaigns the Order answers in force.
             ["major_kill_cultists"] = new BountyTemplate(
@@ -243,7 +279,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_kill_cultists_brief",
                 briefFallback: "A cult has grown bold enough to muster in the hundreds. Purge {COUNT} of the heretics and the Order will know your work.",
                 titleKey: "tor_wh_bounty_major_kill_cultists_title",
-                titleFallback: "Grand Purge of the Cults"),
+                titleFallback: "Grand Purge of the Cults",
+                eligibleHideoutFactions: CultHideouts),
 
             ["major_defeat_cultist_warbands"] = new BountyTemplate(
                 id: "major_defeat_cultist_warbands", tier: BountyTier.Major,
@@ -256,7 +293,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_defeat_cultist_warbands_brief",
                 briefFallback: "Cult cells have organised into warbands and march in the open. Break {COUNT} of them before their numbers grow further.",
                 titleKey: "tor_wh_bounty_major_defeat_cultist_warbands_title",
-                titleFallback: "Break the Cult Warbands"),
+                titleFallback: "Break the Cult Warbands",
+                eligibleHideoutFactions: CultHideouts),
 
             ["major_clear_cultist_lairs"] = new BountyTemplate(
                 id: "major_clear_cultist_lairs", tier: BountyTier.Major,
@@ -269,7 +307,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_clear_cultist_lairs_brief",
                 briefFallback: "The cult has built sanctums deep enough to require a proper burning. Clear {COUNT} of them — root and branch.",
                 titleKey: "tor_wh_bounty_major_clear_cultist_lairs_title",
-                titleFallback: "Burn the Cult Sanctums"),
+                titleFallback: "Burn the Cult Sanctums",
+                eligibleHideoutFactions: CultHideouts),
 
             // Major Undead — Sylvanian risings and necromantic hosts.
             ["major_kill_undead"] = new BountyTemplate(
@@ -283,7 +322,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_kill_undead_brief",
                 briefFallback: "A necromancer has raised a host from the barrows. Return {COUNT} of them to the earth and the Order will reward you.",
                 titleKey: "tor_wh_bounty_major_kill_undead_title",
-                titleFallback: "Cleanse the Risen Host"),
+                titleFallback: "Cleanse the Risen Host",
+                eligibleHideoutFactions: AnyBanditHideouts),
 
             ["major_defeat_undead_warbands"] = new BountyTemplate(
                 id: "major_defeat_undead_warbands", tier: BountyTier.Major,
@@ -296,7 +336,8 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 briefKey: "tor_wh_bounty_major_defeat_undead_warbands_brief",
                 briefFallback: "The dead walk in companies, not knots and stragglers. Scatter {COUNT} of their legions.",
                 titleKey: "tor_wh_bounty_major_defeat_undead_warbands_title",
-                titleFallback: "Scatter the Legions of the Dead"),
+                titleFallback: "Scatter the Legions of the Dead",
+                eligibleHideoutFactions: AnyBanditHideouts),
         };
 
         public static BountyTemplate Get(string id) =>

@@ -46,6 +46,16 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         /// <summary>Quest title (what shows in the quest log and in the abandon-selection inquiry).</summary>
         public readonly string TitleKey, TitleFallback;
 
+        /// <summary>
+        /// Bandit clan StringIds whose infested hideouts validate this template
+        /// against a chapterhouse's region. A template is offerable at a lodge
+        /// iff at least one of these factions has an infested hideout within
+        /// <see cref="TOR_Core.Models.TORWitchHunterInquisitionModel.BountyRegionalFilterRadius"/>
+        /// of that lodge. Must be non-empty — empty silently excludes the
+        /// template from every offer. See <see cref="ChapterhouseRegionalAvailability"/>.
+        /// </summary>
+        public readonly string[] EligibleHideoutFactions;
+
         public BountyTemplate(
             string id,
             BountyTier tier,
@@ -57,6 +67,7 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
             int prestigeMin, int prestigeMax,
             string briefKey, string briefFallback,
             string titleKey, string titleFallback,
+            string[] eligibleHideoutFactions,
             Func<Settlement, bool> hideoutMatches = null)
         {
             Id = id;
@@ -75,6 +86,7 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
             BriefFallback = briefFallback;
             TitleKey = titleKey;
             TitleFallback = titleFallback;
+            EligibleHideoutFactions = eligibleHideoutFactions;
         }
 
         public bool IsEmpty => Id == null;
