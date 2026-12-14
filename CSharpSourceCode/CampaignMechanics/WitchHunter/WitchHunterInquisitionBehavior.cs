@@ -195,6 +195,20 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
                 return;
             }
 
+            // Regional-availability gate — skip the vanilla issue-registration
+            // dance when no template passes the nearby-hideouts filter. Avoids
+            // handing vanilla's IssueManager a factory that will return null.
+            var chapterhouse = inquisitor.CurrentSettlement;
+            if (chapterhouse != null)
+            {
+                var avoidCheck = tier == BountyTier.Minor ? _lastMinorTemplateId : _lastMajorTemplateId;
+                if (BountyTemplates.PickRandom(tier, chapterhouse, avoidCheck).IsEmpty)
+                {
+                    TORCommon.Say($"BountyGen[{tier}] skipped at {chapterhouse.Name}: no templates match regional filter");
+                    return;
+                }
+            }
+
             PotentialIssueData.StartIssueDelegate factory =
                 tier == BountyTier.Minor
                     ? new PotentialIssueData.StartIssueDelegate(OnMinorBountyIssueSelected)
@@ -217,7 +231,10 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
         private IssueBase CreateBountyIssue(Hero issueOwner, BountyTier tier)
         {
             var avoid = tier == BountyTier.Minor ? _lastMinorTemplateId : _lastMajorTemplateId;
-            var template = BountyTemplates.PickRandom(tier, avoid);
+            var chapterhouse = issueOwner.CurrentSettlement;
+            var template = chapterhouse != null
+                ? BountyTemplates.PickRandom(tier, chapterhouse, avoid)
+                : BountyTemplates.PickRandom(tier, avoid);
             if (template.IsEmpty) return null;
 
             if (tier == BountyTier.Minor) _lastMinorTemplateId = template.Id;

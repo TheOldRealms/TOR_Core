@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TOR_Core.Extensions;
 
@@ -363,8 +364,28 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         /// working.
         /// </summary>
         public static BountyTemplate PickRandom(BountyTier tier, string avoidId = null)
+            => PickFromPool(_all.Values.Where(t => t.Tier == tier).ToList(), avoidId);
+
+        /// <summary>
+        /// Regional overload. Filters the tier pool by the chapterhouse's
+        /// nearby-infested-hideout factions before picking. Returns <c>default</c>
+        /// when no template matches — callers use that to trigger the
+        /// cross-chapterhouse hint flow instead of offering a bogus bounty.
+        /// </summary>
+        public static BountyTemplate PickRandom(BountyTier tier, Settlement offeringChapterhouse, string avoidId = null)
         {
-            var pool = _all.Values.Where(t => t.Tier == tier).ToList();
+            if (offeringChapterhouse == null) return PickRandom(tier, avoidId);
+
+            var nearby = ChapterhouseRegionalAvailability.NearbyInfestedHideoutFactions(offeringChapterhouse);
+            var pool = _all.Values
+                .Where(t => t.Tier == tier)
+                .Where(t => t.EligibleHideoutFactions != null && t.EligibleHideoutFactions.Any(nearby.Contains))
+                .ToList();
+            return PickFromPool(pool, avoidId);
+        }
+
+        private static BountyTemplate PickFromPool(List<BountyTemplate> pool, string avoidId)
+        {
             if (pool.Count == 0) return default;
             if (pool.Count == 1 || string.IsNullOrEmpty(avoidId)) return pool[MBRandom.RandomInt(pool.Count)];
 
