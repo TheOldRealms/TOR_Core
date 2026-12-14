@@ -128,6 +128,35 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "The Order sent you? Fine. What do you need?"),
                 IsScoutPartner, null, 200, null);
 
+            // Scout Master's paid hideout-reveal. Price is shown inline in the
+            // player line via WH_SCOUT_PRICE, set in the condition delegate.
+            // Clicking the line is consent — no second confirm step.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_scout_ask_reveal", "tor_witchhunter_chapterhouse_scout_hub", "tor_witchhunter_chapterhouse_scout_reveal_reply",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_ask_reveal",
+                    "Lord Scout, do your spies know of a bandit hole nearby? ({WH_SCOUT_PRICE} coin for the service.)"),
+                ScoutRevealLineVisible, ScoutRevealConsequence, 210, null);
+
+            // Below-rank variant — player sees the service exists but gets
+            // politely refused. No gold check here; rep is the gate.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_scout_ask_reveal_locked", "tor_witchhunter_chapterhouse_scout_hub", "tor_witchhunter_chapterhouse_scout_reveal_locked",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_ask_reveal_locked",
+                    "Lord Scout, do your spies know of a bandit hole nearby?"),
+                () => !IsKnown(), null, 205, null);
+
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_scout_reveal_success", "tor_witchhunter_chapterhouse_scout_reveal_reply", "tor_witchhunter_chapterhouse_scout_hub",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_reveal_success",
+                    "A new mark on your map, witch hunter — {WH_SCOUT_HIDEOUT}. Walk carefully; my scouts are watchers, not an army."),
+                () => _lastScoutRevealSucceeded, null, 220);
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_scout_reveal_poor", "tor_witchhunter_chapterhouse_scout_reveal_reply", "tor_witchhunter_chapterhouse_scout_hub",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_reveal_poor",
+                    "Coin first, maps after. My scouts don't eat gratitude — return with heavier pockets."),
+                null, null, 200);
+
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_scout_reveal_locked_reply", "tor_witchhunter_chapterhouse_scout_reveal_locked", "tor_witchhunter_chapterhouse_scout_hub",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_reveal_locked_reply",
+                    "Strangers get platitudes from me, not maps. Earn your mark with the Inquisitor first."),
+                null, null, 200);
+
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_scout_leave", "tor_witchhunter_chapterhouse_scout_hub", "close_window",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_leave",
                     "That is all. Good hunting."),
@@ -483,6 +512,34 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             var loc = s?.LocationComplex?.GetLocationWithId(ChapterhouseLocationId);
             return loc != null && loc.GetSceneCount() > 0;
+        }
+
+        // Scout Master reveal-service state. The visible/consequence pair sets
+        // up the price text variable + runs the reveal; the NPC reply reads
+        // _lastScoutRevealSucceeded to branch between success and can't-afford
+        // dialog lines. Static is safe here — exactly one conversation is
+        // active at a time in Bannerlord.
+        private static bool _lastScoutRevealSucceeded;
+
+        private static bool ScoutRevealLineVisible()
+        {
+            if (!IsKnown()) return false;
+            var s = Settlement.CurrentSettlement;
+            var pick = ScoutMasterHideoutService.PeekNearest(s);
+            if (pick == null) return false;
+
+            var price = Campaign.Current.Models.GetWitchHunterInquisitionModel()
+                                .GetScoutMasterRevealPrice(s, pick.Settlement);
+            MBTextManager.SetTextVariable("WH_SCOUT_PRICE", price.ToString(), false);
+            return true;
+        }
+
+        private static void ScoutRevealConsequence()
+        {
+            var s = Settlement.CurrentSettlement;
+            _lastScoutRevealSucceeded = ScoutMasterHideoutService.TryReveal(s, out var revealed);
+            if (_lastScoutRevealSucceeded && revealed != null)
+                MBTextManager.SetTextVariable("WH_SCOUT_HIDEOUT", revealed.Name.ToString(), false);
         }
 
         private static bool HasAbandonableBounty()
