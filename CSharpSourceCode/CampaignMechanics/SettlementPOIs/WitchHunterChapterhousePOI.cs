@@ -250,7 +250,18 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "Are there minor bounties the Order needs seen to?"),
                 () => CanOfferMinor() && !InquisitorHasMinorBounty(), null, 200, null);
 
-            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_minor_npc", "tor_witchhunter_chapterhouse_bounties_offer_minor_npc", "tor_witchhunter_chapterhouse_bounties_menu",
+            // Three mutually-exclusive NPC replies on the "ask for minor" state.
+            // Priorities tier the branches: hint > gone-quiet > standard, so
+            // whichever condition is true wins. Standard is the default fallback.
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_minor_hint", "tor_witchhunter_chapterhouse_bounties_offer_minor_npc", "tor_witchhunter_chapterhouse_bounties_menu",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_minor_hint",
+                    "My network has nothing to give you here. The chapterhouse at {WH_HINT_SETTLEMENT} should have fresher work for one of your rank."),
+                () => TryEmitHint(BountyTier.Minor), null, 220);
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_minor_gonequiet", "tor_witchhunter_chapterhouse_bounties_offer_minor_npc", "tor_witchhunter_chapterhouse_bounties_menu",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_minor_gonequiet",
+                    "My network has gone quiet across the Empire. Return in a week — the enemy stirs again soon enough."),
+                () => IsRegionallyGoneQuiet(BountyTier.Minor), null, 210);
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_minor_stub", "tor_witchhunter_chapterhouse_bounties_offer_minor_npc", "tor_witchhunter_chapterhouse_bounties_menu",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_minor_stub",
                     "Nothing in the ledger right now — return in a few days."),
                 null, null, 200);
@@ -262,7 +273,16 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "Are there major bounties the Order needs seen to?"),
                 () => CanOfferMajor() && !InquisitorHasMajorBounty(), null, 200, null);
 
-            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_major_npc", "tor_witchhunter_chapterhouse_bounties_offer_major_npc", "tor_witchhunter_chapterhouse_bounties_menu",
+            // Mirror of the Minor trio for Major. Same priorities, same gates.
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_major_hint", "tor_witchhunter_chapterhouse_bounties_offer_major_npc", "tor_witchhunter_chapterhouse_bounties_menu",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_major_hint",
+                    "The Order's heavier hunts have gone cold near here. The chapterhouse at {WH_HINT_SETTLEMENT} may have what you seek."),
+                () => TryEmitHint(BountyTier.Major), null, 220);
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_major_gonequiet", "tor_witchhunter_chapterhouse_bounties_offer_major_npc", "tor_witchhunter_chapterhouse_bounties_menu",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_major_gonequiet",
+                    "The Empire's great foes have gone to ground. Return in a week — the Dark Gods never rest long."),
+                () => IsRegionallyGoneQuiet(BountyTier.Major), null, 210);
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_major_stub", "tor_witchhunter_chapterhouse_bounties_offer_major_npc", "tor_witchhunter_chapterhouse_bounties_menu",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_major_stub",
                     "The Order's heavier hunts can wait. Return when the days have turned."),
                 null, null, 200);
@@ -393,6 +413,76 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             var inq = Inq();
             if (inq == null) return false;
             return inq.MajorBountyCap > 0 && !inq.MajorFailurePending && inq.ActiveMajorBounties() < inq.MajorBountyCap;
+        }
+
+        // Regional-filter gates for the Bounties sub-menu's NPC reply. Three cases
+        // per tier, mutually exclusive:
+        //   HasWork       -> standard "roll hasn't fired, come back in a few days"
+        //   Hint          -> regional pool empty + another chapterhouse has work
+        //   GoneQuiet     -> regional pool empty + no chapterhouse has work anywhere
+        // Hint sets the WH_HINT_SETTLEMENT text variable so the rendered dialog
+        // line can substitute {WH_HINT_SETTLEMENT} with the nearest lead.
+        private static bool RegionalPoolHasWork(BountyTier tier)
+        {
+            var s = Settlement.CurrentSettlement;
+            return s != null && !BountyTemplates.PickRandom(tier, s).IsEmpty;
+        }
+
+        private static bool TryEmitHint(BountyTier tier)
+        {
+            var current = Settlement.CurrentSettlement;
+            if (current == null) return false;
+            if (!BountyTemplates.PickRandom(tier, current).IsEmpty) return false;   // pool non-empty, no hint needed
+
+            var nearest = FindNearestChapterhouseWithBountyWork(current, tier);
+            if (nearest == null) return false;
+            MBTextManager.SetTextVariable("WH_HINT_SETTLEMENT", nearest.Name.ToString(), false);
+            return true;
+        }
+
+        private static bool IsRegionallyGoneQuiet(BountyTier tier)
+        {
+            var current = Settlement.CurrentSettlement;
+            if (current == null) return false;
+            if (!BountyTemplates.PickRandom(tier, current).IsEmpty) return false;
+            return FindNearestChapterhouseWithBountyWork(current, tier) == null;
+        }
+
+        /// <summary>
+        /// Enumerates other chapterhouse settlements and returns the nearest one
+        /// whose regional-filter pool for <paramref name="tier"/> has at least
+        /// one eligible template. Returns null if no other chapterhouse has work.
+        /// Cheap enough to run per dialog-check: at most 7-8 chapterhouses, and
+        /// the regional pool lookup is daily-cached per chapterhouse.
+        /// </summary>
+        private static Settlement FindNearestChapterhouseWithBountyWork(Settlement current, BountyTier tier)
+        {
+            if (current == null) return null;
+
+            Settlement best = null;
+            float bestDistSq = float.MaxValue;
+            foreach (var s in Settlement.All)
+            {
+                if (s == current) continue;
+                if (!IsChapterhouseSettlement(s)) continue;
+                if (BountyTemplates.PickRandom(tier, s).IsEmpty) continue;
+
+                var dsq = s.Position.DistanceSquared(current.Position);
+                if (dsq < bestDistSq) { bestDistSq = dsq; best = s; }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// Scene-presence check; mirrors <see cref="SettlementPOI.AppliesTo"/>
+        /// but as a free static so helpers can iterate <see cref="Settlement.All"/>
+        /// without materialising a POI instance per settlement.
+        /// </summary>
+        private const string ChapterhouseLocationId = "tor_witchhunter_chapterhouse";
+        private static bool IsChapterhouseSettlement(Settlement s)
+        {
+            var loc = s?.LocationComplex?.GetLocationWithId(ChapterhouseLocationId);
+            return loc != null && loc.GetSceneCount() > 0;
         }
 
         private static bool HasAbandonableBounty()
