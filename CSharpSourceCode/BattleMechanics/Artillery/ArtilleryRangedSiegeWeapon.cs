@@ -242,7 +242,7 @@ namespace TOR_Core.BattleMechanics.Artillery
                         State = WeaponState.WaitingBeforeIdle;
                     }
                     user.StopUsingGameObject(true);
-                    user.TryRemoveAllDetachmentScores();
+                    user.TryRemoveAllDetachmentScores();//Sly : why are their detachment scores being removed? Would this not lead to them being returned to the parent formation and a new agent is assigned to the artillery's detachment and their old standing point? Ie. the behavior we used to see of a stream of agents running to the artillery to try and reload it then stopping when the reloader picked up a boulder?
                 }
                 else
                 {

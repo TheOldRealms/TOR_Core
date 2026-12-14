@@ -47,9 +47,17 @@ namespace TOR_Core.CampaignMechanics.Ambush.UI
         private bool _isStealthActive;
         private bool _isStealthPreparing;
         private bool _isOnCooldown;
-        private bool _isBorderRed;
         private string _eyeSprite = EyeSpritePrefix + EyeFullyExposedIndex;
+        private string _shineSprite;
+        private bool _isShineVisible;
         private BasicTooltipViewModel _eyeTooltip;
+
+        // Shine sprite behind the eye: gold glow when stealth is engaged,
+        // red glow when stealth is on cooldown. Hidden otherwise.
+        private const string ShineSpriteActive = "ambush_eye_active";
+        private const string ShineSpriteError = "ambush_eye_error";
+        // Eye face shown during the can't-stealth cooldown window.
+        private const string EyeSpriteCooldown = "ambush_eye_cooldown";
 
         // Event cluster (left)
         private bool _isEventSpotted;
@@ -118,19 +126,18 @@ namespace TOR_Core.CampaignMechanics.Ambush.UI
         // ---------- Properties exposed to Gauntlet ----------
 
         [DataSourceProperty] public bool IsVisible { get => _isVisible; set { if (_isVisible == value) return; _isVisible = value; OnPropertyChangedWithValue(value); } }
-        [DataSourceProperty] public bool IsStealthActive { get => _isStealthActive; set { if (_isStealthActive == value) return; _isStealthActive = value; OnPropertyChangedWithValue(value); OnPropertyChanged(nameof(BorderColor)); } }
-        [DataSourceProperty] public bool IsStealthPreparing { get => _isStealthPreparing; set { if (_isStealthPreparing == value) return; _isStealthPreparing = value; OnPropertyChangedWithValue(value); OnPropertyChanged(nameof(BorderColor)); } }
+        [DataSourceProperty] public bool IsStealthActive { get => _isStealthActive; set { if (_isStealthActive == value) return; _isStealthActive = value; OnPropertyChangedWithValue(value); } }
+        [DataSourceProperty] public bool IsStealthPreparing { get => _isStealthPreparing; set { if (_isStealthPreparing == value) return; _isStealthPreparing = value; OnPropertyChangedWithValue(value); } }
         [DataSourceProperty] public bool IsOnCooldown { get => _isOnCooldown; set { if (_isOnCooldown == value) return; _isOnCooldown = value; OnPropertyChangedWithValue(value); } }
-        [DataSourceProperty] public bool IsBorderRed { get => _isBorderRed; set { if (_isBorderRed == value) return; _isBorderRed = value; OnPropertyChangedWithValue(value); OnPropertyChanged(nameof(BorderColor)); } }
 
         /// <summary>
-        /// Tint for the triangle backdrop. Gold when committed to stealth, red when unavailable, dark neutral when available.
+        /// Sprite rendered behind the eye as a "light from behind" glow.
+        /// <see cref="ShineSpriteActive"/> when stealth is engaged or prepping,
+        /// <see cref="ShineSpriteError"/> when stealth is on cooldown. Only
+        /// used when <see cref="IsShineVisible"/> is true.
         /// </summary>
-        [DataSourceProperty]
-        public string BorderColor =>
-            (_isStealthActive || _isStealthPreparing) ? "#D4A830FF" :  // gold, committed
-            _isBorderRed                              ? "#B03030FF" :  // red, unavailable
-                                                        "#1A1A1AC0"; // neutral dark, available
+        [DataSourceProperty] public string ShineSprite { get => _shineSprite; set { if (_shineSprite == value) return; _shineSprite = value; OnPropertyChangedWithValue(value); } }
+        [DataSourceProperty] public bool IsShineVisible { get => _isShineVisible; set { if (_isShineVisible == value) return; _isShineVisible = value; OnPropertyChangedWithValue(value); } }
         [DataSourceProperty] public string EyeSprite { get => _eyeSprite; set { if (_eyeSprite == value) return; _eyeSprite = value; OnPropertyChangedWithValue(value); } }
         [DataSourceProperty] public BasicTooltipViewModel EyeTooltip { get => _eyeTooltip; set { if (_eyeTooltip == value) return; _eyeTooltip = value; OnPropertyChangedWithValue(value); } }
 
@@ -209,7 +216,21 @@ namespace TOR_Core.CampaignMechanics.Ambush.UI
             IsStealthActive = ambush.IsPlayerInStealth;
             IsStealthPreparing = ambush.IsPlayerPreppingStealth;
             IsOnCooldown = ambush.IsOnAmbushCooldown;
-            IsBorderRed = IsOnCooldown;    // red border when unavailable
+
+            if (IsStealthActive || IsStealthPreparing)
+            {
+                ShineSprite = ShineSpriteActive;
+                IsShineVisible = true;
+            }
+            else if (IsOnCooldown)
+            {
+                ShineSprite = ShineSpriteError;
+                IsShineVisible = true;
+            }
+            else
+            {
+                IsShineVisible = false;
+            }
 
             EyeSprite = ComputeEyeSprite(ambush, mainParty, model);
 
@@ -219,10 +240,16 @@ namespace TOR_Core.CampaignMechanics.Ambush.UI
         }
 
         /// <summary>
-        /// Pick the eye-icon sprite from entry failure or compounded detection risk.
+        /// Pick the eye-icon sprite. During the can't-stealth cooldown window
+        /// the dedicated <see cref="EyeSpriteCooldown"/> face is shown instead
+        /// of the gradient; the red shine around it carries the "unavailable"
+        /// signal. Otherwise picks from the 0..9 gradient driven by entry
+        /// failure (not-stealthed) or compounded detection risk (in stealth).
         /// </summary>
         private static string ComputeEyeSprite(AmbushCampaignBehavior ambush, MobileParty mainParty, TORAmbushModel model)
         {
+            if (ambush.IsOnAmbushCooldown) return EyeSpriteCooldown;
+
             // Not stealthed: chance to fail entering stealth. In stealth: compounded detection chance over the horizon.
             float displayValue;
             if (ambush.IsPlayerInStealth)

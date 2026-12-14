@@ -34,21 +34,29 @@
             IsVisible="@IsVisible">
       <Children>
 
-        <!-- ========== Triangle socket + eye ========== -->
+        <!-- ========== Shine + eye ========== -->
         <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
                 SuggestedWidth="72" SuggestedHeight="72"
                 HorizontalAlignment="Center" VerticalAlignment="Bottom"
                 PositionYOffset="-40">
           <Children>
 
-            <!-- Single triangle sprite, VM-tinted via Color. Needs restart to pick up prefab changes. -->
+            <!-- Shine: light-from-behind glow.
+                 Larger than the eye so it bleeds past the eye's edges and reads
+                 as backlight. Bottom-aligned to match the eye's anchor so the
+                 glow sits centred on the eye, not on the socket. Ambush_eye_active
+                 is the gold "stealth engaged" shine; ambush_eye_error is the red
+                 "can't stealth" shine. Hidden when neither applies. -->
             <Widget DoNotAcceptEvents="true"
-                    WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                    Sprite="ambush_watch_triangle"
-                    Color="@BorderColor"/>
+                    WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
+                    SuggestedWidth="120" SuggestedHeight="120"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                    PositionYOffset="19"
+                    Sprite="@ShineSprite"
+                    IsVisible="@IsShineVisible"/>
 
-            <!-- Clickable eye, socketed inside the triangle. Sized larger than
-                 the socket so it overflows upward; anchored low to sit close to
+            <!-- Clickable eye, in front of the shine. Sized larger than the
+                 socket so it overflows upward; anchored low to sit close to
                  the time widget below. -->
             <ButtonWidget DoNotPassEventsToChildren="true"
                           WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
