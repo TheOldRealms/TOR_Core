@@ -203,7 +203,7 @@
 			<string>Medicine</string>
 			<string>Medicine</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<AttributeToIncrease>-Vigor</AttributeToIncrease>
 	</SpecializationOption>
 
@@ -274,7 +274,7 @@
 			<string>Medicine</string>
 			<string>Medicine</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<AttributeToIncrease>-Vigor</AttributeToIncrease>
 	</SpecializationOption>
 
