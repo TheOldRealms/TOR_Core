@@ -9,6 +9,7 @@ using TaleWorlds.ObjectSystem;
 using TOR_Core.CampaignMechanics.Shared;
 using TOR_Core.CampaignMechanics.Shared.MaterialPicker;
 using TOR_Core.Extensions;
+using TOR_Core.Models;
 
 namespace TOR_Core.CampaignMechanics.SettlementPOIs
 {
@@ -87,7 +88,6 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
 
         // ------- Prisoner turn-in (Druchii envoy pattern)
 
-        public const float HereticalGoldMultiplier = 2.5f;
         public const int HereticalPrestigePerHead = 1;
         public const int HeroPrestige = 25;
         public const int HeroGold = 1000;
@@ -125,7 +125,9 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             if (troop == null) return 0;
             if (troop.IsHero) return HeroGold;
             var baseGold = 20 + troop.Tier * 20;  // placeholder tier-scaling rate
-            return IsHeretical(troop) ? (int)(baseGold * HereticalGoldMultiplier) : baseGold;
+            if (!IsHeretical(troop)) return baseGold;
+            var multiplier = Campaign.Current.Models.GetWitchHunterInquisitionModel().PrisonerHereticalMultiplier;
+            return (int)(baseGold * multiplier);
         }
 
         public static int CalculateHereticalPrestigeFor(CharacterObject troop)
