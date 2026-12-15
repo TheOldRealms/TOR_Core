@@ -3388,7 +3388,7 @@
       <Equipment slot="Gloves" id="Item.lordly_mail_mitten" />
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_plate_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_002" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_006" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_004" />
@@ -3424,7 +3424,7 @@
       <Equipment slot="Gloves" id="Item.lordly_mail_mitten" />
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_plate_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_002" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_006" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_br_realm_knight_template" culture="Culture.vlandia">
@@ -3437,7 +3437,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_004" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_007" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_001" />
@@ -3460,7 +3460,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_008" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_002" />
@@ -3471,7 +3471,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_004" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_007" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_br_quest_knight_template" culture="Culture.vlandia">
@@ -3503,7 +3503,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_questing_knight_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_006" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_thsword_001" />
@@ -3513,7 +3513,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_002" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_questing_knight_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_007" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_thsword_001" />
@@ -3537,7 +3537,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_010" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
@@ -3549,7 +3549,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_009" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
@@ -3585,7 +3585,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_009" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_greatsword_knight_001" />
@@ -3597,7 +3597,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_005" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_010" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_bret_weapon_mace_knight_001" />
@@ -3609,7 +3609,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_010" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_br_lost_sons_template" culture="Culture.vlandia">
@@ -4372,7 +4372,7 @@
   </EquipmentRoster>
   <EquipmentRoster id="tor_m_outcast_errant_template" culture="Culture.mousillon">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_004" />
+      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_005" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_knight_errant_002" />
       <Equipment slot="Item2" id="Item.vlandia_sword_3_t4" />
       <Equipment slot="Head" id="Item.mail_coif" />
@@ -4381,10 +4381,10 @@
       <Equipment slot="Gloves" id="Item.lordly_mail_mitten" />
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_plate_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_horse_skeleton_horse_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_004" />
+      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_006" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_knight_errant_003" />
       <Equipment slot="Item2" id="Item.vlandia_sword_3_t4" />
       <Equipment slot="Head" id="Item.imperial_mail_coif" />
@@ -4393,10 +4393,10 @@
       <Equipment slot="Gloves" id="Item.lordly_mail_mitten" />
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_plate_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_004" />
+      <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_lance_jousting_005" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_knight_errant_002" />
       <Equipment slot="Item2" id="Item.vlandia_sword_3_t4" />
       <Equipment slot="Head" id="Item.mail_coif" />
@@ -4405,7 +4405,7 @@
       <Equipment slot="Gloves" id="Item.lordly_mail_mitten" />
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_plate_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_horse_skeleton_horse_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_m_doomed_questing_knight_template" culture="Culture.mousillon">
@@ -4417,7 +4417,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_thsword_001" />
@@ -4427,7 +4427,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_002" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_bretonnia_weapon_thsword_001" />
@@ -4437,7 +4437,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_002" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_vc_weapon_thsword_vampire_001" />
@@ -4447,68 +4447,68 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_m_knight_of_misfortune_template" culture="Culture.mousillon">
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.sturgia_mace_2_t4" />
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
-      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_005" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_questing_knight_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.western_2hsword_t3" />
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_002" />
-      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_006" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_questing_knight_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.khuzait_mace_4_t5" />
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
-      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_005" />
       <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_questing_knight_002" />
       <Equipment slot="Body" id="Item.tor_mousillon_body_armor_kotr_001" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_questing_knight_001" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_horse_skeleton_horse_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.western_2hsword_t3" />
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_002" />
-      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_006" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_mousillon_body_armor_kotr_001" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_questing_knight_001" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_horse_zombie_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.sturgia_mace_2_t4" />
       <Equipment slot="Item1" id="Item.tor_mousillon_weapon_shield_knight_001" />
-      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_003" />
+      <Equipment slot="Item2" id="Item.tor_empire_weapon_lance_knight_005" />
       <Equipment slot="Head" id="Item.tor_mousillon_head_helm_kotr_001" />
       <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_knight_003" />
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_002" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_002" />
       <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_questing_knight_002" />
     </EquipmentSet>
   </EquipmentRoster>
@@ -4523,7 +4523,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_vc_weapon_lance_black_knight_001" />
@@ -4535,7 +4535,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_nightmare_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_vc_weapon_lance_black_knight_001" />
@@ -4547,7 +4547,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_nightmare_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_vc_weapon_lance_black_knight_001" />
@@ -4559,7 +4559,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_m_tournament_template_one_participant_v1" culture="Culture.mousillon">
@@ -5176,7 +5176,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.t2_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_007" />
@@ -5189,7 +5189,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.t2_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet>
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_010" />
@@ -5202,7 +5202,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.t2_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_bow_004" />
@@ -5214,7 +5214,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.t2_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_glade_knight_template" culture="Culture.battania">
@@ -5227,7 +5227,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.t3_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
     </EquipmentSet>
@@ -5240,7 +5240,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.t3_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
       <Equipment slot="Item2" id="Item.bodkin_arrows_c" />
       <Equipment slot="Item3" id="Item.bodkin_arrows_c" />
     </EquipmentSet>
@@ -5255,7 +5255,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_wildrider_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_wildrider_001" />
       <Equipment slot="Horse" id="Item.t3_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_spear_004" />
@@ -5266,7 +5266,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_wildrider_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_wildrider_001" />
       <Equipment slot="Horse" id="Item.t3_battania_horse" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_great_stag_knight_template" culture="Culture.battania">
@@ -15660,7 +15660,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_alberic" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.empire_noble_sword_2_t5" />
@@ -15672,7 +15672,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_grail_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_grail_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_alberic" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_armand_template" culture="Culture.vlandia">
@@ -15996,7 +15996,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.noble_horse_western" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_010" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.vlandia_sword_3_t4" />
@@ -16008,7 +16008,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.noble_horse_western" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_010" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_bretonnian_generic_lord_template_realm_2" culture="Culture.vlandia">
@@ -16022,7 +16022,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.noble_horse_western" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_09" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.vlandia_sword_3_t4" />
@@ -16034,7 +16034,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_kotr_001" />
       <Equipment slot="Leg" id="Item.tor_bretonnian_leg_boots_kotr_001" />
       <Equipment slot="Horse" id="Item.noble_horse_western" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_09" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_bretonnian_generic_lord_template_realm_3" culture="Culture.vlandia">
@@ -16483,7 +16483,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_nightmare_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_lance_knight_006" />
@@ -16495,7 +16495,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_nightmare_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_vc_mountarmor_horsearmor_black_knight_001" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_pitre_fonce_template" culture="Culture.mousillon">
@@ -16527,7 +16527,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_vc_leg_boots_vc_hell_knight_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_nightmare_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_vc_weapon_thsword_grave_guard_001" />
@@ -16537,7 +16537,7 @@
       <Equipment slot="Gloves" id="Item.tor_mousillon_arm_gauntlet_bgk_001" />
       <Equipment slot="Leg" id="Item.tor_vc_leg_boots_vc_hell_knight_001" />
       <Equipment slot="Horse" id="Item.tor_vc_mount_nightmare_001" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_fallen_knight" culture="Culture.mousillon">
@@ -16573,7 +16573,7 @@
       <Equipment slot="Cape" id="Item.tor_mousillon_shoulder_grail_knight_001" />
       <Equipment slot="Leg" id="Item.southern_moccasins" />
       <Equipment slot="Horse" id="Item.noble_horse" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_vc_nm_staff_001_combined" />
@@ -16583,7 +16583,7 @@
       <Equipment slot="Cape" id="Item.tor_mousillon_shoulder_grail_knight_001" />
       <Equipment slot="Leg" id="Item.southern_moccasins" />
       <Equipment slot="Horse" id="Item.noble_horse" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_hedge_witch_template" culture="Culture.mousillon">
@@ -16611,7 +16611,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_empire_weapon_lance_knight_004" />
@@ -16623,7 +16623,7 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_questing_knight_001" />
       <Equipment slot="Leg" id="Item.tor_mousillon_leg_boots_bgk_001" />
       <Equipment slot="Horse" id="Item.tor_bretonnia_mount_horse_003" />
-      <Equipment slot="HorseHarness" id="Item.tor_bret_mountarmor_horsearmor_003" />
+      <Equipment slot="HorseHarness" id="Item.tor_mous_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_smuggler_template" culture="Culture.mousillon">
@@ -16870,7 +16870,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_lord_002" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_lord_002" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
@@ -16883,7 +16883,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_lord_002" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_lord_002" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_glade_lord_5_template" culture="Culture.battania">
@@ -16954,7 +16954,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_lord_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_2h_sword_001" />
@@ -16967,7 +16967,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_lord_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_scarloc_lord_template" culture="Culture.battania">
@@ -17120,7 +17120,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_wildrider_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_2h_sword_001" />
@@ -17133,7 +17133,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_eternalguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_wildrider_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_equos_lord_template" culture="Culture.battania">
@@ -17148,7 +17148,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_wildrider_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_wildrider_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_2h_sword_001" />
@@ -17161,7 +17161,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_wildrider_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_wildrider_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_sceolen_lord_template" culture="Culture.battania">
@@ -17176,7 +17176,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_elluin_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_elluin_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
@@ -17189,7 +17189,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_elluin_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_elluin_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_wildrider_lord_template" culture="Culture.battania">
@@ -17204,7 +17204,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_sword_001" />
@@ -17217,7 +17217,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_gladeguard_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_wildwood_lord_template" culture="Culture.battania">
@@ -17316,7 +17316,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_sister_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_weapon_sword_001" />
@@ -17329,7 +17329,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_sister_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_militia_002" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_arda_lord_template" culture="Culture.battania">
@@ -17370,7 +17370,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_dancer_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_exiled_wizard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
@@ -17381,7 +17381,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_dancer_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_exiled_wizard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_daith_lord_template" culture="Culture.battania">
@@ -17438,7 +17438,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_sister_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
@@ -17451,7 +17451,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_sister_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_sisters_twilight_lord_2_template" culture="Culture.battania">
@@ -17466,7 +17466,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_sister_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.tor_we_lord_sword_001" />
@@ -17479,7 +17479,7 @@
       <Equipment slot="Gloves" id="Item.tor_we_arm_bracers_sister_001" />
       <Equipment slot="Leg" id="Item.tor_we_leg_boots_gladeguard_001" />
       <Equipment slot="Horse" id="Item.noble_horse_battania" />
-      <Equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+      <Equipment slot="HorseHarness" id="Item.tor_we_mountarmor_horsearmor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_we_glade_captain_template" culture="Culture.battania">
