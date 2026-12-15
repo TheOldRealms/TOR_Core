@@ -224,6 +224,7 @@ namespace TOR_Core
                 // SettlementPOI subclasses self-register via reflection on session launch;
                 // SubModule only needs the manager behavior itself.
                 starter.AddBehavior(new SettlementPOIManagerCampaignBehavior());
+                starter.AddBehavior(new TOR_Core.CampaignMechanics.WitchHunter.WitchHunterInquisitionBehavior());
                 starter.AddBehavior(new PrestigeNobleTownBehavior());
                 starter.AddBehavior(new EonirFavorEnvoyTownBehavior());
                 starter.AddBehavior(new TORPerkHandlerCampaignBehavior());
