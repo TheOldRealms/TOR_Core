@@ -62,7 +62,14 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         /// </summary>
         public string InquisitorTemplateId  => "tor_bountymaster_empire_0";
         public string ScoutMasterTemplateId => "tor_scoutmaster_empire_0";
-        public string HelperTemplateId      => "tor_witchhunter_helper_empire_0";
+
+        /// <summary>
+        /// Template id for the chapterhouse's bounty-helper witch hunters.
+        /// Exposed as a const so the Harmony patch that suppresses their
+        /// quest marker (see <c>WitchHunterHelperMarkerPatch</c>) can share
+        /// the literal without a second declaration.
+        /// </summary>
+        public const string HelperTemplateId = "tor_witchhunter_helper_empire_0";
 
         // Chapterhouse residents:
         //   - Inquisitor:   dialog host (Hunts, Bounties UI, Turn-ins, Store)
@@ -446,7 +453,7 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             var partner = CharacterObject.OneToOneConversationCharacter;
             if (partner?.HeroObject?.Template == null) return false;
-            if (partner.HeroObject.Template.StringId != "tor_witchhunter_helper_empire_0") return false;
+            if (partner.HeroObject.Template.StringId != HelperTemplateId) return false;
 
             var complex = LocationComplex.Current;
             var loc = complex?.GetLocationOfCharacter(partner.HeroObject);
