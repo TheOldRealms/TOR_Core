@@ -1,4 +1,5 @@
 using Helpers;
+using NLog;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -539,19 +540,24 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             var majorPool = s != null ? BountyTemplates.PickRandom(BountyTier.Major, s) : default;
             var nearby = s != null ? ChapterhouseRegionalAvailability.NearbyInfestedHideoutFactions(s) : new System.Collections.Generic.HashSet<string>();
 
-            TORCommon.Say(
-                $"[WH:{trigger}] settlement={s?.StringId ?? "<null>"} partner={partner?.StringId ?? "<null>"} partnerIssue={issueType}");
-            TORCommon.Say(
-                $"[WH:{trigger}] rank={inq?.Rank.ToString() ?? "<null>"} minorCap={inq?.MinorBountyCap} majorCap={inq?.MajorBountyCap} " +
-                $"minorActive={inq?.ActiveMinorBounties()} majorActive={inq?.ActiveMajorBounties()} " +
-                $"minorFailPending={inq?.MinorFailurePending} majorFailPending={inq?.MajorFailurePending}");
-            TORCommon.Say(
-                $"[WH:{trigger}] nearbyFactions=[{string.Join(",", nearby)}] " +
-                $"minorPoolSample={(minorPool.IsEmpty ? "<empty>" : minorPool.Id)} majorPoolSample={(majorPool.IsEmpty ? "<empty>" : majorPool.Id)}");
-            TORCommon.Say(
-                $"[WH:{trigger}] CanOfferMinor={CanOfferMinor()} CanOfferMajor={CanOfferMajor()} " +
-                $"InqHasMinor={InquisitorHasMinorBounty()} InqHasMajor={InquisitorHasMajorBounty()} " +
-                $"HasTurnIn={HasTurnInBounty()} HasAbandonable={HasAbandonableBounty()}");
+            var line1 = $"[WH:{trigger}] settlement={s?.StringId ?? "<null>"} partner={partner?.StringId ?? "<null>"} partnerIssue={issueType}";
+            var line2 = $"[WH:{trigger}] rank={inq?.Rank.ToString() ?? "<null>"} minorCap={inq?.MinorBountyCap} majorCap={inq?.MajorBountyCap} " +
+                        $"minorActive={inq?.ActiveMinorBounties()} majorActive={inq?.ActiveMajorBounties()} " +
+                        $"minorFailPending={inq?.MinorFailurePending} majorFailPending={inq?.MajorFailurePending}";
+            var line3 = $"[WH:{trigger}] nearbyFactions=[{string.Join(",", nearby)}] " +
+                        $"minorPoolSample={(minorPool.IsEmpty ? "<empty>" : minorPool.Id)} majorPoolSample={(majorPool.IsEmpty ? "<empty>" : majorPool.Id)}";
+            var line4 = $"[WH:{trigger}] CanOfferMinor={CanOfferMinor()} CanOfferMajor={CanOfferMajor()} " +
+                        $"InqHasMinor={InquisitorHasMinorBounty()} InqHasMajor={InquisitorHasMajorBounty()} " +
+                        $"HasTurnIn={HasTurnInBounty()} HasAbandonable={HasAbandonableBounty()}";
+
+            TORCommon.Say(line1);
+            TORCommon.Say(line2);
+            TORCommon.Say(line3);
+            TORCommon.Say(line4);
+            TORCommon.Log(line1, LogLevel.Info);
+            TORCommon.Log(line2, LogLevel.Info);
+            TORCommon.Log(line3, LogLevel.Info);
+            TORCommon.Log(line4, LogLevel.Info);
         }
 
         // Scout Master reveal-service state. The visible/consequence pair sets

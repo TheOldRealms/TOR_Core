@@ -1,4 +1,5 @@
 using System.Linq;
+using NLog;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Issues;
@@ -196,7 +197,9 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             var active = tier == BountyTier.Minor ? ActiveMinorBounties() : ActiveMajorBounties();
             if (cap <= 0 || active >= cap)
             {
-                TORCommon.Say($"BountyGen[{tier}] skipped at {inquisitor.CurrentSettlement?.Name}: cap={cap} active={active}");
+                var msg = $"BountyGen[{tier}] skipped at {inquisitor.CurrentSettlement?.StringId}: cap={cap} active={active}";
+                TORCommon.Say(msg);
+                TORCommon.Log(msg, LogLevel.Info);
                 return;
             }
 
@@ -209,7 +212,9 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
                 var avoidCheck = tier == BountyTier.Minor ? _lastMinorTemplateId : _lastMajorTemplateId;
                 if (BountyTemplates.PickRandom(tier, chapterhouse, avoidCheck).IsEmpty)
                 {
-                    TORCommon.Say($"BountyGen[{tier}] skipped at {chapterhouse.Name}: no templates match regional filter");
+                    var msg = $"BountyGen[{tier}] skipped at {chapterhouse.StringId}: no templates match regional filter";
+                    TORCommon.Say(msg);
+                    TORCommon.Log(msg, LogLevel.Info);
                     return;
                 }
             }
@@ -223,7 +228,9 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
                 new PotentialIssueData(factory, typeof(BountyIssue), IssueBase.IssueFrequency.VeryCommon),
                 inquisitor);
 
-            TORCommon.Say($"BountyGen[{tier}] placed at {inquisitor.CurrentSettlement?.Name} (issue assigned: {inquisitor.Issue != null})");
+            var placeMsg = $"BountyGen[{tier}] placed at {inquisitor.CurrentSettlement?.StringId} (issue assigned: {inquisitor.Issue != null})";
+            TORCommon.Say(placeMsg);
+            TORCommon.Log(placeMsg, LogLevel.Info);
 
             // Tell nameplate VMs to re-render — the chapterhouse icon flips to its
             // "offer available" variant when the inquisitor picks up an issue.

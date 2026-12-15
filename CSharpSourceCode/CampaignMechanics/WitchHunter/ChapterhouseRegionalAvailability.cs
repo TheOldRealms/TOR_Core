@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using NLog;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Settlements;
 using TOR_Core.Extensions;
+using TOR_Core.Utilities;
 
 namespace TOR_Core.CampaignMechanics.WitchHunter
 {
@@ -42,7 +44,9 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
 
         public static void NoteHideoutDeactivated(Settlement hideout)
         {
-            if (hideout != null) _deactivatedHideouts.Add(hideout.StringId);
+            if (hideout == null) return;
+            _deactivatedHideouts.Add(hideout.StringId);
+            TORCommon.Log($"[WH:regional] hideout deactivated: {hideout.StringId} culture={hideout.Culture?.StringId ?? "<null>"}", LogLevel.Info);
         }
 
         /// <summary>
@@ -78,9 +82,11 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
 
             var radius = Campaign.Current.Models.GetWitchHunterInquisitionModel().BountyRegionalFilterRadius;
             var result = new HashSet<string>();
+            int considered = 0, skippedDead = 0, skippedFarAway = 0;
             foreach (var h in Hideout.All)
             {
-                if (h.Settlement.Position.Distance(chapterhouse.Position) > radius) continue;
+                if (h.Settlement.Position.Distance(chapterhouse.Position) > radius) { skippedFarAway++; continue; }
+                considered++;
 
                 // Clear the deactivated flag if the hideout has refilled since.
                 // Vanilla's BanditSpawnCampaignBehavior re-fills non-infested
@@ -92,7 +98,7 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
                     _deactivatedHideouts.Remove(h.Settlement.StringId);
                     wasDeactivated = false;
                 }
-                if (wasDeactivated) continue;   // still dead, skip
+                if (wasDeactivated) { skippedDead++; continue; }
 
                 // Culture is the stable regional-presence signal; MapFaction
                 // lies when IsInfested is false, which is the common case
@@ -102,6 +108,10 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             }
 
             _factionCache[chapterhouse.StringId] = result;
+            TORCommon.Log(
+                $"[WH:regional] cache-miss {chapterhouse.StringId}: in-radius={considered} deadSkipped={skippedDead} " +
+                $"outOfRadius={skippedFarAway} factions=[{string.Join(",", result)}]",
+                LogLevel.Info);
             return result;
         }
 
