@@ -400,13 +400,14 @@ namespace TOR_Core.Extensions
             return cultureId == TORConstants.Cultures.CHAOS || cultureId == TORConstants.Cultures.CHAOS_CULTIST;
         }
 
-        // Norscans are the low-tier marauder-coded tribals under chaos_culture
-        // (tor_chaos_norscan_*: tribesman/raider/marauder/champion/whaler/
-        // reaver/horseman/horsemaster, levels 6–26). Minor bounties target these.
+        // Norscans in TOR's world model are the sea_raiders culture — renamed
+        // "Norscan Raiders" in tor_cultures.xml, with tor_bandit_norscan_*
+        // troops spawned by the norscan_sea_raider_bandit_party template.
+        // The tor_chaos_norscan_* troops under chaos_culture are the Chaos
+        // warhost variant (IsChaos / IsChaosWarrior territory), not these.
         public static bool IsNorscan(this CharacterObject characterObject)
         {
-            return characterObject.Culture.StringId == TORConstants.Cultures.CHAOS
-                   && characterObject.StringId.Contains("norscan");
+            return characterObject?.Culture?.StringId == "sea_raiders";
         }
 
         // Chaos Warriors are the canonical plate-armoured Northmen under
