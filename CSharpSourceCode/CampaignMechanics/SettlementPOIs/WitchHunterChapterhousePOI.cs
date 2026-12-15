@@ -535,8 +535,20 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     // which calls StartQuest(). We're bypassing that dialog state since the
                     // player is talking to the Inquisitor, not the helper holding the issue.
                     // Manually drive the accept transition.
-                    bounty.StartIssueWithQuest();
-                    (bounty.IssueQuest as BountyQuest)?.AcceptAndStart();
+                    var pre = Campaign.Current?.QuestManager?.Quests?.Count ?? -1;
+                    var ok = bounty.StartIssueWithQuest();
+                    var created = bounty.IssueQuest as BountyQuest;
+                    TORCommon.Log(
+                        $"[WH:accept] bountyId={bounty.StringId} tier={bounty.Tier} startIssue={ok} " +
+                        $"issueQuestType={bounty.IssueQuest?.GetType().Name ?? "<null>"} " +
+                        $"bountyQuestCast={(created != null ? "ok" : "null")} preCount={pre}",
+                        LogLevel.Info);
+                    created?.AcceptAndStart();
+                    var post = Campaign.Current?.QuestManager?.Quests?.Count ?? -1;
+                    TORCommon.Log(
+                        $"[WH:accept] post-accept QuestManager.Quests.Count={post} " +
+                        $"createdIsOngoing={created?.IsOngoing} inList={(created != null && (Campaign.Current?.QuestManager?.Quests?.Contains(created) ?? false))}",
+                        LogLevel.Info);
                 },
                 negativeAction: null));
         }
