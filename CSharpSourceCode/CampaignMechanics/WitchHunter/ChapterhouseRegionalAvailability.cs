@@ -26,9 +26,28 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
         private static readonly Dictionary<string, HashSet<string>> _factionCache = new();
         private static CampaignTime _cacheStamp = CampaignTime.Zero;
 
+        /// <summary>
+        /// Debug-only override set. Chapterhouse StringIds in this set return an
+        /// empty faction list from <see cref="NearbyInfestedHideoutFactions"/>
+        /// regardless of actual world state. Populated by the
+        /// <c>tor.wh_force_empty_region</c> console cmd for playtesting the
+        /// cross-chapterhouse hint flow without manipulating live bandit parties.
+        /// </summary>
+        private static readonly HashSet<string> _forcedEmpty = new();
+
+        public static void SetForcedEmpty(string chapterhouseId, bool empty)
+        {
+            if (empty) _forcedEmpty.Add(chapterhouseId);
+            else _forcedEmpty.Remove(chapterhouseId);
+            _factionCache.Remove(chapterhouseId);   // drop stale cache so next query reflects the override
+        }
+
+        public static bool IsForcedEmpty(string chapterhouseId) => _forcedEmpty.Contains(chapterhouseId);
+
         public static HashSet<string> NearbyInfestedHideoutFactions(Settlement chapterhouse)
         {
             if (chapterhouse == null) return new HashSet<string>();
+            if (_forcedEmpty.Contains(chapterhouse.StringId)) return new HashSet<string>();
 
             if (_cacheStamp.ToDays < CampaignTime.Now.ToDays)
             {

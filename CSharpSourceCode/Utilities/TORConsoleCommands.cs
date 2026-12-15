@@ -1695,6 +1695,59 @@ namespace TOR_Core.Utilities
             return $"{s.Name} ({s.StringId}): {factions.Count} nearby bandit faction(s): {string.Join(", ", factions)}\n";
         }
 
+        /// <summary>
+        /// Debug: toggle a chapterhouse's regional-availability result to empty
+        /// regardless of actual world state, so the cross-chapterhouse-hint and
+        /// gone-quiet dialog flows can be exercised without manipulating live
+        /// bandit parties. Second arg: on / off (default on).
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_force_empty_region", "tor")]
+        public static string ForceChapterhouseRegionEmpty(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Force a chapterhouse's regional pool to be empty regardless of world state. Args: <settlement_id> [on|off]. Default on.\n";
+
+            var s = Settlement.Find(arguments[0]);
+            if (s == null) return $"Settlement '{arguments[0]}' not found.\n";
+
+            var toggle = arguments.Count < 2 || !string.Equals(arguments[1], "off", System.StringComparison.OrdinalIgnoreCase);
+            ChapterhouseRegionalAvailability.SetForcedEmpty(s.StringId, toggle);
+            return $"{s.Name} ({s.StringId}): regional-pool override = {(toggle ? "FORCED EMPTY" : "cleared")}.\n";
+        }
+
+        /// <summary>
+        /// Debug: directly call <see cref="ScoutMasterHideoutService.TryReveal"/>
+        /// on a chapterhouse. Bypasses the dialog's rep gate (useful for testing
+        /// the reveal flow at Unknown rank or outside the chapterhouse scene).
+        /// Still subject to the service's own gold + candidate checks, so the
+        /// output reports which gate failed when it does.
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_scout_reveal", "tor")]
+        public static string ForceScoutMasterReveal(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Force the Scout Master's reveal service at a chapterhouse. Arg: settlement StringId (e.g. town_ST1).\n";
+
+            var s = Settlement.Find(arguments[0]);
+            if (s == null) return $"Settlement '{arguments[0]}' not found.\n";
+
+            var pick = ScoutMasterHideoutService.PeekNearest(s);
+            if (pick == null) return $"{s.Name}: no revealable hideout in radius.\n";
+
+            var model = Campaign.Current.Models.GetWitchHunterInquisitionModel();
+            var price = model.GetScoutMasterRevealPrice(s, pick.Settlement);
+            var goldBefore = Hero.MainHero.Gold;
+            var scoutingBefore = Hero.MainHero.GetSkillValue(DefaultSkills.Scouting);
+
+            if (!ScoutMasterHideoutService.TryReveal(s, out var revealed))
+                return $"{s.Name}: reveal failed. Candidate {pick.Settlement.Name} costs {price}g; player has {goldBefore}g.\n";
+
+            var scoutingAfter = Hero.MainHero.GetSkillValue(DefaultSkills.Scouting);
+            return $"{s.Name}: revealed {revealed.Name} ({revealed.StringId}). Cost {price}g; Scouting XP delta = {scoutingAfter - scoutingBefore} (should be 0).\n";
+        }
+
         private static string AggregateOutput(string topicHeader, List<string> matchedSpells) =>
             matchedSpells.Aggregate(
                 $"\n{topicHeader}\n",
