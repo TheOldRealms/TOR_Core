@@ -78,13 +78,10 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             PlaceResident(s, InquisitorTemplateId);
             PlaceResident(s, ScoutMasterTemplateId);
-            // Helpers are "ghost residents" — they live on the settlement so their
-            // Hero.Issue slot can carry extra BountyIssues, but they are NOT
-            // placed in the chapterhouse scene. Vanilla crashed scene-load when
-            // all 3 helpers tried to claim npc_common spawn pins the scene
-            // doesn't have. Scene-visibility is a follow-up (walker placement
-            // + probably more spawn-tag setup in the scene itself).
-            PlaceResidents(s, HelperTemplateId, HelperCount, placeInScene: false);
+            // Chapterhouse scene has 7 sp_npc_idle spawn points (4 original + 3
+            // added in TOR_Environment for this feature), so Inq + Scout + 3
+            // helpers fit without overflow.
+            PlaceResidents(s, HelperTemplateId, HelperCount);
         }
 
         public override bool CheckAccess(Settlement s, Hero h, out TextObject denialReason)
