@@ -150,9 +150,19 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 Hero.MainHero.AddCustomResource("Prestige", _rewardPrestige);
         }
 
-        protected void OnQuestAccepted()
+        protected void OnQuestAccepted() => AcceptAndStart();
+
+        /// <summary>
+        /// Public entry so callers outside the vanilla dialog-flow (custom
+        /// inquiry on the chapterhouse, cheat commands, scripted spawns) can
+        /// transition a freshly-created BountyQuest to Ongoing without going
+        /// through the issue_classic_quest_start dialog state. Idempotent on
+        /// already-started quests.
+        /// </summary>
+        public void AcceptAndStart()
         {
-            StartQuest();
+            if (!IsOngoing)
+                StartQuest();
             var acceptLog = TORTextHelper.GetTextObject(
                 "tor_wh_bounty_started_log",
                 "The Order expects {COUNT} {TARGET} dealt with by your hand before the sand runs out.");

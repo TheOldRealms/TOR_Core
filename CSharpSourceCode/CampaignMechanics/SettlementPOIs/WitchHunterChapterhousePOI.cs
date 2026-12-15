@@ -524,7 +524,17 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 isNegativeOptionShown: true,
                 affirmativeText: TORTextHelper.GetText("tor_inquiry_accept_text", "Accept").ToString(),
                 negativeText: TORTextHelper.GetText("tor_inquiry_decline_text", "Decline").ToString(),
-                affirmativeAction: () => bounty.StartIssueWithQuest(),
+                affirmativeAction: () =>
+                {
+                    // StartIssueWithQuest spawns the BountyQuest and stores it on IssueBase.IssueQuest,
+                    // but doesn't transition the quest to Ongoing — vanilla relies on the
+                    // issue_classic_quest_start dialog state to fire BountyQuest.OnQuestAccepted
+                    // which calls StartQuest(). We're bypassing that dialog state since the
+                    // player is talking to the Inquisitor, not the helper holding the issue.
+                    // Manually drive the accept transition.
+                    bounty.StartIssueWithQuest();
+                    (bounty.IssueQuest as BountyQuest)?.AcceptAndStart();
+                },
                 negativeAction: null));
         }
 
