@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.GameMenus;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
 using TaleWorlds.Localization;
 using TOR_Core.CampaignMechanics.SettlementPOIs;
@@ -21,17 +20,23 @@ namespace TOR_Core.HarmonyPatches
     /// helper. The method is UI-only (zero callers in the gameplay DLLs,
     /// 8 in the ViewModelCollection DLLs), so skipping it suppresses the
     /// marker without touching any game state.
+    ///
+    /// Signature note: the tuple uses <c>CampaignUIHelper.IssueQuestFlags</c>,
+    /// the nested enum on this type. Confused with the similarly-named
+    /// <c>GameMenuOption.IssueQuestFlags</c> in a first pass; Harmony
+    /// silently failed to match that signature and the patch never ran.
+    /// Only ilspycmd's IL dump surfaced the nested path, not the C# view.
     /// </summary>
     [HarmonyPatch(typeof(CampaignUIHelper), nameof(CampaignUIHelper.GetQuestStateOfHero))]
     public static class WitchHunterHelperMarkerPatch
     {
         public static bool Prefix(Hero queriedHero,
-            ref List<(GameMenuOption.IssueQuestFlags, TextObject, TextObject)> __result)
+            ref List<(CampaignUIHelper.IssueQuestFlags, TextObject, TextObject)> __result)
         {
             if (queriedHero?.Template?.StringId != WitchHunterChapterhousePOI.HelperTemplateId)
                 return true;
 
-            __result = new List<(GameMenuOption.IssueQuestFlags, TextObject, TextObject)>();
+            __result = new List<(CampaignUIHelper.IssueQuestFlags, TextObject, TextObject)>();
             return false;
         }
     }
