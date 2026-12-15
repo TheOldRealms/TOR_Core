@@ -1717,6 +1717,24 @@ namespace TOR_Core.Utilities
         }
 
         /// <summary>
+        /// Debug: dump every condition that gates the Bounties sub-menu's
+        /// player lines. Use when the tester reports "selection is empty" —
+        /// this prints each gate's result (CanOfferMinor, InqHasMinor,
+        /// MinorFailPending, HasAbandonable, regional pool sample, etc.)
+        /// so we can see which condition is flipping the line off.
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_debug_bounties_menu", "tor")]
+        public static string DumpBountiesMenuState(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments))
+                return "Dump every condition that gates the chapterhouse Bounties sub-menu's player lines. No args; operates on CurrentSettlement and OneToOneConversationCharacter.\n";
+
+            WitchHunterChapterhousePOI.DumpBountiesMenuState("cheat");
+            return "Dumped bounties-menu condition state to the Say panel.\n";
+        }
+
+        /// <summary>
         /// Debug: directly call <see cref="ScoutMasterHideoutService.TryReveal"/>
         /// on a chapterhouse. Bypasses the dialog's rep gate (useful for testing
         /// the reveal flow at Unknown rank or outside the chapterhouse scene).

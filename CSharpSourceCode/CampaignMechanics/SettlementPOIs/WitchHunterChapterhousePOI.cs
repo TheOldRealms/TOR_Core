@@ -234,7 +234,7 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_hub_npc", "tor_witchhunter_chapterhouse_bounties_stub", "tor_witchhunter_chapterhouse_bounties_menu",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "bounties_hub",
                     "What business will you take up with the Order?"),
-                null, null, 200);
+                LogBountiesMenuStateOnEntry, null, 200);
 
             // Excuse — minor
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_excuse_minor", "tor_witchhunter_chapterhouse_bounties_menu", "tor_witchhunter_chapterhouse_bounties_excuse_minor_npc",
@@ -512,6 +512,46 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             var loc = s?.LocationComplex?.GetLocationWithId(ChapterhouseLocationId);
             return loc != null && loc.GetSceneCount() > 0;
+        }
+
+        /// <summary>
+        /// One-shot diagnostic dumped to the TOR Say panel every time the
+        /// Bounties sub-menu opens ("What business will you take up with the
+        /// Order?"). Dumps every condition that gates the player lines inside
+        /// the menu, so a tester reporting "selection is empty" can see at a
+        /// glance which gate is false. Always returns true so the NPC line
+        /// itself renders.
+        /// </summary>
+        private static bool LogBountiesMenuStateOnEntry()
+        {
+            DumpBountiesMenuState("menu-entry");
+            return true;
+        }
+
+        internal static void DumpBountiesMenuState(string trigger)
+        {
+            var inq = Inq();
+            var s = Settlement.CurrentSettlement;
+            var partner = CharacterObject.OneToOneConversationCharacter;
+            var issueType = partner?.HeroObject?.Issue?.GetType().Name ?? "<none>";
+
+            var minorPool = s != null ? BountyTemplates.PickRandom(BountyTier.Minor, s) : default;
+            var majorPool = s != null ? BountyTemplates.PickRandom(BountyTier.Major, s) : default;
+            var nearby = s != null ? ChapterhouseRegionalAvailability.NearbyInfestedHideoutFactions(s) : new System.Collections.Generic.HashSet<string>();
+
+            TORCommon.Say(
+                $"[WH:{trigger}] settlement={s?.StringId ?? "<null>"} partner={partner?.StringId ?? "<null>"} partnerIssue={issueType}");
+            TORCommon.Say(
+                $"[WH:{trigger}] rank={inq?.Rank.ToString() ?? "<null>"} minorCap={inq?.MinorBountyCap} majorCap={inq?.MajorBountyCap} " +
+                $"minorActive={inq?.ActiveMinorBounties()} majorActive={inq?.ActiveMajorBounties()} " +
+                $"minorFailPending={inq?.MinorFailurePending} majorFailPending={inq?.MajorFailurePending}");
+            TORCommon.Say(
+                $"[WH:{trigger}] nearbyFactions=[{string.Join(",", nearby)}] " +
+                $"minorPoolSample={(minorPool.IsEmpty ? "<empty>" : minorPool.Id)} majorPoolSample={(majorPool.IsEmpty ? "<empty>" : majorPool.Id)}");
+            TORCommon.Say(
+                $"[WH:{trigger}] CanOfferMinor={CanOfferMinor()} CanOfferMajor={CanOfferMajor()} " +
+                $"InqHasMinor={InquisitorHasMinorBounty()} InqHasMajor={InquisitorHasMajorBounty()} " +
+                $"HasTurnIn={HasTurnInBounty()} HasAbandonable={HasAbandonableBounty()}");
         }
 
         // Scout Master reveal-service state. The visible/consequence pair sets
