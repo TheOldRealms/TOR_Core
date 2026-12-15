@@ -155,25 +155,18 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         /// <summary>
         /// Public entry so callers outside the vanilla dialog-flow (custom
         /// inquiry on the chapterhouse, cheat commands, scripted spawns) can
-        /// transition a freshly-created BountyQuest to Ongoing without going
-        /// through the issue_classic_quest_start dialog state. Idempotent on
-        /// already-started quests.
+        /// register a freshly-created BountyQuest with the QuestManager
+        /// without going through the issue_classic_quest_start dialog state.
+        /// Idempotent via QuestManager.Quests membership — a plain IsOngoing
+        /// check is useless because QuestStates.Ongoing is enum value 0, so
+        /// every quest reports IsOngoing=true the moment its constructor
+        /// returns, including quests that have not yet dispatched OnQuestStarted.
         /// </summary>
         public void AcceptAndStart()
         {
-            try
+            if (Campaign.Current?.QuestManager?.Quests?.Contains(this) != true)
             {
-                if (!IsOngoing)
-                {
-                    TOR_Core.Utilities.TORCommon.Log($"[WH:accept-inner] pre-StartQuest id={StringId} questGiver={QuestGiver?.StringId}", NLog.LogLevel.Info);
-                    StartQuest();
-                    TOR_Core.Utilities.TORCommon.Log($"[WH:accept-inner] post-StartQuest IsOngoing={IsOngoing} inQM={Campaign.Current?.QuestManager?.Quests?.Contains(this)}", NLog.LogLevel.Info);
-                }
-            }
-            catch (System.Exception ex)
-            {
-                TOR_Core.Utilities.TORCommon.Log($"[WH:accept-inner] StartQuest THREW: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}", NLog.LogLevel.Error);
-                throw;
+                StartQuest();
             }
             var acceptLog = TORTextHelper.GetTextObject(
                 "tor_wh_bounty_started_log",
