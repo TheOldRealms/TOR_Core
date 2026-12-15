@@ -270,11 +270,15 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "I cannot finish a bounty."),
                 HasAbandonableBounty, OpenAbandonBountyInquiry, 200, null);
 
-            // Ask for a new minor bounty. When the Inquisitor actually has a Minor
-            // bounty on offer, the greet skip at `start` lets vanilla's native
-            // issue-intro fire directly — the player sees the full brief/accept
-            // dialog without ever entering our sub-menu. Only the no-offer stub
-            // ("Nothing in the ledger right now") lives here.
+            // "Any minor bounties?" — two state-driven routes using the same player
+            // text, mutually exclusive via conditions. When the Inquisitor already
+            // carries a BountyIssue, pick the vanilla-offer variant (higher priority)
+            // so the player gets Bannerlord's native brief/accept chain. Otherwise
+            // the stub variant plays the regional hint/gone-quiet/standard replies.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_minor_offer", "tor_witchhunter_chapterhouse_bounties_menu", "issue_offer",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_minor",
+                    "Are there minor bounties the Order needs seen to?"),
+                () => CanOfferMinor() && InquisitorHasMinorBounty(), null, 210, null);
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_minor_stub", "tor_witchhunter_chapterhouse_bounties_menu", "tor_witchhunter_chapterhouse_bounties_offer_minor_npc",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_minor",
                     "Are there minor bounties the Order needs seen to?"),
@@ -296,8 +300,11 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "Nothing in the ledger right now — return in a few days."),
                 null, null, 200);
 
-            // Major bounty symmetrical: no-offer stub only; vanilla handles the
-            // actual offer flow via greet-skip at `start`.
+            // Major-bounty symmetric to the Minor pair above.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_major_offer", "tor_witchhunter_chapterhouse_bounties_menu", "issue_offer",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_major",
+                    "Are there major bounties the Order needs seen to?"),
+                () => CanOfferMajor() && InquisitorHasMajorBounty(), null, 210, null);
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_major_stub", "tor_witchhunter_chapterhouse_bounties_menu", "tor_witchhunter_chapterhouse_bounties_offer_major_npc",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_major",
                     "Are there major bounties the Order needs seen to?"),
