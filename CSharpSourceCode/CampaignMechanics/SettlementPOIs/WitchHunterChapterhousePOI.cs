@@ -176,9 +176,23 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "That is all. Good hunting."),
                 null, null, 100, null);
 
-            // Helper witch hunters are ghost residents — no scene placement, so
-            // no conversation entry. If we later re-add scene placement with a
-            // walker tag, restore the IsHelperPartner dismissive greet here.
+            // Helper witch hunter greet. Helpers carry BountyIssues in their
+            // Hero.Issue slot purely so the chapterhouse can host more than
+            // one offer, but all bounty UI runs through the Inquisitor side.
+            // Vanilla's issue_offer dialog would otherwise fire on them the
+            // moment the player clicks a helper (any hero with a non-null
+            // Issue is a valid issue-offer target to vanilla). Pre-empt at
+            // the start state at priority 300, same as the Inquisitor hub,
+            // so our dismissive line always wins.
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_helper_greet", "start", "tor_witchhunter_chapterhouse_helper_stub",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "helper_greet",
+                    "[TODO] The Inquisitor handles the Order's business. Speak with him."),
+                IsHelperPartner, null, 300, null);
+
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_helper_leave", "tor_witchhunter_chapterhouse_helper_stub", "close_window",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "helper_leave",
+                    "[TODO] Very well."),
+                null, null, 200, null);
 
             // --- Hunts: one player-facing line with three state-driven routes.
             // The condition set is mutually exclusive, so exactly one variant
