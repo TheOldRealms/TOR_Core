@@ -78,7 +78,13 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             PlaceResident(s, InquisitorTemplateId);
             PlaceResident(s, ScoutMasterTemplateId);
-            PlaceResidents(s, HelperTemplateId, HelperCount);
+            // Helpers are "ghost residents" — they live on the settlement so their
+            // Hero.Issue slot can carry extra BountyIssues, but they are NOT
+            // placed in the chapterhouse scene. Vanilla crashed scene-load when
+            // all 3 helpers tried to claim npc_common spawn pins the scene
+            // doesn't have. Scene-visibility is a follow-up (walker placement
+            // + probably more spawn-tag setup in the scene itself).
+            PlaceResidents(s, HelperTemplateId, HelperCount, placeInScene: false);
         }
 
         public override bool CheckAccess(Settlement s, Hero h, out TextObject denialReason)
@@ -173,12 +179,9 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "That is all. Good hunting."),
                 null, null, 100, null);
 
-            // Helper witch hunters: one dismissive line that redirects to the
-            // Inquisitor. Priority 300 to win over any vanilla notable dialog.
-            obj.AddDialogLine("tor_witchhunter_chapterhouse_helper_greet", "start", "close_window",
-                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "helper_greet",
-                    "I serve the Inquisitor. Take your questions to him."),
-                IsHelperPartner, null, 300, null);
+            // Helper witch hunters are ghost residents — no scene placement, so
+            // no conversation entry. If we later re-add scene placement with a
+            // walker tag, restore the IsHelperPartner dismissive greet here.
 
             // --- Hunts: one player-facing line with three state-driven routes.
             // The condition set is mutually exclusive, so exactly one variant
