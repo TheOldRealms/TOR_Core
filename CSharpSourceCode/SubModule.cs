@@ -165,7 +165,7 @@ namespace TOR_Core
                     fail++;
                     var inner = ex;
                     while (inner.InnerException != null) inner = inner.InnerException;
-                    TORCommon.Log($"[Harmony] FAILED to patch {type.FullName}: {inner.GetType().Name}: {inner.Message}", LogLevel.Error);
+                    TORCommon.Log($"[Harmony] FAILED to patch {type.FullName}: {inner.GetType().Name}: {inner.Message}\n{inner.StackTrace}", LogLevel.Error);
                     MBDebug.Print($"[Harmony] FAILED: {type.FullName}: {inner.Message}");
                 }
             }
