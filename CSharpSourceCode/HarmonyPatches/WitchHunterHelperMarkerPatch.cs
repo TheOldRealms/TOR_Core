@@ -20,24 +20,24 @@ namespace TOR_Core.HarmonyPatches
     /// helpers; the Inquisitor and every other NPC still run the vanilla
     /// path unchanged.
     ///
-    /// Signature note: an earlier attempt patched
-    /// <c>CampaignUIHelper.GetQuestStateOfHero</c> and declared
-    /// <c>__result</c> as the method's full
-    /// <c>List&lt;ValueTuple&lt;CampaignUIHelper.IssueQuestFlags, TextObject, TextObject&gt;&gt;</c>.
-    /// The first version used the wrong nested enum
-    /// (<c>GameMenuOption.IssueQuestFlags</c>) and Harmony correctly
-    /// refused the signature. The second used the right nested enum and
-    /// Harmony threw NullReferenceException during PatchAll, with no
-    /// stacktrace — something in its generic-arg walk tripped on the
-    /// nested-enum tuple. Using plain <c>object __result</c> also NREd.
-    /// Switching to this parent-level void method sidesteps the tuple
-    /// signature entirely and matches the shape of the other working
-    /// TOR Harmony patches (<c>AmbushScoreboardPatch</c>,
-    /// <c>AmbushResetDeploymentPatch</c>).
+    /// Scheduled via the <c>LatePatches</c> category so registration runs
+    /// from <c>OnGameInitializationFinished</c>, not <c>OnSubModuleLoad</c>.
+    /// Resolving this target at load-time triggers Mono's eager type-init
+    /// on <c>CampaignUIHelper</c> (same assembly), whose static constructor
+    /// NREs against an unloaded <c>GameTexts</c> table on Linux/Proton.
+    /// Mirrors the <c>CampaignMapLevitationPatches</c> precedent in this
+    /// folder: patches that touch late-initialized state belong in the
+    /// late category. Shipping Harmony patches (<c>AmbushScoreboardPatch</c>,
+    /// <c>AmbushResetDeploymentPatch</c>) don't hit the issue only because
+    /// their targets live in types that don't reference CampaignUIHelper's
+    /// static state from their method bodies.
     /// </summary>
-    [HarmonyPatch(typeof(MissionAgentMarkerTargetVM), nameof(MissionAgentMarkerTargetVM.UpdateQuestStatus))]
+    [HarmonyPatch]
+    [HarmonyPatchCategory("LatePatches")]
     public static class WitchHunterHelperMarkerPatch
     {
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(MissionAgentMarkerTargetVM), nameof(MissionAgentMarkerTargetVM.UpdateQuestStatus))]
         static bool Prefix(MissionAgentMarkerTargetVM __instance)
         {
             var hero = (__instance?.Target?.Character as CharacterObject)?.HeroObject;
