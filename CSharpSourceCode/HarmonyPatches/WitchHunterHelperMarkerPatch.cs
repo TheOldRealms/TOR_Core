@@ -1,43 +1,49 @@
-using System.Collections;
 using HarmonyLib;
+using SandBox.ViewModelCollection.Missions.NameMarker.Targets;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.ViewModelCollection;
+using TaleWorlds.Core;
+using TaleWorlds.MountAndBlade;
 using TOR_Core.CampaignMechanics.SettlementPOIs;
 
 namespace TOR_Core.HarmonyPatches
 {
     /// <summary>
-    /// Problem: the chapterhouse helper witch hunters hold BountyIssues in their
-    /// Hero.Issue slot purely so the chapterhouse can host more than one
-    /// pending offer. All bounty UI runs through the Inquisitor's custom
-    /// inquiry, so the vanilla "!" quest marker above the helpers' heads
-    /// (and the Alt-key overlay badge next to their name) is noise — the
-    /// player cannot act on it anyway.
+    /// Problem: chapterhouse helper witch hunters hold BountyIssues in their
+    /// Hero.Issue slot so the chapterhouse can host more than one pending
+    /// offer, but all bounty UI runs through the Inquisitor. The resulting
+    /// "!" marker over their heads plus the Alt-key overlay badge next to
+    /// their name was noise the player could not act on.
     ///
-    /// Fix: postfix <see cref="CampaignUIHelper.GetQuestStateOfHero"/> and
-    /// clear the result list when the queried hero is a chapterhouse helper.
-    /// Marker paths iterate the list; empty list → no marker. The method is
-    /// UI-only (zero callers in gameplay DLLs, 8 in ViewModelCollection
-    /// DLLs), so no game state is touched.
+    /// Fix: prefix <see cref="MissionAgentMarkerTargetVM.UpdateQuestStatus"/>
+    /// and skip vanilla's marker computation when the marker's target
+    /// agent is a chapterhouse helper hero. No markers get added for
+    /// helpers; the Inquisitor and every other NPC still run the vanilla
+    /// path unchanged.
     ///
-    /// Signature note: the return type is
+    /// Signature note: an earlier attempt patched
+    /// <c>CampaignUIHelper.GetQuestStateOfHero</c> and declared
+    /// <c>__result</c> as the method's full
     /// <c>List&lt;ValueTuple&lt;CampaignUIHelper.IssueQuestFlags, TextObject, TextObject&gt;&gt;</c>.
-    /// Declaring __result as that full tuple type made Harmony throw NRE
-    /// during PatchAll — probably something in its generic-arg walk when a
-    /// ref parameter's tuple element is a nested enum. Declaring __result
-    /// as plain <c>object</c> and reaching through the non-generic IList
-    /// interface sidesteps the match entirely: Harmony accepts object as
-    /// a universal __result type, and List already implements IList.Clear.
+    /// The first version used the wrong nested enum
+    /// (<c>GameMenuOption.IssueQuestFlags</c>) and Harmony correctly
+    /// refused the signature. The second used the right nested enum and
+    /// Harmony threw NullReferenceException during PatchAll, with no
+    /// stacktrace — something in its generic-arg walk tripped on the
+    /// nested-enum tuple. Using plain <c>object __result</c> also NREd.
+    /// Switching to this parent-level void method sidesteps the tuple
+    /// signature entirely and matches the shape of the other working
+    /// TOR Harmony patches (<c>AmbushScoreboardPatch</c>,
+    /// <c>AmbushResetDeploymentPatch</c>).
     /// </summary>
-    [HarmonyPatch(typeof(CampaignUIHelper), nameof(CampaignUIHelper.GetQuestStateOfHero))]
+    [HarmonyPatch(typeof(MissionAgentMarkerTargetVM), nameof(MissionAgentMarkerTargetVM.UpdateQuestStatus))]
     public static class WitchHunterHelperMarkerPatch
     {
-        public static void Postfix(Hero queriedHero, object __result)
+        static bool Prefix(MissionAgentMarkerTargetVM __instance)
         {
-            if (queriedHero?.Template?.StringId != WitchHunterChapterhousePOI.HelperTemplateId)
-                return;
-
-            (__result as IList)?.Clear();
+            var hero = (__instance?.Target?.Character as CharacterObject)?.HeroObject;
+            if (hero?.Template?.StringId == WitchHunterChapterhousePOI.HelperTemplateId)
+                return false;
+            return true;
         }
     }
 }
