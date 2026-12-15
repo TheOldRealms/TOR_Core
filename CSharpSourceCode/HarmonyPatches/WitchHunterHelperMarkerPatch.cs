@@ -1,8 +1,7 @@
-using System.Collections.Generic;
+using System.Collections;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
-using TaleWorlds.Localization;
 using TOR_Core.CampaignMechanics.SettlementPOIs;
 
 namespace TOR_Core.HarmonyPatches
@@ -15,29 +14,30 @@ namespace TOR_Core.HarmonyPatches
     /// (and the Alt-key overlay badge next to their name) is noise — the
     /// player cannot act on it anyway.
     ///
-    /// Fix: prefix <see cref="CampaignUIHelper.GetQuestStateOfHero"/> and
-    /// return an empty flag list when the queried hero is a chapterhouse
-    /// helper. The method is UI-only (zero callers in the gameplay DLLs,
-    /// 8 in the ViewModelCollection DLLs), so skipping it suppresses the
-    /// marker without touching any game state.
+    /// Fix: postfix <see cref="CampaignUIHelper.GetQuestStateOfHero"/> and
+    /// clear the result list when the queried hero is a chapterhouse helper.
+    /// Marker paths iterate the list; empty list → no marker. The method is
+    /// UI-only (zero callers in gameplay DLLs, 8 in ViewModelCollection
+    /// DLLs), so no game state is touched.
     ///
-    /// Signature note: the tuple uses <c>CampaignUIHelper.IssueQuestFlags</c>,
-    /// the nested enum on this type. Confused with the similarly-named
-    /// <c>GameMenuOption.IssueQuestFlags</c> in a first pass; Harmony
-    /// silently failed to match that signature and the patch never ran.
-    /// Only ilspycmd's IL dump surfaced the nested path, not the C# view.
+    /// Signature note: the return type is
+    /// <c>List&lt;ValueTuple&lt;CampaignUIHelper.IssueQuestFlags, TextObject, TextObject&gt;&gt;</c>.
+    /// Declaring __result as that full tuple type made Harmony throw NRE
+    /// during PatchAll — probably something in its generic-arg walk when a
+    /// ref parameter's tuple element is a nested enum. Declaring __result
+    /// as plain <c>object</c> and reaching through the non-generic IList
+    /// interface sidesteps the match entirely: Harmony accepts object as
+    /// a universal __result type, and List already implements IList.Clear.
     /// </summary>
     [HarmonyPatch(typeof(CampaignUIHelper), nameof(CampaignUIHelper.GetQuestStateOfHero))]
     public static class WitchHunterHelperMarkerPatch
     {
-        public static bool Prefix(Hero queriedHero,
-            ref List<(CampaignUIHelper.IssueQuestFlags, TextObject, TextObject)> __result)
+        public static void Postfix(Hero queriedHero, object __result)
         {
             if (queriedHero?.Template?.StringId != WitchHunterChapterhousePOI.HelperTemplateId)
-                return true;
+                return;
 
-            __result = new List<(CampaignUIHelper.IssueQuestFlags, TextObject, TextObject)>();
-            return false;
+            (__result as IList)?.Clear();
         }
     }
 }
