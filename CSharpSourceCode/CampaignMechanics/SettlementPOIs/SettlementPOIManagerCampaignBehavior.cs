@@ -203,6 +203,52 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             }
         }
 
+        /// <summary>
+        /// Cohort variant of <see cref="GetOrCreateHero"/> — spawns up to <paramref name="count"/>
+        /// distinct heroes of the SAME template at the same POI location, bypassing the
+        /// per-template dedup. Intended for "flavor residents" like chapterhouse helper
+        /// witch hunters where multiple same-template instances are the design, not a bug.
+        /// Keyed by <c>settlementId|locationId|templateId</c> so cohorts coexist with the
+        /// single-hero bucket (<see cref="_residents"/>) used by role-defined residents.
+        /// </summary>
+        public IReadOnlyList<Hero> GetOrCreateHeroesOfTemplate(Settlement s, string locationId, string templateId, int count)
+        {
+            var result = new List<Hero>();
+            if (s == null || string.IsNullOrEmpty(locationId) || string.IsNullOrEmpty(templateId) || count <= 0) return result;
+
+            var key = $"{s.StringId}|{locationId}|{templateId}";
+            if (!_residents.TryGetValue(key, out var ids))
+                _residents[key] = ids = new List<string>();
+
+            // Reuse existing cohort members, dropping dead ones.
+            for (int i = ids.Count - 1; i >= 0; i--)
+            {
+                var h = Hero.FindFirst(x => x.StringId == ids[i]);
+                if (h != null && h.IsAlive) result.Add(h);
+                else ids.RemoveAt(i);
+            }
+
+            if (result.Count >= count) return result;
+
+            var template = MBObjectManager.Instance.GetObject<CharacterObject>(templateId);
+            if (template == null) return result;
+
+            while (result.Count < count)
+            {
+                var hero = HeroCreator.CreateSpecialHero(template, s, null, null, 50);
+                hero.SupporterOf = s.OwnerClan;
+                hero.Culture = s.Culture;
+                var name = template.GetName().CopyTextObject();
+                name.SetTextVariable("FIRSTNAME", hero.FirstName);
+                hero.SetName(name, hero.FirstName);
+                hero.CharacterObject.HiddenInEncyclopedia = true;
+                HeroHelper.SpawnHeroForTheFirstTime(hero, s);
+                ids.Add(hero.StringId);
+                result.Add(hero);
+            }
+            return result;
+        }
+
         public Hero GetOrCreateHero(Settlement s, string locationId, string templateId)
         {
             if (s == null || string.IsNullOrEmpty(locationId) || string.IsNullOrEmpty(templateId)) return null;

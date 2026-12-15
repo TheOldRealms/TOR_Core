@@ -40,15 +40,16 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         public override string MapIconText => "H";   // text fallback until sprite art lands
 
         /// <summary>
-        /// Per-settlement variant: show "H!" when the chapterhouse's inquisitor is
-        /// carrying an unaccepted Minor Bounty offer — visual hint on the map
-        /// that there's work waiting. Falls back to the plain "H" otherwise.
+        /// Per-settlement variant: show "H!" when any chapterhouse host
+        /// (Inquisitor OR helpers) is carrying an unaccepted BountyIssue —
+        /// visual hint on the map that there's work waiting. Falls back
+        /// to the plain "H" otherwise.
         /// </summary>
         public override string MapIconTextFor(Settlement s)
         {
             if (s == null) return MapIconText;
-            var inquisitor = s.HeroesWithoutParty.FirstOrDefault(h => h.IsBountyMaster());
-            if (inquisitor?.Issue is BountyIssue) return "H!";
+            foreach (var h in WitchHunterInquisitionBehavior.ChapterhouseHosts(s))
+                if (h.Issue is BountyIssue) return "H!";
             return MapIconText;
         }
 
@@ -61,14 +62,23 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         /// </summary>
         public string InquisitorTemplateId  => "tor_bountymaster_empire_0";
         public string ScoutMasterTemplateId => "tor_scoutmaster_empire_0";
+        public string HelperTemplateId      => "tor_witchhunter_helper_empire_0";
 
-        // Two residents per chapterhouse: the Inquisitor (Crossbow trainer) and
-        // the Order Scout (Scouting trainer). One hero → one skill is the
-        // convention; multi-skill locations grow by adding more NPCs.
+        // Chapterhouse residents:
+        //   - Inquisitor:   dialog host (Hunts, Bounties UI, Turn-ins, Store)
+        //   - Scout Master: scouting trainer + paid hideout-reveal service
+        //   - Helpers x3:   silent bounty carriers. Each holds one BountyIssue in
+        //                   its Hero.Issue slot so a chapterhouse can offer up to
+        //                   4 pending bounties (Inquisitor + 3 helpers) — vanilla
+        //                   issue_offer dialog runs against whichever host carries
+        //                   the chosen offer; our offer inquiry on the Inquisitor
+        //                   routes the player to the right one.
+        public const int HelperCount = 3;
         public override void EnsurePlaced(Settlement s)
         {
             PlaceResident(s, InquisitorTemplateId);
             PlaceResident(s, ScoutMasterTemplateId);
+            PlaceResidents(s, HelperTemplateId, HelperCount);
         }
 
         public override bool CheckAccess(Settlement s, Hero h, out TextObject denialReason)
@@ -162,6 +172,13 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_leave",
                     "That is all. Good hunting."),
                 null, null, 100, null);
+
+            // Helper witch hunters: one dismissive line that redirects to the
+            // Inquisitor. Priority 300 to win over any vanilla notable dialog.
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_helper_greet", "start", "close_window",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "helper_greet",
+                    "I serve the Inquisitor. Take your questions to him."),
+                IsHelperPartner, null, 300, null);
 
             // --- Hunts: one player-facing line with three state-driven routes.
             // The condition set is mutually exclusive, so exactly one variant
@@ -270,19 +287,21 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "I cannot finish a bounty."),
                 HasAbandonableBounty, OpenAbandonBountyInquiry, 200, null);
 
-            // "Any minor bounties?" — two state-driven routes using the same player
-            // text, mutually exclusive via conditions. When the Inquisitor already
-            // carries a BountyIssue, pick the vanilla-offer variant (higher priority)
-            // so the player gets Bannerlord's native brief/accept chain. Otherwise
-            // the stub variant plays the regional hint/gone-quiet/standard replies.
-            obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_minor_offer", "tor_witchhunter_chapterhouse_bounties_menu", "issue_offer",
+            // "Any minor bounties?" — three variants, mutually exclusive by condition.
+            // The offer variant (210) opens a custom MultiSelectionInquiry listing
+            // every BountyIssue of this tier sitting on any chapterhouse host
+            // (Inquisitor + helpers). Pick → brief → Accept fires StartIssueWithQuest.
+            // The stub variant (200) plays the regional hint/gone-quiet/standard replies.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_minor_offer", "tor_witchhunter_chapterhouse_bounties_menu", "close_window",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_minor",
                     "Are there minor bounties the Order needs seen to?"),
-                () => CanOfferMinor() && InquisitorHasMinorBounty(), null, 210, null);
+                () => CanOfferMinor() && HasPendingBountyAtChapterhouse(BountyTier.Minor),
+                () => OpenBountyOfferInquiry(BountyTier.Minor),
+                210, null);
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_minor_stub", "tor_witchhunter_chapterhouse_bounties_menu", "tor_witchhunter_chapterhouse_bounties_offer_minor_npc",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_minor",
                     "Are there minor bounties the Order needs seen to?"),
-                () => CanOfferMinor() && !InquisitorHasMinorBounty(), null, 200, null);
+                () => CanOfferMinor() && !HasPendingBountyAtChapterhouse(BountyTier.Minor), null, 200, null);
 
             // Three mutually-exclusive NPC replies on the "ask for minor" state.
             // Priorities tier the branches: hint > gone-quiet > standard, so
@@ -301,14 +320,16 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 null, null, 200);
 
             // Major-bounty symmetric to the Minor pair above.
-            obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_major_offer", "tor_witchhunter_chapterhouse_bounties_menu", "issue_offer",
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_major_offer", "tor_witchhunter_chapterhouse_bounties_menu", "close_window",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_major",
                     "Are there major bounties the Order needs seen to?"),
-                () => CanOfferMajor() && InquisitorHasMajorBounty(), null, 210, null);
+                () => CanOfferMajor() && HasPendingBountyAtChapterhouse(BountyTier.Major),
+                () => OpenBountyOfferInquiry(BountyTier.Major),
+                210, null);
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_bounties_ask_major_stub", "tor_witchhunter_chapterhouse_bounties_menu", "tor_witchhunter_chapterhouse_bounties_offer_major_npc",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "ask_major",
                     "Are there major bounties the Order needs seen to?"),
-                () => CanOfferMajor() && !InquisitorHasMajorBounty(), null, 200, null);
+                () => CanOfferMajor() && !HasPendingBountyAtChapterhouse(BountyTier.Major), null, 200, null);
 
             // Mirror of the Minor trio for Major. Same priorities, same gates.
             obj.AddDialogLine("tor_witchhunter_chapterhouse_bounties_offer_major_hint", "tor_witchhunter_chapterhouse_bounties_offer_major_npc", "tor_witchhunter_chapterhouse_bounties_menu",
@@ -404,6 +425,20 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             return loc != null && loc.StringId == "tor_witchhunter_chapterhouse";
         }
 
+        // Helper witch hunters (bounty carriers). Player clicking one gets a
+        // dismissive line pointing back to the Inquisitor — the Inquisitor
+        // hosts the offer UI even though helpers physically hold the issues.
+        private static bool IsHelperPartner()
+        {
+            var partner = CharacterObject.OneToOneConversationCharacter;
+            if (partner?.HeroObject?.Template == null) return false;
+            if (partner.HeroObject.Template.StringId != "tor_witchhunter_helper_empire_0") return false;
+
+            var complex = LocationComplex.Current;
+            var loc = complex?.GetLocationOfCharacter(partner.HeroObject);
+            return loc != null && loc.StringId == "tor_witchhunter_chapterhouse";
+        }
+
         private static bool InquisitorHasHunt()
         {
             // Hunts covers anything that ISN'T a bounty — HuntCultists, PlaguedVillage,
@@ -422,6 +457,75 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             var issue = CharacterObject.OneToOneConversationCharacter?.HeroObject?.Issue;
             return (issue is BountyIssue b) ? b.Tier : (BountyTier?)null;
+        }
+
+        /// <summary>
+        /// Collects every live BountyIssue of <paramref name="tier"/> sitting on
+        /// any chapterhouse host (Inquisitor + helpers) at the current settlement.
+        /// Used by the offer inquiry to present all tier-matching bounties even
+        /// though the player is currently talking to the Inquisitor, not whichever
+        /// host happens to carry a given offer.
+        /// </summary>
+        private static List<BountyIssue> PendingBountiesAtChapterhouse(BountyTier tier)
+        {
+            var result = new List<BountyIssue>();
+            var s = Settlement.CurrentSettlement;
+            if (s == null) return result;
+            foreach (var h in WitchHunterInquisitionBehavior.ChapterhouseHosts(s))
+            {
+                if (h.Issue is BountyIssue b && b.Tier == tier) result.Add(b);
+            }
+            return result;
+        }
+
+        private static bool HasPendingBountyAtChapterhouse(BountyTier tier) =>
+            PendingBountiesAtChapterhouse(tier).Count > 0;
+
+        private static void OpenBountyOfferInquiry(BountyTier tier)
+        {
+            var pending = PendingBountiesAtChapterhouse(tier);
+            if (pending.Count == 0) return;
+
+            var elements = pending.Select(b => new InquiryElement(
+                b,                                 // identifier — bounty we get back
+                b.Title.ToString(),                // list display
+                null,                              // no portrait
+                true,                              // enabled
+                b.IssueBriefByIssueGiver.ToString())).ToList();   // hover tooltip = brief
+
+            var picker = new MultiSelectionInquiryData(
+                titleText: TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_list_title",
+                    tier == BountyTier.Minor ? "Minor Bounties" : "Major Bounties").ToString(),
+                descriptionText: TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "offer_list_desc",
+                    "Which bounty does the Order want to assign you?").ToString(),
+                inquiryElements: elements,
+                isExitShown: true,
+                maxSelectableOptionCount: 1,
+                minSelectableOptionCount: 1,
+                affirmativeText: TORTextHelper.GetText("tor_inquiry_select_text", "Select").ToString(),
+                negativeText: TORTextHelper.GetText("tor_inquiry_cancel_text", "Cancel").ToString(),
+                affirmativeAction: picks =>
+                {
+                    if (picks == null || picks.Count == 0) return;
+                    var bounty = (BountyIssue)picks[0].Identifier;
+                    ShowBountyBrief(bounty);
+                },
+                negativeAction: _ => { });
+            MBInformationManager.ShowMultiSelectionInquiry(picker, true);
+        }
+
+        private static void ShowBountyBrief(BountyIssue bounty)
+        {
+            if (bounty == null) return;
+            InformationManager.ShowInquiry(new InquiryData(
+                titleText: bounty.Title.ToString(),
+                text: bounty.IssueBriefByIssueGiver.ToString(),
+                isAffirmativeOptionShown: true,
+                isNegativeOptionShown: true,
+                affirmativeText: TORTextHelper.GetText("tor_inquiry_accept_text", "Accept").ToString(),
+                negativeText: TORTextHelper.GetText("tor_inquiry_decline_text", "Decline").ToString(),
+                affirmativeAction: () => bounty.StartIssueWithQuest(),
+                negativeAction: null));
         }
 
         private static bool IsKnown() =>

@@ -194,6 +194,25 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             var location = s.LocationComplex.GetLocationWithId(LocationId);
             TrainerPlacement.EnsureAt(s, hero, location);
         }
+
+        /// <summary>
+        /// Cohort variant of <see cref="PlaceResident"/> — spawns <paramref name="count"/>
+        /// distinct heroes of the same template and places each in the POI's location.
+        /// Use for "flavor" residents (chapterhouse helper witch hunters, etc.) where
+        /// multi-instance-of-same-template is deliberate.
+        /// </summary>
+        protected void PlaceResidents(Settlement s, string templateId, int count)
+        {
+            if (string.IsNullOrEmpty(templateId) || count <= 0 || !AppliesTo(s)) return;
+            var mgr = TaleWorlds.CampaignSystem.Campaign.Current?.GetCampaignBehavior<SettlementPOIManagerCampaignBehavior>();
+            if (mgr == null) return;
+            var location = s.LocationComplex.GetLocationWithId(LocationId);
+            foreach (var hero in mgr.GetOrCreateHeroesOfTemplate(s, LocationId, templateId, count))
+            {
+                if (!s.HeroesWithoutParty.Contains(hero)) continue;
+                TrainerPlacement.EnsureAt(s, hero, location);
+            }
+        }
     }
 
     /// <summary>

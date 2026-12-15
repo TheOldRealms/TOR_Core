@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NLog;
 using TaleWorlds.CampaignSystem;
@@ -157,6 +158,23 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             // Only this event fires; reactivation is detected at query time.
             CampaignEvents.OnHideoutDeactivatedEvent.AddNonSerializedListener(this,
                 ChapterhouseRegionalAvailability.NoteHideoutDeactivated);
+
+            // Vanilla issue creation can target chapterhouse hosts (Inquisitor
+            // or any of the 3 helpers) because their templates look like
+            // ordinary notables. That occupies the Hero.Issue slot and blocks
+            // BountyGen from placing on them. Silently cancel any non-Bounty
+            // issue landing on a chapterhouse host — vanilla retries elsewhere.
+            CampaignEvents.OnNewIssueCreatedEvent.AddNonSerializedListener(this, OnAnyIssueCreated);
+        }
+
+        private void OnAnyIssueCreated(IssueBase issue)
+        {
+            if (issue is BountyIssue) return;
+            if (!IsChapterhouseHost(issue.IssueOwner)) return;
+            TORCommon.Log(
+                $"[WH] redirected vanilla issue {issue.StringId} ({issue.GetType().Name}) off chapterhouse host {issue.IssueOwner.StringId}",
+                LogLevel.Info);
+            issue.CompleteIssueWithCancel();
         }
 
         private void OnDailyTickSettlement(Settlement settlement) => TryFillChapterhouse(settlement);
@@ -182,12 +200,51 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             var chapterhouse = settlement.LocationComplex?.GetLocationWithId("tor_witchhunter_chapterhouse");
             if (chapterhouse == null || chapterhouse.GetSceneCount() == 0) return;
 
-            var inquisitor = settlement.HeroesWithoutParty.FirstOrDefault(h => h.IsBountyMaster());
-            if (inquisitor == null) return;
-            if (inquisitor.Issue != null) return;
+            // Chapterhouse hosts that can carry a BountyIssue: the Inquisitor plus
+            // the three helper witch hunters. Scout Master is deliberately not a
+            // host — his dialog serves the hideout-reveal service, not bounties.
+            // Order: Inquisitor first (keeps his slot dedicated to Bounties when
+            // free; vanilla issues get redirected off him by OnAnyIssueCreated),
+            // then helpers in whatever order HeroesWithoutParty enumerates.
+            var hosts = ChapterhouseHosts(settlement).Where(h => h.Issue == null).ToList();
+            if (hosts.Count == 0) return;
 
-            TryRollBounty(inquisitor, BountyTier.Minor);
-            if (inquisitor.Issue == null) TryRollBounty(inquisitor, BountyTier.Major);
+            // Distribute: fill Minor slots first (more common at low rank), then
+            // Major. Each roll writes into the first free host and bails out of
+            // its slot; the loop moves to the next free host for the next roll.
+            foreach (var host in hosts)
+            {
+                TryRollBounty(host, BountyTier.Minor);
+                if (host.Issue != null) continue;  // placed, this host done
+                TryRollBounty(host, BountyTier.Major);
+            }
+        }
+
+        /// <summary>
+        /// Enumerates heroes at <paramref name="settlement"/> that can carry a
+        /// BountyIssue — the Inquisitor template + the Helper template. Used by
+        /// BountyGen (place issues) AND the vanilla-issue redirect listener
+        /// (cancel non-bounties landing on these heroes).
+        /// </summary>
+        internal static IEnumerable<Hero> ChapterhouseHosts(Settlement settlement)
+        {
+            if (settlement == null) yield break;
+            foreach (var h in settlement.HeroesWithoutParty)
+            {
+                if (!h.IsAlive) continue;
+                var templateId = h.Template?.StringId;
+                if (templateId == "tor_bountymaster_empire_0" ||
+                    templateId == "tor_witchhunter_helper_empire_0")
+                    yield return h;
+            }
+        }
+
+        internal static bool IsChapterhouseHost(Hero hero)
+        {
+            if (hero?.CurrentSettlement == null) return false;
+            var templateId = hero.Template?.StringId;
+            return templateId == "tor_bountymaster_empire_0" ||
+                   templateId == "tor_witchhunter_helper_empire_0";
         }
 
         private void TryRollBounty(Hero inquisitor, BountyTier tier)
