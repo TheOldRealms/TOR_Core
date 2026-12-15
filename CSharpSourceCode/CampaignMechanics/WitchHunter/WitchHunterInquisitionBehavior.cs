@@ -151,6 +151,11 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             // tick. SettlementEntered catches the follow-up: same fill logic, now
             // the hero exists. Idempotent: no-op if the slot is already full.
             CampaignEvents.SettlementEntered.AddNonSerializedListener(this, OnSettlementEntered);
+            // Regional-filter needs to know when a hideout empties so it can
+            // stop offering that faction's bounties until vanilla refills it.
+            // Only this event fires; reactivation is detected at query time.
+            CampaignEvents.OnHideoutDeactivatedEvent.AddNonSerializedListener(this,
+                ChapterhouseRegionalAvailability.NoteHideoutDeactivated);
         }
 
         private void OnDailyTickSettlement(Settlement settlement) => TryFillChapterhouse(settlement);

@@ -6,25 +6,44 @@ using TOR_Core.Extensions;
 namespace TOR_Core.CampaignMechanics.WitchHunter
 {
     /// <summary>
-    /// Per-chapterhouse query for which bandit factions have an infested hideout
-    /// nearby. Drives the regional bounty filter and the Scout Master's reveal
-    /// service — both ask "what's happening around this lodge?" and resolve
-    /// against the live world rather than a static per-lodge allowlist.
+    /// Per-chapterhouse query for which bandit factions have a hideout present
+    /// in the region. Drives the regional bounty filter and the Scout Master's
+    /// reveal service — both ask "what's happening around this lodge?" and
+    /// resolve against the live world rather than a static per-lodge allowlist.
     ///
     /// <para>Cache is day-boundary invalidated: the first call on a new calendar
     /// day clears every entry. Hideouts clearing / re-infesting mid-day won't
     /// reshuffle a lodge's result until midnight, which matches a player's
     /// typical "check back tomorrow" rhythm at a chapterhouse.</para>
     ///
-    /// <para>Trust rule: <see cref="Hideout.MapFaction"/> only reports the
-    /// occupying bandit clan when <see cref="Hideout.IsInfested"/> is true;
-    /// when empty it falls back to "any <c>IsBanditFaction</c> clan it finds",
-    /// which lies for our purposes. We always pair the two checks.</para>
+    /// <para>Presence signal uses <see cref="Settlement.Culture"/> (stable) and
+    /// a deactivated-hideouts set maintained from
+    /// <see cref="CampaignEvents.OnHideoutDeactivatedEvent"/>. We deliberately
+    /// avoid <see cref="Hideout.IsInfested"/> and <see cref="Hideout.MapFaction"/>:
+    /// IsInfested flickers with raid state (both bandit parties out = temporarily
+    /// false even though the hideout is a live base), and MapFaction returns a
+    /// "fallback bandit clan" lie when IsInfested is false. The deactivated
+    /// signal is persistent across raid cycles and only clears when the hideout
+    /// actually refills (vanilla's <c>BanditSpawnCampaignBehavior.AddNewHideouts</c>
+    /// does this on its own DailyTick; we detect reactivation by watching
+    /// IsInfested flip back to true on a subsequent query).</para>
     /// </summary>
     public static class ChapterhouseRegionalAvailability
     {
         private static readonly Dictionary<string, HashSet<string>> _factionCache = new();
         private static CampaignTime _cacheStamp = CampaignTime.Zero;
+
+        /// <summary>
+        /// Hideout StringIds that have fired <c>OnHideoutDeactivated</c> and
+        /// not yet been observed re-infested. Populated from
+        /// <see cref="WitchHunterInquisitionBehavior"/>'s event listener.
+        /// </summary>
+        private static readonly HashSet<string> _deactivatedHideouts = new();
+
+        public static void NoteHideoutDeactivated(Settlement hideout)
+        {
+            if (hideout != null) _deactivatedHideouts.Add(hideout.StringId);
+        }
 
         /// <summary>
         /// Debug-only override set. Chapterhouse StringIds in this set return an
@@ -61,11 +80,25 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             var result = new HashSet<string>();
             foreach (var h in Hideout.All)
             {
-                if (!h.IsInfested) continue;
                 if (h.Settlement.Position.Distance(chapterhouse.Position) > radius) continue;
 
-                var faction = h.MapFaction;
-                if (faction != null) result.Add(faction.StringId);
+                // Clear the deactivated flag if the hideout has refilled since.
+                // Vanilla's BanditSpawnCampaignBehavior re-fills non-infested
+                // hideouts on DailyTick; our only way to detect that is to
+                // observe IsInfested flipping back to true.
+                var wasDeactivated = _deactivatedHideouts.Contains(h.Settlement.StringId);
+                if (wasDeactivated && h.IsInfested)
+                {
+                    _deactivatedHideouts.Remove(h.Settlement.StringId);
+                    wasDeactivated = false;
+                }
+                if (wasDeactivated) continue;   // still dead, skip
+
+                // Culture is the stable regional-presence signal; MapFaction
+                // lies when IsInfested is false, which is the common case
+                // during active raid cycles. Culture doesn't flicker.
+                var cultureId = h.Settlement.Culture?.StringId;
+                if (!string.IsNullOrEmpty(cultureId)) result.Add(cultureId);
             }
 
             _factionCache[chapterhouse.StringId] = result;
