@@ -161,8 +161,20 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         /// </summary>
         public void AcceptAndStart()
         {
-            if (!IsOngoing)
-                StartQuest();
+            try
+            {
+                if (!IsOngoing)
+                {
+                    TOR_Core.Utilities.TORCommon.Log($"[WH:accept-inner] pre-StartQuest id={StringId} questGiver={QuestGiver?.StringId}", NLog.LogLevel.Info);
+                    StartQuest();
+                    TOR_Core.Utilities.TORCommon.Log($"[WH:accept-inner] post-StartQuest IsOngoing={IsOngoing} inQM={Campaign.Current?.QuestManager?.Quests?.Contains(this)}", NLog.LogLevel.Info);
+                }
+            }
+            catch (System.Exception ex)
+            {
+                TOR_Core.Utilities.TORCommon.Log($"[WH:accept-inner] StartQuest THREW: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}", NLog.LogLevel.Error);
+                throw;
+            }
             var acceptLog = TORTextHelper.GetTextObject(
                 "tor_wh_bounty_started_log",
                 "The Order expects {COUNT} {TARGET} dealt with by your hand before the sand runs out.");
