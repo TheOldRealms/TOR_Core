@@ -335,6 +335,12 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 captured.RegisterDialogs(starter);
             }
 
+            // Quality-of-life: a "Wait here for some time" shortcut on every POI
+            // parent menu that maps cleanly to a vanilla wait menu. Saves the
+            // player a back-out to the top-level town / castle menu when they
+            // just want to pass time near the chapterhouse / artisan quarter.
+            RegisterWaitOptionsOnPOIMenus(starter);
+
             // Re-apply any runtime-attached scenes before the trainer sweep, so AppliesTo
             // reflects post-load reality for POIs established in a previous session.
             ReapplyDynamicScenes();
@@ -372,6 +378,40 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     var optionId = poi.LocationId + "@" + attach.MenuId;
                     TORSettlementMenuHelpers.RearrangeTownMenus(menu, optionId, attach.AnchorEntryId, attach.AnchorAbove);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Adds a "Wait here for some time" option to every POI parent menu
+        /// that pairs with a known vanilla wait menu. Keeps the player one
+        /// click away from passing time without backing out to the top-level
+        /// town / castle menu.
+        /// </summary>
+        private static void RegisterWaitOptionsOnPOIMenus(CampaignGameStarter starter)
+        {
+            // parent-menu-id -> matching vanilla wait-menu-id
+            var waitTargets = new Dictionary<string, string>
+            {
+                { "town_artisan",     "town_wait_menus" },
+                { "castle_courtyard", "castle_wait" },
+            };
+
+            foreach (var kv in waitTargets)
+            {
+                var menuId = kv.Key;
+                var captured = kv.Value;
+                starter.AddGameMenuOption(
+                    menuId: menuId,
+                    optionId: "tor_poi_wait_here@" + menuId,
+                    optionText: "{=tor_poi_wait_here}Wait here for some time",
+                    condition: args =>
+                    {
+                        args.optionLeaveType = GameMenuOption.LeaveType.Wait;
+                        var s = Settlement.CurrentSettlement;
+                        return s != null && !s.IsUnderSiege;
+                    },
+                    consequence: args => GameMenu.SwitchToMenu(captured),
+                    isLeave: false);
             }
         }
 
