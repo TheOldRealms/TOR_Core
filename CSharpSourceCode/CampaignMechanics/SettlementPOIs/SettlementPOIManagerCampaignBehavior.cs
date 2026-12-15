@@ -425,6 +425,25 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     TORSettlementMenuHelpers.RearrangeTownMenus(menu, optionId, attach.AnchorEntryId, attach.AnchorAbove);
                 }
             }
+
+            // AddGameMenuOption appends to the end, so the Wait shortcut lands
+            // below the Leave option by default. Re-pin it just above Leave so
+            // it sits inside the actionable block.
+            PinWaitAboveLeave("town_artisan",     "town_artisan_leave");
+            PinWaitAboveLeave("castle_courtyard", "castle_courtyard_leave");
+        }
+
+        /// <summary>
+        /// Moves the POI "Wait here for some time" option above the parent
+        /// menu's Leave option so the two most-used bottom entries read
+        /// Wait → Leave instead of Leave → Wait.
+        /// </summary>
+        private static void PinWaitAboveLeave(string menuId, string leaveOptionId)
+        {
+            var menu = Campaign.Current?.GameMenuManager?.GetGameMenu(menuId);
+            if (menu == null) return;
+            TORSettlementMenuHelpers.RearrangeTownMenus(
+                menu, "tor_poi_wait_here@" + menuId, leaveOptionId, true);
         }
 
         /// <summary>
