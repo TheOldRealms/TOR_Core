@@ -502,6 +502,22 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         private static bool HasPendingBountyAtChapterhouse(BountyTier tier) =>
             PendingBountiesAtChapterhouse(tier).Count > 0;
 
+        /// <summary>
+        /// Shows the chapterhouse's current bounties of <paramref name="tier"/> as
+        /// a single pick-list. Each row's hover tooltip carries the full brief,
+        /// so picking from the list is the commitment — no separate Accept /
+        /// Decline confirmation step.
+        ///
+        /// <para><see cref="IssueBase.StartIssueWithQuest"/> spawns the
+        /// <see cref="BountyQuest"/> and stores it on <c>IssueBase.IssueQuest</c>,
+        /// but does not transition the quest to Ongoing — vanilla relies on the
+        /// <c>issue_classic_quest_start</c> dialog state firing
+        /// <c>OnQuestAccepted</c> which calls <c>StartQuest</c>. This flow
+        /// bypasses that dialog state (the player is talking to the Inquisitor,
+        /// not the helper that holds the issue), so
+        /// <see cref="BountyQuest.AcceptAndStart"/> drives the transition
+        /// explicitly.</para>
+        /// </summary>
         private static void OpenBountyOfferInquiry(BountyTier tier)
         {
             var pending = PendingBountiesAtChapterhouse(tier);
@@ -523,52 +539,17 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 isExitShown: true,
                 maxSelectableOptionCount: 1,
                 minSelectableOptionCount: 1,
-                affirmativeText: TORTextHelper.GetText("tor_inquiry_select_text", "Select").ToString(),
+                affirmativeText: TORTextHelper.GetText("tor_inquiry_accept_text", "Accept").ToString(),
                 negativeText: TORTextHelper.GetText("tor_inquiry_cancel_text", "Cancel").ToString(),
                 affirmativeAction: picks =>
                 {
                     if (picks == null || picks.Count == 0) return;
                     var bounty = (BountyIssue)picks[0].Identifier;
-                    ShowBountyBrief(bounty);
+                    bounty.StartIssueWithQuest();
+                    (bounty.IssueQuest as BountyQuest)?.AcceptAndStart();
                 },
                 negativeAction: _ => { });
             MBInformationManager.ShowMultiSelectionInquiry(picker, true);
-        }
-
-        private static void ShowBountyBrief(BountyIssue bounty)
-        {
-            if (bounty == null) return;
-            InformationManager.ShowInquiry(new InquiryData(
-                titleText: bounty.Title.ToString(),
-                text: bounty.IssueBriefByIssueGiver.ToString(),
-                isAffirmativeOptionShown: true,
-                isNegativeOptionShown: true,
-                affirmativeText: TORTextHelper.GetText("tor_inquiry_accept_text", "Accept").ToString(),
-                negativeText: TORTextHelper.GetText("tor_inquiry_decline_text", "Decline").ToString(),
-                affirmativeAction: () =>
-                {
-                    // StartIssueWithQuest spawns the BountyQuest and stores it on IssueBase.IssueQuest,
-                    // but doesn't transition the quest to Ongoing — vanilla relies on the
-                    // issue_classic_quest_start dialog state to fire BountyQuest.OnQuestAccepted
-                    // which calls StartQuest(). We're bypassing that dialog state since the
-                    // player is talking to the Inquisitor, not the helper holding the issue.
-                    // Manually drive the accept transition.
-                    var pre = Campaign.Current?.QuestManager?.Quests?.Count ?? -1;
-                    var ok = bounty.StartIssueWithQuest();
-                    var created = bounty.IssueQuest as BountyQuest;
-                    TORCommon.Log(
-                        $"[WH:accept] bountyId={bounty.StringId} tier={bounty.Tier} startIssue={ok} " +
-                        $"issueQuestType={bounty.IssueQuest?.GetType().Name ?? "<null>"} " +
-                        $"bountyQuestCast={(created != null ? "ok" : "null")} preCount={pre}",
-                        LogLevel.Info);
-                    created?.AcceptAndStart();
-                    var post = Campaign.Current?.QuestManager?.Quests?.Count ?? -1;
-                    TORCommon.Log(
-                        $"[WH:accept] post-accept QuestManager.Quests.Count={post} " +
-                        $"createdIsOngoing={created?.IsOngoing} inList={(created != null && (Campaign.Current?.QuestManager?.Quests?.Contains(created) ?? false))}",
-                        LogLevel.Info);
-                },
-                negativeAction: null));
         }
 
         private static bool IsKnown() =>
