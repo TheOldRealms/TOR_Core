@@ -26,7 +26,6 @@ namespace TOR_Core.HarmonyPatches
 
             if (perk == TORPerks.GunPowder.FiringDrills)
             {
-                // Discipline retired; mirror the Control-side award in TORPerkHandlerCampaignBehavior.
                 hero.HeroDeveloper.RemoveAttribute(DefaultCharacterAttributes.Control, 1);
             }
             if (perk == TORPerks.Faith.DivineMission)

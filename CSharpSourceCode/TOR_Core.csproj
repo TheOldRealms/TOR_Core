@@ -565,7 +565,6 @@
     <Compile Include="CharacterDevelopment\CareerSystem\Choices\WitchHunterCareerChoices.cs" />
     <Compile Include="CharacterDevelopment\CareerSystem\CraftingCareerHookRegistrations.cs" />
     <Compile Include="CharacterDevelopment\SkillEffectType.cs" />
-    <Compile Include="CharacterDevelopment\TORAttributes.cs" />
     <Compile Include="CharacterDevelopment\TORCareerChoiceGroups.cs" />
     <Compile Include="CharacterDevelopment\TORCareerChoices.cs" />
     <Compile Include="CharacterDevelopment\TORCareers.cs" />

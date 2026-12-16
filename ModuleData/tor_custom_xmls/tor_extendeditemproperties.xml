@@ -7944,14 +7944,24 @@
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
   </ExtendedItemObjectProperties>
-  <ExtendedItemObjectProperties ItemStringId="tor_de_weapon_knife_001_copy">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </ExtendedItemObjectProperties>
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_head_great_bray_shaman_hood_001" RaceLock="gor2" />
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_great_bray_shaman_shoulderpads_001" RaceLock="gor2" />
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_body_armour_great_bray_shaman_001" RaceLock="gor2" />
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_arm_bracers_great_bray_shaman_001" RaceLock="gor2" />
   <ExtendedItemObjectProperties ItemStringId="tor_beastmen_legs_great_bray_shaman_001" RaceLock="gor2" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_lance_jousting_005">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_weapon_lance_jousting_006">
+    <DamageProportions>
+      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
+    </DamageProportions>
+  </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_weapon_levitate_focus_placeholder">
+    <ItemTraits>
+      <ItemTrait>learn_bret_blessing_lady_ward</ItemTrait>
+    </ItemTraits>
+  </ExtendedItemObjectProperties>
 </ArrayOfExtendedItemObjectProperties>

@@ -331,7 +331,6 @@ namespace TOR_Core.Models
         {
             if (hero.GetPerkValue(TORPerks.Faith.Devotee))
             {
-                // Discipline retired; Faith lives on vanilla Social now.
                 number.Add(TORPerks.Faith.Devotee.PrimaryBonus * hero.GetAttributeValue(DefaultCharacterAttributes.Social), TORTextHelper.GetTextObject("tor_stats_perks_text", "Perks"));
             }
 

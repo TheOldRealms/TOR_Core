@@ -30,7 +30,6 @@
 			Cunning
 			Social
 			Intelligence
-			Discipline
 	-->
 	<!-- Empire stage 1 -->
 	<CharacterCreationOption Id="option_1_empire_nobility" Culture="empire" StageNumber="1" EquipmentSetId="tor_cc_imperial_nobility_1">
@@ -137,7 +136,7 @@
 			<string>Faith</string>
 			<string>Steward</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Social</AttributeToIncrease>
 		<OptionText>{=tor_cc_option9_label_str}Imperial Cultist</OptionText>
 		<OptionFlavourText>{=tor_cc_option9_text_str}You spent most of your time in the temple district, praying to the various gods of the Imperial Pantheon. Some of the priests there took note of you and began to teach you of their scriptures. </OptionFlavourText>
 	</CharacterCreationOption>
@@ -149,7 +148,7 @@
 			<string>Gunpowder</string>
 			<string>Engineering</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Control</AttributeToIncrease>
 		<OptionText>{=tor_cc_option10_label_str}Engineering Student</OptionText>
 		<OptionFlavourText>{=tor_cc_option10_text_str}Stories of the Colleges of Nuln had always been your favourite, it seemed Ranald blessed you when a Master Engineer looking for an apprentice decided you would be the perfect candidate. </OptionFlavourText>
 	</CharacterCreationOption>
@@ -175,7 +174,7 @@
 			<string>Spellcraft</string>
 			<string>Tactics</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option12_label_str}Magister Apprentice</OptionText>
 		<PositiveEffectText>{=tor_cc_option12_effect_str}Imperial Magister Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option12_text_str}Your aptitude for the Winds of Magic earned you a place within the Colleges of Altdorf, with time you learned to harness the basics of your power and learn the nature of your aligned wind.</OptionFlavourText>
@@ -188,7 +187,7 @@
 			<string>Faith</string>
 			<string>Faith</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Social</AttributeToIncrease>
 		<OptionText>{=tor_cc_option13_label_str}Priest Acolyte</OptionText>
 		<PositiveEffectText>{=tor_cc_option13_effect_str}Warrior Priest Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option13_text_str}Dedicating your life to the cult of your patron god, you seek the path of righteousness in line with your faith. To be an Acolyte is to temper yourself against evil, the unnatural and the monstrous. (Gains access to Prayers, but cannot learn Spells.)</OptionFlavourText>
@@ -364,7 +363,7 @@
 			<string>Spellcraft</string>
 			<string>Roguery</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option27_label_str}Novice Necromancer</OptionText>
 		<PositiveEffectText>{=tor_cc_option27_effect_str}Necromancer Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option27_text_str}An unexpected opportunity presented itself and you were able steal an ancient tome of lore, and this beset you on the path of Necromancy  -   Gains access to summon skeleton spell and the ability to raise dead post-battle or in graveyards.</OptionFlavourText>
@@ -552,7 +551,7 @@
 			<string>Faith</string>
 			<string>Charm</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option42_label_str}Damsel of the Lady</OptionText>
 		<PositiveEffectText>{=tor_cc_option42_effect_str}Damsel of the Lady Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option42_text_str}Earlier in your life, the Fay Enchantress visited your family and took you away. She saw within you a great potential and you joined her other students. After years of training she has deemed you ready to ride out, to serve the will of the Lady.</OptionFlavourText>
@@ -678,7 +677,7 @@
 			<string>Roguery</string>
 			<string>Crafting</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option52_label_str}Student of Witchcraft</OptionText>
 		<OptionFlavourText>{=tor_cc_option52_text_str}Witchcraft and Magic is rife in Mousillon. You became a student of one of these practitioners and worked on brews and potions until you were trusted to learn more arcane knowledge.</OptionFlavourText>
 	</CharacterCreationOption>
@@ -807,7 +806,7 @@
 			<string>Medicine</string>
 			<string>Riding</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option_1_we_forest_label_str}Survivor of the Forest</OptionText>
 		<OptionFlavourText>{=tor_cc_option_1_we_forest_text_str}You were raised by the forest. It took decades, until you got in touch with other Asrai. While you only slowly adapted to the Asrai society, you learned to speak to the forest itself.</OptionFlavourText>
 	</CharacterCreationOption>
@@ -869,7 +868,7 @@
 			<string>Faith</string>
 			<string>Charm</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Social</AttributeToIncrease>
 		<PositiveEffectText>{=tor_cc_option_2_we_isha_effect_str}Unlocks Treekin Symbol</PositiveEffectText>
 		<OptionText>{=tor_cc_option_2_we_isha_label_str}Isha, the Mother</OptionText>
 		<OptionFlavourText>{=tor_cc_option_2_we_isha_text_str}The Elven goddess of nature, fertility, bountiful harvest, and the protector of the all things natural. Wood Elves firmly believe the Asrai Mage-Queen Ariel is a living avatar of Isha, bringing her will into the realm of mortals.</OptionFlavourText>
@@ -950,7 +949,7 @@
 			<string>Medicine</string>
 			<string>Leadership</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option_3_we_spellsinger_label_str}Path of the Spellsinger</OptionText>
 		<PositiveEffectText>{=tor_cc_option_3_we_spellsinger_effect_str}Spellsinger Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option_3_we_spellsinger_text_str}You are a spellsinger, who will study the high or dark magic. You will understand the nature of this magical wood and will protect it like the mage queen herself.</OptionFlavourText>
@@ -1153,7 +1152,7 @@
 			<string>Spellcraft</string>
 			<string>Spellcraft</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option_3_eo_greylord_apprentice_label_str}Greylord Apprentice</OptionText>
 		<PositiveEffectText>{=tor_cc_option_3_eo_greylord_apprentice_effect_str}Greylord Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option_3_eo_greylord_apprentice_text_str}You decided to join the teachings of one of the Exiled Magic lords of Ulthuan, while they know everything of the this world, and beyond, the magicians follow a high interest in the control of dragons, no matter the cost. </OptionFlavourText>
@@ -1409,7 +1408,7 @@
 			<string>TwoHanded</string>
 			<string>Polearm</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Social</AttributeToIncrease>
 		<OptionText>{=tor_cc_option_1_gs_arid_terrain_label_str}Arid Terrain</OptionText>
 		<OptionFlavourText>{=tor_cc_option_1_gs_arid_terrain_text_str}The heat of the Badlands, amplified by the subterranean hot pools, really had some effects on your breeding, shrinking your brain to the point it resembled more a Squig’s brain than an Orc’s. What you lost in intelligence, though, you gained in physical strength – an instinct-driven being ready to roam the lands with bone-clad Savage Orcs, superstitious fanatics of Gork and Mork.</OptionFlavourText>
 	</CharacterCreationOption>
@@ -1508,7 +1507,7 @@
 			<string>Medicine</string>
 			<string>OneHanded</string>
 		</SkillsToIncrease>
-		<AttributeToIncrease>Discipline</AttributeToIncrease>
+		<AttributeToIncrease>Intelligence</AttributeToIncrease>
 		<OptionText>{=tor_cc_option_3_gs_path_of_shaman_label_str}Shamans</OptionText>
 		<PositiveEffectText>{=tor_cc_option_3_gs_path_of_shaman_effect_str}Shaman Career</PositiveEffectText>
 		<OptionFlavourText>{=tor_cc_option_3_gs_path_of_shaman_text_str}The Shaman is both a spiritual leader and a conduit of raw Waaagh! energy. By inhaling weird fumes and performing odd dances, Greenskin Shamans can enter trances through which they commune with the Greenskin gods. In battle, they channel the power of ‘Da Great Green’, causing heads to burst or unleashing crackling blasts of emerald energy from their eyes. Most Boys consider Shamans and their strange ways complete lunacy, but only the bravest (or perhaps the dimmest) would dare mock these rituals. Orcs are highly superstitious and believe Gork and Mork are always watching – It would be best to not oppose their agents.</OptionFlavourText>

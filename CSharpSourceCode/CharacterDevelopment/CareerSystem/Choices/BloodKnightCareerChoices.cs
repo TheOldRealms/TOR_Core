@@ -443,11 +443,6 @@ namespace TOR_Core.CharacterDevelopment.CareerSystem.Choices
             playerHero.HeroDeveloper.RemoveFocus(TORSkills.Spellcraft, toRemoveSpellcraft);
             playerHero.HeroDeveloper.UnspentFocusPoints += toRemoveSpellcraft;
 
-            var spendAttributePoints = Hero.MainHero.GetAttributeValue(TORAttributes.Discipline) - 1;
-            Hero.MainHero.HeroDeveloper.RemoveAttribute(TORAttributes.Discipline, spendAttributePoints);
-            Hero.MainHero.HeroDeveloper.UnspentAttributePoints += spendAttributePoints;
-
-
             foreach (var lore in LoreObject.GetAll())
             {
                 playerHero.GetExtendedInfo().RemoveKnownLore(lore.StringId);
