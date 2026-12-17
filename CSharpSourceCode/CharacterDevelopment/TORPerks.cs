@@ -173,7 +173,7 @@ namespace TOR_Core.CharacterDevelopment
                 PartyRole.PartyLeader, 30f, EffectIncrementType.Add, TroopUsageFlags.Undefined, TroopUsageFlags.Mounted | TroopUsageFlags.Ranged);
 
             _firingDrills.Initialize("{=str_tor_perk_firing_drills_label}Firing Drills", TORSkills.GunPowder, 100, _ammoWagons,
-                "{=str_tor_perk_firing_drills_1}Immediately gain +1 Discipline.",
+                "{=str_tor_perk_firing_drills_1}Immediately gain +1 Control.",
                 PartyRole.Personal, 1f, EffectIncrementType.Add,
                 "{=str_tor_perk_firing_drills_2}Gunpowder troops in your party recieve +5 experience per day.",
                 PartyRole.PartyLeader, 5f, EffectIncrementType.Add, TroopUsageFlags.Undefined, TroopUsageFlags.Ranged);
@@ -295,7 +295,7 @@ namespace TOR_Core.CharacterDevelopment
                 "{=str_tor_perk_grand_prayer_1}Gain access to all grand level battle prayers.", PartyRole.Personal, 0, EffectIncrementType.Invalid);
 
             _devotee.Initialize("{=str_tor_perk_devotee_label}Devotee", TORSkills.Faith, 50, _divineMission,
-                "{=str_tor_perk_devotee_1}You gain +3 hitpoints for every point in Discipline.",
+                "{=str_tor_perk_devotee_1}You gain +3 hitpoints for every point in Social.",
                 PartyRole.Personal, 3f, EffectIncrementType.Add,
                 "{=str_tor_perk_devotee_2}Praying at a shrine grants 50% increased devotion towards your chosen religion.",
                 PartyRole.Personal, 0.5f, EffectIncrementType.AddFactor);

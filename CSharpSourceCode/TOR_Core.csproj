@@ -241,6 +241,7 @@
     <Compile Include="BattleMechanics\DamageSystem\DamageType.cs" />
     <Compile Include="BattleMechanics\DamageSystem\TORDamageHelper.cs" />
     <Compile Include="BattleMechanics\Dismemberment\DismembermentMissionLogic.cs" />
+    <Compile Include="BattleMechanics\DualWield\DualWieldBonusModel.cs" />
     <Compile Include="BattleMechanics\DualWield\DualWieldMissionLogic.cs" />
     <Compile Include="BattleMechanics\DualWield\ActionCache.cs" />
     <Compile Include="BattleMechanics\DualWield\CombatWindows.cs" />
@@ -550,7 +551,6 @@
     <Compile Include="CharacterDevelopment\CareerSystem\Choices\WitchHunterCareerChoices.cs" />
     <Compile Include="CharacterDevelopment\CareerSystem\CraftingCareerHookRegistrations.cs" />
     <Compile Include="CharacterDevelopment\SkillEffectType.cs" />
-    <Compile Include="CharacterDevelopment\TORAttributes.cs" />
     <Compile Include="CharacterDevelopment\TORCareerChoiceGroups.cs" />
     <Compile Include="CharacterDevelopment\TORCareerChoices.cs" />
     <Compile Include="CharacterDevelopment\TORCareers.cs" />

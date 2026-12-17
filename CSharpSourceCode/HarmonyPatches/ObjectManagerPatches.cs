@@ -43,7 +43,6 @@ namespace TOR_Core.HarmonyPatches
         [HarmonyPatch(typeof(Game), "InitializeDefaultGameObjects")]
         public static void LoadAdditionalSkillsAndAttributes()
         {
-            _ = new TORAttributes();
             _ = new TORSkills();
         }
 

@@ -172,7 +172,7 @@
   <string id="tor_perk_mounted_heritage_1" text="{=str_tor_perk_mounted_heritage_1}Your accuracy is increased by 20% with gunpowder weapons when mounted." />
   <string id="tor_perk_mounted_heritage_2" text="{=str_tor_perk_mounted_heritage_2}Mounted ranged troops in your party have their riding skill increased by 30." />
   <string id="tor_perk_firing_drills_label" text="{=str_tor_perk_firing_drills_label}Firing Drills" />
-  <string id="tor_perk_firing_drills_1" text="{=str_tor_perk_firing_drills_1}Immediately gain +1 Discipline." />
+  <string id="tor_perk_firing_drills_1" text="{=str_tor_perk_firing_drills_1}Immediately gain +1 Control." />
   <string id="tor_perk_firing_drills_2" text="{=str_tor_perk_firing_drills_2}Gunpowder troops in your party recieve +5 experience per day." />
   <string id="tor_perk_ammunition_wagons_label" text="{=str_tor_perk_ammunition_wagons_label}Ammunition Wagons" />
   <string id="tor_perk_ammunition_wagons_1" text="{=str_tor_perk_ammunition_wagons_1}+50% starting ammunition for all gunpowder troops (including player)." />
@@ -245,7 +245,7 @@
   <string id="tor_perk_grand_prayer_label" text="{=str_tor_perk_grand_prayer_label}Grand Prayers" />
   <string id="tor_perk_grand_prayer_1" text="{=str_tor_perk_grand_prayer_1}Gain access to all grand level battle prayers." />
   <string id="tor_perk_devotee_label" text="{=str_tor_perk_devotee_label}Devotee" />
-  <string id="tor_perk_devotee_1" text="{=str_tor_perk_devotee_1}You gain +3 hitpoints for every point in Discipline." />
+  <string id="tor_perk_devotee_1" text="{=str_tor_perk_devotee_1}You gain +3 hitpoints for every point in Social." />
   <string id="tor_perk_devotee_2" text="{=str_tor_perk_devotee_2}Praying at a shrine grants 50% increased devotion towards your chosen religion." />
   <string id="tor_perk_divine_mission_label" text="{=str_tor_perk_divine_mission_label}Divine Mission" />
   <string id="tor_perk_divine_mission_1" text="{=str_tor_perk_divine_mission_1}You gain 1 focus point in Medicine." />
@@ -5760,10 +5760,6 @@
   <!-- Career Choice Texts -->
   <string id="tor_careerchoice_description" text="{=str_tor_careerchoice_description}Career Choice" />
 
-  <!-- Attribute Texts -->
-  <string id="tor_attribute_discipline" text="{=str_tor_attribute_discipline}Discipline" />
-  <string id="tor_attribute_discipline_description" text="{=str_tor_attribute_discipline_description}Discipline represents mental fortitude and self-control." />
-  <string id="tor_attribute_discipline_abbreviation" text="{=str_tor_attribute_discipline_abbreviation}DIS" />
 
   <!-- Encyclopedia -->
   <string id="tor_encyclopedia_sort_none" text="{=str_tor_encyclopedia_sort_none}None" />

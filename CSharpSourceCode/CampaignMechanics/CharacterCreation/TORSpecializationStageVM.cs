@@ -717,6 +717,7 @@ namespace TOR_Core.CampaignMechanics.CharacterCreation
                 skills.Add(DefaultSkills.Bow);
                 skills.Add(DefaultSkills.Crossbow);
                 skills.Add(DefaultSkills.Throwing);
+                skills.Add(TORSkills.GunPowder);
             }
             else if (attribute == DefaultCharacterAttributes.Endurance)
             {
@@ -735,17 +736,13 @@ namespace TOR_Core.CampaignMechanics.CharacterCreation
                 skills.Add(DefaultSkills.Charm);
                 skills.Add(DefaultSkills.Leadership);
                 skills.Add(DefaultSkills.Trade);
+                skills.Add(TORSkills.Faith);
             }
             else if (attribute == DefaultCharacterAttributes.Intelligence)
             {
                 skills.Add(DefaultSkills.Steward);
                 skills.Add(DefaultSkills.Medicine);
                 skills.Add(DefaultSkills.Engineering);
-            }
-            else if (attribute == TORAttributes.Discipline)
-            {
-                skills.Add(TORSkills.Faith);
-                skills.Add(TORSkills.GunPowder);
                 skills.Add(TORSkills.Spellcraft);
             }
 
