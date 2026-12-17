@@ -13960,12 +13960,18 @@
       <Equipment slot="Item1" id="Item.cygor_boulder" />
       <Equipment slot="Item2" id="Item.cygor_boulder" />
       <Equipment slot="Item3" id="Item.cygor_rock_melee" />
+      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_cygor_001" />
+      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_cygor_001" />
+      <Equipment slot="Leg" id="Item.tor_beastmen_legs_cygor_001" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.cygor_boulder" />
       <Equipment slot="Item1" id="Item.cygor_boulder" />
       <Equipment slot="Item2" id="Item.cygor_boulder" />
       <Equipment slot="Item3" id="Item.cygor_rock_melee" />
+      <Equipment slot="Body" id="Item.tor_beastmen_body_armour_cygor_001" />
+      <Equipment slot="Gloves" id="Item.tor_beastmen_arm_bracers_cygor_001" />
+      <Equipment slot="Leg" id="Item.tor_beastmen_legs_cygor_001" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_br_bandit_template" culture="Culture.sea_raiders">
