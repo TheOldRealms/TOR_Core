@@ -26,9 +26,11 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         //   mountain_bandits -> empire_deserters
         //   desert_bandits   -> br_bandit_party (Bretonnian)
         //   looters          -> tor_looter_template (goblin raiders)
-        private static readonly string[] CultHideouts    = { "forest_bandits" };
-        private static readonly string[] NorscanHideouts = { "sea_raiders" };
-        private static readonly string[] BeastHideouts   = { "steppe_bandits" };
+        private static readonly string[] CultHideouts      = { "forest_bandits" };
+        private static readonly string[] NorscanHideouts   = { "sea_raiders" };
+        private static readonly string[] BeastHideouts     = { "steppe_bandits" };
+        private static readonly string[] DeserterHideouts  = { "mountain_bandits" };
+        private static readonly string[] GreenskinHideouts = { "greenskin_bandits", "looters" };
         // Chaos Warriors have no dedicated hideout culture — treat any Chaos-flavored
         // region (Norscan or cultist) as plausible for their larger warbands.
         private static readonly string[] ChaosWarriorHideouts = { "sea_raiders", "forest_bandits" };
@@ -148,6 +150,97 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
                 titleKey: "tor_wh_bounty_minor_defeat_chaos_raids_title",
                 titleFallback: "Break the Norscan Raiders",
                 eligibleHideoutFactions: NorscanHideouts),
+
+            // ---- Minor: Beastmen (bandit-tier ungor/gor raids). Prestige-focused
+            // since the Order treats beastmen as prime targets — chaos-touched
+            // creatures the chapterhouse exists to cull.
+            ["minor_kill_beastmen"] = new BountyTemplate(
+                id: "minor_kill_beastmen", tier: BountyTier.Minor,
+                objectiveType: BountyObjectiveType.KillTroops,
+                targetMatches: t => t?.Culture?.StringId == "steppe_bandits",
+                targetLabel: "beastmen raiders",
+                countMin: 20, countMax: 30,
+                goldMin: 0, goldMax: 0,
+                prestigeMin: 60, prestigeMax: 100,
+                briefKey: "tor_wh_bounty_minor_kill_beastmen_brief",
+                briefFallback: "[TODO] Ungor raiders have crept out of the forests. Put {COUNT} to the pyre and the chapterhouse will remember your work.",
+                titleKey: "tor_wh_bounty_minor_kill_beastmen_title",
+                titleFallback: "[TODO] Cull the Beastmen Raiders",
+                eligibleHideoutFactions: BeastHideouts),
+
+            ["minor_defeat_beastmen_warbands"] = new BountyTemplate(
+                id: "minor_defeat_beastmen_warbands", tier: BountyTier.Minor,
+                objectiveType: BountyObjectiveType.DefeatParties,
+                targetMatches: t => t?.Culture?.StringId == "steppe_bandits",
+                targetLabel: "beastmen warbands",
+                countMin: 2, countMax: 3,
+                goldMin: 0, goldMax: 0,
+                prestigeMin: 80, prestigeMax: 120,
+                briefKey: "tor_wh_bounty_minor_defeat_beastmen_warbands_brief",
+                briefFallback: "[TODO] The herds are stirring. Break {COUNT} of their warbands before they coalesce.",
+                titleKey: "tor_wh_bounty_minor_defeat_beastmen_warbands_title",
+                titleFallback: "[TODO] Scatter the Beastmen Herds",
+                eligibleHideoutFactions: BeastHideouts),
+
+            // ---- Minor: Empire Deserters (secular bandit work). Gold-only —
+            // the Order treats this as civic maintenance, not heresy.
+            ["minor_kill_deserters"] = new BountyTemplate(
+                id: "minor_kill_deserters", tier: BountyTier.Minor,
+                objectiveType: BountyObjectiveType.KillTroops,
+                targetMatches: t => t?.Culture?.StringId == "mountain_bandits",
+                targetLabel: "Empire deserters",
+                countMin: 20, countMax: 30,
+                goldMin: 1500, goldMax: 2500,
+                prestigeMin: 0, prestigeMax: 0,
+                briefKey: "tor_wh_bounty_minor_kill_deserters_brief",
+                briefFallback: "[TODO] Deserters from the Count's muster have taken to the hills. Put {COUNT} back under the Emperor's law.",
+                titleKey: "tor_wh_bounty_minor_kill_deserters_title",
+                titleFallback: "[TODO] Hunt the Deserters",
+                eligibleHideoutFactions: DeserterHideouts),
+
+            ["minor_defeat_deserters"] = new BountyTemplate(
+                id: "minor_defeat_deserters", tier: BountyTier.Minor,
+                objectiveType: BountyObjectiveType.DefeatParties,
+                targetMatches: t => t?.Culture?.StringId == "mountain_bandits",
+                targetLabel: "deserter bands",
+                countMin: 2, countMax: 4,
+                goldMin: 2500, goldMax: 4000,
+                prestigeMin: 0, prestigeMax: 0,
+                briefKey: "tor_wh_bounty_minor_defeat_deserters_brief",
+                briefFallback: "[TODO] Deserter bands prey on the trade roads. Break {COUNT} and the chapterhouse will see you paid.",
+                titleKey: "tor_wh_bounty_minor_defeat_deserters_title",
+                titleFallback: "[TODO] Break the Deserter Bands",
+                eligibleHideoutFactions: DeserterHideouts),
+
+            // ---- Minor: Greenskin raiders (orc + goblin bandits lumped).
+            // Mixed reward — foreign threat, routine but dangerous.
+            ["minor_kill_greenskin_raiders"] = new BountyTemplate(
+                id: "minor_kill_greenskin_raiders", tier: BountyTier.Minor,
+                objectiveType: BountyObjectiveType.KillTroops,
+                targetMatches: t => t?.Culture?.StringId == "greenskin_bandits" || t?.Culture?.StringId == "looters",
+                targetLabel: "greenskin raiders",
+                countMin: 25, countMax: 40,
+                goldMin: 1500, goldMax: 2500,
+                prestigeMin: 20, prestigeMax: 40,
+                briefKey: "tor_wh_bounty_minor_kill_greenskin_raiders_brief",
+                briefFallback: "[TODO] Greenskin raiders push south again. Kill {COUNT} and the Order will reward both coin and standing.",
+                titleKey: "tor_wh_bounty_minor_kill_greenskin_raiders_title",
+                titleFallback: "[TODO] Thin the Greenskin Raiders",
+                eligibleHideoutFactions: GreenskinHideouts),
+
+            ["minor_defeat_greenskin_raiders"] = new BountyTemplate(
+                id: "minor_defeat_greenskin_raiders", tier: BountyTier.Minor,
+                objectiveType: BountyObjectiveType.DefeatParties,
+                targetMatches: t => t?.Culture?.StringId == "greenskin_bandits" || t?.Culture?.StringId == "looters",
+                targetLabel: "greenskin warbands",
+                countMin: 3, countMax: 4,
+                goldMin: 2500, goldMax: 4000,
+                prestigeMin: 30, prestigeMax: 60,
+                briefKey: "tor_wh_bounty_minor_defeat_greenskin_raiders_brief",
+                briefFallback: "[TODO] Greenskin warbands skirt the border forts. Break {COUNT} of them and the chapterhouse will remember.",
+                titleKey: "tor_wh_bounty_minor_defeat_greenskin_raiders_title",
+                titleFallback: "[TODO] Break the Greenskin Warbands",
+                eligibleHideoutFactions: GreenskinHideouts),
 
             // ---- Minor: ClearHideout. HideoutMatches checks the hideout
             // settlement id directly — the troop rosters inside hideouts use
