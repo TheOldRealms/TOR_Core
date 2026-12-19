@@ -175,7 +175,43 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
             acceptLog.SetTextVariable("COUNT", _targetCount);
             acceptLog.SetTextVariable("TARGET", t.TargetLabel);
             AddLog(acceptLog);
+
+            var payoutLog = FormatPayoutLog(_rewardGold, _rewardPrestige);
+            if (payoutLog != null) AddLog(payoutLog);
+
             EnsureProgressLog();
+        }
+
+        /// <summary>
+        /// Builds the journal entry announcing the payout on completion.
+        /// Three variants depending on which components are nonzero so the
+        /// line reads naturally; returns <c>null</c> when both are zero
+        /// (defensive — current templates always carry one or the other).
+        /// </summary>
+        private static TextObject FormatPayoutLog(int gold, int prestige)
+        {
+            TextObject log;
+            if (gold > 0 && prestige > 0)
+            {
+                log = TORTextHelper.GetTextObject("tor_wh_bounty_payout_log_both",
+                    "[TODO] The Order will pay {GOLD}g and {PRESTIGE} prestige on completion.");
+                log.SetTextVariable("GOLD", gold);
+                log.SetTextVariable("PRESTIGE", prestige);
+            }
+            else if (gold > 0)
+            {
+                log = TORTextHelper.GetTextObject("tor_wh_bounty_payout_log_gold",
+                    "[TODO] The Order will pay {GOLD}g on completion.");
+                log.SetTextVariable("GOLD", gold);
+            }
+            else if (prestige > 0)
+            {
+                log = TORTextHelper.GetTextObject("tor_wh_bounty_payout_log_prestige",
+                    "[TODO] The Order will see your deeds rewarded with {PRESTIGE} prestige on completion.");
+                log.SetTextVariable("PRESTIGE", prestige);
+            }
+            else return null;
+            return log;
         }
 
         /// <summary>Dispatches the failure flag to the correct tier counter on the behavior.</summary>
