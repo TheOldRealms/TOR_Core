@@ -1151,6 +1151,9 @@ namespace TOR_Core.Utilities
         }
         */
 
+        private const string DefaultHostilePartyClanId = "forest_bandits";
+        private static string _hostilePartyClanId = DefaultHostilePartyClanId;
+
         [CommandLineFunctionality.CommandLineArgumentFunction("spawn_hostile_party", "tor")]
         public static string SpawnHostileParty(List<string> arguments)
         {
@@ -1158,7 +1161,7 @@ namespace TOR_Core.Utilities
                 return CampaignCheats.ErrorType;
 
             if (CampaignCheats.CheckHelp(arguments))
-                return "Usage: tor.spawn_hostile_party\nopens a troop selection screen. move troops to spawn a hostile party nearby";
+                return "Usage: tor.spawn_hostile_party [clan_id]\nopens a troop selection screen. move troops to spawn a hostile party nearby. the party belongs to clan_id (default " + DefaultHostilePartyClanId + ")";
 
             if (ScreenManager.TopScreen is not MapScreen)
                 return "function only available while on the campaign map";
@@ -1171,9 +1174,32 @@ namespace TOR_Core.Utilities
                 return "end the encounter to use the function";
             }
 
+            var clanId = arguments.Count > 0 ? arguments[0] : DefaultHostilePartyClanId;
+            if (Clan.All.All(clan => clan.StringId != clanId))
+                return "clan not found: " + clanId;
+
+            _hostilePartyClanId = clanId;
             OpenHostilePartySpawnScreen();
 
             return "move troops and press done to spawn a hostile party";
+        }
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("start_hunt_cultists_quest", "tor")]
+        public static string StartHuntCultistsQuest(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType))
+                return CampaignCheats.ErrorType;
+
+            if (CampaignCheats.CheckHelp(arguments))
+                return "Usage: tor.start_hunt_cultists_quest\nstarts the quest \"A cultist in our midst\" with a village near the player as its target";
+
+            var questGiver = Hero.AllAliveHeroes.FirstOrDefault(hero => hero.IsBountyMaster());
+            var village = TORCommon.FindSettlementsAroundPosition(MobileParty.MainParty.Position.ToVec2(), 100f, settlement => settlement.IsVillage && !settlement.IsRaided && !settlement.IsUnderRaid).GetRandomElementInefficiently();
+            if (questGiver == null || village == null)
+                return "no bounty master found, or no village near the player";
+
+            new HuntCultistsQuestCampaignBehavior.HuntCultistsQuest("hunt_cultists_quest_" + CampaignTime.Now.ElapsedSecondsUntilNow, questGiver, CampaignTime.DaysFromNow(30f), 2500, village).StartQuest();
+            return "quest started. target village: " + village.Name;
         }
 
         private static void OpenHostilePartySpawnScreen()
@@ -1365,7 +1391,7 @@ namespace TOR_Core.Utilities
             PartyBase leftParty = null,
             PartyBase rightParty = null)
         {
-            const string hostilePartyCheatClanId = "forest_bandits";
+            var hostilePartyCheatClanId = _hostilePartyClanId;
 
             var cultistClan = Clan.All.FirstOrDefault(clan => clan.StringId == hostilePartyCheatClanId);
             if (cultistClan == null)

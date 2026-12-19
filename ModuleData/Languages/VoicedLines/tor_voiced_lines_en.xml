@@ -35,22 +35,22 @@
     <VoiceOver id="ccultist_robbery">
       <Voice path="VoicedLines/EN/$PLATFORM/cultist_forfeit" />
     </VoiceOver>
-    <VoiceOver id="ccultist_drowninblood">
+    <VoiceOver id="str_tor_chaos_greeting">
       <Voice path="VoicedLines/EN/$PLATFORM/cultist_drowninblood" />
     </VoiceOver>
-    <VoiceOver id="ccultist_flames">
+    <VoiceOver id="str_tor_brokenwheel_greeting">
       <Voice path="VoicedLines/EN/$PLATFORM/cultist_flames" />
     </VoiceOver>
-    <VoiceOver id="ccultist_thirdeye">
+    <VoiceOver id="str_tor_illumination_greeting">
       <Voice path="VoicedLines/EN/$PLATFORM/cultist_thirdeye" />
     </VoiceOver>
-    <VoiceOver id="ccultist_spreadpox">
+    <VoiceOver id="str_tor_secondflesh_greeting">
       <Voice path="VoicedLines/EN/$PLATFORM/cultist_spreadpox" />
     </VoiceOver>
-    <VoiceOver id="beastmen_trample">
+    <VoiceOver id="str_tor_beastmen_greeting">
       <Voice path="VoicedLines/EN/$PLATFORM/beastmen_trample" />
     </VoiceOver>
-    <VoiceOver id="khorne_cultist_mission">
+    <VoiceOver id="str_tor_khorne_cultist_mission_dialog">
       <Voice path="VoicedLines/EN/$PLATFORM/khorne_cultist_mission" />
     </VoiceOver>
     <VoiceOver id="e_first_meeting">
