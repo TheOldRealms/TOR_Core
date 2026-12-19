@@ -48,6 +48,7 @@
             <FollowerClan stringId="hochland_clan_1" />
             <FollowerClan stringId="hochland_clan_2" />
             <FollowerClan stringId="hochland_clan_3" />
+			<FollowerClan stringId="parravon_clan_2" />
         </Followers>
         <ReligiousTroops>
             <ReligiousTroop id="NPCCharacter.tor_ror_horned_hunter" />
@@ -134,6 +135,7 @@
             <FollowerClan stringId="wasteland_clan_3" />
             <FollowerClan stringId="wasteland_clan_4" />
             <FollowerClan stringId="anguille_clan_2" />	
+            <FollowerClan stringId="bordeleaux_clan_1" />	
         </Followers>
         <ReligiousTroops>
         </ReligiousTroops>
@@ -212,6 +214,10 @@
             <HostileReligion id="Religion.cult_of_nurgle" />
             <HostileReligion id="Religion.cult_of_vaul" />
             <HostileReligion id="Religion.cult_of_kurnous" />
+			<HostileReligion id="Religion.cult_of_myrmidia" />
+            <HostileReligion id="Religion.cult_of_valaya" />
+			<HostileReligion id="Religion.cult_of_grimnir" />
+            <HostileReligion id="Religion.cult_of_grungni" />
         </HostileReligions>
         <Followers>
             <FollowerClan stringId="mousillon_clan_1" />
@@ -236,6 +242,10 @@
             <HostileReligion id="Religion.cult_of_kurnous" />
             <HostileReligion id="Religion.cult_of_gork" />
             <HostileReligion id="Religion.cult_of_mork" />
+            <HostileReligion id="Religion.cult_of_myrmidia" />
+            <HostileReligion id="Religion.cult_of_valaya" />
+			<HostileReligion id="Religion.cult_of_grimnir" />
+            <HostileReligion id="Religion.cult_of_grungni" />
         </HostileReligions>
         <Followers>
             <FollowerClan stringId="chaos_clan_1" />
@@ -260,6 +270,10 @@
             <HostileReligion id="Religion.cult_of_kurnous" />
             <HostileReligion id="Religion.cult_of_gork" />
             <HostileReligion id="Religion.cult_of_mork" />
+			<HostileReligion id="Religion.cult_of_myrmidia" />
+            <HostileReligion id="Religion.cult_of_valaya" />
+			<HostileReligion id="Religion.cult_of_grimnir" />
+            <HostileReligion id="Religion.cult_of_grungni" />
         </HostileReligions>
         <Followers>
         </Followers>
@@ -282,10 +296,13 @@
             <HostileReligion id="Religion.cult_of_kurnous" />
             <HostileReligion id="Religion.cult_of_gork" />
             <HostileReligion id="Religion.cult_of_mork" />
+            <HostileReligion id="Religion.cult_of_myrmidia" />
+            <HostileReligion id="Religion.cult_of_valaya" />
+			<HostileReligion id="Religion.cult_of_grimnir" />
+            <HostileReligion id="Religion.cult_of_grungni" />
         </HostileReligions>
         <Followers>
             <FollowerClan stringId="brasskeep_clan_1" />
-		    <FollowerClan stringId="chs_cult_3" />
         </Followers>
         <ReligiousTroops>
         </ReligiousTroops>
@@ -306,6 +323,10 @@
             <HostileReligion id="Religion.cult_of_kurnous" />
             <HostileReligion id="Religion.cult_of_gork" />
             <HostileReligion id="Religion.cult_of_mork" />
+            <HostileReligion id="Religion.cult_of_myrmidia" />
+            <HostileReligion id="Religion.cult_of_valaya" />
+			<HostileReligion id="Religion.cult_of_grimnir" />
+            <HostileReligion id="Religion.cult_of_grungni" />
         </HostileReligions>
         <Followers>
 		<FollowerClan stringId="skulltakers_clan_1" />
@@ -329,10 +350,12 @@
             <HostileReligion id="Religion.cult_of_kurnous" />
             <HostileReligion id="Religion.cult_of_gork" />
             <HostileReligion id="Religion.cult_of_mork" />
+            <HostileReligion id="Religion.cult_of_myrmidia" />
+            <HostileReligion id="Religion.cult_of_valaya" />
+			<HostileReligion id="Religion.cult_of_grimnir" />
+            <HostileReligion id="Religion.cult_of_grungni" />
         </HostileReligions>
         <Followers>
-            <FollowerClan stringId="chs_cult_1" />
-            <FollowerClan stringId="chs_cult_2" />
         </Followers>
         <ReligiousTroops>
         </ReligiousTroops>

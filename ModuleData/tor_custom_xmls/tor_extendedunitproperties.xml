@@ -4351,27 +4351,11 @@
     </DamageProportions>
     <ResourceCost ResourceType="Chivalry" UpkeepCost="0" UpgradeCost="40" />
   </CharacterExtendedInfo>
-  <CharacterExtendedInfo id="tor_ror_maisontaal_cultist">
-    <Abilities />
-    <Attributes />
-    <Resistances />
-    <DamageAmplifiers />
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </CharacterExtendedInfo>
-  <CharacterExtendedInfo id="tor_ror_maisontaal_acetic">
-    <Abilities />
-    <Attributes />
-    <Resistances />
-    <DamageAmplifiers />
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-  </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_ror_maisontaal_warden">
     <Abilities />
-    <Attributes />
+    <Attributes>
+      <string>Frenzy</string>
+    </Attributes>
     <Resistances />
     <DamageAmplifiers />
     <DamageProportions>
@@ -11162,21 +11146,6 @@
       <DamageProportionTuple DamageType="Physical" Percent="1.00" />
     </DamageProportions>
   </CharacterExtendedInfo>
-  <CharacterExtendedInfo id="new_entry_1">
-    <DamageProportions>
-      <DamageProportionTuple DamageType="Physical" Percent="1.00" />
-    </DamageProportions>
-    <Resistances>
-      <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.35" />
-    </Resistances>
-    <DamageAmplifiers />
-  </CharacterExtendedInfo>
-  <CharacterExtendedInfo id="tor_br_greenknight_leader">
-    <Attributes>
-      <string>LegendaryLord</string>
-      <string>EncyclopediaHelmet</string>
-    </Attributes>
-  </CharacterExtendedInfo>
   <CharacterExtendedInfo id="tor_br_greenknight_mission">
     <Attributes>
       <string>Bulwark3</string>
@@ -11710,6 +11679,12 @@
     <Attributes>
       <string>Brute</string>
       <string>Frenzy</string>
+    </Attributes>
+  </CharacterExtendedInfo>
+  <CharacterExtendedInfo id="tor_br_lord_parravon_second_1">
+    <Attributes>
+      <string>AbilityUser</string>
+      <string>CanPlaceArtillery</string>
     </Attributes>
   </CharacterExtendedInfo>
 </ArrayOfCharacterExtendedInfo>

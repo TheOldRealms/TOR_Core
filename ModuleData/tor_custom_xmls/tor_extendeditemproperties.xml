@@ -7988,4 +7988,8 @@
       <ItemTrait>learn_bret_blessing_lady_ward</ItemTrait>
     </ItemTraits>
   </ExtendedItemObjectProperties>
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_head_helm_pilgrim_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_shoulder_pauldron_pilgrim_002" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnian_shoulder_pauldron_pilgrim_003" RaceLock="human" />
+  <ExtendedItemObjectProperties ItemStringId="tor_bretonnia_body_armor_pilgrim_003" RaceLock="human" />
 </ArrayOfExtendedItemObjectProperties>

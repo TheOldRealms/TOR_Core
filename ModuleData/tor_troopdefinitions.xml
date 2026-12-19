@@ -4716,31 +4716,7 @@
       <EquipmentSet id="tor_ror_peasant_knight" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_ror_maisontaal_cultist" default_group="ranged" level="16" name="{=str_tor_ror_maisontaal_cultist}La Maisontaal Cultist" occupation="Soldier" culture="Culture.vlandia" skill_template="SkillSet.tor_unitskills_ror_maisontaal_cultist" is_basic_troop="true" race="bretonnian">
-    <face>
-      <face_key_template value="BodyProperty.fighter_empire" />
-    </face>
-    <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_ror_maisontaal_acetic" />
-    </upgrade_targets>
-    <Equipments>
-      <EquipmentSet id="tor_ror_maisontaal_cultist_template" />
-      <EquipmentSet id="tor_ror_maisontaal_cultist_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_ror_maisontaal_acetic" default_group="ranged" level="36" name="{=str_tor_ror_maisontaal_acetic}La Maisontaal Acetic" occupation="Soldier" culture="Culture.vlandia" skill_template="SkillSet.tor_unitskills_ror_maisontaal_acetic" race="bretonnian">
-    <face>
-      <face_key_template value="BodyProperty.fighter_empire" />
-    </face>
-    <upgrade_targets>
-      <upgrade_target id="NPCCharacter.tor_ror_maisontaal_warden" />
-    </upgrade_targets>
-    <Equipments>
-      <EquipmentSet id="tor_ror_maisontaal_acetic_template" />
-      <EquipmentSet id="tor_ror_maisontaal_acetic_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_ror_maisontaal_warden" default_group="ranged" level="46" name="{=str_tor_ror_maisontaal_warden}Holy Warden of La Maisontaal" occupation="Soldier" culture="Culture.vlandia" skill_template="SkillSet.tor_unitskills_ror_maisontaal_warden" race="bretonnian">
+  <NPCCharacter id="tor_ror_maisontaal_warden" default_group="ranged" level="26" name="{=str_tor_ror_maisontaal_warden}Holy Warden of La Maisontaal" occupation="Soldier" culture="Culture.vlandia" skill_template="SkillSet.tor_unitskills_ror_maisontaal_warden" race="bretonnian" is_basic_troop="true">
     <face>
       <face_key_template value="BodyProperty.fighter_empire" />
     </face>

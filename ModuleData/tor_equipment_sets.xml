@@ -3062,6 +3062,15 @@
       <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_pilgrim_001" />
       <Equipment slot="Leg" id="Item.leather_shoes" />
     </EquipmentSet>
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.vlandia_sword_3_t4" />
+      <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_warrior_priest_004" />
+      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_001" />
+      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_pilgrim_001" />
+      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_002" />
+      <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_pilgrim_001" />
+      <Equipment slot="Leg" id="Item.leather_shoes" />
+    </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
       <Equipment slot="Item0" id="Item.vlandia_sword_3_t4" />
       <Equipment slot="Item1" id="Item.tor_empire_weapon_shield_warrior_priest_004" />
@@ -12315,99 +12324,32 @@
       <Equipment slot="Leg" id="Item.tor_empire_leg_boots_plate_001" />
     </EquipmentSet>
   </EquipmentRoster>
-  <EquipmentRoster id="tor_ror_maisontaal_cultist_template" culture="Culture.vlandia">
-    <EquipmentSet>
-      <Equipment slot="Item0" id="Item.narrow_sword_t3" />
-      <Equipment slot="Item1" id="Item.crossbow_h" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Body" id="Item.bandit_gambeson" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
-      <Equipment slot="Leg" id="Item.strapped_leather_boots" />
-    </EquipmentSet>
-    <EquipmentSet>
-      <Equipment slot="Item0" id="Item.narrow_sword_t3" />
-      <Equipment slot="Item1" id="Item.crossbow_h" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Body" id="Item.bandit_gambeson" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
-      <Equipment slot="Leg" id="Item.strapped_leather_boots" />
-    </EquipmentSet>
-    <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.narrow_sword_t3" />
-      <Equipment slot="Item1" id="Item.crossbow_h" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Body" id="Item.bandit_gambeson" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
-      <Equipment slot="Leg" id="Item.strapped_leather_boots" />
-    </EquipmentSet>
-  </EquipmentRoster>
-  <EquipmentRoster id="tor_ror_maisontaal_acetic_template" culture="Culture.vlandia">
-    <EquipmentSet>
-      <Equipment slot="Item0" id="Item.sturgia_sword_4_t4" />
-      <Equipment slot="Item1" id="Item.crossbow_i" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_001" />
-      <Equipment slot="Body" id="Item.aketon" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
-      <Equipment slot="Leg" id="Item.strapped_leather_boots" />
-    </EquipmentSet>
-    <EquipmentSet>
-      <Equipment slot="Item0" id="Item.sturgia_sword_4_t4" />
-      <Equipment slot="Item1" id="Item.crossbow_i" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Head" id="Item.aserai_civil_f_cape" />
-      <Equipment slot="Body" id="Item.aketon" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
-      <Equipment slot="Leg" id="Item.strapped_leather_boots" />
-    </EquipmentSet>
-    <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.sturgia_sword_4_t4" />
-      <Equipment slot="Item1" id="Item.crossbow_i" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_001" />
-      <Equipment slot="Body" id="Item.aketon" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
-      <Equipment slot="Leg" id="Item.strapped_leather_boots" />
-    </EquipmentSet>
-  </EquipmentRoster>
   <EquipmentRoster id="tor_ror_maisontaal_warden_template" culture="Culture.vlandia">
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_warrior_priest_001" />
-      <Equipment slot="Item1" id="Item.crossbow_i" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Item3" id="Item.leather_bound_kite_shield" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_001" />
-      <Equipment slot="Body" id="Item.desert_padded_cloth" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
+      <Equipment slot="Item0" id="Item.short_sword_t3" />
+      <Equipment slot="Item1" id="Item.short_sword_t3" />
+      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_003" />
+      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_pilgrim_003" />
+      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_003" />
+      <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_pilgrim_001" />
       <Equipment slot="Leg" id="Item.strapped_leather_boots" />
     </EquipmentSet>
     <EquipmentSet>
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_warrior_priest_001" />
-      <Equipment slot="Item1" id="Item.crossbow_i" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Item3" id="Item.leather_bound_kite_shield" />
-      <Equipment slot="Head" id="Item.imperial_padded_coif" />
-      <Equipment slot="Body" id="Item.desert_padded_cloth" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
+      <Equipment slot="Item0" id="Item.short_sword_t3" />
+      <Equipment slot="Item1" id="Item.short_sword_t3" />
+      <Equipment slot="Head" id="Item.imperial_leather_coif" />
+      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_pilgrim_003" />
+      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_003" />
+      <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_pilgrim_001" />
       <Equipment slot="Leg" id="Item.strapped_leather_boots" />
     </EquipmentSet>
     <EquipmentSet equipmentType="Civilian">
-      <Equipment slot="Item0" id="Item.tor_empire_weapon_mace_warrior_priest_001" />
-      <Equipment slot="Item1" id="Item.crossbow_i" />
-      <Equipment slot="Item2" id="Item.bolt_b" />
-      <Equipment slot="Item3" id="Item.leather_bound_kite_shield" />
-      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_001" />
-      <Equipment slot="Body" id="Item.desert_padded_cloth" />
-      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_001" />
-      <Equipment slot="Gloves" id="Item.ragged_armwraps" />
+      <Equipment slot="Item0" id="Item.short_sword_t3" />
+      <Equipment slot="Item1" id="Item.short_sword_t3" />
+      <Equipment slot="Head" id="Item.tor_bretonnian_head_helm_pilgrim_003" />
+      <Equipment slot="Body" id="Item.tor_bretonnia_body_armor_pilgrim_003" />
+      <Equipment slot="Cape" id="Item.tor_bretonnian_shoulder_pauldron_pilgrim_003" />
+      <Equipment slot="Gloves" id="Item.tor_bretonnian_arm_gauntlet_pilgrim_001" />
       <Equipment slot="Leg" id="Item.strapped_leather_boots" />
     </EquipmentSet>
   </EquipmentRoster>
@@ -16476,6 +16418,30 @@
       <Equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
       <Equipment slot="Body" id="Item.merchants_fur_coat" />
       <Equipment slot="Leg" id="Item.fine_town_boots" />
+    </EquipmentSet>
+  </EquipmentRoster>
+  <EquipmentRoster id="tor_taal_abbot_template" culture="Culture.vlandia">
+    <EquipmentSet>
+      <Equipment slot="Item0" id="Item.tor_empire_weapon_thaxe_taal_unenchanted" />
+      <Equipment slot="Item1" id="Item.noble_long_bow" />
+      <Equipment slot="Item2" id="Item.bodkin_arrows_a" />
+      <Equipment slot="Item3" id="Item.bodkin_arrows_a" />
+      <Equipment slot="Head" id="Item.tor_empire_head_helm_taal_002" />
+      <Equipment slot="Body" id="Item.rough_fur_armor" />
+      <Equipment slot="Cape" id="Item.hood" />
+      <Equipment slot="Gloves" id="Item.highland_gloves" />
+      <Equipment slot="Leg" id="Item.leather_boots" />
+    </EquipmentSet>
+    <EquipmentSet equipmentType="Civilian">
+      <Equipment slot="Item0" id="Item.tor_empire_weapon_thaxe_taal_unenchanted" />
+      <Equipment slot="Item1" id="Item.noble_long_bow" />
+      <Equipment slot="Item2" id="Item.bodkin_arrows_a" />
+      <Equipment slot="Item3" id="Item.bodkin_arrows_a" />
+      <Equipment slot="Head" id="Item.tor_empire_head_helm_taal_002" />
+      <Equipment slot="Body" id="Item.rough_fur_armor" />
+      <Equipment slot="Cape" id="Item.hood" />
+      <Equipment slot="Gloves" id="Item.highland_gloves" />
+      <Equipment slot="Leg" id="Item.leather_boots" />
     </EquipmentSet>
   </EquipmentRoster>
   <EquipmentRoster id="tor_m_lord_serpent" culture="Culture.mousillon">

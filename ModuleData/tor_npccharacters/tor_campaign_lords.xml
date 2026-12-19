@@ -4302,24 +4302,6 @@
       <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_3" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
-  <NPCCharacter id="tor_br_lord_parravon_first_6" default_group="cavalry" name="{=str_tor_br_lord_parravon_first_6}Ser Lukas de l’abbaye de Maisontaal" occupation="Lord" culture="Culture.vlandia" voice="curt" age="22" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
-    <face>
-      <BodyProperties version="4" age="22.1" weight="0.841" build="0.3843" key="0013D406C070300C98529BB86AB8E77B9C8E60536996082288965789AD9BE4780086D6030866B58400000000000000000000000000000000000000004B149000" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="7" />
-      <Trait id="Commander" value="7" />
-      <Trait id="Politician" value="4" />
-      <Trait id="Manager" value="3" />
-      <Trait id="Honor" value="6" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="0" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" />
-      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
   <NPCCharacter id="tor_br_lord_parravon_first_7" default_group="cavalry" name="{=str_tor_br_lord_parravon_first_7}Ser Pierre le Fer" occupation="Lord" culture="Culture.vlandia" voice="curt" age="26" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
     <face>
       <BodyProperties version="4" age="26.19" weight="0.7855" build="0.7886" key="001530098E8812C82C554A6C570ABBC9962949690866096B93B77EE68A467577017CC61307416333000000000000000000000000000000000000000040E430C0" />
@@ -4371,6 +4353,42 @@
       <Trait id="Honor" value="5" />
       <Trait id="Mercy" value="1" />
       <Trait id="Generosity" value="2" />
+    </Traits>
+  </NPCCharacter>
+  <NPCCharacter id="tor_br_lord_parravon_second_1" name="Abbot Jean-Louis Dintrans" default_group="infantry" occupation="Lord" culture="Culture.vlandia" voice="softspoken" age="55" race="bretonnian" skill_template="SkillSet.tor_skills_warrior_lord">
+    <face>
+      <BodyProperties key="0000A8034A2C1442DDB33885656815A9B746CB91AA8A95C7816588758D7697860164861406620874000000000000000000000000000000000000000026C46100" age="55" weight="0.5499" build="0.2637" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="4" />
+      <Trait id="Commander" value="3" />
+      <Trait id="Politician" value="2" />
+      <Trait id="Manager" value="1" />
+      <Trait id="Honor" value="2" />
+      <Trait id="Mercy" value="0" />
+      <Trait id="Generosity" value="1" />
+    </Traits>
+    <Equipments>
+      <EquipmentSet id="tor_taal_abbot_template" />
+      <EquipmentSet id="tor_taal_abbot_template" equipmentType="Civilian" />
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="tor_br_lord_parravon_second_2" name="Ser Lukas de l’abbaye de Maisontaal" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="curt" age="22" race="bretonnian" skill_template="SkillSet.tor_skills_knight_lord">
+    <Equipments>
+      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" />
+      <EquipmentSet id="tor_bretonnian_generic_lord_template_realm_1" equipmentType="Civilian" />
+    </Equipments>
+    <face>
+      <BodyProperties age="22.1" weight="0.841" build="0.3843" key="0013D406C070300C98529BB86AB8E77B9C8E60536996082288965789AD9BE4780086D6030866B58400000000000000000000000000000000000000004B149000" />
+    </face>
+    <Traits>
+      <Trait id="BalancedFightingSkills" value="7" />
+      <Trait id="Commander" value="7" />
+      <Trait id="Politician" value="4" />
+      <Trait id="Manager" value="3" />
+      <Trait id="Honor" value="6" />
+      <Trait id="Mercy" value="2" />
+      <Trait id="Generosity" value="0" />
     </Traits>
   </NPCCharacter>
   <NPCCharacter id="tor_br_lord_montfort_factionleader" default_group="cavalry" name="{=str_tor_br_lord_montfort_factionleader}Duke Folcard de Montfort" occupation="Lord" culture="Culture.vlandia" voice="curt" age="31" skill_template="SkillSet.tor_skills_knight_lord" race="bretonnian" is_hero="true">
@@ -13279,24 +13297,6 @@
     <Equipments>
       <EquipmentSet id="jules_the_jester_template" />
       <EquipmentSet id="jules_the_jester_template" equipmentType="Civilian" />
-    </Equipments>
-  </NPCCharacter>
-  <NPCCharacter id="tor_br_greenknight_leader" name="{=str_tor_br_greenknight_leader}The Green Knight" default_group="cavalry" occupation="Lord" culture="Culture.vlandia" voice="earnest" age="58" skill_template="SkillSet.tor_skills_louenleoncoeur" is_hero="true" race="bretonnian">
-    <face>
-      <BodyProperties age="43" weight="0.5568" build="0.5163" key="0002780D8044034576A2A6415759B9EA73B77A9971DB846978735A5944668856854C76030C85738C888796AA3686398C000000000000000C00000000418C1002" />
-    </face>
-    <Traits>
-      <Trait id="BalancedFightingSkills" value="10" />
-      <Trait id="Commander" value="10" />
-      <Trait id="Politician" value="10" />
-      <Trait id="Manager" value="10" />
-      <Trait id="Honor" value="2" />
-      <Trait id="Mercy" value="2" />
-      <Trait id="Generosity" value="2" />
-    </Traits>
-    <Equipments>
-      <EquipmentSet id="tor_greenknight_template" />
-      <EquipmentSet id="tor_greenknight_template" equipmentType="Civilian" />
     </Equipments>
   </NPCCharacter>
   <NPCCharacter id="tor_br_fey_leader" name="Morgiana le Fay" default_group="cavalry" occupation="Lord" voice="earnest" age="24" is_female="true" skill_template="SkillSet.tor_skills_queenmarrisith" is_hero="true" culture="Culture.vlandia" race="bretonnian">

@@ -152,7 +152,7 @@
     />
 	<RORSettlementTemplate
         SettlementId="village_PA2_3"
-        BaseTroopId="tor_ror_maisontaal_cultist"
+        BaseTroopId="tor_ror_maisontaal_warden"
         MenuHeaderText="{=str_tor_ror_settlement_text_maisontaal}Inside the Abby of Maisontaal you find the Taal devoted cultists of maisontaal."
         MenuBackgroundImageId="invalid"
         RegimentName="{=str_tor_ror_settlement_name_maisontaal}Cultists of Maisontaal"
