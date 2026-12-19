@@ -26,7 +26,21 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         public override string EnterLabelId => "tor_poi_empire_engineer_hall.EnterLabel";
         public override string EnterLabelDefault => "Visit the Empire Engineer Hall";
 
-        public string SkillTrainerTemplateId => "tor_nulnengineernpc_empire";
+        private const string EngineerTemplateId = "tor_nulnengineernpc_empire";
+
+        public override void EnsurePlaced(Settlement s) => PlaceResident(s, EngineerTemplateId);
+
+        public IEnumerable<SkillTrainerConfig> GetSkillTrainers()
+        {
+            // Engineer dialog hub states are the ones registered in RegisterDialogs
+            // below ("hub" / "hubaftermission"), not the POI-framework defaults.
+            yield return new SkillTrainerConfig(
+                templateId:   EngineerTemplateId,
+                dialogSuffix: "EngineerEmpire",
+                skillId:      "Engineering",
+                hubState:     "hub",
+                reintroState: "hubaftermission");
+        }
 
         public override string MapIconText => "<img src=\"cannon_icon\" extend=\"15\">";
 
@@ -272,7 +286,8 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             var ammo = MBObjectManager.Instance.GetObject<ItemObject>("tor_neutral_weapon_ammo_musket_ball");
             if (ammo != null) roster.Add(new ItemRosterElement(ammo, MBRandom.RandomInt(2, 5)));
 
-            InventoryScreenHelper.OpenScreenAsTrade(roster, Settlement.CurrentSettlement.Town);
+            TOR_Core.Framework.TORBuyOnlyShop.Open(roster,
+                new TaleWorlds.Localization.TextObject("[TODO] Engineer Guild Wares"));
         }
 
         private static List<ItemObject> FilterGuns(List<ItemObject> items, bool tier1, bool tier2)

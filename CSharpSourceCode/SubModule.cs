@@ -35,7 +35,6 @@ using TOR_Core.BattleMechanics.Voice;
 using TOR_Core.CampaignMechanics;
 using TOR_Core.CampaignMechanics.Ambush;
 using TOR_Core.CampaignMechanics.Assimilation;
-using TOR_Core.CampaignMechanics.BountyMaster;
 using TOR_Core.CampaignMechanics.Careers;
 using TOR_Core.CampaignMechanics.Chaos;
 using TOR_Core.CampaignMechanics.Companions;
@@ -59,6 +58,7 @@ using TOR_Core.CampaignMechanics.TORCustomSettlement;
 using TOR_Core.CampaignMechanics.TORCustomSettlement.Component;
 using TOR_Core.CampaignMechanics.SettlementPOIs;
 using TOR_Core.CampaignMechanics.UniqueSpawns;
+using TOR_Core.CampaignMechanics.WitchHunter;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.CharacterDevelopment.CareerSystem;
 using TOR_Core.Extensions;
@@ -165,7 +165,7 @@ namespace TOR_Core
                     fail++;
                     var inner = ex;
                     while (inner.InnerException != null) inner = inner.InnerException;
-                    TORCommon.Log($"[Harmony] FAILED to patch {type.FullName}: {inner.GetType().Name}: {inner.Message}", LogLevel.Error);
+                    TORCommon.Log($"[Harmony] FAILED to patch {type.FullName}: {inner.GetType().Name}: {inner.Message}\n{inner.StackTrace}", LogLevel.Error);
                     MBDebug.Print($"[Harmony] FAILED: {type.FullName}: {inner.Message}");
                 }
             }
@@ -225,6 +225,7 @@ namespace TOR_Core
                 // SettlementPOI subclasses self-register via reflection on session launch;
                 // SubModule only needs the manager behavior itself.
                 starter.AddBehavior(new SettlementPOIManagerCampaignBehavior());
+                starter.AddBehavior(new WitchHunterInquisitionBehavior());
                 starter.AddBehavior(new PrestigeNobleTownBehavior());
                 starter.AddBehavior(new EonirFavorEnvoyTownBehavior());
                 starter.AddBehavior(new TORPerkHandlerCampaignBehavior());
@@ -234,7 +235,6 @@ namespace TOR_Core
                 starter.AddBehavior(new TORPartyUpgraderCampaignBehavior());
                 starter.AddBehavior(new InkStoryCampaignBehavior());
                 starter.AddBehavior(new ReligionCampaignBehavior());
-                starter.AddBehavior(new BountyMasterCampaignBehavior());
                 starter.AddBehavior(new HuntCultistsQuestCampaignBehavior());
                 starter.AddBehavior(new TORCareerPerkCampaignBehavior());
                 starter.AddBehavior(new RaceFixCampaignBehavior());
@@ -299,6 +299,7 @@ namespace TOR_Core
                 gameStarterObject.AddModel(new TORCrimeModel());
                 gameStarterObject.AddModel(new TORSettlementSecurityModel());
                 gameStarterObject.AddModel(new TORMinorFactionsModel());
+                gameStarterObject.AddModel(new TORWitchHunterInquisitionModel());
                 gameStarterObject.AddModel(new TORClanTierModel());
                 gameStarterObject.AddModel(new TORCombatXpModel());
                 gameStarterObject.AddModel(new TORDamageParticleModel());

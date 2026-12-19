@@ -67,7 +67,14 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
             CampaignEvents.OnAfterSessionLaunchedEvent.AddNonSerializedListener(this, OnAfterSessionLaunched);
+            // Re-pin residents on both menu-open and mission-open — mirrors the
+            // retired BountyMasterCampaignBehavior pattern. OnGameMenuOpened
+            // catches town-center / keep / tavern menu transitions (vanilla's
+            // notable shuffle can relocate the hero between menus);
+            // BeforeMissionOpenedEvent catches the scene-load transition. Both
+            // dispatch to EnsureResidentsAreSet, which is idempotent.
             CampaignEvents.BeforeMissionOpenedEvent.AddNonSerializedListener(this, OnBeforeMissionOpened);
+            CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, OnGameMenuOpened);
             CampaignEvents.SettlementEntered.AddNonSerializedListener(this, OnSettlementEntered);
         }
 
@@ -85,6 +92,16 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         /// otherwise stay stale with the discovery=false values they were born with.
         /// </summary>
         public static event Action DiscoveryChanged;
+
+        /// <summary>
+        /// Fires when the icon text of one or more POIs changes without the discovery
+        /// state itself changing (e.g. a chapterhouse gains a pending bounty offer and wants
+        /// to show a "!" marker). Nameplate VMs subscribe to both this event and
+        /// <see cref="DiscoveryChanged"/>.
+        /// </summary>
+        public static event Action IconsChanged;
+
+        public static void NotifyIconsChanged() => IconsChanged?.Invoke();
 
         public bool IsDiscovered(Settlement s, SettlementPOI poi)
         {
@@ -138,6 +155,16 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             MarkAllApplicableDiscovered(settlement);
         }
 
+        private void OnBeforeMissionOpened()
+        {
+            EnsureResidentsAreSet(Settlement.CurrentSettlement);
+        }
+
+        private void OnGameMenuOpened(MenuCallbackArgs args)
+        {
+            EnsureResidentsAreSet(Settlement.CurrentSettlement);
+        }
+
         /// <summary>
         /// Attach a scene to the template-provided Location row at this settlement and
         /// immediately place any trainers that newly apply. The town_complex template
@@ -152,10 +179,9 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             if (loc == null) return false;   // template doesn't define this Location in the settlement's complex
             if (loc.GetSceneCount() == 0) loc.SetSceneName(0, sceneName);
             _dynamicScenes[$"{s.StringId}|{poi.LocationId}"] = sceneName;
-            // Place any resident NPCs that newly apply at this settlement.
-            foreach (var h in _byLocationId.Values.OfType<ISpellTrainerHost>())  if (ReferenceEquals(h, poi)) h.EnsurePlaced(s);
-            foreach (var h in _byLocationId.Values.OfType<IEnchanterHost>())      if (ReferenceEquals(h, poi)) h.EnsurePlaced(s);
-            foreach (var h in _byLocationId.Values.OfType<ISkillTrainerHost>())  if (ReferenceEquals(h, poi)) h.EnsurePlaced(s);
+            // Place any resident NPC(s) this POI hosts. The POI's EnsurePlaced is a
+            // no-op if it doesn't host anyone, so the single dispatch covers every POI.
+            poi.EnsurePlaced(s);
             return poi.AppliesTo(s);
         }
 
@@ -177,6 +203,52 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             }
         }
 
+        /// <summary>
+        /// Cohort variant of <see cref="GetOrCreateHero"/> — spawns up to <paramref name="count"/>
+        /// distinct heroes of the SAME template at the same POI location, bypassing the
+        /// per-template dedup. Intended for "flavor residents" like chapterhouse helper
+        /// witch hunters where multiple same-template instances are the design, not a bug.
+        /// Keyed by <c>settlementId|locationId|templateId</c> so cohorts coexist with the
+        /// single-hero bucket (<see cref="_residents"/>) used by role-defined residents.
+        /// </summary>
+        public IReadOnlyList<Hero> GetOrCreateHeroesOfTemplate(Settlement s, string locationId, string templateId, int count)
+        {
+            var result = new List<Hero>();
+            if (s == null || string.IsNullOrEmpty(locationId) || string.IsNullOrEmpty(templateId) || count <= 0) return result;
+
+            var key = $"{s.StringId}|{locationId}|{templateId}";
+            if (!_residents.TryGetValue(key, out var ids))
+                _residents[key] = ids = new List<string>();
+
+            // Reuse existing cohort members, dropping dead ones.
+            for (int i = ids.Count - 1; i >= 0; i--)
+            {
+                var h = Hero.FindFirst(x => x.StringId == ids[i]);
+                if (h != null && h.IsAlive) result.Add(h);
+                else ids.RemoveAt(i);
+            }
+
+            if (result.Count >= count) return result;
+
+            var template = MBObjectManager.Instance.GetObject<CharacterObject>(templateId);
+            if (template == null) return result;
+
+            while (result.Count < count)
+            {
+                var hero = HeroCreator.CreateSpecialHero(template, s, null, null, 50);
+                hero.SupporterOf = s.OwnerClan;
+                hero.Culture = s.Culture;
+                var name = template.GetName().CopyTextObject();
+                name.SetTextVariable("FIRSTNAME", hero.FirstName);
+                hero.SetName(name, hero.FirstName);
+                hero.CharacterObject.HiddenInEncyclopedia = true;
+                HeroHelper.SpawnHeroForTheFirstTime(hero, s);
+                ids.Add(hero.StringId);
+                result.Add(hero);
+            }
+            return result;
+        }
+
         public Hero GetOrCreateHero(Settlement s, string locationId, string templateId)
         {
             if (s == null || string.IsNullOrEmpty(locationId) || string.IsNullOrEmpty(templateId)) return null;
@@ -192,6 +264,17 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             {
                 var h = Hero.FindFirst(x => x.StringId == id);
                 if (h != null && h.IsAlive && h.Template?.StringId == templateId) return h;
+            }
+
+            // Orphan adoption: before spawning a fresh hero, scan the settlement for an
+            // unregistered hero already matching the template. Covers the save-migration
+            // case where a legacy behavior (e.g. BountyMasterCampaignBehavior) created the
+            // hero outside the POI residents dict, and we don't want duplicates.
+            var orphan = s.HeroesWithoutParty.FirstOrDefault(h => h.IsAlive && h.Template?.StringId == templateId);
+            if (orphan != null)
+            {
+                ids.Add(orphan.StringId);
+                return orphan;
             }
 
             var template = MBObjectManager.Instance.GetObject<CharacterObject>(templateId);
@@ -222,34 +305,29 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             }
         }
 
-        private void OnBeforeMissionOpened()
-        {
-            var s = Settlement.CurrentSettlement;
-            if (s != null && (s.IsTown || s.IsCastle)) PlaceResidentsFor(s);
-        }
-
         private void PlaceAllResidentsEverywhere()
         {
-            foreach (var s in Settlement.All)
-            {
-                if (!s.IsTown && !s.IsCastle) continue;
-                PlaceResidentsFor(s);
-            }
+            foreach (var s in Settlement.All) EnsureResidentsAreSet(s);
         }
 
         /// <summary>
-        /// Place every POI's resident NPC(s) at the settlement — spell trainers, enchanters,
-        /// skill trainers, and any future host interfaces. Each host's <c>EnsurePlaced</c>
-        /// is idempotent, so repeated calls across session-launch and mission-open are safe.
+        /// Pin every POI resident at the settlement to its POI location. Skips
+        /// settlements with no applicable POI — the common case for most towns
+        /// and all villages. Called on mission open and again on the
+        /// location-characters-ready-to-spawn event, so vanilla's daily/hourly
+        /// notable shuffle can't leave a chapterhouse Inquisitor stranded in the
+        /// keep when the player walks in. Each host's <c>EnsurePlaced</c> is
+        /// idempotent.
         /// </summary>
-        private void PlaceResidentsFor(Settlement s)
+        public void EnsureResidentsAreSet(Settlement s)
         {
-            foreach (var host in _byLocationId.Values.OfType<ISpellTrainerHost>())
-                host.EnsurePlaced(s);
-            foreach (var host in _byLocationId.Values.OfType<IEnchanterHost>())
-                host.EnsurePlaced(s);
-            foreach (var host in _byLocationId.Values.OfType<ISkillTrainerHost>())
-                host.EnsurePlaced(s);
+            if (s == null) return;
+            if (!s.IsTown && !s.IsCastle) return;
+            foreach (var poi in _byLocationId.Values)
+            {
+                if (!poi.AppliesTo(s)) continue;
+                poi.EnsurePlaced(s);
+            }
         }
 
         private void OnSessionLaunched(CampaignGameStarter starter)
@@ -279,10 +357,19 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     // menus. Suffix the LocationId with the menu to keep ids distinct
                     // across attachments.
                     var optionId = captured.LocationId + "@" + attach.MenuId;
+                    // Split the POI's dotted text id into (group, field) for the
+                    // two-arg GameTexts lookup — Bannerlord stores dotted ids that
+                    // way at load. Single-arg lookup silently misses and the menu
+                    // option permanently shows the C# fallback. See CLAUDE.md
+                    // "Known gotchas".
+                    var enterLabelId = captured.EnterLabelId;
+                    var dotIdx = enterLabelId.LastIndexOf('.');
+                    var groupId = dotIdx > 0 ? enterLabelId.Substring(0, dotIdx) : enterLabelId;
+                    var field = dotIdx > 0 ? enterLabelId.Substring(dotIdx + 1) : string.Empty;
                     starter.AddGameMenuOption(
                         menuId: attach.MenuId,
                         optionId: optionId,
-                        optionText: TORTextHelper.GetTextForNative(captured.EnterLabelId, captured.EnterLabelDefault),
+                        optionText: TORTextHelper.GetTextForNative(groupId, field, captured.EnterLabelDefault),
                         condition: args => MenuCondition(args, captured),
                         consequence: args => MenuConsequence(args, captured),
                         isLeave: false);
@@ -293,6 +380,12 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 // partner opt out by not overriding.
                 captured.RegisterDialogs(starter);
             }
+
+            // Quality-of-life: a "Wait here for some time" shortcut on every POI
+            // parent menu that maps cleanly to a vanilla wait menu. Saves the
+            // player a back-out to the top-level town / castle menu when they
+            // just want to pass time near the chapterhouse / artisan quarter.
+            RegisterWaitOptionsOnPOIMenus(starter);
 
             // Re-apply any runtime-attached scenes before the trainer sweep, so AppliesTo
             // reflects post-load reality for POIs established in a previous session.
@@ -331,6 +424,59 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     var optionId = poi.LocationId + "@" + attach.MenuId;
                     TORSettlementMenuHelpers.RearrangeTownMenus(menu, optionId, attach.AnchorEntryId, attach.AnchorAbove);
                 }
+            }
+
+            // AddGameMenuOption appends to the end, so the Wait shortcut lands
+            // below the Leave option by default. Re-pin it just above Leave so
+            // it sits inside the actionable block.
+            PinWaitAboveLeave("town_artisan",     "town_artisan_leave");
+            PinWaitAboveLeave("castle_courtyard", "castle_courtyard_leave");
+        }
+
+        /// <summary>
+        /// Moves the POI "Wait here for some time" option above the parent
+        /// menu's Leave option so the two most-used bottom entries read
+        /// Wait → Leave instead of Leave → Wait.
+        /// </summary>
+        private static void PinWaitAboveLeave(string menuId, string leaveOptionId)
+        {
+            var menu = Campaign.Current?.GameMenuManager?.GetGameMenu(menuId);
+            if (menu == null) return;
+            TORSettlementMenuHelpers.RearrangeTownMenus(
+                menu, "tor_poi_wait_here@" + menuId, leaveOptionId, true);
+        }
+
+        /// <summary>
+        /// Adds a "Wait here for some time" option to every POI parent menu
+        /// that pairs with a known vanilla wait menu. Keeps the player one
+        /// click away from passing time without backing out to the top-level
+        /// town / castle menu.
+        /// </summary>
+        private static void RegisterWaitOptionsOnPOIMenus(CampaignGameStarter starter)
+        {
+            // parent-menu-id -> matching vanilla wait-menu-id
+            var waitTargets = new Dictionary<string, string>
+            {
+                { "town_artisan",     "town_wait_menus" },
+                { "castle_courtyard", "castle_wait" },
+            };
+
+            foreach (var kv in waitTargets)
+            {
+                var menuId = kv.Key;
+                var captured = kv.Value;
+                starter.AddGameMenuOption(
+                    menuId: menuId,
+                    optionId: "tor_poi_wait_here@" + menuId,
+                    optionText: "{=tor_poi_wait_here}Wait here for some time",
+                    condition: args =>
+                    {
+                        args.optionLeaveType = GameMenuOption.LeaveType.Wait;
+                        var s = Settlement.CurrentSettlement;
+                        return s != null && !s.IsUnderSiege;
+                    },
+                    consequence: args => GameMenu.SwitchToMenu(captured),
+                    isLeave: false);
             }
         }
 

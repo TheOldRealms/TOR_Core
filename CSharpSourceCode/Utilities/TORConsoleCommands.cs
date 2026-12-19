@@ -33,6 +33,9 @@ using TOR_Core.CampaignMechanics.CustomResources;
 using TOR_Core.CampaignMechanics.Religion;
 using TOR_Core.CampaignMechanics.SettlementPOIs;
 using TOR_Core.CampaignMechanics.UniqueSpawns;
+using TaleWorlds.CampaignSystem.Issues;
+using TOR_Core.CampaignMechanics.WitchHunter;
+using TOR_Core.CampaignMechanics.WitchHunter.Bounties;
 using TOR_Core.CharacterDevelopment;
 using TOR_Core.Extensions;
 using TOR_Core.Ink;
@@ -1601,6 +1604,166 @@ namespace TOR_Core.Utilities
             foreach (var poi in SettlementPOIManagerCampaignBehavior.All)
                 mgr.UnmarkDiscovered(s, poi);
             return $"Unmarked all POIs at {s.Name} as undiscovered.\n";
+        }
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_bounty_offer_now", "tor")]
+        public static string ForceWitchHunterBountyOffer(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments))
+                return "Force a Bounty offer onto the inquisitor in the player's current chapterhouse town. Optional arg: template id (any of the minor_* or major_* keys from BountyTemplates). No arg = random Minor.\n";
+
+            var s = Settlement.CurrentSettlement;
+            if (s == null) return "Not in a settlement.\n";
+
+            var chapterhouse = s.LocationComplex?.GetLocationWithId("tor_witchhunter_chapterhouse");
+            if (chapterhouse == null || chapterhouse.GetSceneCount() == 0) return $"{s.Name} has no Witch Hunter Chapterhouse.\n";
+
+            var inquisitor = s.HeroesWithoutParty.FirstOrDefault(h => h.IsBountyMaster());
+            if (inquisitor == null) return $"No inquisitor found at {s.Name}. Try leaving + re-entering the settlement so the POI framework can place one.\n";
+
+            if (inquisitor.Issue != null) return $"Inquisitor {inquisitor.Name} already has an active issue ({inquisitor.Issue.GetType().Name}). Clear it first.\n";
+
+            // Pick a template: arg if valid, random Minor otherwise.
+            BountyTemplate template = default;
+            if (arguments.Count > 0)
+            {
+                template = BountyTemplates.Get(arguments[0]);
+                if (template.IsEmpty)
+                {
+                    var all = BountyTemplates.AllMinor().Concat(BountyTemplates.AllMajor()).Select(t => t.Id);
+                    return $"Unknown template id '{arguments[0]}'. Options: " + string.Join(", ", all) + "\n";
+                }
+            }
+            else
+            {
+                template = BountyTemplates.PickRandomMinor();
+                if (template.IsEmpty) return "No Minor Bounty templates registered.\n";
+            }
+
+            var tier     = template.Tier;
+            var count    = MBRandom.RandomInt(template.CountMin,    template.CountMax + 1);
+            var gold     = MBRandom.RandomInt(template.GoldMin,     template.GoldMax + 1);
+            var prestige = MBRandom.RandomInt(template.PrestigeMin, template.PrestigeMax + 1);
+
+            Campaign.Current.IssueManager.CreateNewIssue(
+                new PotentialIssueData(
+                    (in PotentialIssueData pid, Hero owner) => new BountyIssue(owner, template.Id, tier, count, gold, prestige),
+                    typeof(BountyIssue),
+                    IssueBase.IssueFrequency.VeryCommon),
+                inquisitor);
+
+            return $"Spawned '{template.Id}' ({tier}) on {inquisitor.Name} at {s.Name}: {count} {template.TargetLabel}, {gold}g + {prestige} prestige.\n";
+        }
+
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_force_rank", "tor")]
+        public static string ForceWitchHunterRank(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Force the player's Inquisition rank. Arg: unknown, known, trusted, or respected. Note: attribute flags are monotonic — downgrading leaves prior flags in place.\n";
+
+            if (!System.Enum.TryParse<InquisitionRank>(arguments[0], ignoreCase: true, out var rank))
+                return $"Unknown rank '{arguments[0]}'. Options: unknown, known, trusted, respected.\n";
+
+            var inq = Campaign.Current?.GetCampaignBehavior<WitchHunterInquisitionBehavior>();
+            if (inq == null) return "Inquisition behavior not available (no active campaign?).\n";
+
+            inq.DebugSetRank(rank);
+            return $"Set Inquisition rank to {inq.Rank}. Counters: minor={inq.MinorCompleted}, major={inq.MajorCompleted}. Minor cap={inq.MinorBountyCap}, major cap={inq.MajorBountyCap}.\n";
+        }
+
+        /// <summary>
+        /// Debug: dump the nearby-infested-hideout faction set for a chapterhouse
+        /// settlement. Clears the day cache first so the operator always sees a
+        /// fresh scan. Arg: chapterhouse settlement StringId (e.g. town_ST1).
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_debug_regional", "tor")]
+        public static string DumpChapterhouseRegionalAvailability(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Dump the nearby-infested-hideout faction set for a chapterhouse. Arg: settlement StringId (e.g. town_ST1).\n";
+
+            var s = Settlement.Find(arguments[0]);
+            if (s == null) return $"Settlement '{arguments[0]}' not found.\n";
+
+            ChapterhouseRegionalAvailability.ClearCache();
+            var factions = ChapterhouseRegionalAvailability.NearbyInfestedHideoutFactions(s);
+            if (factions.Count == 0)
+                return $"{s.Name} ({s.StringId}): no infested hideouts in radius.\n";
+            return $"{s.Name} ({s.StringId}): {factions.Count} nearby bandit faction(s): {string.Join(", ", factions)}\n";
+        }
+
+        /// <summary>
+        /// Debug: toggle a chapterhouse's regional-availability result to empty
+        /// regardless of actual world state, so the cross-chapterhouse-hint and
+        /// gone-quiet dialog flows can be exercised without manipulating live
+        /// bandit parties. Second arg: on / off (default on).
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_force_empty_region", "tor")]
+        public static string ForceChapterhouseRegionEmpty(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Force a chapterhouse's regional pool to be empty regardless of world state. Args: <settlement_id> [on|off]. Default on.\n";
+
+            var s = Settlement.Find(arguments[0]);
+            if (s == null) return $"Settlement '{arguments[0]}' not found.\n";
+
+            var toggle = arguments.Count < 2 || !string.Equals(arguments[1], "off", System.StringComparison.OrdinalIgnoreCase);
+            ChapterhouseRegionalAvailability.SetForcedEmpty(s.StringId, toggle);
+            return $"{s.Name} ({s.StringId}): regional-pool override = {(toggle ? "FORCED EMPTY" : "cleared")}.\n";
+        }
+
+        /// <summary>
+        /// Debug: dump every condition that gates the Bounties sub-menu's
+        /// player lines. Use when the tester reports "selection is empty" —
+        /// this prints each gate's result (CanOfferMinor, InqHasMinor,
+        /// MinorFailPending, HasAbandonable, regional pool sample, etc.)
+        /// so we can see which condition is flipping the line off.
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_debug_bounties_menu", "tor")]
+        public static string DumpBountiesMenuState(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments))
+                return "Dump every condition that gates the chapterhouse Bounties sub-menu's player lines. No args; operates on CurrentSettlement and OneToOneConversationCharacter.\n";
+
+            WitchHunterChapterhousePOI.DumpBountiesMenuState("cheat");
+            return "Dumped bounties-menu condition state to the Say panel.\n";
+        }
+
+        /// <summary>
+        /// Debug: directly call <see cref="ScoutMasterHideoutService.TryReveal"/>
+        /// on a chapterhouse. Bypasses the dialog's rep gate (useful for testing
+        /// the reveal flow at Unknown rank or outside the chapterhouse scene).
+        /// Still subject to the service's own gold + candidate checks, so the
+        /// output reports which gate failed when it does.
+        /// </summary>
+        [CommandLineFunctionality.CommandLineArgumentFunction("wh_scout_reveal", "tor")]
+        public static string ForceScoutMasterReveal(List<string> arguments)
+        {
+            if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+            if (CampaignCheats.CheckHelp(arguments) || arguments.Count == 0)
+                return "Force the Scout Master's reveal service at a chapterhouse. Arg: settlement StringId (e.g. town_ST1).\n";
+
+            var s = Settlement.Find(arguments[0]);
+            if (s == null) return $"Settlement '{arguments[0]}' not found.\n";
+
+            var pick = ScoutMasterHideoutService.PeekNearest(s);
+            if (pick == null) return $"{s.Name}: no revealable hideout in radius.\n";
+
+            var model = Campaign.Current.Models.GetWitchHunterInquisitionModel();
+            var price = model.GetScoutMasterRevealPrice(s, pick.Settlement);
+            var goldBefore = Hero.MainHero.Gold;
+            var scoutingBefore = Hero.MainHero.GetSkillValue(DefaultSkills.Scouting);
+
+            if (!ScoutMasterHideoutService.TryReveal(s, out var revealed))
+                return $"{s.Name}: reveal failed. Candidate {pick.Settlement.Name} costs {price}g; player has {goldBefore}g.\n";
+
+            var scoutingAfter = Hero.MainHero.GetSkillValue(DefaultSkills.Scouting);
+            return $"{s.Name}: revealed {revealed.Name} ({revealed.StringId}). Cost {price}g; Scouting XP delta = {scoutingAfter - scoutingBefore} (should be 0).\n";
         }
 
         private static string AggregateOutput(string topicHeader, List<string> matchedSpells) =>

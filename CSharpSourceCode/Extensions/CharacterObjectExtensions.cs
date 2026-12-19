@@ -400,6 +400,31 @@ namespace TOR_Core.Extensions
             return cultureId == TORConstants.Cultures.CHAOS || cultureId == TORConstants.Cultures.CHAOS_CULTIST;
         }
 
+        // Norscans in TOR's world model are the sea_raiders culture — renamed
+        // "Norscan Raiders" in tor_cultures.xml, with tor_bandit_norscan_*
+        // troops spawned by the norscan_sea_raider_bandit_party template.
+        // The tor_chaos_norscan_* troops under chaos_culture are the Chaos
+        // warhost variant (IsChaos / IsChaosWarrior territory), not these.
+        public static bool IsNorscan(this CharacterObject characterObject)
+        {
+            return characterObject?.Culture?.StringId == "sea_raiders";
+        }
+
+        // Chaos Warriors are the canonical plate-armoured Northmen under
+        // chaos_culture whose ids contain "warrior" or "knight":
+        // tor_chaos_aspiring_warrior (26), tor_chaos_undivided_warrior (36),
+        // tor_chaos_{slaanesh,khorne,nurgle,tzeench}_warrior (36),
+        // tor_chaos_undivided_knight (46). Excludes caravan troops, pit
+        // fighters, enslaved villagers, cultist militia, darksouls, acolytes
+        // and the tor_cult_* cults that share chaos_culture. Major bounties
+        // target these.
+        public static bool IsChaosWarrior(this CharacterObject characterObject)
+        {
+            return characterObject.Culture.StringId == TORConstants.Cultures.CHAOS
+                   && (characterObject.StringId.Contains("warrior")
+                       || characterObject.StringId.Contains("knight"));
+        }
+
         public static bool IsBloodDragon(this BasicCharacterObject characterObject)
         {
             return characterObject.IsVampire() && characterObject.HasAttribute(CharacterAttributes.BLOOD_DRAGON);
