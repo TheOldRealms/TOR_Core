@@ -494,7 +494,12 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             if (s == null) return result;
             foreach (var h in WitchHunterInquisitionBehavior.ChapterhouseHosts(s))
             {
-                if (h.Issue is BountyIssue b && b.Tier == tier) result.Add(b);
+                // IsOngoingWithoutQuest filters out just-accepted issues — StartIssueWithQuest
+                // flips the host's Issue slot to IsSolvingWithQuest but leaves the reference,
+                // so a plain "Issue is BountyIssue" check would re-offer the same bounty on a
+                // second trip through the picker and let the player claim it again.
+                if (h.Issue is BountyIssue b && b.Tier == tier && b.IsOngoingWithoutQuest)
+                    result.Add(b);
             }
             return result;
         }
