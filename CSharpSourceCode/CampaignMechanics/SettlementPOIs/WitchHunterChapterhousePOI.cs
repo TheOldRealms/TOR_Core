@@ -525,7 +525,7 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
 
             var elements = pending.Select(b => new InquiryElement(
                 b,                                 // identifier — bounty we get back
-                b.Title.ToString(),                // list display
+                FormatPickerLabel(b),              // list display: title + reward tail
                 null,                              // no portrait
                 true,                              // enabled
                 b.IssueBriefByIssueGiver.ToString())).ToList();   // hover tooltip = brief
@@ -550,6 +550,26 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                 },
                 negativeAction: _ => { });
             MBInformationManager.ShowMultiSelectionInquiry(picker, true);
+        }
+
+        /// <summary>
+        /// Row label for the bounty picker: issue title plus a compact reward
+        /// tail (<c>"— 2500g, 80 prestige"</c>) so the player sees the payout
+        /// before committing. Flavor text stays in the hover tooltip; this is
+        /// the glanceable bit. Both-zero rewards hide the tail entirely.
+        /// </summary>
+        private static string FormatPickerLabel(BountyIssue b)
+        {
+            var title = b.Title.ToString();
+            var gold = b.RewardGoldValue;
+            var prestige = b.RewardPrestige;
+            if (gold <= 0 && prestige <= 0) return title;
+
+            string tail;
+            if (gold > 0 && prestige > 0) tail = $"{gold}g, {prestige} prestige";
+            else if (gold > 0)            tail = $"{gold}g";
+            else                          tail = $"{prestige} prestige";
+            return $"{title} — {tail}";
         }
 
         private static bool IsKnown() =>

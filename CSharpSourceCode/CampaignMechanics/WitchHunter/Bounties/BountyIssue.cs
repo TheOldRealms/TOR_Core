@@ -37,6 +37,14 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         public int TargetCount => _targetCount;
         public int RewardPrestige => _rewardPrestige;
 
+        /// <summary>
+        /// Gold payout on completion. Separate public accessor because the
+        /// <see cref="IssueBase.RewardGold"/> override is <c>protected</c>
+        /// and C# doesn't allow widening on an override; this is the readable
+        /// twin for UI code that shows the payout before acceptance.
+        /// </summary>
+        public int RewardGoldValue => _rewardGold;
+
         protected override int RewardGold => _rewardGold;
 
         public override TextObject IssueBriefByIssueGiver
