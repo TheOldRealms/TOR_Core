@@ -874,8 +874,20 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             "tor_empire_leg_boots_witch_hunter_001",
             "tor_empire_weapon_rapier_001",
             "tor_empire_weapon_gun_handgun_003",
+            // Entry-level flintlock pistol (difficulty 30, lowest in the TOR
+            // pistol catalogue). Covers Zedforen's "0 gunpowder pistol" ask —
+            // pairs with the starter witch hunter hat so a newly-Known hunter
+            // can scrape together a working shortrange firearm. If designers
+            // want a genuinely gunpowder-free variant, mint a new item and
+            // swap the id here.
+            "tor_empire_weapon_gun_flintlock_pistol_006",
             "tor_neutral_weapon_ammo_musket_ball",
             "tor_empire_weapon_crossbow_empire_crossbow_001",
+            // Vanilla simple light crossbow — tier-1 companion to the TOR
+            // Empire crossbow for players that can't afford the Order's
+            // bespoke variant or want a shorter-tier crossbow for a
+            // companion.
+            "crossbow_a",
             "bolt_a",
         };
 
