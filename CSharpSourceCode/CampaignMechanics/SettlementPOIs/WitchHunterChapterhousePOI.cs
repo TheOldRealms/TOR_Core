@@ -164,6 +164,14 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     "Lord Scout, do your spies know of a bandit hole nearby?"),
                 () => !IsKnown(), null, 205, null);
 
+            // Cooldown variant — rank-gate passed, but the Order's scouts are
+            // still working on the previous assignment at this chapterhouse.
+            // Days-remaining lands in WH_SCOUT_COOLDOWN via the condition.
+            obj.AddPlayerLine("tor_witchhunter_chapterhouse_scout_ask_reveal_cooldown", "tor_witchhunter_chapterhouse_scout_hub", "tor_witchhunter_chapterhouse_scout_reveal_cooldown",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_ask_reveal_cooldown",
+                    "[TODO] Lord Scout, have your spies brought back word yet?"),
+                ScoutRevealCooldownLineVisible, null, 207, null);
+
             obj.AddDialogLine("tor_witchhunter_chapterhouse_scout_reveal_success", "tor_witchhunter_chapterhouse_scout_reveal_reply", "tor_witchhunter_chapterhouse_scout_hub",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_reveal_success",
                     "A new mark on your map, witch hunter — {WH_SCOUT_HIDEOUT}. Walk carefully; my scouts are watchers, not an army."),
@@ -176,6 +184,11 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             obj.AddDialogLine("tor_witchhunter_chapterhouse_scout_reveal_locked_reply", "tor_witchhunter_chapterhouse_scout_reveal_locked", "tor_witchhunter_chapterhouse_scout_hub",
                 TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_reveal_locked_reply",
                     "Strangers get platitudes from me, not maps. Earn your mark with the Inquisitor first."),
+                null, null, 200);
+
+            obj.AddDialogLine("tor_witchhunter_chapterhouse_scout_reveal_cooldown_reply", "tor_witchhunter_chapterhouse_scout_reveal_cooldown", "tor_witchhunter_chapterhouse_scout_hub",
+                TORTextHelper.GetTextForNative("tor_poi_witchhunter_chapterhouse", "scout_reveal_cooldown_reply",
+                    "[TODO] My scouts are still out — give them {WH_SCOUT_COOLDOWN} more day(s) and ask again."),
                 null, null, 200);
 
             obj.AddPlayerLine("tor_witchhunter_chapterhouse_scout_leave", "tor_witchhunter_chapterhouse_scout_hub", "close_window",
@@ -731,6 +744,7 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
         {
             if (!IsKnown()) return false;
             var s = Settlement.CurrentSettlement;
+            if (Inq()?.ScoutRevealCooldownDaysRemaining(s) > 0) return false;
             var pick = ScoutMasterHideoutService.PeekNearest(s);
             if (pick == null) return false;
 
@@ -740,12 +754,30 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             return true;
         }
 
+        /// <summary>
+        /// Rank is passed but the cooldown clock is still running — show the
+        /// player a variant line so they know the service exists and when to
+        /// try again. Sets the WH_SCOUT_COOLDOWN text variable to the remaining
+        /// day count.
+        /// </summary>
+        private static bool ScoutRevealCooldownLineVisible()
+        {
+            if (!IsKnown()) return false;
+            var remaining = Inq()?.ScoutRevealCooldownDaysRemaining(Settlement.CurrentSettlement) ?? 0;
+            if (remaining <= 0) return false;
+            MBTextManager.SetTextVariable("WH_SCOUT_COOLDOWN", remaining, false);
+            return true;
+        }
+
         private static void ScoutRevealConsequence()
         {
             var s = Settlement.CurrentSettlement;
             _lastScoutRevealSucceeded = ScoutMasterHideoutService.TryReveal(s, out var revealed);
             if (_lastScoutRevealSucceeded && revealed != null)
+            {
                 MBTextManager.SetTextVariable("WH_SCOUT_HIDEOUT", revealed.Name.ToString(), false);
+                Inq()?.MarkScoutRevealUsed(s);
+            }
         }
 
         private static bool HasAbandonableBounty()

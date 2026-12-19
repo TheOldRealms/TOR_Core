@@ -52,6 +52,11 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
         private string _lastMinorTemplateId;
         private string _lastMajorTemplateId;
 
+        // Last-used timestamp per chapterhouse settlement for the Scout Master
+        // reveal service. Persists across save/load. Keyed by Settlement.StringId
+        // so we don't hold Settlement references that could shift on load.
+        private Dictionary<string, CampaignTime> _scoutRevealLastUsedAt = new();
+
         // ---- Public read surface
 
         public int MinorCompleted => _minorCompleted;
@@ -119,6 +124,30 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
         public void MarkMajorFailurePending() => _majorFailurePending = true;
         public void ExcuseMinorFailure() => _minorFailurePending = false;
         public void ExcuseMajorFailure() => _majorFailurePending = false;
+
+        /// <summary>
+        /// Days still remaining on the Scout Master's reveal cooldown at this
+        /// chapterhouse, rounded up to the next whole day for display. Returns
+        /// 0 if no cooldown is active (never used, or the window has elapsed).
+        /// </summary>
+        public int ScoutRevealCooldownDaysRemaining(Settlement chapterhouse)
+        {
+            if (chapterhouse == null) return 0;
+            if (!_scoutRevealLastUsedAt.TryGetValue(chapterhouse.StringId, out var lastUsed)) return 0;
+
+            var model = Campaign.Current.Models.GetWitchHunterInquisitionModel();
+            var cooldownDays = model.GetScoutMasterCooldownDays(Rank);
+            var elapsed = (CampaignTime.Now - lastUsed).ToDays;
+            var remaining = cooldownDays - elapsed;
+            return remaining <= 0f ? 0 : (int)System.Math.Ceiling(remaining);
+        }
+
+        /// <summary>Records the current campaign time as the last Scout reveal at this chapterhouse.</summary>
+        public void MarkScoutRevealUsed(Settlement chapterhouse)
+        {
+            if (chapterhouse == null) return;
+            _scoutRevealLastUsedAt[chapterhouse.StringId] = CampaignTime.Now;
+        }
 
         /// <summary>
         /// Debug/console helper — jumps the counters to the thresholds for a
@@ -348,6 +377,7 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             dataStore.SyncData("_wh_inq_major_failure", ref _majorFailurePending);
             dataStore.SyncData("_wh_inq_last_minor_template", ref _lastMinorTemplateId);
             dataStore.SyncData("_wh_inq_last_major_template", ref _lastMajorTemplateId);
+            dataStore.SyncData("_wh_inq_scout_reveal_last_used", ref _scoutRevealLastUsedAt);
         }
 
         private void OnSessionLaunched(CampaignGameStarter starter)

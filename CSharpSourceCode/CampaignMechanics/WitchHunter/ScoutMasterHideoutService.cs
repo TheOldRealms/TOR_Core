@@ -39,6 +39,11 @@ namespace TOR_Core.CampaignMechanics.WitchHunter
             if (Hero.MainHero.Gold < price) return false;
 
             pick.Settlement.IsVisible = true;
+            // Pin the revealed hideout on the map so the player can find it
+            // after leaving the chapterhouse. Vanilla-tracked settlements render
+            // with the standard hostile-hideout nameplate once the player
+            // re-enters the campaign map.
+            Campaign.Current.VisualTrackerManager?.RegisterObject(pick.Settlement);
             GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, null, price);
             revealed = pick.Settlement;
             return true;
