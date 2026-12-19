@@ -43,14 +43,14 @@ namespace TOR_Core.Models
         public virtual float PrisonerHereticalMultiplier => 2.5f;
 
         /// <summary>
-        /// Relative pick-rate weight for a bounty objective type. The random
-        /// bounty roll in <see cref="BountyTemplates"/> uses these as weights
-        /// across the eligible tier pool, so a <see cref="BountyObjectiveType.ClearHideout"/>
-        /// bounty at 0.5 is picked at half the per-template rate of a KillTroops
-        /// or DefeatParties one. Non-positive weights fall back to a uniform
-        /// pick (defence against designer typos).
+        /// Relative chance that a bounty of this objective type is picked out
+        /// of the eligible tier pool when the Inquisitor rolls a fresh offer.
+        /// A value of 0.5 means the per-template chance is half of a 1.0
+        /// objective; the roll normalises across the pool so the absolute
+        /// value does not matter, only the ratios. Non-positive chances fall
+        /// back to a uniform pick (defence against designer typos).
         /// </summary>
-        public virtual float GetObjectiveWeight(BountyObjectiveType objectiveType) => objectiveType switch
+        public virtual float GetObjectivePickChance(BountyObjectiveType objectiveType) => objectiveType switch
         {
             BountyObjectiveType.ClearHideout => 0.5f,
             _ => 1.0f,
