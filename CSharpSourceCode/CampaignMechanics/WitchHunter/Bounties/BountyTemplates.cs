@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TOR_Core.Extensions;
@@ -387,14 +388,48 @@ namespace TOR_Core.CampaignMechanics.WitchHunter.Bounties
         private static BountyTemplate PickFromPool(List<BountyTemplate> pool, string avoidId)
         {
             if (pool.Count == 0) return default;
-            if (pool.Count == 1 || string.IsNullOrEmpty(avoidId)) return pool[MBRandom.RandomInt(pool.Count)];
+
+            // Try once; if the pick hits the avoid id, retry a few times to pull a
+            // different template out of the same weighted distribution. On very
+            // small pools (1-2 entries) the retries will often converge back; still
+            // cheap enough to always attempt.
+            var first = PickWeighted(pool);
+            if (string.IsNullOrEmpty(avoidId) || pool.Count == 1 || first.Id != avoidId)
+                return first;
 
             for (int i = 0; i < 4; i++)
             {
-                var pick = pool[MBRandom.RandomInt(pool.Count)];
-                if (pick.Id != avoidId) return pick;
+                var retry = PickWeighted(pool);
+                if (retry.Id != avoidId) return retry;
             }
-            return pool[MBRandom.RandomInt(pool.Count)];
+            return first;
+        }
+
+        /// <summary>
+        /// Weighted random pick across <paramref name="pool"/> using the active
+        /// <see cref="TOR_Core.Models.TORWitchHunterInquisitionModel.GetObjectiveWeight"/>.
+        /// Falls back to uniform if the model is not yet registered (only
+        /// possible before <c>OnGameStart</c>) or if every weight resolves
+        /// to zero.
+        /// </summary>
+        private static BountyTemplate PickWeighted(List<BountyTemplate> pool)
+        {
+            var model = Campaign.Current?.Models?.GetWitchHunterInquisitionModel();
+            if (model == null) return pool[MBRandom.RandomInt(pool.Count)];
+
+            float total = 0f;
+            foreach (var t in pool)
+                total += System.Math.Max(0f, model.GetObjectiveWeight(t.ObjectiveType));
+            if (total <= 0f) return pool[MBRandom.RandomInt(pool.Count)];
+
+            float roll = MBRandom.RandomFloat * total;
+            float acc = 0f;
+            foreach (var t in pool)
+            {
+                acc += System.Math.Max(0f, model.GetObjectiveWeight(t.ObjectiveType));
+                if (roll <= acc) return t;
+            }
+            return pool[pool.Count - 1];
         }
 
         public static BountyTemplate PickRandomMinor() => PickRandom(BountyTier.Minor);

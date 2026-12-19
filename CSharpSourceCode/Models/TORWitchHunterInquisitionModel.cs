@@ -1,6 +1,7 @@
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TOR_Core.CampaignMechanics.WitchHunter;
+using TOR_Core.CampaignMechanics.WitchHunter.Bounties;
 
 namespace TOR_Core.Models
 {
@@ -40,5 +41,19 @@ namespace TOR_Core.Models
         public virtual int GetScoutMasterRevealPrice(Settlement chapterhouse, Settlement hideout) => 500;
 
         public virtual float PrisonerHereticalMultiplier => 2.5f;
+
+        /// <summary>
+        /// Relative pick-rate weight for a bounty objective type. The random
+        /// bounty roll in <see cref="BountyTemplates"/> uses these as weights
+        /// across the eligible tier pool, so a <see cref="BountyObjectiveType.ClearHideout"/>
+        /// bounty at 0.5 is picked at half the per-template rate of a KillTroops
+        /// or DefeatParties one. Non-positive weights fall back to a uniform
+        /// pick (defence against designer typos).
+        /// </summary>
+        public virtual float GetObjectiveWeight(BountyObjectiveType objectiveType) => objectiveType switch
+        {
+            BountyObjectiveType.ClearHideout => 0.5f,
+            _ => 1.0f,
+        };
     }
 }
