@@ -6192,8 +6192,8 @@
   <string id="tor_wh_bounty_minor_defeat_cultists_brief" text="{=str_tor_wh_bounty_minor_defeat_cultists_brief}Our scouts have spotted a few bands of heretics moving in broad daylight. {COUNT} of them to be exact. Send them to their masters before they gain any more traction in our Empire!" />
   <string id="tor_wh_bounty_minor_defeat_chaos_raids_title" text="{=str_tor_wh_bounty_minor_defeat_chaos_raids_title}Break the Norscan Raiders" />
   <string id="tor_wh_bounty_minor_defeat_chaos_raids_brief" text="{=str_tor_wh_bounty_minor_defeat_chaos_raids_brief}Norscans are burning villages. Break {COUNT} of their raiding parties and the Order will see you paid." />
-  <string id="tor_wh_bounty_minor_clear_cultist_hideouts_title" text="{=str_tor_wh_bounty_minor_clear_cultist_hideouts_title}Burn the Cult Lairs" />
-  <string id="tor_wh_bounty_minor_clear_cultist_hideouts_brief" text="{=str_tor_wh_bounty_minor_clear_cultist_hideouts_brief}Our informants have warned me of an increasing number of heretical cults in the forest. Only {COUNT} of them are known so far, and they must be culled! Do so and the Order shall reward you." />
+  <string id="tor_wh_bounty_minor_clear_cultist_hideouts_title" text="{=str_tor_wh_bounty_minor_clear_cultist_hideouts_title}Burn the Beastmen Lairs" />
+  <string id="tor_wh_bounty_minor_clear_cultist_hideouts_brief" text="{=str_tor_wh_bounty_minor_clear_cultist_hideouts_brief}The Order has mapped {COUNT} active beastmen lairs. Burn them out and the chapterhouse will see your deeds remembered." />
   <string id="tor_wh_bounty_minor_clear_chaos_hideouts_title" text="{=str_tor_wh_bounty_minor_clear_chaos_hideouts_title}Root Out the Norscan Hideouts" />
   <string id="tor_wh_bounty_minor_clear_chaos_hideouts_brief" text="{=str_tor_wh_bounty_minor_clear_chaos_hideouts_brief}Reports of Norscans raiding parties continue to flood in. Meaning they must've decided to set up camp somewhere. I want you to find {COUNT} of these, and root them out." />
 

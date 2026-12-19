@@ -539,7 +539,8 @@ public class OathGoldBehavior : CampaignBehaviorBase
             items.WhereQ(x => !(x.IsCraftedByPlayer || x.HasAnyLootTraits()) && !excludedItems.Contains(x.StringId))
                 .ToMBList().ForEach(x => roster.Add(new ItemRosterElement(x, MBRandom.RandomInt(1, 2))));
 
-            InventoryScreenHelper.OpenScreenAsTrade(roster, Settlement.CurrentSettlement.Town);
+            TOR_Core.Framework.TORBuyOnlyShop.Open(roster,
+                new TaleWorlds.Localization.TextObject("[TODO] Runesmith Guild Wares"));
         }
 
 
@@ -924,7 +925,8 @@ public class OathGoldBehavior : CampaignBehaviorBase
 
             items.ForEach(x => roster.Add(new ItemRosterElement(x, MBRandom.RandomInt(1, 2))));
 
-            InventoryScreenHelper.OpenScreenAsTrade(roster, Settlement.CurrentSettlement.Town);
+            TOR_Core.Framework.TORBuyOnlyShop.Open(roster,
+                new TaleWorlds.Localization.TextObject("[TODO] Engineer Guild Wares"));
         }
 
         bool UpdateEngineerRecruitmentPrices()

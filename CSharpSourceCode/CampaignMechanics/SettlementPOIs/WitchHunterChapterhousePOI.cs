@@ -910,7 +910,9 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
                     roster.Add(new ItemRosterElement(item, MBRandom.RandomInt(1, 4)));
                 }
             }
-            InventoryScreenHelper.OpenScreenAsTrade(roster, Settlement.CurrentSettlement.Town);
+            TOR_Core.Framework.TORBuyOnlyShop.Open(roster,
+                TORTextHelper.GetTextObject("tor_poi_witchhunter_chapterhouse", "store_title",
+                    "[TODO] Order Armaments"));
         }
 
         // ---- ISkillTrainerHost

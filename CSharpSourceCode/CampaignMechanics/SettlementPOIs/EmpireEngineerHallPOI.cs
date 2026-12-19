@@ -286,7 +286,8 @@ namespace TOR_Core.CampaignMechanics.SettlementPOIs
             var ammo = MBObjectManager.Instance.GetObject<ItemObject>("tor_neutral_weapon_ammo_musket_ball");
             if (ammo != null) roster.Add(new ItemRosterElement(ammo, MBRandom.RandomInt(2, 5)));
 
-            InventoryScreenHelper.OpenScreenAsTrade(roster, Settlement.CurrentSettlement.Town);
+            TOR_Core.Framework.TORBuyOnlyShop.Open(roster,
+                new TaleWorlds.Localization.TextObject("[TODO] Engineer Guild Wares"));
         }
 
         private static List<ItemObject> FilterGuns(List<ItemObject> items, bool tier1, bool tier2)
