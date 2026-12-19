@@ -925,6 +925,7 @@
   <Import Project="References.local.props" Condition="Exists('References.local.props')" />
   <Import Project="References.props" Condition="!Exists('References.local.props')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\Tools\XmlContracts\XmlContracts.targets" />
   <PropertyGroup>
     <PostBuildEvent>XCOPY "$(TargetDir)*" "$(TargetDir)..\Win64_Shipping_wEditor\" /S /Y /I</PostBuildEvent>
   </PropertyGroup>
