@@ -38,9 +38,21 @@ namespace TOR_Core.Models
         public virtual float BountyRegionalFilterRadius => 150f;
         public virtual float ScoutMasterRevealRadius    => 150f;
 
-        public virtual int GetScoutMasterRevealPrice(Settlement chapterhouse, Settlement hideout) => 500;
+        public virtual int GetScoutMasterRevealPrice(Settlement chapterhouse, Settlement hideout) => 1000;
 
-        public virtual float PrisonerHereticalMultiplier => 2.5f;
+        /// <summary>
+        /// Days the player must wait between Scout Master reveals at the same
+        /// chapterhouse. Higher-rank witch hunters get the service faster as
+        /// the Order's scouts prioritise their requests.
+        /// </summary>
+        public virtual int GetScoutMasterCooldownDays(InquisitionRank rank) => rank switch
+        {
+            InquisitionRank.Respected => 1,
+            InquisitionRank.Trusted   => 2,
+            _                         => 3,
+        };
+
+        public virtual float PrisonerHereticalMultiplier => 1.3f;
 
         /// <summary>
         /// Relative chance that a bounty of this objective type is picked out
