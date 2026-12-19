@@ -1,0 +1,40 @@
+<Project>
+
+  <!-- Imported by both TOR_Core project files. After each build: update the XSDs in
+       ModuleData/XmlSchemas/ from the TOR_Core.dll just built, then check the XML files against them.
+       A problem is a build warning, never an error: a bad XML file must not stop a build.
+       Turn off for one build with -p:XmlContracts=false. -->
+  <PropertyGroup>
+    <XmlContracts Condition="'$(XmlContracts)' == ''">true</XmlContracts>
+    <XmlContractsDir>$(MSBuildThisFileDirectory)</XmlContractsDir>
+    <XmlContractsModule Condition="'$(XmlContractsModule)' == ''">$(MSBuildThisFileDirectory)..\..</XmlContractsModule>
+    <XmlContractsGame Condition="'$(XmlContractsGame)' == '' And '$(BannerlordPath)' != ''">$(BannerlordPath)</XmlContractsGame>
+    <XmlContractsGame Condition="'$(XmlContractsGame)' == ''">$(XmlContractsModule)\..\..</XmlContractsGame>
+    <XmlContractsExe>$(XmlContractsDir)obj\out\XmlContracts.exe</XmlContractsExe>
+  </PropertyGroup>
+
+  <Target Name="XmlContracts" AfterTargets="Build" Condition="'$(XmlContracts)' == 'true'">
+    <!-- Set here, not above: TargetPath has no value yet when an SDK project reads the import. -->
+    <PropertyGroup>
+      <XmlContractsArgs>--module "$(XmlContractsModule)" --game "$(XmlContractsGame)" --dll "$(TargetPath)"</XmlContractsArgs>
+    </PropertyGroup>
+    <!-- The tool is a net48 exe: it needs Windows. -->
+    <Message Condition="'$(OS)' != 'Windows_NT'" Importance="high" Text="XmlContracts: skipped (needs Windows). The XSDs in ModuleData/XmlSchemas/ were not updated." />
+
+    <!-- Restore and build are two calls with different properties, so MSBuild does not reuse the restore result.
+         RemoveProperties keeps the output folder and platform of the TOR_Core build away from the tool. -->
+    <MSBuild Condition="'$(OS)' == 'Windows_NT'" Projects="$(XmlContractsDir)XmlContracts.csproj" Targets="Restore" Properties="XmlContractsRestore=true" RemoveProperties="OutDir;OutputPath;Platform;Configuration" ContinueOnError="true" />
+    <MSBuild Condition="'$(OS)' == 'Windows_NT'" Projects="$(XmlContractsDir)XmlContracts.csproj" Targets="Build" Properties="Configuration=Release" RemoveProperties="OutDir;OutputPath;Platform" ContinueOnError="true" />
+
+    <Exec Condition="'$(OS)' == 'Windows_NT' And Exists('$(XmlContractsExe)')"
+          Command="&quot;$(XmlContractsExe)&quot; generate $(XmlContractsArgs)"
+          StandardOutputImportance="low" ContinueOnError="true" />
+
+    <!-- Each failing file becomes one warning. Run the check command for the details. -->
+    <Exec Condition="'$(OS)' == 'Windows_NT' And Exists('$(XmlContractsExe)')"
+          Command="&quot;$(XmlContractsExe)&quot; check $(XmlContractsArgs)"
+          StandardOutputImportance="low" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true"
+          CustomWarningRegularExpression="^FAIL " ContinueOnError="true" />
+  </Target>
+
+</Project>

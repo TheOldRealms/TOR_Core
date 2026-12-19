@@ -7,9 +7,12 @@ files that TOR_Core reads with `XmlSerializer`. TOR_Tools reads these XSDs; the 
 - `Program.cs` — `generate` exports each XSD from `TOR_Core.dll`; `check` fails (exit 1) when an
   XSD is stale, a file breaks its XSD, or the serializer cannot read the file.
 
-Run from the module folder after building: `Tools/XmlContracts/obj/out/XmlContracts.exe check`.
-`--dll` picks a build other than the committed one.
+- `XmlContracts.targets` — imported by both TOR_Core project files. After each build it runs
+  `generate`, then `check`; each failing file is a build warning, never an error. Commit a
+  changed XSD with the class change. Skip with `-p:XmlContracts=false`. Windows only.
 
-**Surprise:** the XSDs are looser than the exporter's output on purpose. `XmlSerializer` keeps
-the C# default for a missing attribute and reads child elements in any order, so the generator
-drops `use="required"` and element order. What still fails is data the game ignores or reads wrongly.
+Details of a warning: `Tools/XmlContracts/obj/out/XmlContracts.exe check`, from the module folder.
+
+**Surprise:** the XSDs are looser than the exporter's output on purpose, like `XmlSerializer`:
+attributes are optional and child elements come in any order. What fails is data the game
+ignores or reads wrongly.
